@@ -18,12 +18,13 @@ import Library.GridForms.EdgeFacets
 import Library.GridLayout.Completion
 import Library.GridLayout.CapLemma
 import Library.GridLayout.FieldSystem
+import Library.TwentyOne.Main
 
 /-!
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Printed: Theorems 1.1, 1.2, 1.4 and 1.5, Lemmas 2.1, 3.1, 3.2, Theorem 3.4, Lemmas 3.5, 3.6, 4.1, 4.2, 5.1, 5.2, 8.1, Propositions 8.2 and 9.1, Theorem 10.2, Lemmas 10.3 and 11.1, Proposition 11.2, Lemmas 12.2, 12.3, 12.5 and Propositions 12.6 to 12.9 of "Projectively unique polytopes in every dimension at least four: their number and their fields of realization".
+Printed: Theorems 1.1, 1.2, Remark 1.3, Theorems 1.4 and 1.5, Lemmas 2.1, 3.1, 3.2, Theorem 3.4, Lemmas 3.5, 3.6, 4.1, 4.2, 5.1, 5.2, 8.1, Propositions 8.2 and 9.1, Theorem 10.2, Lemmas 10.3 and 11.1, Proposition 11.2, Lemmas 12.2, 12.3, 12.5 and Propositions 12.6 to 12.9 of "Projectively unique polytopes in every dimension at least four: their number and their fields of realization".
 
 This file only states the numbered results. Each proof is one application of a theorem that is proved elsewhere in the library. The arguments of those theorems are described here.
 
@@ -33,7 +34,9 @@ Fix n and put th = 2 pi / n. Let a_t = (cos t th, sin t th) and v_t = (cos((t+1/
 
 thm_main. (every_number_all_dim) Each N >= 384 is N = 8n + k with n >= 48 prime to 5 and k <= 15. There are enough allowed cells for a set S with k elements, and thm_PnT gives a projectively unique 4-polytope with 8n + k vertices. A pyramid over a projectively unique polytope is projectively unique (lem_pyramid_pu), so d - 4 pyramids give dimension d and N + (d-4) vertices. Polytopes with different numbers of vertices are not combinatorially equivalent, which gives the infinite sequence.
 
-thm_count. (PL.Count.thm_count) The proof is the printed one. For large N take n prime to 5 with n close to N / log N, and take all sets S with N - (d - 4) - 8n allowed cells. By thm_PnT each polytope is projectively unique. If two of them are combinatorially equivalent, a projective map carries one to the other. It is determined by the images of eight vertices, so each type contains at most N^8 of these polytopes. The number of the sets S divided by N^8 is at least N^((1-e)N) for all large N. Pyramids (lem_pyramid_pu, lem_pyramid_type) give the dimensions d > 4.
+thm_count and thm_strong_dim. (count_dim) In dimension d the caps can be chosen in many ways: a packing of disjoint boxes and an independent choice of a position in each box give at least N^((E - e) N) labelled choices up to equivalence, where E = d (floor(d/2) - 1), for all large N. Two different choices give polytopes that are not combinatorially equivalent after division by the number of possible identifications. This is thm_strong_dim. Because E >= 4 >= 1 for d >= 4, the same family proves thm_count with the exponent (1 - e) N; it is not proved here from the polytopes of thm_PnT.
+
+thm_strong_hub. (every_vertex_number_all_dim) There are projectively unique 4-polytopes with 21 vertices and with 22 vertices and a family that covers all larger numbers; pyramids give all d >= 4 and all vertex numbers >= d + 17.
 
 thm_field. (real_fields_many) Let K be a real number field. An arithmetic system over a grid is built with a finite set Y of real points that generates K. The polytope over this grid is projectively unique, and it has a realization with coordinates in a subfield L of R if and only if Y is in L, that is, K is in L. The reason for the last statement: if Y is in L, all columns and rows have places in L; each cap is known up to a factor from the linear equations of its rim, which have coefficients in L, so the vertices can be taken with coordinates in L. Conversely, let a realization have all coordinates in L. By the projective uniqueness it is a linear image, with positive factors, of the polytope over the grid. The facet forms and their restrictions alpha_t to the span V of the column vertices can be taken with coefficients in L, and up to factors the alpha_t are the image of the points (1, x_t, x_t^2) of a conic. The cross ratio of the columns 0, 1, 2 and x_t, seen from the column 3 on this conic, is a quotient of products of determinants of the alpha's, in which the factors cancel; so it is in L. It determines x_t by a rational formula, so x_t is in L. The existence of the arithmetic system for Y is used by reference. Grids of different sizes give different numbers of vertices, so there are infinitely many types.
 
@@ -94,7 +97,11 @@ prop_slack_not. (slack_not_toric) P(t,t) is projectively unique and not a pyrami
 === STATEMENTS
 * thm_main : For each natural d >= 4: (1) for each natural N with 384 + (d-4) <= N there is a family Fin N -> R^d that is a polytope (affinely spanning, convexly independent names) and is projectively unique in the labelled sense; (2) there is a sequence, indexed by the naturals, of finite families in R^d, each a projectively unique polytope, no two of which (different indices) are combinatorially equivalent.
   Reader verdict: FAITHFUL
-* thm_count : For each natural d >= 4 and each real e > 0 there is N0 such that for all naturals N >= N0 there are a natural K and K families Fin N -> R^d with N^((1-e)N) <= K (real power), all projectively unique polytopes, and pairwise not combinatorially equivalent.
+* thm_count (the first count of Section 7; Theorem 1.2 itself is `count_four` in `Separate.lean`) : For each natural d >= 4 and each real e > 0 there is N0 such that for all naturals N >= N0 there are a natural K and K families Fin N -> R^d with N^((1-e)N) <= K (real power), all projectively unique polytopes, and pairwise not combinatorially equivalent.
+  Reader verdict: FAITHFUL
+* thm_strong_hub : For each natural d >= 4 and each natural v >= d + 17 there is a projectively unique d-polytope given by a family with exactly v names (the names are different points).
+  Reader verdict: FAITHFUL
+* thm_strong_dim : For each natural d >= 4 and each real e > 0 there is N0 such that for all naturals N >= N0 there are K and K projectively unique d-polytopes Fin N -> R^d, pairwise not combinatorially equivalent, with N^((d (floor(d/2) - 1) - e) N) <= K (real power; d/2 is the integer quotient).
   Reader verdict: FAITHFUL
 * thm_field : Let K be a subfield of R that is finite-dimensional over Q. There is a sequence of finite families v_t in R^4 such that each v_t is a projectively unique polytope and, for every subfield L of R, some finite polytope in R^4 that is combinatorially equivalent to v_t has all coordinates in L if and only if K is contained in L; and v_s, v_t are not combinatorially equivalent for s different from t.
   Reader verdict: FAITHFUL
@@ -136,7 +143,7 @@ prop_slack_not. (slack_not_toric) P(t,t) is projectively unique and not a pyrami
   Reader verdict: SAME. The forms, the point o and the points alpha_t, beta_r are those of Lemma 4.2, and lem_centre says that they exist.
 * lem_model : Let n, m >= 5, x and z strictly increasing, CC a finite set of caps with (G2), no two of them proportional, and S a finite set of linear forms on the space of the functions as in the printed lemma. Then there are a family p in R^4 that is a polytope with the names v_t, u_r, w in CC, a linear bijection and positive factors that carry the function of each name to the vector (1, p of the name); at each open cell the value is >= 0 on all names and 0 exactly at v_(t-1), v_t, u_(r-1), u_r and the caps with the cell in the rim, and these names are a facet; the points are different, and there are n + m + |CC| names. The type is that of `PT4.PapForm.lemma_8_1`.
   Reader verdict: SAME.
-* thm_completion : For each arithmetic system (N1, M1, Y, C1) there are finite sets C0 and C of functions such that C is the union of C0 and C1, each element of C0 is a rigid cap, C satisfies (G1) to (G4), a polytope P(C) exists, and each P(C) is projectively unique and has a realization over a subfield L of R if and only if each y in Y is in L. The type is that of `PT4.PapLay.completion_printed`.
+* thm_completion : For each arithmetic system (N1, M1, Y, C1) there are finite sets C0 and C of functions such that C is the union of C0 and C1, each element of C0 is a rigid cap, C satisfies (G1) to (G4), a polytope P(C) exists, and each P(C) is projectively unique and has a realization over a subfield L of R if and only if each y in Y is in L. The type is that of `PT4.PapLay.completion_printed`. The statement does not say which set C0 is, and the proof uses the set `PT4.PapLay.C0`, in which the rows of the caps D'_x depend on the number of the column x. `UniquePolytopes.thm_completion_printed` (`PrintedCompletion.lean`) is the statement for the printed set.
   Reader verdict: SAME.
 * lem_host : Let N1, M1 >= 1, Y a finite set in (0, N1) without integers and C1 a finite set of caps with (A1). For the set C0 of the paper: C0 is finite, and all its elements are rigid caps with a hole cell; the holes of a cap in C0 and of a different cap in C0 or C1 are disjoint; the rim cells of C0 are open; the hole cells and the rim cells of C0 are in columns x >= N1 or in rows z >= M1; no hole cell of C0 is in the first or the last column or row; C satisfies (G2), (G3), (G4), and also (G1) if C1 satisfies (A2). The type is that of `PT4.PapForm.lemma_10_3`.
   Reader verdict: SAME.
@@ -169,7 +176,7 @@ prop_slack_not. (slack_not_toric) P(t,t) is projectively unique and not a pyrami
 
 === COMPARISON WITH THE PRINTED TEXT
 For all theorems: a polytope is the family of its vertices, so "exactly N vertices" is the number of the names, and different names have different points. "Infinitely many types" is a sequence of polytopes, no two of them combinatorially equivalent. "At least x types" is a list of K >= x polytopes, no two of them combinatorially equivalent. The printed text and each difference are in CORRESPONDENCE.md. In short:
-* No difference in content: thm_main, thm_count, thm_field, thm_flag_false, lem_holes, lem_samecap, thm_PnT, lem_kernel, lem_facets, lem_centre, thm_completion, lem_host, prop_system.
+* No difference in content: thm_main, thm_count, thm_strong_hub, thm_strong_dim, thm_field, thm_flag_false, lem_holes, lem_samecap, thm_PnT, lem_kernel, lem_facets, lem_centre, lem_host, prop_system. For thm_count the print is the first count at the beginning of Section 7. The statement of thm_completion agrees with the first sentence of the printed theorem; it does not say that C0 is the set that the paper describes after it. `thm_completion_printed` in `PrintedCompletion.lean` says this. The paper prints thm_strong_hub and thm_strong_dim (Remark 1.3) without a proof; they are proved here. The proof of thm_count is not the printed one; `ShortProofs/Count.lean` has a proof that follows the print.
 * thm_flag_iso : "isolated over C" is asked for one choice of the facet forms. The choice has no effect (`definition_12_1` in `Remarks/Definitions.lean`).
 * lem_pyramid_pu, lem_pyramid_type : the paper has d >= 2; Lean has each natural number d, and the second one does not need polytopes. The proof of the second one uses the exchange of two free vertices in place of a common facet.
 * lem_planes, lem_centre, lem_regular : it is not assumed that q is a polytope; an isomorphism of the face lattices is enough. The forms psi are any forms with the sign property.
@@ -183,6 +190,11 @@ For all theorems: a polytope is the family of its vertices, so "exactly N vertic
 * prop_acncount : this is the number of the vertices and the inequality. The equation for 4 (f_0 + f_3) - f_03 in Proposition 12.7 (a) is `flag_exact` in `Remarks/FlagCountExact.lean`, and part (b) is `every_integer_rational` in `Remarks/FlagCountRational.lean`.
 * prop_cxdim_choice to prop_cxdim_rate : these are the choice and parts (a), (b), (c) of Proposition 12.8. The dimension at p is the Krull dimension of the local ring at p. prop_cxdim_real and prop_cxdim_dim do not need that the polytope is not a pyramid; prop_cxdim_choice needs it. Parts (d) and (e) are in `Remarks/ComplexFamily.lean`, `Remarks/ProductOfNodes.lean` and `Remarks/JacobianKernel.lean`.
 * prop_slack_not : Proposition 12.9 (b) for the polytopes P(t,t) with t >= 193. The full part (b) is `prop_slack_not_printed` in `ShortProofs/Slack.lean`.
+
+=== STATEMENTS OF THE SECOND VERSION
+The statements that the second version of the paper adds are not in this file. `SecondVersion.lean` imports them, and `CORRESPONDENCE.md` compares each of them with the printed text. Two of them, in words:
+* prop:pabgerm (`Remarks/AllNodes.lean`) : For each P(a,b) and each choice of the five vertices and of the tree the normalized system at p is locally isomorphic to the ab equations of the nodes at 0 (locIso_cubs), so near p the complex solutions are exactly the product of the ab plane curves (germ_nodes). Their dimension at p is ab (dim_nsys). The linearized equations have exactly 2ab independent solutions (lin_nsys), and the flexes modulo the trivial flexes have dimension 2ab (flexes_exact).
+* prop:linbound (`Remarks/LinearFlagBound.lean`), for d = 4 : For each projectively unique 4-polytope with at least 7 vertices, f0 + 4 f3 <= f03 + 5, that is, 4 (f0 + f3) - f03 <= 3 f0 + 5 (T1). With at least 7 facets, 4 f0 + f3 <= f03 + 5 (T2). `vertices_iff` and `facets_iff` give the exact scope in each dimension d >= 2.
 -/
 
 /-!
@@ -213,11 +225,31 @@ end
 section
 open PU6 (IsPolytope ProjectivelyUnique CombEquiv)
 
-/-- **Theorem 1.2.** At least `N ^ ((1 - ε) N)` types of projectively unique `d`-polytopes with exactly `N` vertices, for all large `N`. -/
+/-- **The first count (Section 7).** This is Theorem 1.2 with the exponent 1 in place of 4: at least `N ^ ((1 - ε) N)` types of projectively unique `d`-polytopes with exactly `N` vertices, for all large `N`. -/
 theorem thm_count (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
     ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ), (N : ℝ) ^ ((1 - ε) * N) ≤ K ∧
       (∀ t, IsPolytope (v t) ∧ ProjectivelyUnique (v t)) ∧ ∀ t t', t ≠ t' → ¬ CombEquiv (v t) (v t') :=
   PL.U1.thm_count d hd ε hε
+
+end
+
+section
+open PU6 (IsPolytope ProjectivelyUnique CombEquiv)
+
+/-- **Remark 1.3 (a).** For each `d ≥ 4` and each `N ≥ d + 17` there is a projectively unique `d`-polytope with exactly `N` vertices. -/
+theorem thm_strong_hub (d : ℕ) (hd : 4 ≤ d) (v : ℕ) (hv : d + 17 ≤ v) : ∃ p : Fin v → Fin d → ℝ, PU6.IsPolytope p ∧ PU6.ProjectivelyUnique p :=
+  PT4.T21.every_vertex_number_all_dim d hd v hv
+
+end
+
+section
+open PU6 (IsPolytope ProjectivelyUnique CombEquiv)
+
+/-- **Remark 1.3 (b).** At least `N ^ ((d (⌊d/2⌋ - 1) - ε) N)` types of projectively unique `d`-polytopes with exactly `N` vertices, for all large `N`. -/
+theorem thm_strong_dim (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+    ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ), (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ K ∧
+      (∀ t, PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧ ∀ t t', t ≠ t' → ¬ PU6.CombEquiv (v t) (v t') :=
+  PT4.Dim.count_dim d hd ε hε
 
 end
 

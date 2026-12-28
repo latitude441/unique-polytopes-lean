@@ -1,0 +1,2136 @@
+# Verification guide, continued: the statements that version 2 of the paper adds
+
+This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2`. It has the last rows of `CLAIMS.tsv`, in the same form as [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md). "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
+
+### 11.8, proposition
+
+**Informal statement** (printed text):
+
+> Let $P$ be a projectively unique $d$-polytope with $N$ vertices. Then the degree over $\mathbb Q$ of the least field of realization of $P$ is at most $(2d+3)^{d(N-d-1)}$.
+>
+> For $d=4$ this is $11^{4(N-5)}$. So a projectively unique $4$-polytope with the least field $K$ has at least
+> \[
+> 5+\frac{\log\,[K:\mathbb Q]}{4\log 11}
+> \]
+> vertices.
+>
+> [...] If a system of polynomials of degree at most $D$ in $s$ unknowns has integer coefficients, then each coordinate of an isolated real solution is an algebraic number of degree at most $(2D+1)^s$ [HKLMT, Theorem 23]. The same bound holds for the degree of the field that all coordinates $c_1,\dots,c_s$ of the solution generate.
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.Degree.least_field_degree_printed` (file `UniquePolytopes/Remarks/LeastFieldDegree.lean`):
+
+```lean
+theorem UniquePolytopes.Degree.least_field_degree_printed {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ)
+  (hv : UniquePolytopes.Challenge.IsPolytope v) (hu : UniquePolytopes.Challenge.ProjectivelyUnique v) :
+  ∃ (K : Subfield ℝ),
+    FiniteDimensional ℚ ↥K ∧
+      (∀ (L : Subfield ℝ), UniquePolytopes.Challenge.HasRealizationOver v L ↔ K ≤ L) ∧
+        Module.finrank ℚ ↥K ≤ (2 * d + 3) ^ (d * (Fintype.card ι - d - 1))
+```
+
+```text
+'UniquePolytopes.Degree.least_field_degree_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `UniquePolytopes.Challenge.IsPolytope v` (named `hv`)
+  - `UniquePolytopes.Challenge.ProjectivelyUnique v` (named `hu`)
+
+**Lean theorem** `UniquePolytopes.Degree.least_field_degree` (file `UniquePolytopes/Remarks/LeastFieldDegree.lean`):
+
+```lean
+theorem UniquePolytopes.Degree.least_field_degree {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ)
+  (hv : UniquePolytopes.Challenge.IsPolytope v) (hu : UniquePolytopes.Challenge.ProjectivelyUnique v) :
+  ∃ (K : Subfield ℝ),
+    FiniteDimensional ℚ ↥K ∧
+      (∀ (L : Subfield ℝ), UniquePolytopes.Challenge.HasRealizationOver v L ↔ K ≤ L) ∧
+        Module.finrank ℚ ↥K ≤ (2 * d + 2) ^ (d * (Fintype.card ι - d - 1))
+```
+
+```text
+'UniquePolytopes.Degree.least_field_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `UniquePolytopes.Challenge.IsPolytope v` (named `hv`)
+  - `UniquePolytopes.Challenge.ProjectivelyUnique v` (named `hu`)
+
+**Lean theorem** `UniquePolytopes.Degree.small_field` (file `UniquePolytopes/Remarks/LeastFieldDegree.lean`):
+
+```lean
+theorem UniquePolytopes.Degree.small_field {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ)
+  (hv : UniquePolytopes.Challenge.IsPolytope v) (hu : UniquePolytopes.Challenge.ProjectivelyUnique v) :
+  ∃ (L : IntermediateField ℚ ℝ),
+    FiniteDimensional ℚ ↥L ∧
+      Module.finrank ℚ ↥L ≤ (2 * d + 2) ^ (d * (Fintype.card ι - d - 1)) ∧
+        UniquePolytopes.Challenge.HasRealizationOver v L.toSubfield
+```
+
+```text
+'UniquePolytopes.Degree.small_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `UniquePolytopes.Challenge.IsPolytope v` (named `hv`)
+  - `UniquePolytopes.Challenge.ProjectivelyUnique v` (named `hu`)
+
+**Definitions of the project:** [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.ProjectivelyUnique`](VERIFY.md#def-uniquepolytopes-challenge-projectivelyunique), [`UniquePolytopes.Challenge.HasRealizationOver`](VERIFY.md#def-uniquepolytopes-challenge-hasrealizationover).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Statement reader: `least_field_degree_printed` SAME. `isolated_degree` STRONGER.
+- Second reading: `least_field_degree` STRONGER and `small_field` STRONGER: they have the base `2d+2` in place of `2d+3`. `small_field` gives some field with a realization and this degree, and does not name the least field. `least_field_degree_printed` follows from them.
+- The proof of Proposition 11.8 in Lean differs from the print in one step: the bound for isolated solutions is proved, and the paper cites it.
+- `vertices_ge`: the statement reader said WEAKER for this statement alone, because it does not say that the least field has finite degree over ℚ. `least_field_degree_printed` says it, and the two together are SAME.
+- `HasRealizationOver v L`: the polytope with the vertex list `v` has a realization with all coordinates in the subfield `L` of ℝ. The least field `K` is given by its definition.
+- `isolated_degree` is the bound for isolated real zeros for one polynomial `g ≥ 0` of degree at most `e`, with the bound `e^s`. For a system of polynomials of degree at most `D` take the sum of their squares and `e = 2D`; this step is not in the Lean statement. The paper cites a bound with the base `2D+1` for systems. It is proved here, so no published theorem is a hypothesis.
+
+### text after Proposition 11.8: the bound for d = 4
+
+**Informal statement** (printed text):
+
+> Let $P$ be a projectively unique $d$-polytope with $N$ vertices. Then the degree over $\mathbb Q$ of the least field of realization of $P$ is at most $(2d+3)^{d(N-d-1)}$.
+>
+> For $d=4$ this is $11^{4(N-5)}$. So a projectively unique $4$-polytope with the least field $K$ has at least
+> \[
+> 5+\frac{\log\,[K:\mathbb Q]}{4\log 11}
+> \]
+> vertices.
+>
+> [...] If a system of polynomials of degree at most $D$ in $s$ unknowns has integer coefficients, then each coordinate of an isolated real solution is an algebraic number of degree at most $(2D+1)^s$ [HKLMT, Theorem 23]. The same bound holds for the degree of the field that all coordinates $c_1,\dots,c_s$ of the solution generate.
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.Degree.vertices_ge` (file `UniquePolytopes/Remarks/LeastFieldDegree.lean`):
+
+```lean
+theorem UniquePolytopes.Degree.vertices_ge {ι : Type} [Fintype ι] (v : ι → Fin 4 → ℝ)
+  (hv : UniquePolytopes.Challenge.IsPolytope v) (hu : UniquePolytopes.Challenge.ProjectivelyUnique v) (K : Subfield ℝ)
+  (hK : ∀ (L : Subfield ℝ), UniquePolytopes.Challenge.HasRealizationOver v L ↔ K ≤ L) :
+  Module.finrank ℚ ↥K ≤ 11 ^ (4 * (Fintype.card ι - 5)) ∧
+    5 + Real.log ↑(Module.finrank ℚ ↥K) / (4 * Real.log 11) ≤ ↑(Fintype.card ι)
+```
+
+```text
+'UniquePolytopes.Degree.vertices_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `UniquePolytopes.Challenge.IsPolytope v` (named `hv`)
+  - `UniquePolytopes.Challenge.ProjectivelyUnique v` (named `hu`)
+  - `∀ (L : Subfield ℝ), UniquePolytopes.Challenge.HasRealizationOver v L ↔ K ≤ L` (named `hK`)
+
+**Lean theorem** `UniquePolytopes.Degree.least_field_degree_printed` (file `UniquePolytopes/Remarks/LeastFieldDegree.lean`):
+
+```lean
+theorem UniquePolytopes.Degree.least_field_degree_printed {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ)
+  (hv : UniquePolytopes.Challenge.IsPolytope v) (hu : UniquePolytopes.Challenge.ProjectivelyUnique v) :
+  ∃ (K : Subfield ℝ),
+    FiniteDimensional ℚ ↥K ∧
+      (∀ (L : Subfield ℝ), UniquePolytopes.Challenge.HasRealizationOver v L ↔ K ≤ L) ∧
+        Module.finrank ℚ ↥K ≤ (2 * d + 3) ^ (d * (Fintype.card ι - d - 1))
+```
+
+```text
+'UniquePolytopes.Degree.least_field_degree_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `UniquePolytopes.Challenge.IsPolytope v` (named `hv`)
+  - `UniquePolytopes.Challenge.ProjectivelyUnique v` (named `hu`)
+
+**Definitions of the project:** [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.ProjectivelyUnique`](VERIFY.md#def-uniquepolytopes-challenge-projectivelyunique), [`UniquePolytopes.Challenge.HasRealizationOver`](VERIFY.md#def-uniquepolytopes-challenge-hasrealizationover).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Statement reader: `least_field_degree_printed` SAME. `isolated_degree` STRONGER.
+- Second reading: `least_field_degree` STRONGER and `small_field` STRONGER: they have the base `2d+2` in place of `2d+3`. `small_field` gives some field with a realization and this degree, and does not name the least field. `least_field_degree_printed` follows from them.
+- The proof of Proposition 11.8 in Lean differs from the print in one step: the bound for isolated solutions is proved, and the paper cites it.
+- `vertices_ge`: the statement reader said WEAKER for this statement alone, because it does not say that the least field has finite degree over ℚ. `least_field_degree_printed` says it, and the two together are SAME.
+- `HasRealizationOver v L`: the polytope with the vertex list `v` has a realization with all coordinates in the subfield `L` of ℝ. The least field `K` is given by its definition.
+- `isolated_degree` is the bound for isolated real zeros for one polynomial `g ≥ 0` of degree at most `e`, with the bound `e^s`. For a system of polynomials of degree at most `D` take the sum of their squares and `e = 2D`; this step is not in the Lean statement. The paper cites a bound with the base `2D+1` for systems. It is proved here, so no published theorem is a hypothesis.
+
+### text before the proof of Proposition 11.8: the degree of the field of an isolated real zero
+
+**Informal statement** (printed text):
+
+> Let $P$ be a projectively unique $d$-polytope with $N$ vertices. Then the degree over $\mathbb Q$ of the least field of realization of $P$ is at most $(2d+3)^{d(N-d-1)}$.
+>
+> For $d=4$ this is $11^{4(N-5)}$. So a projectively unique $4$-polytope with the least field $K$ has at least
+> \[
+> 5+\frac{\log\,[K:\mathbb Q]}{4\log 11}
+> \]
+> vertices.
+>
+> [...] If a system of polynomials of degree at most $D$ in $s$ unknowns has integer coefficients, then each coordinate of an isolated real solution is an algebraic number of degree at most $(2D+1)^s$ [HKLMT, Theorem 23]. The same bound holds for the degree of the field that all coordinates $c_1,\dots,c_s$ of the solution generate.
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.Degree.isolated_degree` (file `UniquePolytopes/Remarks/LeastFieldDegree.lean`):
+
+```lean
+theorem UniquePolytopes.Degree.isolated_degree {σ : Type} [Fintype σ] [DecidableEq σ] {e : ℕ} (he : 1 ≤ e)
+  (g : MvPolynomial σ ℚ) (hg : g.totalDegree ≤ e) (pos : ∀ (x : σ → ℝ), 0 ≤ (MvPolynomial.aeval x) g) {a : σ → ℝ}
+  (h0 : (MvPolynomial.aeval a) g = 0) (hi : ∀ᶠ (x : σ → ℝ) in nhds a, (MvPolynomial.aeval x) g = 0 → x = a) :
+  FiniteDimensional ℚ ↥(IntermediateField.adjoin ℚ (Set.range a)) ∧
+    Module.finrank ℚ ↥(IntermediateField.adjoin ℚ (Set.range a)) ≤ e ^ Fintype.card σ
+```
+
+```text
+'UniquePolytopes.Degree.isolated_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `1 ≤ e` (named `he`)
+  - `g.totalDegree ≤ e` (named `hg`)
+  - `∀ (x : σ → ℝ), 0 ≤ (MvPolynomial.aeval x) g` (named `pos`)
+  - `(MvPolynomial.aeval a) g = 0` (named `h0`)
+  - `∀ᶠ (x : σ → ℝ) in nhds a, (MvPolynomial.aeval x) g = 0 → x = a` (named `hi`)
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Statement reader: `least_field_degree_printed` SAME. `isolated_degree` STRONGER.
+- Second reading: `least_field_degree` STRONGER and `small_field` STRONGER: they have the base `2d+2` in place of `2d+3`. `small_field` gives some field with a realization and this degree, and does not name the least field. `least_field_degree_printed` follows from them.
+- The proof of Proposition 11.8 in Lean differs from the print in one step: the bound for isolated solutions is proved, and the paper cites it.
+- `vertices_ge`: the statement reader said WEAKER for this statement alone, because it does not say that the least field has finite degree over ℚ. `least_field_degree_printed` says it, and the two together are SAME.
+- `HasRealizationOver v L`: the polytope with the vertex list `v` has a realization with all coordinates in the subfield `L` of ℝ. The least field `K` is given by its definition.
+- `isolated_degree` is the bound for isolated real zeros for one polynomial `g ≥ 0` of degree at most `e`, with the bound `e^s`. For a system of polynomials of degree at most `D` take the sum of their squares and `e = 2D`; this step is not in the Lean statement. The paper cites a bound with the base `2D+1` for systems. It is proved here, so no published theorem is a hypothesis.
+
+### 11.7, proposition
+
+**Informal statement** (printed text):
+
+> There is a number $c_0>0$ with the following property. Let $0<\varepsilon\le1$. For all sufficiently large $N$ and for each integer $k$ with $0\le k\le c_0\varepsilon N$ there are at least $N^{(4-\varepsilon)N}$ combinatorial types of projectively unique $4$-polytopes with exactly $N$ vertices and with the least field of realization $\mathbb Q(2^{1/2^k})$. This field has degree $2^k$ over $\mathbb Q$.
+>
+> Here the bound for $N$ depends only on $\varepsilon$, and not on $k$. For $k=\lfloor c_0\varepsilon N\rfloor$ the degree is more than $2^{c_0\varepsilon N-1}$. With $\varepsilon=1$ this gives, for every sufficiently large $N$, a projectively unique $4$-polytope with exactly $N$ vertices whose least field of realization has degree more than $2^{c_0N-1}$.
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.Strength.degree_count` (file `UniquePolytopes/Remarks/DegreeCount.lean`):
+
+```lean
+theorem UniquePolytopes.Strength.degree_count :
+  ∃ (c₀ : ℝ),
+    0 < c₀ ∧
+      ∀ (ε : ℝ),
+        0 < ε →
+          ε ≤ 1 →
+            ∃ (N0 : ℕ),
+              ∀ (N : ℕ),
+                N0 ≤ N →
+                  ∀ (i : ℕ),
+                    ↑i ≤ c₀ * ε * ↑N →
+                      ∃ (k : ℕ) (V : Fin k → Type) (x : (t : Fin k) → Fintype (V t)) (v :
+                        (t : Fin k) → V t → Fin 4 → ℝ),
+                        ↑N ^ ((4 - ε) * ↑N) ≤ ↑k ∧
+                          (∀ (t : Fin k),
+                              UniquePolytopes.Challenge.IsPolytope (v t) ∧
+                                UniquePolytopes.Challenge.ProjectivelyUnique (v t) ∧
+                                  Fintype.card (V t) = N ∧
+                                    ∀ (L : Subfield ℝ),
+                                      UniquePolytopes.Challenge.HasRealizationOver (v t) L ↔
+                                        ℚ⟮2 ^ (1 / 2 ^ i)⟯.toSubfield ≤ L) ∧
+                            ∀ (t t' : Fin k), t ≠ t' → ¬UniquePolytopes.Challenge.CombEquiv (v t) (v t')
+```
+
+```text
+'UniquePolytopes.Strength.degree_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.Strength.finrank_two` (file `UniquePolytopes/Remarks/DegreeCount.lean`):
+
+```lean
+theorem UniquePolytopes.Strength.finrank_two (i : ℕ) : Module.finrank ℚ ↥ℚ⟮2 ^ (1 / 2 ^ i)⟯.toSubfield = 2 ^ i
+```
+
+```text
+'UniquePolytopes.Strength.finrank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Definitions of the project:** [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.ProjectivelyUnique`](VERIFY.md#def-uniquepolytopes-challenge-projectivelyunique), [`UniquePolytopes.Challenge.HasRealizationOver`](VERIFY.md#def-uniquepolytopes-challenge-hasrealizationover), [`UniquePolytopes.Challenge.CombEquiv`](VERIFY.md#def-uniquepolytopes-challenge-combequiv).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Statement reader: `degree_count` with `finrank_two` SAME. `degree_count_field` SAME, for an earlier wording; it also gives $N^{(4-\varepsilon)N}$ types for one field.
+- The two sentences after the proposition are `degree_count_large` (with $k=\lfloor c_0\varepsilon N\rfloor$; the number `c₀` is that of the proposition) and `degree_large` (with $\varepsilon=1$). `degree_count_large` is also the text of Section 1 on many types with one common least field of degree more than $2^{c_0\varepsilon N-1}$. A separate AI reader compared these two theorems with the print, with the comments removed and the proofs visible, so this was not a blind reading: SAME for both. `degree_count_field` has each $\varepsilon>0$ and a degree of at least `2 ^ (c * N)` with some number `c > 0`; its reader compared it with an earlier wording.
+- The bound `N0` depends only on `ε`. The printed `k` is `i` in Lean.
+- The declarations of `Remarks/DegreeCountSteps.lean` are also in `Remarks/DenseSystem.lean` and `Remarks/ManyTypesPerField.lean`. They are repeated under another name, so that these theorems can be imported together with the other modules of this folder.
+
+### text after Proposition 11.7: a degree that is exponential in N
+
+**Informal statement** (printed text):
+
+> There is a number $c_0>0$ with the following property. Let $0<\varepsilon\le1$. For all sufficiently large $N$ and for each integer $k$ with $0\le k\le c_0\varepsilon N$ there are at least $N^{(4-\varepsilon)N}$ combinatorial types of projectively unique $4$-polytopes with exactly $N$ vertices and with the least field of realization $\mathbb Q(2^{1/2^k})$. This field has degree $2^k$ over $\mathbb Q$.
+>
+> Here the bound for $N$ depends only on $\varepsilon$, and not on $k$. For $k=\lfloor c_0\varepsilon N\rfloor$ the degree is more than $2^{c_0\varepsilon N-1}$. With $\varepsilon=1$ this gives, for every sufficiently large $N$, a projectively unique $4$-polytope with exactly $N$ vertices whose least field of realization has degree more than $2^{c_0N-1}$.
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.Strength.degree_count_large` (file `UniquePolytopes/Remarks/DegreeCount.lean`):
+
+```lean
+theorem UniquePolytopes.Strength.degree_count_large :
+  ∃ (c₀ : ℝ),
+    0 < c₀ ∧
+      (∀ (ε : ℝ),
+          0 < ε →
+            ε ≤ 1 →
+              ∃ (N0 : ℕ),
+                ∀ (N : ℕ),
+                  N0 ≤ N →
+                    ∀ (i : ℕ),
+                      ↑i ≤ c₀ * ε * ↑N →
+                        ∃ (k : ℕ) (V : Fin k → Type) (x : (t : Fin k) → Fintype (V t)) (v :
+                          (t : Fin k) → V t → Fin 4 → ℝ),
+                          ↑N ^ ((4 - ε) * ↑N) ≤ ↑k ∧
+                            (∀ (t : Fin k),
+                                UniquePolytopes.Challenge.IsPolytope (v t) ∧
+                                  UniquePolytopes.Challenge.ProjectivelyUnique (v t) ∧
+                                    Fintype.card (V t) = N ∧
+                                      ∀ (L : Subfield ℝ),
+                                        UniquePolytopes.Challenge.HasRealizationOver (v t) L ↔
+                                          ℚ⟮2 ^ (1 / 2 ^ i)⟯.toSubfield ≤ L) ∧
+                              ∀ (t t' : Fin k), t ≠ t' → ¬UniquePolytopes.Challenge.CombEquiv (v t) (v t')) ∧
+        ∀ (ε : ℝ),
+          0 < ε →
+            ε ≤ 1 →
+              ∃ (N0 : ℕ),
+                ∀ (N : ℕ),
+                  N0 ≤ N →
+                    ∃ (K : Subfield ℝ),
+                      FiniteDimensional ℚ ↥K ∧
+                        2 ^ (c₀ * ε * ↑N - 1) < ↑(Module.finrank ℚ ↥K) ∧
+                          ∃ (k : ℕ) (V : Fin k → Type) (x : (t : Fin k) → Fintype (V t)) (v :
+                            (t : Fin k) → V t → Fin 4 → ℝ),
+                            ↑N ^ ((4 - ε) * ↑N) ≤ ↑k ∧
+                              (∀ (t : Fin k),
+                                  UniquePolytopes.Challenge.IsPolytope (v t) ∧
+                                    UniquePolytopes.Challenge.ProjectivelyUnique (v t) ∧
+                                      Fintype.card (V t) = N ∧
+                                        ∀ (L : Subfield ℝ),
+                                          UniquePolytopes.Challenge.HasRealizationOver (v t) L ↔ K ≤ L) ∧
+                                ∀ (t t' : Fin k), t ≠ t' → ¬UniquePolytopes.Challenge.CombEquiv (v t) (v t')
+```
+
+```text
+'UniquePolytopes.Strength.degree_count_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.Strength.degree_large` (file `UniquePolytopes/Remarks/DegreeCount.lean`):
+
+```lean
+theorem UniquePolytopes.Strength.degree_large :
+  ∃ (c₀ : ℝ),
+    0 < c₀ ∧
+      ∃ (N0 : ℕ),
+        ∀ (N : ℕ),
+          N0 ≤ N →
+            ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ) (K : Subfield ℝ),
+              UniquePolytopes.Challenge.IsPolytope v ∧
+                UniquePolytopes.Challenge.ProjectivelyUnique v ∧
+                  Fintype.card V = N ∧
+                    FiniteDimensional ℚ ↥K ∧
+                      (∀ (L : Subfield ℝ), UniquePolytopes.Challenge.HasRealizationOver v L ↔ K ≤ L) ∧
+                        2 ^ (c₀ * ↑N - 1) < ↑(Module.finrank ℚ ↥K)
+```
+
+```text
+'UniquePolytopes.Strength.degree_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.Strength.degree_count_field` (file `UniquePolytopes/Remarks/DegreeCount.lean`):
+
+```lean
+theorem UniquePolytopes.Strength.degree_count_field (ε : ℝ) (hε : 0 < ε) :
+  ∃ (c : ℝ),
+    0 < c ∧
+      ∃ (N0 : ℕ),
+        ∀ (N : ℕ),
+          N0 ≤ N →
+            ∃ (K : Subfield ℝ),
+              FiniteDimensional ℚ ↥K ∧
+                2 ^ (c * ↑N) ≤ ↑(Module.finrank ℚ ↥K) ∧
+                  ∃ (k : ℕ) (V : Fin k → Type) (x : (t : Fin k) → Fintype (V t)) (v : (t : Fin k) → V t → Fin 4 → ℝ),
+                    ↑N ^ ((4 - ε) * ↑N) ≤ ↑k ∧
+                      (∀ (t : Fin k),
+                          UniquePolytopes.Challenge.IsPolytope (v t) ∧
+                            UniquePolytopes.Challenge.ProjectivelyUnique (v t) ∧
+                              Fintype.card (V t) = N ∧
+                                ∀ (L : Subfield ℝ), UniquePolytopes.Challenge.HasRealizationOver (v t) L ↔ K ≤ L) ∧
+                        ∀ (t t' : Fin k), t ≠ t' → ¬UniquePolytopes.Challenge.CombEquiv (v t) (v t')
+```
+
+```text
+'UniquePolytopes.Strength.degree_count_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `0 < ε` (named `hε`)
+
+**Definitions of the project:** [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.ProjectivelyUnique`](VERIFY.md#def-uniquepolytopes-challenge-projectivelyunique), [`UniquePolytopes.Challenge.HasRealizationOver`](VERIFY.md#def-uniquepolytopes-challenge-hasrealizationover), [`UniquePolytopes.Challenge.CombEquiv`](VERIFY.md#def-uniquepolytopes-challenge-combequiv).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Statement reader: `degree_count` with `finrank_two` SAME. `degree_count_field` SAME, for an earlier wording; it also gives $N^{(4-\varepsilon)N}$ types for one field.
+- The two sentences after the proposition are `degree_count_large` (with $k=\lfloor c_0\varepsilon N\rfloor$; the number `c₀` is that of the proposition) and `degree_large` (with $\varepsilon=1$). `degree_count_large` is also the text of Section 1 on many types with one common least field of degree more than $2^{c_0\varepsilon N-1}$. A separate AI reader compared these two theorems with the print, with the comments removed and the proofs visible, so this was not a blind reading: SAME for both. `degree_count_field` has each $\varepsilon>0$ and a degree of at least `2 ^ (c * N)` with some number `c > 0`; its reader compared it with an earlier wording.
+- The bound `N0` depends only on `ε`. The printed `k` is `i` in Lean.
+- The declarations of `Remarks/DegreeCountSteps.lean` are also in `Remarks/DenseSystem.lean` and `Remarks/ManyTypesPerField.lean`. They are repeated under another name, so that these theorems can be imported together with the other modules of this folder.
+
+### 12.15, lemma
+
+**Informal statement** (printed text):
+
+> Let $P$ be a $4$-polytope that is not a pyramid, with a choice of the five vertices and of the tree. The solutions over $A$ of the normalized system with the residue $p$ correspond bijectively and naturally to the classes of $A$-realizations of $P$. The class of a solution is the class of its vectors.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.Ger.norm_iso` (file `Library/LocalStructure/NormalizedSystem.lean`):
+
+```lean
+theorem PT4.Ger.norm_iso {V : Type} {d : ℕ} {v : V → Fin d → ℝ} {a : PT4.GConv.Fac v → Fin (d + 1) → ℝ} {b : Fin (d + 1) → V}
+  {T : SimpleGraph (V ⊕ PT4.GConv.Fac v)} [Finite V] (hv : PU6.IsPolytope v) (N : PT4.Ger.Norm v a b T) :
+  ∃ (f :
+    (A : Type) →
+      [inst : CommRing A] →
+        [inst_1 : Algebra ℝ A] →
+          (L : PT4.LocSch.Loc A) → PT4.Ger.Zl (PT4.Ger.nsys v a b T) (PT4.Ger.npt v a) L → PT4.LocSch.Def L v),
+    (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A), Function.Bijective (f A L)) ∧
+      ∀ (A B : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] [inst_2 : CommRing B] [inst_3 : Algebra ℝ B]
+        (LA : PT4.LocSch.Loc A) (LB : PT4.LocSch.Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ (a : A), LB.π (φ a) = LA.π a)
+        (x : PT4.Ger.Zl (PT4.Ger.nsys v a b T) (PT4.Ger.npt v a) LA),
+        PT4.LocSch.dmap φ hφ v (f A LA x) = f B LB (PT4.Ger.zlMap (PT4.Ger.nsys v a b T) (PT4.Ger.npt v a) φ hφ x)
+```
+
+```text
+'PT4.Ger.norm_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Finite V` (instance)
+  - `PU6.IsPolytope v` (named `hv`)
+  - `PT4.Ger.Norm v a b T` (named `N`)
+
+**Lean theorem** `PT4.LocSys.class_of_vectors` (file `Library/LocalSystems/ClassOfVectors.lean`):
+
+```lean
+theorem PT4.LocSys.class_of_vectors {V : Type} {d : ℕ} {v : V → Fin d → ℝ} {a : PT4.GConv.Fac v → Fin (d + 1) → ℝ}
+  {b : Fin (d + 1) → V} {T : SimpleGraph (V ⊕ PT4.GConv.Fac v)} [Finite V] (hv : PU6.IsPolytope v)
+  (N : PT4.Ger.Norm v a b T) :
+  ∃ (h :
+    ∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A)
+      (x : PT4.Ger.Zl (PT4.Ger.nsys v a b T) (PT4.Ger.npt v a) L), PT4.LocSch.AReal L v (PT4.Ger.vc ↑x)),
+    (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A),
+        Function.Bijective fun (x : PT4.Ger.Zl (PT4.Ger.nsys v a b T) (PT4.Ger.npt v a) L) ↦
+          ⟦⟨PT4.Ger.vc ↑x, h A L x⟩⟧) ∧
+      ∀ (A B : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] [inst_2 : CommRing B] [inst_3 : Algebra ℝ B]
+        (LA : PT4.LocSch.Loc A) (LB : PT4.LocSch.Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ (a : A), LB.π (φ a) = LA.π a)
+        (x : PT4.Ger.Zl (PT4.Ger.nsys v a b T) (PT4.Ger.npt v a) LA),
+        PT4.LocSch.dmap φ hφ v ⟦⟨PT4.Ger.vc ↑x, h A LA x⟩⟧ =
+          ⟦⟨PT4.Ger.vc ↑(PT4.Ger.zlMap (PT4.Ger.nsys v a b T) (PT4.Ger.npt v a) φ hφ x),
+              h B LB (PT4.Ger.zlMap (PT4.Ger.nsys v a b T) (PT4.Ger.npt v a) φ hφ x)⟩⟧
+```
+
+```text
+'PT4.LocSys.class_of_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Finite V` (instance)
+  - `PU6.IsPolytope v` (named `hv`)
+  - `PT4.Ger.Norm v a b T` (named `N`)
+
+**Definitions of the project:** [`PT4.GConv.Fac`](VERIFY-DEFINITIONS.md#def-pt4-gconv-fac), [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PT4.Ger.Norm`](VERIFY-DEFINITIONS.md#def-pt4-ger-norm), [`PT4.LocSch.Loc`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc), [`PT4.Ger.Zl`](VERIFY-DEFINITIONS.md#def-pt4-ger-zl), [`PT4.Ger.Vr`](VERIFY-DEFINITIONS.md#def-pt4-ger-vr), [`PT4.Ger.Eq`](VERIFY-DEFINITIONS.md#def-pt4-ger-eq), [`PT4.Ger.nsys`](VERIFY-DEFINITIONS.md#def-pt4-ger-nsys), [`PT4.Ger.npt`](VERIFY-DEFINITIONS.md#def-pt4-ger-npt), [`PT4.LocSch.Def`](VERIFY-DEFINITIONS.md#def-pt4-locsch-def), [`PT4.LocSch.dmap`](VERIFY-DEFINITIONS.md#def-pt4-locsch-dmap), [`PT4.Ger.zlMap`](VERIFY-DEFINITIONS.md#def-pt4-ger-zlmap), [`PT4.LocSch.AReal`](VERIFY-DEFINITIONS.md#def-pt4-locsch-areal), [`PT4.Ger.vc`](VERIFY-DEFINITIONS.md#def-pt4-ger-vc), [`PT4.LocSch.setoid`](VERIFY-DEFINITIONS.md#def-pt4-locsch-setoid).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Second reading: `norm_iso` STRONGER than the first printed sentence, `class_of_vectors` STRONGER than the whole lemma. The dimension is any `d`, and "not a pyramid" is replaced by the choice of the vertices and of the spanning tree.
+- The statement of `norm_iso` gives a natural bijection, but it does not say that the class of a solution is the class of its vectors. `class_of_vectors` says it. Both are STRONGER than the printed text in one point: the dimension is any `d`.
+
+```lean
+theorem class_of_vectors [Finite V] (hv : IsPolytope v) (N : Norm v a b T) :
+    ∃ h : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A) (x : Zl (nsys v a b T) (npt v a) L), AReal L v (vc x.1),
+      (∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Function.Bijective fun x : Zl (nsys v a b T) (npt v a) L => (Quotient.mk _ ⟨vc x.1, h A L x⟩ : Def L v)) ∧
+      ∀ (A B : Type) [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (LA : Loc A) (LB : Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ a, LB.π (φ a) = LA.π a) (x : Zl (nsys v a b T) (npt v a) LA),
+        dmap φ hφ v (Quotient.mk _ ⟨vc x.1, h A LA x⟩ : Def LA v) = (Quotient.mk _ ⟨vc (zlMap (nsys v a b T) (npt v a) φ hφ x).1, h B LB _⟩ : Def LB v)
+```
+
+- In the file `v : V → Fin d → ℝ` is the vertex list, `V` is finite, and `a`, `b`, `T` are the forms, the chosen vertices and the tree. `Loc A` is a commutative ℝ-algebra with a residue map to ℝ such that each element with a residue that is not 0 is a unit. `Def L v` is the set of the classes of `A`-realizations of `v`.
+
+### 12.16, lemma
+
+**Informal statement** (printed text):
+
+> Let $G$ at $p$ and $H$ at $q$ be as in the definition of locally isomorphic. Suppose that for all $A$ there are natural bijections $\Phi$ from the solutions of $G$ over $A$ with the residue $p$ to the solutions of $H$ over $A$ with the residue $q$. Then $G$ at $p$ and $H$ at $q$ are locally isomorphic.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.Ger.locIso_of` (file `Library/LocalStructure/LocalIsomorphism.lean`):
+
+```lean
+theorem PT4.Ger.locIso_of {σ κ τ l : Type} [Finite σ] [Finite κ] [Finite τ] [Finite l] {G : κ → MvPolynomial σ ℝ} {p : σ → ℝ}
+  (hp : ∀ (k : κ), (MvPolynomial.aeval p) (G k) = 0) {H : l → MvPolynomial τ ℝ} {q : τ → ℝ}
+  (hq : ∀ (k : l), (MvPolynomial.aeval q) (H k) = 0)
+  (f :
+    (A : Type) →
+      [inst : CommRing A] → [inst_1 : Algebra ℝ A] → (L : PT4.LocSch.Loc A) → PT4.Ger.Zl G p L → PT4.Ger.Zl H q L)
+  (hf : ∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A), Function.Bijective (f A L))
+  (hn :
+    ∀ (A B : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] [inst_2 : CommRing B] [inst_3 : Algebra ℝ B]
+      (LA : PT4.LocSch.Loc A) (LB : PT4.LocSch.Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ (a : A), LB.π (φ a) = LA.π a)
+      (x : PT4.Ger.Zl G p LA), PT4.Ger.zlMap H q φ hφ (f A LA x) = f B LB (PT4.Ger.zlMap G p φ hφ x)) :
+  PT4.Ger.LocIso G p H q
+```
+
+```text
+'PT4.Ger.locIso_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Finite σ` (instance)
+  - `Finite κ` (instance)
+  - `Finite τ` (instance)
+  - `Finite l` (instance)
+  - `∀ (k : κ), (MvPolynomial.aeval p) (G k) = 0` (named `hp`)
+  - `∀ (k : l), (MvPolynomial.aeval q) (H k) = 0` (named `hq`)
+  - `∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A), Function.Bijective (f A L)` (named `hf`)
+  - `∀ (A B : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] [inst_2 : CommRing B] [inst_3 : Algebra ℝ B] (LA : PT4.LocSch.Loc A) (LB : PT4.LocSch.Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ (a : A), LB.π (φ a) = LA.π a) (x : PT4.Ger.Zl G p LA), PT4.Ger.zlMap H q φ hφ (f A LA x) = f B LB (PT4.Ger.zlMap G p φ hφ x)` (named `hn`)
+
+**Definitions of the project:** [`PT4.LocSch.Loc`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc), [`PT4.Ger.Zl`](VERIFY-DEFINITIONS.md#def-pt4-ger-zl), [`PT4.Ger.zlMap`](VERIFY-DEFINITIONS.md#def-pt4-ger-zlmap), [`PT4.Ger.LocIso`](VERIFY-DEFINITIONS.md#def-pt4-ger-lociso).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Statement reader: SAME.
+- `Zl G p L` is the set of the solutions of `G` over `A` with the residue `p`. `LocIso` is the printed relation "locally isomorphic", for each commutative ℝ-algebra.
+
+### 12.13, theorem
+
+**Informal statement** (printed text):
+
+> (a) Let $g_1,\dots,g_r$ be polynomials in $n$ unknowns with rational coefficients, and let $c\in\mathbb R^n$ be an isolated point of the set of their real common zeros. For each $N$ there is a projectively unique $4$-polytope with more than $N$ vertices, not a pyramid, such that for each choice of the five vertices and of the tree the normalized system at $p$ is locally isomorphic to the system $g_1=\dots=g_r=0$ at $c$.
+>
+> (b) Conversely, let $P$ be a projectively unique $4$-polytope that is not a pyramid. Each normalized system of $P$ at $p$ is locally isomorphic to a system of polynomials with rational coefficients at an isolated point of its set of real zeros.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.Ger.germ_zero` (file `UniquePolytopes/Remarks/LocalStructure.lean`):
+
+```lean
+theorem PT4.Ger.germ_zero {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : PT4.LocSco.IsoZ g c) (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ),
+    N < Fintype.card V ∧
+      PU6.IsPolytope v ∧
+        PU6.ProjectivelyUnique v ∧
+          ¬PT4FlagP.IsPyramid v ∧
+            (∀ (a : PT4.GConv.Fac v → Fin (4 + 1) → ℝ),
+                PT4.Ger.Supp v a →
+                  ∃ (b : Fin (4 + 1) → V) (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)), PT4.Ger.Norm v a b T) ∧
+              ∀ (a : PT4.GConv.Fac v → Fin (4 + 1) → ℝ) (b : Fin (4 + 1) → V) (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)),
+                PT4.Ger.Norm v a b T →
+                  PT4.Ger.LocIso (PT4.Ger.nsys v a b T) (PT4.Ger.npt v a)
+                    (fun (j : Fin r) ↦ (MvPolynomial.map (algebraMap ℚ ℝ)) (g j)) c
+```
+
+```text
+'PT4.Ger.germ_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PT4.LocSco.IsoZ g c` (named `hc`)
+
+**Lean theorem** `PT4.Ger.germ_conv` (file `UniquePolytopes/Remarks/LocalStructure.lean`):
+
+```lean
+theorem PT4.Ger.germ_conv {V : Type} [Fintype V] {v : V → Fin 4 → ℝ} (hv : PU6.IsPolytope v) (hu : PU6.ProjectivelyUnique v) :
+  ∃ (n : ℕ) (r : ℕ) (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ),
+    PT4.LocSco.IsoZ g c ∧
+      ∀ (a : PT4.GConv.Fac v → Fin (4 + 1) → ℝ) (b : Fin (4 + 1) → V) (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)),
+        PT4.Ger.Norm v a b T →
+          PT4.Ger.LocIso (PT4.Ger.nsys v a b T) (PT4.Ger.npt v a)
+            (fun (j : Fin r) ↦ (MvPolynomial.map (algebraMap ℚ ℝ)) (g j)) c
+```
+
+```text
+'PT4.Ger.germ_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `PU6.ProjectivelyUnique v` (named `hu`)
+
+**Definitions of the project:** [`PT4.LocSco.IsoZ`](VERIFY-DEFINITIONS.md#def-pt4-locsco-isoz), [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PT4FlagP.IsPyramid`](VERIFY-DEFINITIONS.md#def-pt4flagp-ispyramid), [`PT4.GConv.Fac`](VERIFY-DEFINITIONS.md#def-pt4-gconv-fac), [`PT4.Ger.Supp`](VERIFY-DEFINITIONS.md#def-pt4-ger-supp), [`PT4.Ger.Norm`](VERIFY-DEFINITIONS.md#def-pt4-ger-norm), [`PT4.Ger.LocIso`](VERIFY-DEFINITIONS.md#def-pt4-ger-lociso), [`PT4.Ger.Vr`](VERIFY-DEFINITIONS.md#def-pt4-ger-vr), [`PT4.Ger.Eq`](VERIFY-DEFINITIONS.md#def-pt4-ger-eq), [`PT4.Ger.nsys`](VERIFY-DEFINITIONS.md#def-pt4-ger-nsys), [`PT4.Ger.npt`](VERIFY-DEFINITIONS.md#def-pt4-ger-npt).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Statement reader: (a) SAME. (b) STRONGER: one rational system serves all choices of the forms, of the five vertices and of the tree.
+- `Norm v a b T` is a choice of the forms, of the five vertices and of the tree. `germ_zero` says also that such a choice exists for each choice of the forms. In `germ_conv` "not a pyramid" is used only for this existence, so it is not a hypothesis.
+- The proof of `germ_zero` in Lean uses the systems and the polytopes that this repository uses for Theorem 1.4. The printed proof makes the systems in a different way, and each facet that is not the facet of an open cell has four vertices there. The steps of the printed proof have Lean proofs of their own: Lemmas 12.17, 12.18, 12.20, 12.21 and 12.22 and Propositions 12.19 and 12.23; see their entries below.
+
+### 12.14, corollary
+
+**Informal statement** (printed text):
+
+> (a) For all $m\ge1$ and $N$ there is a projectively unique $4$-polytope with rational vertices and with more than $N$ vertices, not a pyramid, whose normalized systems at $p$ are locally isomorphic to the equation $y^m=0$ at $0$.
+>
+> (b) Let $k\ge1$. A polytope as in (a) with $m=k+1$ has a nontrivial first-order flex that extends up to order $k$, and none of its nontrivial first-order flexes extends up to order $k+1$.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.Ger.germ_pow` (file `UniquePolytopes/Remarks/LocalStructure.lean`):
+
+```lean
+theorem PT4.Ger.germ_pow (m : ℕ) (hm : 1 ≤ m) (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ),
+    N < Fintype.card V ∧
+      PU6.IsPolytope v ∧
+        PU6.ProjectivelyUnique v ∧
+          ¬PT4FlagP.IsPyramid v ∧
+            (∀ (i : V) (k : Fin 4), ∃ (q : ℚ), v i k = ↑q) ∧
+              PT4.Ger.PowRep v m ∧
+                (∀ (a : PT4.GConv.Fac v → Fin (4 + 1) → ℝ),
+                    PT4.Ger.Supp v a →
+                      ∃ (b : Fin (4 + 1) → V) (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)), PT4.Ger.Norm v a b T) ∧
+                  (∀ (a : PT4.GConv.Fac v → Fin (4 + 1) → ℝ) (b : Fin (4 + 1) → V)
+                      (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)),
+                      PT4.Ger.Norm v a b T →
+                        PT4.Ger.LocIso (PT4.Ger.nsys v a b T) (PT4.Ger.npt v a)
+                          (fun (x : Unit) ↦ MvPolynomial.X () ^ m) fun (x : Unit) ↦ 0) ∧
+                    ∀ (k : ℕ),
+                      1 ≤ k →
+                        m = k + 1 →
+                          ∀ (a : PT4.GConv.Fac v → Fin (4 + 1) → ℝ),
+                            PT4.Ger.Supp v a →
+                              (∃ (x : V → Fin (4 + 1) → Polynomial ℝ) (α :
+                                  PT4.GConv.Fac v → Fin (4 + 1) → Polynomial ℝ),
+                                  PT4.Ger.Fam v a k x α ∧
+                                    ¬PT4.Ger.Triv v a (fun (i : V) (j : Fin (4 + 1)) ↦ (x i j).coeff 1)
+                                        fun (Z : PT4.GConv.Fac v) (j : Fin (4 + 1)) ↦ (α Z j).coeff 1) ∧
+                                ∀ (x : V → Fin (4 + 1) → Polynomial ℝ)
+                                  (α : PT4.GConv.Fac v → Fin (4 + 1) → Polynomial ℝ),
+                                  PT4.Ger.Fam v a (k + 1) x α →
+                                    PT4.Ger.Triv v a (fun (i : V) (j : Fin (4 + 1)) ↦ (x i j).coeff 1)
+                                      fun (Z : PT4.GConv.Fac v) (j : Fin (4 + 1)) ↦ (α Z j).coeff 1
+```
+
+```text
+'PT4.Ger.germ_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `1 ≤ m` (named `hm`)
+
+**Lean theorem** `PT4.Ger.flex_order_locIso` (file `UniquePolytopes/Remarks/FlexOrder.lean`):
+
+```lean
+theorem PT4.Ger.flex_order_locIso {V : Type} [Fintype V] {v : V → Fin 4 → ℝ} (hv : PU6.IsPolytope v)
+  (hnp : ¬PT4FlagP.IsPyramid v) {k : ℕ} (hk : 1 ≤ k) {a : PT4.GConv.Fac v → Fin 5 → ℝ} {b : Fin 5 → V}
+  {T : SimpleGraph (V ⊕ PT4.GConv.Fac v)} (N : PT4.Ger.Norm v a b T)
+  (h :
+    PT4.Ger.LocIso (PT4.Ger.nsys v a b T) (PT4.Ger.npt v a) (fun (x : Unit) ↦ MvPolynomial.X () ^ (k + 1))
+      fun (x : Unit) ↦ 0)
+  {a' : PT4.GConv.Fac v → Fin 5 → ℝ} (ha : PT4.Ger.Supp v a') :
+  (∃ (x : V → Fin (4 + 1) → Polynomial ℝ) (α : PT4.GConv.Fac v → Fin (4 + 1) → Polynomial ℝ),
+      PT4.Ger.Fam v a' k x α ∧
+        ¬PT4.Ger.Triv v a' (fun (i : V) (j : Fin (4 + 1)) ↦ (x i j).coeff 1)
+            fun (Z : PT4.GConv.Fac v) (j : Fin (4 + 1)) ↦ (α Z j).coeff 1) ∧
+    ∀ (x : V → Fin (4 + 1) → Polynomial ℝ) (α : PT4.GConv.Fac v → Fin (4 + 1) → Polynomial ℝ),
+      PT4.Ger.Fam v a' (k + 1) x α →
+        PT4.Ger.Triv v a' (fun (i : V) (j : Fin (4 + 1)) ↦ (x i j).coeff 1)
+          fun (Z : PT4.GConv.Fac v) (j : Fin (4 + 1)) ↦ (α Z j).coeff 1
+```
+
+```text
+'PT4.Ger.flex_order_locIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `¬PT4FlagP.IsPyramid v` (named `hnp`)
+  - `1 ≤ k` (named `hk`)
+  - `PT4.Ger.Norm v a b T` (named `N`)
+  - `PT4.Ger.LocIso (PT4.Ger.nsys v a b T) (PT4.Ger.npt v a) (fun (x : Unit) ↦ MvPolynomial.X () ^ (k + 1)) fun (x : Unit) ↦ 0` (named `h`)
+  - `PT4.Ger.Supp v a'` (named `ha`)
+
+**Lean theorem** `PT4.Ger.flex_order` (file `UniquePolytopes/Remarks/FlexOrder.lean`):
+
+```lean
+theorem PT4.Ger.flex_order {V : Type} [Fintype V] {v : V → Fin 4 → ℝ} (hv : PU6.IsPolytope v) (hnp : ¬PT4FlagP.IsPyramid v)
+  {k : ℕ} (hk : 1 ≤ k) (h : PT4.Ger.PowRep v (k + 1)) {a : PT4.GConv.Fac v → Fin 5 → ℝ} (ha : PT4.Ger.Supp v a) :
+  (∃ (x : V → Fin (4 + 1) → Polynomial ℝ) (α : PT4.GConv.Fac v → Fin (4 + 1) → Polynomial ℝ),
+      PT4.Ger.Fam v a k x α ∧
+        ¬PT4.Ger.Triv v a (fun (i : V) (j : Fin (4 + 1)) ↦ (x i j).coeff 1)
+            fun (Z : PT4.GConv.Fac v) (j : Fin (4 + 1)) ↦ (α Z j).coeff 1) ∧
+    ∀ (x : V → Fin (4 + 1) → Polynomial ℝ) (α : PT4.GConv.Fac v → Fin (4 + 1) → Polynomial ℝ),
+      PT4.Ger.Fam v a (k + 1) x α →
+        PT4.Ger.Triv v a (fun (i : V) (j : Fin (4 + 1)) ↦ (x i j).coeff 1)
+          fun (Z : PT4.GConv.Fac v) (j : Fin (4 + 1)) ↦ (α Z j).coeff 1
+```
+
+```text
+'PT4.Ger.flex_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `¬PT4FlagP.IsPyramid v` (named `hnp`)
+  - `1 ≤ k` (named `hk`)
+  - `PT4.Ger.PowRep v (k + 1)` (named `h`)
+  - `PT4.Ger.Supp v a` (named `ha`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PT4FlagP.IsPyramid`](VERIFY-DEFINITIONS.md#def-pt4flagp-ispyramid), [`PT4.Ger.PowRep`](VERIFY-DEFINITIONS.md#def-pt4-ger-powrep), [`PT4.GConv.Fac`](VERIFY-DEFINITIONS.md#def-pt4-gconv-fac), [`PT4.Ger.Supp`](VERIFY-DEFINITIONS.md#def-pt4-ger-supp), [`PT4.Ger.Norm`](VERIFY-DEFINITIONS.md#def-pt4-ger-norm), [`PT4.Ger.LocIso`](VERIFY-DEFINITIONS.md#def-pt4-ger-lociso), [`PT4.Ger.Vr`](VERIFY-DEFINITIONS.md#def-pt4-ger-vr), [`PT4.Ger.Eq`](VERIFY-DEFINITIONS.md#def-pt4-ger-eq), [`PT4.Ger.nsys`](VERIFY-DEFINITIONS.md#def-pt4-ger-nsys), [`PT4.Ger.npt`](VERIFY-DEFINITIONS.md#def-pt4-ger-npt), [`PT4.Ger.Fam`](VERIFY-DEFINITIONS.md#def-pt4-ger-fam), [`PT4.Ger.Triv`](VERIFY-DEFINITIONS.md#def-pt4-ger-triv).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Statement reader: (a) SAME for the final print: `germ_pow` has the rational vertices as the clause on `ℚ`. For (b), `flex_order` SAME, and `germ_pow` alone is WEAKER if (b) is read for each polytope as in (a). `flex_order` is the general form. Its hypothesis `PowRep v (k + 1)` says that the classes of realizations over all local rings are, naturally, the solutions of $y^{k+1}=0$.
+- `flex_order_locIso` is (b) with the printed hypothesis: a normalized system is locally isomorphic to $y^{k+1}=0$ at $0$. One normalized system is enough. The theorem follows from `flex_order`, because `powRep_of_locIso` gives `PowRep v (k + 1)` from this hypothesis. No separate reader compared `flex_order_locIso` with the print.
+- `Fam v a k x α`: a family of vectors and forms that solves the incidence equations modulo $t^{k+1}$. `Triv`: the trivial first-order flexes.
+
+### text of the proof of Theorem 12.13 (a): a projectively unique 4-polytope with many vertices is not a pyramid
+
+**Informal statement** (printed text):
+
+> It is not a pyramid: a facet with all vertices but one would contain three consecutive $v_t$ and three consecutive $u_r$. These functions span $\mathcal F$, so the form of the facet would be $0$.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.Ger.not_pyramid` (file `Library/LocalStructure/NoPyramid.lean`):
+
+```lean
+theorem PT4.Ger.not_pyramid {V : Type} [Fintype V] {v : V → Fin 4 → ℝ} (hv : PU6.IsPolytope v) (hu : PU6.ProjectivelyUnique v)
+  (hc : 12 < Fintype.card V) : ¬PT4FlagP.IsPyramid v
+```
+
+```text
+'PT4.Ger.not_pyramid' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `PU6.ProjectivelyUnique v` (named `hu`)
+  - `12 < Fintype.card V` (named `hc`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PT4FlagP.IsPyramid`](VERIFY-DEFINITIONS.md#def-pt4flagp-ispyramid).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Statement reader: no printed statement of its own.
+- The printed argument is for the polytopes of the proof. The Lean theorem is for each projectively unique 4-polytope with more than 12 vertices. `PT4FlagP.IsPyramid v`: all vertices but one are the vertices of one facet.
+
+### 12.17, lemma
+
+**Informal statement** (printed text):
+
+> Let $\mathcal C$ satisfy (G1) and (G2), let all caps in $\mathcal C$ be rigid, and let no hole cell be in the first or the last column or row. Suppose also:
+>
+> (X) if the ends $s,s'$ of a grid edge are in the holes of two different caps $w,w'$, then $w'>0$ at the point of this edge where $w=0$.
+>
+> Then each facet of $P(\mathcal C)$ that is not the facet of an open cell has exactly four vertices.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.LocSys.four_vertices` (file `Library/LocalSystems/FourVertices.lean`):
+
+```lean
+theorem PT4.LocSys.four_vertices {n m : ℕ} {x z : ℕ → ℝ} {C : Finset PT4.Arith.Ell}
+  (hx : ∀ (a b : ℕ), a < b → b < n → x a < x b) (hz : ∀ (a b : ℕ), a < b → b < m → z a < z b)
+  (caps : ∀ w ∈ C, PT4.PapLay.IsCap w) (h1 : PT4.PapLay.G1 n m x z C) (h2 : PT4.PapLay.G2 n m x z C)
+  (hb : PT4.LocSys.NoBorder n m x z C) (hX : PT4.LocSys.CondX n m x z C) (hn : 0 < n) (hm : 0 < m)
+  {p : PT4.PapLay.Name n m C → Fin 4 → ℝ} (hp : PT4.PapLay.IsP n m x z C p) {Z : Set (PT4.PapLay.Name n m C)}
+  (hZ : PT4.PapLay.IsFacet p Z) :
+  (∃ t < n,
+      ∃ r < m,
+        PT4.PapLay.Opn x z C t r ∧ Z = {i : PT4.PapLay.Name n m C | PT4.PapLay.fun_ n m x z C i (x t) (z r) = 0}) ∨
+    Z.ncard = 4
+```
+
+```text
+'PT4.LocSys.four_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `∀ (a b : ℕ), a < b → b < n → x a < x b` (named `hx`)
+  - `∀ (a b : ℕ), a < b → b < m → z a < z b` (named `hz`)
+  - `∀ w ∈ C, PT4.PapLay.IsCap w` (named `caps`)
+  - `PT4.PapLay.G1 n m x z C` (named `h1`)
+  - `PT4.PapLay.G2 n m x z C` (named `h2`)
+  - `PT4.LocSys.NoBorder n m x z C` (named `hb`)
+  - `PT4.LocSys.CondX n m x z C` (named `hX`)
+  - `0 < n` (named `hn`)
+  - `0 < m` (named `hm`)
+  - `PT4.PapLay.IsP n m x z C p` (named `hp`)
+  - `PT4.PapLay.IsFacet p Z` (named `hZ`)
+
+**Definitions of the project:** [`PT4.Arith.Ell`](VERIFY-DEFINITIONS.md#def-pt4-arith-ell), [`PT4.PapLay.IsCap`](VERIFY-DEFINITIONS.md#def-pt4-paplay-iscap), [`PT4.PapLay.G1`](VERIFY-DEFINITIONS.md#def-pt4-paplay-g1), [`PT4.PapLay.G2`](VERIFY-DEFINITIONS.md#def-pt4-paplay-g2), [`PT4.LocSys.NoBorder`](VERIFY-DEFINITIONS.md#def-pt4-locsys-noborder), [`PT4.LocSys.CondX`](VERIFY-DEFINITIONS.md#def-pt4-locsys-condx), [`PT4.PapLay.Name`](VERIFY-DEFINITIONS.md#def-pt4-paplay-name), [`PT4.PapLay.IsP`](VERIFY-DEFINITIONS.md#def-pt4-paplay-isp), [`PT4.PapLay.IsFacet`](VERIFY-DEFINITIONS.md#def-pt4-paplay-isfacet), [`PT4.PapLay.Opn`](VERIFY-DEFINITIONS.md#def-pt4-paplay-opn), [`PT4.PapLay.fun_`](VERIFY-DEFINITIONS.md#def-pt4-paplay-fun).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Second reading: STRONGER. The rigidity of the caps and $n,m\ge5$ are not assumed. The polytope is each `p` with `IsP`; this condition contains the facets of the open cells, which the print has from Lemma 8.1.
+- Two steps of the proof differ from the print; the comment in `Library/LocalSystems/FourVertices.lean` names them.
+- The hypotheses are the printed ones, with (X) for each pair of neighbouring cells of a row or of a column. The facets are the sets `Z` with `IsFacet p Z`.
+
+### 12.18, lemma
+
+**Informal statement** (printed text):
+
+> For an arithmetic system with (A5) each facet of $P(\mathcal C)$ that is not the facet of an open cell has exactly four vertices.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.LocSys.four_vertices_system` (file `Library/LocalSystems/PrintedCaps.lean`):
+
+```lean
+theorem PT4.LocSys.four_vertices_system {N1 M1 : ℕ} {Y : Finset ℝ} {C₁ C : Finset PT4.Arith.Ell}
+  (hs : PT4.PapLay.System N1 M1 Y C₁) (h5 : PT4.LocSys.A5 N1 M1 Y C₁)
+  (hC : ∀ (w : PT4.Arith.Ell), w ∈ C ↔ w ∈ PT4.PapForm.C0 N1 M1 Y ∨ w ∈ C₁)
+  {p : PT4.PapLay.Name (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) C → Fin 4 → ℝ}
+  (hp : PT4.PapLay.IsP (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row C p)
+  {Z : Set (PT4.PapLay.Name (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) C)} (hZ : PT4.PapLay.IsFacet p Z) :
+  (∃ t < PT4.Arith.nn N1 Y,
+      ∃ r < PT4.Arith.mm M1,
+        PT4.PapLay.Opn (PT4.Arith.col N1 Y) PT4.PapLay.row C t r ∧
+          Z =
+            {i : PT4.PapLay.Name (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) C |
+              PT4.PapLay.fun_ (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row C i
+                  (PT4.Arith.col N1 Y t) (PT4.PapLay.row r) =
+                0}) ∨
+    Z.ncard = 4
+```
+
+```text
+'PT4.LocSys.four_vertices_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PT4.PapLay.System N1 M1 Y C₁` (named `hs`)
+  - `PT4.LocSys.A5 N1 M1 Y C₁` (named `h5`)
+  - `∀ (w : PT4.Arith.Ell), w ∈ C ↔ w ∈ PT4.PapForm.C0 N1 M1 Y ∨ w ∈ C₁` (named `hC`)
+  - `PT4.PapLay.IsP (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row C p` (named `hp`)
+  - `PT4.PapLay.IsFacet p Z` (named `hZ`)
+
+**Lean theorem** `PT4.LocSys.exists_union` (file `Library/LocalSystems/PrintedCaps.lean`):
+
+```lean
+theorem PT4.LocSys.exists_union {N1 M1 : ℕ} {Y : Finset ℝ} {C₁ : Finset PT4.Arith.Ell} (hs : PT4.PapLay.System N1 M1 Y C₁) :
+  ∃ (C : Finset PT4.Arith.Ell), ∀ (w : PT4.Arith.Ell), w ∈ C ↔ w ∈ PT4.PapForm.C0 N1 M1 Y ∨ w ∈ C₁
+```
+
+```text
+'PT4.LocSys.exists_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PT4.PapLay.System N1 M1 Y C₁` (named `hs`)
+
+**Definitions of the project:** [`PT4.Arith.Ell`](VERIFY-DEFINITIONS.md#def-pt4-arith-ell), [`PT4.PapLay.System`](VERIFY-DEFINITIONS.md#def-pt4-paplay-system), [`PT4.LocSys.A5`](VERIFY-DEFINITIONS.md#def-pt4-locsys-a5), [`PT4.PapForm.C0`](VERIFY-DEFINITIONS.md#def-pt4-papform-c0), [`PT4.PapLay.Name`](VERIFY-DEFINITIONS.md#def-pt4-paplay-name), [`PT4.Arith.nn`](VERIFY-DEFINITIONS.md#def-pt4-arith-nn), [`PT4.Arith.mm`](VERIFY-DEFINITIONS.md#def-pt4-arith-mm), [`PT4.PapLay.IsP`](VERIFY-DEFINITIONS.md#def-pt4-paplay-isp), [`PT4.Arith.col`](VERIFY-DEFINITIONS.md#def-pt4-arith-col), [`PT4.PapLay.row`](VERIFY-DEFINITIONS.md#def-pt4-paplay-row), [`PT4.PapLay.IsFacet`](VERIFY-DEFINITIONS.md#def-pt4-paplay-isfacet), [`PT4.PapLay.Opn`](VERIFY-DEFINITIONS.md#def-pt4-paplay-opn), [`PT4.PapLay.fun_`](VERIFY-DEFINITIONS.md#def-pt4-paplay-fun).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Second reading: SAME.
+- The set $\mathcal C_0$ is the printed one, `PT4.PapForm.C0`. The hypothesis `hC` says that `C` is its union with $\mathcal C_1$; `exists_union` shows that this finite set exists. There is no condition on $Y$.
+- `four_vertices_numbers` (file `Library/LocalSystems/FourVerticesSystem.lean`) is the same statement for the set `PT4.PapLay.C0`, in which the rows of the caps $D'_x$ depend on the number of the column $x$. The polytope of an isolated zero below uses that set.
+- `System` is the definition of an arithmetic system, and `A5` is (A5).
+
+### 12.19, proposition
+
+**Informal statement** (printed text):
+
+> Let an arithmetic system with (A5) be given, and let $P(\mathcal C)$ be the polytope of Theorem 10.2. The classes of $A$-realizations of $P(\mathcal C)$ correspond bijectively and naturally to the families $(\alpha_x)_{x\in Y}$ of points $\alpha_x\in A^2$ with the residues $(x,x^2)$ that satisfy the following condition, where $\alpha_k=(k,k^2)$ for the integer columns $k$:
+> \[\tag{12.14}
+> \text{for each $w\in\mathcal C_1$ there is a function $F_w=f+g\in\mathcal F_A$ with the residue $w$ and with $f(\alpha_x)+g(z)=0$ at all rim cells $(x,z)$ of $w$.}
+> \]
+
+**Status:** proved.
+
+**Lean theorem** `PT4.LocSys.local_correspondence` (file `Library/LocalSystems/SystemCorrespondence.lean`):
+
+```lean
+theorem PT4.LocSys.local_correspondence {N1 M1 : ℕ} {Y : Finset ℝ} {C₁ C : Finset PT4.Arith.Ell}
+  (hs : PT4.PapLay.System N1 M1 Y C₁) (h5 : PT4.LocSys.A5 N1 M1 Y C₁)
+  (hC : ∀ (w : PT4.Arith.Ell), w ∈ C ↔ w ∈ PT4.PapForm.C0 N1 M1 Y ∨ w ∈ C₁)
+  {p : PT4.PapLay.Name (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) C → Fin 4 → ℝ}
+  (hp : PT4.PapLay.IsP (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row C p) :
+  ∃ (F :
+    (A : Type) →
+      [inst : CommRing A] →
+        [inst_1 : Algebra ℝ A] → (L : PT4.LocSch.Loc A) → PT4.LocSys.Fam N1 M1 Y C₁ L → PT4.LocSch.Def L p),
+    (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A), Function.Bijective (F A L)) ∧
+      ∀ (A B : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] [inst_2 : CommRing B] [inst_3 : Algebra ℝ B]
+        (LA : PT4.LocSch.Loc A) (LB : PT4.LocSch.Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ (a : A), LB.π (φ a) = LA.π a)
+        (α : PT4.LocSys.Fam N1 M1 Y C₁ LA), F B LB (PT4.LocSys.famMap φ hφ α) = PT4.LocSch.dmap φ hφ p (F A LA α)
+```
+
+```text
+'PT4.LocSys.local_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PT4.PapLay.System N1 M1 Y C₁` (named `hs`)
+  - `PT4.LocSys.A5 N1 M1 Y C₁` (named `h5`)
+  - `∀ (w : PT4.Arith.Ell), w ∈ C ↔ w ∈ PT4.PapForm.C0 N1 M1 Y ∨ w ∈ C₁` (named `hC`)
+  - `PT4.PapLay.IsP (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row C p` (named `hp`)
+
+**Lean theorem** `PT4.LocSys.exists_polytope` (file `Library/LocalSystems/SystemCorrespondence.lean`):
+
+```lean
+theorem PT4.LocSys.exists_polytope {N1 M1 : ℕ} {Y : Finset ℝ} {C₁ C : Finset PT4.Arith.Ell}
+  (hs : PT4.PapLay.System N1 M1 Y C₁) (h5 : PT4.LocSys.A5 N1 M1 Y C₁)
+  (hC : ∀ (w : PT4.Arith.Ell), w ∈ C ↔ w ∈ PT4.PapForm.C0 N1 M1 Y ∨ w ∈ C₁) :
+  ∃ (p : PT4.PapLay.Name (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) C → Fin 4 → ℝ),
+    PT4.PapLay.IsP (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row C p
+```
+
+```text
+'PT4.LocSys.exists_polytope' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PT4.PapLay.System N1 M1 Y C₁` (named `hs`)
+  - `PT4.LocSys.A5 N1 M1 Y C₁` (named `h5`)
+  - `∀ (w : PT4.Arith.Ell), w ∈ C ↔ w ∈ PT4.PapForm.C0 N1 M1 Y ∨ w ∈ C₁` (named `hC`)
+
+**Definitions of the project:** [`PT4.Arith.Ell`](VERIFY-DEFINITIONS.md#def-pt4-arith-ell), [`PT4.PapLay.System`](VERIFY-DEFINITIONS.md#def-pt4-paplay-system), [`PT4.LocSys.A5`](VERIFY-DEFINITIONS.md#def-pt4-locsys-a5), [`PT4.PapForm.C0`](VERIFY-DEFINITIONS.md#def-pt4-papform-c0), [`PT4.PapLay.Name`](VERIFY-DEFINITIONS.md#def-pt4-paplay-name), [`PT4.Arith.nn`](VERIFY-DEFINITIONS.md#def-pt4-arith-nn), [`PT4.Arith.mm`](VERIFY-DEFINITIONS.md#def-pt4-arith-mm), [`PT4.PapLay.IsP`](VERIFY-DEFINITIONS.md#def-pt4-paplay-isp), [`PT4.Arith.col`](VERIFY-DEFINITIONS.md#def-pt4-arith-col), [`PT4.PapLay.row`](VERIFY-DEFINITIONS.md#def-pt4-paplay-row), [`PT4.LocSch.Loc`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc), [`PT4.LocSys.Fam`](VERIFY-DEFINITIONS.md#def-pt4-locsys-fam), [`PT4.LocSch.Def`](VERIFY-DEFINITIONS.md#def-pt4-locsch-def), [`PT4.LocSys.famMap`](VERIFY-DEFINITIONS.md#def-pt4-locsys-fammap), [`PT4.LocSch.dmap`](VERIFY-DEFINITIONS.md#def-pt4-locsch-dmap).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Second reading: SAME: the set $\mathcal C_0$, the families, the condition (12.14), the classes, "bijective" and "natural" agree.
+- The set $\mathcal C_0$ is the printed one, `PT4.PapForm.C0`. The hypothesis `hC` says that `C` is its union with $\mathcal C_1$; `exists_union` in `Library/LocalSystems/PrintedCaps.lean` shows that this finite set exists, and `exists_polytope` that the polytope $P(\mathcal C)$ exists. There is no condition on $Y$.
+- `local_correspondence_numbers` (file `Library/LocalSystems/LocalCorrespondence.lean`) is the same statement for the set `PT4.PapLay.C0`, in which the rows of the caps $D'_x$ depend on the number of the column $x$. The polytope of an isolated zero below uses that set.
+- One step of the proof differs from the print: that the points depend only on the class. Lean compares the values at four rows and at four pairs of neighbouring integer columns.
+- `Fam N1 M1 Y C₁ L` is the set of the families with (12.14), `Def L p` is the set of the classes of A-realizations. The bijection goes from the families to the classes.
+
+### 12.20, lemma
+
+**Informal statement** (printed text):
+
+> There are a system $G$ and a real zero $\zeta$ of it with the following properties. The unknowns are $p_1,\dots,p_m$ and $r_a$ for the elements $a$ of a set $S\subset\{1,\dots,m\}$. The equations are $r_a=\frac12p_a^2$ for $a\in S$ and finitely many linear equations with integer coefficients. The solutions of $G$ over $A$ with the residue $\zeta$ correspond bijectively and naturally to the solutions of $g_1=\dots=g_r=0$ over $A$ with the residue $c$, and $\zeta$ is an isolated real zero of $G$. At $\zeta$ we have $p_a>2$ for all $a$, no $p_a$ is an integer, and for $a\in S$ none of the numbers
+> \[\tag{12.16}
+> 2p_a,\quad r_a,\quad r_a\pm p_a,\quad r_a\pm2p_a
+> \]
+> is an integer.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.LocSys.square_form` (file `Library/LocalSystems/SquareForm.lean`):
+
+```lean
+theorem PT4.LocSys.square_form {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : PT4.LocSco.IsoZ g c) :
+  ∃ (I : Type) (K : Type) (x : Fintype I) (x_1 : DecidableEq I) (x_2 : Fintype K) (G : PT4.LocSys.NSys I K) (ζ :
+    I → ℝ) (ρ : ↥G.S → ℝ),
+    G.Sol ζ ρ ∧
+      (∃ (ε : ℝ), 0 < ε ∧ ∀ (p : I → ℝ) (r : ↥G.S → ℝ), G.Sol p r → (∀ (a : I), |p a - ζ a| < ε) → p = ζ ∧ r = ρ) ∧
+        (∀ (a : I), 2 < ζ a ∧ PT4.LocSys.NI (ζ a)) ∧
+          (∀ (a : ↥G.S),
+              PT4.LocSys.NI (2 * ζ ↑a) ∧
+                PT4.LocSys.NI (ρ a) ∧
+                  PT4.LocSys.NI (ρ a + ζ ↑a) ∧
+                    PT4.LocSys.NI (ρ a - ζ ↑a) ∧ PT4.LocSys.NI (ρ a + 2 * ζ ↑a) ∧ PT4.LocSys.NI (ρ a - 2 * ζ ↑a)) ∧
+            (∀ (L : Subfield ℝ), (∀ (i : Fin n), c i ∈ L) → ∀ (a : I), ζ a ∈ L) ∧
+              ∃ (F :
+                (A : Type) →
+                  [inst : CommRing A] →
+                    [inst_1 : Algebra ℝ A] → (L : PT4.LocSch.Loc A) → PT4.LocShp.Zr g c L → G.Zs ζ ρ L),
+                (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A),
+                    Function.Bijective (F A L)) ∧
+                  ∀ (A B : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] [inst_2 : CommRing B]
+                    [inst_3 : Algebra ℝ B] (LA : PT4.LocSch.Loc A) (LB : PT4.LocSch.Loc B) (φ : A →ₐ[ℝ] B)
+                    (hφ : ∀ (a : A), LB.π (φ a) = LA.π a) (x_3 : PT4.LocShp.Zr g c LA),
+                    F B LB (PT4.LocShp.zrMap g c φ hφ x_3) = G.zsMap ζ ρ φ hφ (F A LA x_3)
+```
+
+```text
+'PT4.LocSys.square_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PT4.LocSco.IsoZ g c` (named `hc`)
+
+**Definitions of the project:** [`PT4.LocSco.IsoZ`](VERIFY-DEFINITIONS.md#def-pt4-locsco-isoz), [`PT4.LocSys.NSys`](VERIFY-DEFINITIONS.md#def-pt4-locsys-nsys), [`PT4.LocSys.NSys.Sol`](VERIFY-DEFINITIONS.md#def-pt4-locsys-nsys-sol), [`PT4.LocSys.NI`](VERIFY-DEFINITIONS.md#def-pt4-locsys-ni), [`PT4.LocSch.Loc`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc), [`PT4.LocShp.Zr`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zr), [`PT4.LocSys.NSys.Zs`](VERIFY-DEFINITIONS.md#def-pt4-locsys-nsys-zs), [`PT4.LocShp.zrMap`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zrmap), [`PT4.LocSys.NSys.zsMap`](VERIFY-DEFINITIONS.md#def-pt4-locsys-nsys-zsmap).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Second reading: STRONGER, by the additional conclusion in the next note.
+- The system in the Lean proof is another one: its unknowns come from all monomials up to a degree, and the printed proof takes the results of a computation of the polynomials.
+- `IsoZ g c` says that c is an isolated real zero of g. The theorem has one more conclusion: each field that contains the coordinates of c contains the numbers ζ.
+
+### 12.21, lemma
+
+**Informal statement** (printed text):
+
+> Let a finite set of columns be given.
+>
+> (a) For each choice of $x_1,\dots,x_4$ there is an integer $B\ge2$ for which the rim of (12.17) has only the eight named cells.
+>
+> (b) Suppose that each of the two numbers $h+r-p-1$ and $h+r+p-1$ is not a column or is one of the four named columns. Then there are integers $\mu,\nu$ with $\nu>0$ and $2\nu<\mu<3\nu$ for which the rim of the translate of (12.19) by $h$ has only the eight named cells.
+>
+
+**Status:** proved.
+
+**Lean theorem** `PT4.LocSys.chordB_rim` (file `Library/LocalSystems/FewRimCells.lean`):
+
+```lean
+theorem PT4.LocSys.chordB_rim (S : Finset ℝ) {x₁ x₂ x₃ x₄ : ℝ} (h13 : x₁ < x₃) (h34 : x₃ < x₄) (hs : x₁ + x₂ = x₃ + x₄) :
+  ∃ (B : ℕ),
+    2 ≤ B ∧
+      ∀ (d : ℤ),
+        ∀ x ∈ S,
+          ∀ (z : ℤ),
+            (PT4.LocSys.chordB x₁ x₂ x₄ ↑d ↑B).F x ↑z = 0 →
+              (x = x₁ ∨ x = x₂) ∧ (↑z = ↑d + 1 ∨ ↑z = ↑d - 1) ∨ (x = x₃ ∨ x = x₄) ∧ (↑z = ↑d + ↑B ∨ ↑z = ↑d - ↑B)
+```
+
+```text
+'PT4.LocSys.chordB_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `x₁ < x₃` (named `h13`)
+  - `x₃ < x₄` (named `h34`)
+  - `x₁ + x₂ = x₃ + x₄` (named `hs`)
+
+**Lean theorem** `PT4.LocSys.squareB_rim` (file `Library/LocalSystems/FewRimCells.lean`):
+
+```lean
+theorem PT4.LocSys.squareB_rim (S : Finset ℝ) {p h : ℝ} (hp : 2 < p)
+  (c1 : h + p ^ 2 / 2 - p - 1 ∈ S → h + p ^ 2 / 2 - p - 1 ∈ {h - 1, h + p ^ 2 / 2 + 1, h + p + 1, h + 1 - p})
+  (c2 : h + p ^ 2 / 2 + p - 1 ∈ S → h + p ^ 2 / 2 + p - 1 ∈ {h - 1, h + p ^ 2 / 2 + 1, h + p + 1, h + 1 - p}) :
+  ∃ (μ : ℤ) (ν : ℤ),
+    0 < ν ∧
+      2 * ν < μ ∧
+        μ < 3 * ν ∧
+          ∀ (d : ℤ),
+            ∀ x ∈ S,
+              ∀ (z : ℤ),
+                (PT4.LocSys.squareB p h (↑d) μ ν).F x ↑z = 0 →
+                  (x = h - 1 ∨ x = h + p ^ 2 / 2 + 1) ∧
+                      (↑z = ↑d + ↑(PT4.LocSys.b2 μ ν) ∨ ↑z = ↑d - ↑(PT4.LocSys.b2 μ ν)) ∨
+                    x = h + p + 1 ∧ (↑z = ↑d + ↑(PT4.LocSys.b3 μ ν) ∨ ↑z = ↑d - ↑(PT4.LocSys.b3 μ ν)) ∨
+                      x = h + 1 - p ∧ (↑z = ↑d + ↑(PT4.LocSys.b1 μ ν) ∨ ↑z = ↑d - ↑(PT4.LocSys.b1 μ ν))
+```
+
+```text
+'PT4.LocSys.squareB_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `2 < p` (named `hp`)
+  - `h + p ^ 2 / 2 - p - 1 ∈ S → h + p ^ 2 / 2 - p - 1 ∈ {h - 1, h + p ^ 2 / 2 + 1, h + p + 1, h + 1 - p}` (named `c1`)
+  - `h + p ^ 2 / 2 + p - 1 ∈ S → h + p ^ 2 / 2 + p - 1 ∈ {h - 1, h + p ^ 2 / 2 + 1, h + p + 1, h + 1 - p}` (named `c2`)
+
+**Definitions of the project:** [`PT4.Arith.Ell.F`](VERIFY-DEFINITIONS.md#def-pt4-arith-ell-f), [`PT4.LocSys.chordB`](VERIFY-DEFINITIONS.md#def-pt4-locsys-chordb), [`PT4.LocSys.squareB`](VERIFY-DEFINITIONS.md#def-pt4-locsys-squareb), [`PT4.LocSys.b2`](VERIFY-DEFINITIONS.md#def-pt4-locsys-b2), [`PT4.LocSys.b3`](VERIFY-DEFINITIONS.md#def-pt4-locsys-b3), [`PT4.LocSys.b1`](VERIFY-DEFINITIONS.md#def-pt4-locsys-b1).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Second reading: `chordB_rim` SAME for (a): "only the eight named cells" is stated as an inclusion. `squareB_rim` STRONGER for (b): `h` is a real number. One choice of the numbers serves for all integer centres `d`.
+- The proof of (b) is the printed one: first $\nu=1$, where the number is between two neighbouring squares, and then a residue class of pairs. The proof of (a) differs in the step modulo a prime: it uses the sum of the squares, and the print counts the points of a conic.
+- The rows are all integers, and the numbers do not depend on the centre d.
+
+### 12.22, lemma
+
+**Informal statement** (printed text):
+
+> Let all caps have only their named rim cells.
+>
+> (a) The cap (12.17) can be lifted if and only if $\alpha_{x_2}-\alpha_{x_1}$ and $\alpha_{x_4}-\alpha_{x_3}$ are multiples of each other. If the four columns are good, this means $x_1'+x_2'=x_3'+x_4'$.
+>
+> (b) If $s$ is not an integer, and the caps for $\{j-1,s+1\},\{j,s\}$ can be lifted for three integers $j<s$, then there is $s'\in A$ such that $s$ and $s+1$ are good with the values $s'$ and $s'+1$.
+>
+> (c) Lemma 11.1 (c) holds for values in $A$.
+>
+> (d) Let $h+r+1$, $h+p+1$, $h+1-p$ be good with the values $h+r'+1$, $h+p'+1$, $h+1-p'$. The translate of (12.19) by $h$ can be lifted if and only if $r'=\frac12p'^2$.
+>
+
+**Status:** proved.
+
+**Lean theorem** `PT4.LocSys.chord_lift` (file `Library/LocalSystems/LiftedCaps.lean`):
+
+```lean
+theorem PT4.LocSys.chord_lift {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.LocSch.Loc A) {cols rows : Set ℝ} {α : ℝ → A × A}
+  {x₁ x₂ x₃ x₄ d B : ℝ} (h13 : x₁ < x₃) (h34 : x₃ < x₄) (hs : x₁ + x₂ = x₃ + x₄) (hB : 1 < B) (c₁ : x₁ ∈ cols)
+  (c₂ : x₂ ∈ cols) (c₃ : x₃ ∈ cols) (c₄ : x₄ ∈ cols) (r₁ : d + 1 ∈ rows) (r₂ : d + B ∈ rows)
+  (e₁ : PT4.LocSys.ResP L α x₁) (e₂ : PT4.LocSys.ResP L α x₂) (e₃ : PT4.LocSys.ResP L α x₃)
+  (e₄ : PT4.LocSys.ResP L α x₄)
+  (named :
+    ∀ x ∈ cols,
+      ∀ z ∈ rows,
+        (PT4.LocSys.chordB x₁ x₂ x₄ d B).F x z = 0 →
+          (x = x₁ ∨ x = x₂) ∧ (z = d + 1 ∨ z = d - 1) ∨ (x = x₃ ∨ x = x₄) ∧ (z = d + B ∨ z = d - B)) :
+  PT4.LocSys.Lifts L cols rows α (PT4.LocSys.chordB x₁ x₂ x₄ d B) ↔ PT4.LocSys.Mult (α x₂ - α x₁) (α x₄ - α x₃)
+```
+
+```text
+'PT4.LocSys.chord_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `x₁ < x₃` (named `h13`)
+  - `x₃ < x₄` (named `h34`)
+  - `x₁ + x₂ = x₃ + x₄` (named `hs`)
+  - `1 < B` (named `hB`)
+  - `x₁ ∈ cols` (named `c₁`)
+  - `x₂ ∈ cols` (named `c₂`)
+  - `x₃ ∈ cols` (named `c₃`)
+  - `x₄ ∈ cols` (named `c₄`)
+  - `d + 1 ∈ rows` (named `r₁`)
+  - `d + B ∈ rows` (named `r₂`)
+  - `PT4.LocSys.ResP L α x₁` (named `e₁`)
+  - `PT4.LocSys.ResP L α x₂` (named `e₂`)
+  - `PT4.LocSys.ResP L α x₃` (named `e₃`)
+  - `PT4.LocSys.ResP L α x₄` (named `e₄`)
+  - `∀ x ∈ cols, ∀ z ∈ rows, (PT4.LocSys.chordB x₁ x₂ x₄ d B).F x z = 0 → (x = x₁ ∨ x = x₂) ∧ (z = d + 1 ∨ z = d - 1) ∨ (x = x₃ ∨ x = x₄) ∧ (z = d + B ∨ z = d - B)` (named `named`)
+
+**Lean theorem** `PT4.LocSys.good_mult` (file `Library/LocalSystems/LiftedCaps.lean`):
+
+```lean
+theorem PT4.LocSys.good_mult {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.LocSch.Loc A) {α : ℝ → A × A} {x₁ x₂ x₃ x₄ : ℝ}
+  {y₁ y₂ y₃ y₄ : A} (h12 : x₁ ≠ x₂) (h34 : x₃ ≠ x₄) (e₁ : PT4.LocSys.ResP L α x₁) (e₂ : PT4.LocSys.ResP L α x₂)
+  (e₃ : PT4.LocSys.ResP L α x₃) (e₄ : PT4.LocSys.ResP L α x₄) (g₁ : PT4.LocSys.Good α x₁ y₁)
+  (g₂ : PT4.LocSys.Good α x₂ y₂) (g₃ : PT4.LocSys.Good α x₃ y₃) (g₄ : PT4.LocSys.Good α x₄ y₄) :
+  PT4.LocSys.Mult (α x₂ - α x₁) (α x₄ - α x₃) ↔ y₁ + y₂ = y₃ + y₄
+```
+
+```text
+'PT4.LocSys.good_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `x₁ ≠ x₂` (named `h12`)
+  - `x₃ ≠ x₄` (named `h34`)
+  - `PT4.LocSys.ResP L α x₁` (named `e₁`)
+  - `PT4.LocSys.ResP L α x₂` (named `e₂`)
+  - `PT4.LocSys.ResP L α x₃` (named `e₃`)
+  - `PT4.LocSys.ResP L α x₄` (named `e₄`)
+  - `PT4.LocSys.Good α x₁ y₁` (named `g₁`)
+  - `PT4.LocSys.Good α x₂ y₂` (named `g₂`)
+  - `PT4.LocSys.Good α x₃ y₃` (named `g₃`)
+  - `PT4.LocSys.Good α x₄ y₄` (named `g₄`)
+
+**Lean theorem** `PT4.LocSys.new_good` (file `Library/LocalSystems/LiftedCaps.lean`):
+
+```lean
+theorem PT4.LocSys.new_good {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.LocSch.Loc A) {cols rows : Set ℝ} {α : ℝ → A × A}
+  {s : ℝ} (j : Fin 3 → ℤ) (hj : Function.Injective j) (hs : ∀ (k : Fin 3), ↑(j k) < s) (w : Fin 3 → PT4.Arith.Ell)
+  (int :
+    ∀ (k : Fin 3),
+      PT4.LocSys.Good α (↑(j k)) ((algebraMap ℝ A) ↑(j k)) ∧
+        PT4.LocSys.Good α (↑(j k) - 1) ((algebraMap ℝ A) (↑(j k) - 1)))
+  (e : PT4.LocSys.ResP L α s) (e' : PT4.LocSys.ResP L α (s + 1))
+  (cp : ∀ (k : Fin 3), PT4.LocSys.CapOf cols rows (w k) (↑(j k) - 1) (s + 1) (↑(j k)) s)
+  (l : ∀ (k : Fin 3), PT4.LocSys.Lifts L cols rows α (w k)) :
+  ∃ (s' : A), PT4.LocSys.Good α s s' ∧ PT4.LocSys.Good α (s + 1) (s' + 1)
+```
+
+```text
+'PT4.LocSys.new_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Function.Injective j` (named `hj`)
+  - `∀ (k : Fin 3), ↑(j k) < s` (named `hs`)
+  - `∀ (k : Fin 3), PT4.LocSys.Good α (↑(j k)) ((algebraMap ℝ A) ↑(j k)) ∧ PT4.LocSys.Good α (↑(j k) - 1) ((algebraMap ℝ A) (↑(j k) - 1))` (named `int`)
+  - `PT4.LocSys.ResP L α s` (named `e`)
+  - `PT4.LocSys.ResP L α (s + 1)` (named `e'`)
+  - `∀ (k : Fin 3), PT4.LocSys.CapOf cols rows (w k) (↑(j k) - 1) (s + 1) (↑(j k)) s` (named `cp`)
+  - `∀ (k : Fin 3), PT4.LocSys.Lifts L cols rows α (w k)` (named `l`)
+
+**Lean theorem** `PT4.LocSys.new_mult` (file `Library/LocalSystems/LiftedCaps.lean`):
+
+```lean
+theorem PT4.LocSys.new_mult {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.LocSch.Loc A) {α : ℝ → A × A} {s : ℝ}
+  (j : Fin 3 → ℤ) (hj : Function.Injective j) (hs : ∀ (k : Fin 3), ↑(j k) < s)
+  (int :
+    ∀ (k : Fin 3),
+      PT4.LocSys.Good α (↑(j k)) ((algebraMap ℝ A) ↑(j k)) ∧
+        PT4.LocSys.Good α (↑(j k) - 1) ((algebraMap ℝ A) (↑(j k) - 1)))
+  (e : PT4.LocSys.ResP L α s) (e' : PT4.LocSys.ResP L α (s + 1))
+  (h : ∀ (k : Fin 3), PT4.LocSys.Mult (α (s + 1) - α (↑(j k) - 1)) (α s - α ↑(j k))) :
+  ∃ (s' : A), PT4.LocSys.Good α s s' ∧ PT4.LocSys.Good α (s + 1) (s' + 1)
+```
+
+```text
+'PT4.LocSys.new_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Function.Injective j` (named `hj`)
+  - `∀ (k : Fin 3), ↑(j k) < s` (named `hs`)
+  - `∀ (k : Fin 3), PT4.LocSys.Good α (↑(j k)) ((algebraMap ℝ A) ↑(j k)) ∧ PT4.LocSys.Good α (↑(j k) - 1) ((algebraMap ℝ A) (↑(j k) - 1))` (named `int`)
+  - `PT4.LocSys.ResP L α s` (named `e`)
+  - `PT4.LocSys.ResP L α (s + 1)` (named `e'`)
+  - `∀ (k : Fin 3), PT4.LocSys.Mult (α (s + 1) - α (↑(j k) - 1)) (α s - α ↑(j k))` (named `h`)
+
+**Lean theorem** `PT4.LocSys.sum_good` (file `Library/LocalSystems/LiftedCaps.lean`):
+
+```lean
+theorem PT4.LocSys.sum_good {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.LocSch.Loc A) {cols rows : Set ℝ} {α : ℝ → A × A}
+  {w w' : PT4.Arith.Ell} {x y y₁ y₂ z z₁ z₂ : ℝ} {y' y₁' y₂' z' z₁' z₂' : A} (hyz : y ≠ z) (hxy : x ≠ y) (hxz : x ≠ z)
+  (hy : y₁ ≠ y₂) (hz : z₁ ≠ z₂) (ex : PT4.LocSys.ResP L α x) (ey : PT4.LocSys.ResP L α y)
+  (ey₁ : PT4.LocSys.ResP L α y₁) (ey₂ : PT4.LocSys.ResP L α y₂) (ez : PT4.LocSys.ResP L α z)
+  (ez₁ : PT4.LocSys.ResP L α z₁) (ez₂ : PT4.LocSys.ResP L α z₂) (gy : PT4.LocSys.Good α y y')
+  (gy₁ : PT4.LocSys.Good α y₁ y₁') (gy₂ : PT4.LocSys.Good α y₂ y₂') (gz : PT4.LocSys.Good α z z')
+  (gz₁ : PT4.LocSys.Good α z₁ z₁') (gz₂ : PT4.LocSys.Good α z₂ z₂') (cp : PT4.LocSys.CapOf cols rows w y x y₁ y₂)
+  (cp' : PT4.LocSys.CapOf cols rows w' z x z₁ z₂) (l : PT4.LocSys.Lifts L cols rows α w)
+  (l' : PT4.LocSys.Lifts L cols rows α w') (e : y₁' + y₂' - y' = z₁' + z₂' - z') :
+  PT4.LocSys.Good α x (y₁' + y₂' - y')
+```
+
+```text
+'PT4.LocSys.sum_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `y ≠ z` (named `hyz`)
+  - `x ≠ y` (named `hxy`)
+  - `x ≠ z` (named `hxz`)
+  - `y₁ ≠ y₂` (named `hy`)
+  - `z₁ ≠ z₂` (named `hz`)
+  - `PT4.LocSys.ResP L α x` (named `ex`)
+  - `PT4.LocSys.ResP L α y` (named `ey`)
+  - `PT4.LocSys.ResP L α y₁` (named `ey₁`)
+  - `PT4.LocSys.ResP L α y₂` (named `ey₂`)
+  - `PT4.LocSys.ResP L α z` (named `ez`)
+  - `PT4.LocSys.ResP L α z₁` (named `ez₁`)
+  - `PT4.LocSys.ResP L α z₂` (named `ez₂`)
+  - `PT4.LocSys.Good α y y'` (named `gy`)
+  - `PT4.LocSys.Good α y₁ y₁'` (named `gy₁`)
+  - `PT4.LocSys.Good α y₂ y₂'` (named `gy₂`)
+  - `PT4.LocSys.Good α z z'` (named `gz`)
+  - `PT4.LocSys.Good α z₁ z₁'` (named `gz₁`)
+  - `PT4.LocSys.Good α z₂ z₂'` (named `gz₂`)
+  - `PT4.LocSys.CapOf cols rows w y x y₁ y₂` (named `cp`)
+  - `PT4.LocSys.CapOf cols rows w' z x z₁ z₂` (named `cp'`)
+  - `PT4.LocSys.Lifts L cols rows α w` (named `l`)
+  - `PT4.LocSys.Lifts L cols rows α w'` (named `l'`)
+  - `y₁' + y₂' - y' = z₁' + z₂' - z'` (named `e`)
+
+**Lean theorem** `PT4.LocSys.sum_mult` (file `Library/LocalSystems/LiftedCaps.lean`):
+
+```lean
+theorem PT4.LocSys.sum_mult {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.LocSch.Loc A) {α : ℝ → A × A}
+  {x y y₁ y₂ z z₁ z₂ : ℝ} {y' y₁' y₂' z' z₁' z₂' : A} (hyz : y ≠ z) (hxy : x ≠ y) (hxz : x ≠ z) (hy : y₁ ≠ y₂)
+  (hz : z₁ ≠ z₂) (ex : PT4.LocSys.ResP L α x) (ey : PT4.LocSys.ResP L α y) (ey₁ : PT4.LocSys.ResP L α y₁)
+  (ey₂ : PT4.LocSys.ResP L α y₂) (ez : PT4.LocSys.ResP L α z) (ez₁ : PT4.LocSys.ResP L α z₁)
+  (ez₂ : PT4.LocSys.ResP L α z₂) (gy : PT4.LocSys.Good α y y') (gy₁ : PT4.LocSys.Good α y₁ y₁')
+  (gy₂ : PT4.LocSys.Good α y₂ y₂') (gz : PT4.LocSys.Good α z z') (gz₁ : PT4.LocSys.Good α z₁ z₁')
+  (gz₂ : PT4.LocSys.Good α z₂ z₂') (h : PT4.LocSys.Mult (α x - α y) (α y₂ - α y₁))
+  (h' : PT4.LocSys.Mult (α x - α z) (α z₂ - α z₁)) (e : y₁' + y₂' - y' = z₁' + z₂' - z') :
+  PT4.LocSys.Good α x (y₁' + y₂' - y')
+```
+
+```text
+'PT4.LocSys.sum_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `y ≠ z` (named `hyz`)
+  - `x ≠ y` (named `hxy`)
+  - `x ≠ z` (named `hxz`)
+  - `y₁ ≠ y₂` (named `hy`)
+  - `z₁ ≠ z₂` (named `hz`)
+  - `PT4.LocSys.ResP L α x` (named `ex`)
+  - `PT4.LocSys.ResP L α y` (named `ey`)
+  - `PT4.LocSys.ResP L α y₁` (named `ey₁`)
+  - `PT4.LocSys.ResP L α y₂` (named `ey₂`)
+  - `PT4.LocSys.ResP L α z` (named `ez`)
+  - `PT4.LocSys.ResP L α z₁` (named `ez₁`)
+  - `PT4.LocSys.ResP L α z₂` (named `ez₂`)
+  - `PT4.LocSys.Good α y y'` (named `gy`)
+  - `PT4.LocSys.Good α y₁ y₁'` (named `gy₁`)
+  - `PT4.LocSys.Good α y₂ y₂'` (named `gy₂`)
+  - `PT4.LocSys.Good α z z'` (named `gz`)
+  - `PT4.LocSys.Good α z₁ z₁'` (named `gz₁`)
+  - `PT4.LocSys.Good α z₂ z₂'` (named `gz₂`)
+  - `PT4.LocSys.Mult (α x - α y) (α y₂ - α y₁)` (named `h`)
+  - `PT4.LocSys.Mult (α x - α z) (α z₂ - α z₁)` (named `h'`)
+  - `y₁' + y₂' - y' = z₁' + z₂' - z'` (named `e`)
+
+**Lean theorem** `PT4.LocSys.square_lift` (file `Library/LocalSystems/LiftedCaps.lean`):
+
+```lean
+theorem PT4.LocSys.square_lift {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.LocSch.Loc A) {cols rows : Set ℝ}
+  {α : ℝ → A × A} {p h d : ℝ} {μ ν : ℤ} {p' r' : A} (hp : 2 < p) (h0 : 0 < ν) (h1 : 2 * ν < μ) (h2 : μ < 3 * ν)
+  (c₁ : h - 1 ∈ cols) (c₂ : h + p ^ 2 / 2 + 1 ∈ cols) (c₃ : h + p + 1 ∈ cols) (c₄ : h + 1 - p ∈ cols)
+  (r₁ : d + ↑(PT4.LocSys.b1 μ ν) ∈ rows) (r₂ : d + ↑(PT4.LocSys.b2 μ ν) ∈ rows)
+  (r₂' : d - ↑(PT4.LocSys.b2 μ ν) ∈ rows) (r₃ : d + ↑(PT4.LocSys.b3 μ ν) ∈ rows) (πp : L.π p' = p)
+  (πr : L.π r' = p ^ 2 / 2) (g₁ : PT4.LocSys.Good α (h - 1) ((algebraMap ℝ A) (h - 1)))
+  (g₂ : PT4.LocSys.Good α (h + p ^ 2 / 2 + 1) ((algebraMap ℝ A) h + r' + 1))
+  (g₃ : PT4.LocSys.Good α (h + p + 1) ((algebraMap ℝ A) h + p' + 1))
+  (g₄ : PT4.LocSys.Good α (h + 1 - p) ((algebraMap ℝ A) h + 1 - p'))
+  (named :
+    ∀ x ∈ cols,
+      ∀ z ∈ rows,
+        (PT4.LocSys.squareB p h d μ ν).F x z = 0 →
+          (x = h - 1 ∨ x = h + p ^ 2 / 2 + 1) ∧ (z = d + ↑(PT4.LocSys.b2 μ ν) ∨ z = d - ↑(PT4.LocSys.b2 μ ν)) ∨
+            x = h + p + 1 ∧ (z = d + ↑(PT4.LocSys.b3 μ ν) ∨ z = d - ↑(PT4.LocSys.b3 μ ν)) ∨
+              x = h + 1 - p ∧ (z = d + ↑(PT4.LocSys.b1 μ ν) ∨ z = d - ↑(PT4.LocSys.b1 μ ν))) :
+  PT4.LocSys.Lifts L cols rows α (PT4.LocSys.squareB p h d μ ν) ↔ r' = (algebraMap ℝ A) (1 / 2) * p' ^ 2
+```
+
+```text
+'PT4.LocSys.square_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `2 < p` (named `hp`)
+  - `0 < ν` (named `h0`)
+  - `2 * ν < μ` (named `h1`)
+  - `μ < 3 * ν` (named `h2`)
+  - `h - 1 ∈ cols` (named `c₁`)
+  - `h + p ^ 2 / 2 + 1 ∈ cols` (named `c₂`)
+  - `h + p + 1 ∈ cols` (named `c₃`)
+  - `h + 1 - p ∈ cols` (named `c₄`)
+  - `d + ↑(PT4.LocSys.b1 μ ν) ∈ rows` (named `r₁`)
+  - `d + ↑(PT4.LocSys.b2 μ ν) ∈ rows` (named `r₂`)
+  - `d - ↑(PT4.LocSys.b2 μ ν) ∈ rows` (named `r₂'`)
+  - `d + ↑(PT4.LocSys.b3 μ ν) ∈ rows` (named `r₃`)
+  - `L.π p' = p` (named `πp`)
+  - `L.π r' = p ^ 2 / 2` (named `πr`)
+  - `PT4.LocSys.Good α (h - 1) ((algebraMap ℝ A) (h - 1))` (named `g₁`)
+  - `PT4.LocSys.Good α (h + p ^ 2 / 2 + 1) ((algebraMap ℝ A) h + r' + 1)` (named `g₂`)
+  - `PT4.LocSys.Good α (h + p + 1) ((algebraMap ℝ A) h + p' + 1)` (named `g₃`)
+  - `PT4.LocSys.Good α (h + 1 - p) ((algebraMap ℝ A) h + 1 - p')` (named `g₄`)
+  - `∀ x ∈ cols, ∀ z ∈ rows, (PT4.LocSys.squareB p h d μ ν).F x z = 0 → (x = h - 1 ∨ x = h + p ^ 2 / 2 + 1) ∧ (z = d + ↑(PT4.LocSys.b2 μ ν) ∨ z = d - ↑(PT4.LocSys.b2 μ ν)) ∨ x = h + p + 1 ∧ (z = d + ↑(PT4.LocSys.b3 μ ν) ∨ z = d - ↑(PT4.LocSys.b3 μ ν)) ∨ x = h + 1 - p ∧ (z = d + ↑(PT4.LocSys.b1 μ ν) ∨ z = d - ↑(PT4.LocSys.b1 μ ν))` (named `named`)
+
+**Definitions of the project:** [`PT4.LocSch.Loc`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc), [`PT4.LocSys.ResP`](VERIFY-DEFINITIONS.md#def-pt4-locsys-resp), [`PT4.Arith.Ell.F`](VERIFY-DEFINITIONS.md#def-pt4-arith-ell-f), [`PT4.LocSys.chordB`](VERIFY-DEFINITIONS.md#def-pt4-locsys-chordb), [`PT4.LocSys.Lifts`](VERIFY-DEFINITIONS.md#def-pt4-locsys-lifts), [`PT4.LocSys.Mult`](VERIFY-DEFINITIONS.md#def-pt4-locsys-mult), [`PT4.LocSys.Good`](VERIFY-DEFINITIONS.md#def-pt4-locsys-good), [`PT4.Arith.Ell`](VERIFY-DEFINITIONS.md#def-pt4-arith-ell), [`PT4.LocSys.CapOf`](VERIFY-DEFINITIONS.md#def-pt4-locsys-capof), [`PT4.LocSys.b1`](VERIFY-DEFINITIONS.md#def-pt4-locsys-b1), [`PT4.LocSys.b2`](VERIFY-DEFINITIONS.md#def-pt4-locsys-b2), [`PT4.LocSys.b3`](VERIFY-DEFINITIONS.md#def-pt4-locsys-b3), [`PT4.LocSys.squareB`](VERIFY-DEFINITIONS.md#def-pt4-locsys-squareb).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Second reading: STRONGER for the seven theorems. The columns and rows are any sets that contain the named ones, and `B` is any real number larger than 1. `good_mult`, `new_mult` and `sum_mult` have the relation of part (a) as the hypothesis and not the caps; `chord_lift` gives this relation from the caps. In `new_mult` and `new_good` the number `s` can be an integer. In `square_lift` the number `h` is real, and it is a hypothesis that the column `h-1` is good; for an integer `h` this holds.
+- `new_good` and `sum_good` are (b) and (c) with the caps; `CapOf` says that a cap belongs to two pairs of columns and has only its named rim cells. In `new_mult` and `sum_mult` the caps enter by part (a).
+
+### 12.23, proposition
+
+**Informal statement** (printed text):
+
+> For $g_1,\dots,g_r$ and $c$ as in Theorem 12.13 (a) there are arithmetic systems with (A5) and with $N_1$ as large as we want, for which the families (12.14) correspond bijectively and naturally to the solutions of $g_1=\dots=g_r=0$ over $A$ with the residue $c$.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.LocSys.arithmetic_system` (file `Library/LocalSystems/ArithmeticSystem.lean`):
+
+```lean
+theorem PT4.LocSys.arithmetic_system {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : PT4.LocSco.IsoZ g c)
+  (N : ℕ) :
+  ∃ (N1 : ℕ) (M1 : ℕ) (Y : Finset ℝ) (C₁ : Finset PT4.Arith.Ell),
+    N ≤ N1 ∧
+      PT4.PapLay.System N1 M1 Y C₁ ∧
+        PT4.LocSys.A5 N1 M1 Y C₁ ∧
+          (∀ (S : Subfield ℝ), (∀ (i : Fin n), c i ∈ S) → ∀ y ∈ Y, y ∈ S) ∧
+            ∃ (F :
+              (A : Type) →
+                [inst : CommRing A] →
+                  [inst_1 : Algebra ℝ A] →
+                    (L : PT4.LocSch.Loc A) → PT4.LocShp.Zr g c L → PT4.LocSys.Fam N1 M1 Y C₁ L),
+              (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A),
+                  Function.Bijective (F A L)) ∧
+                ∀ (A B : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] [inst_2 : CommRing B] [inst_3 : Algebra ℝ B]
+                  (LA : PT4.LocSch.Loc A) (LB : PT4.LocSch.Loc B) (φ : A →ₐ[ℝ] B)
+                  (hφ : ∀ (a : A), LB.π (φ a) = LA.π a) (x : PT4.LocShp.Zr g c LA),
+                  F B LB (PT4.LocShp.zrMap g c φ hφ x) = PT4.LocSys.famMap φ hφ (F A LA x)
+```
+
+```text
+'PT4.LocSys.arithmetic_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PT4.LocSco.IsoZ g c` (named `hc`)
+
+**Definitions of the project:** [`PT4.LocSco.IsoZ`](VERIFY-DEFINITIONS.md#def-pt4-locsco-isoz), [`PT4.Arith.Ell`](VERIFY-DEFINITIONS.md#def-pt4-arith-ell), [`PT4.PapLay.System`](VERIFY-DEFINITIONS.md#def-pt4-paplay-system), [`PT4.LocSys.A5`](VERIFY-DEFINITIONS.md#def-pt4-locsys-a5), [`PT4.LocSch.Loc`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc), [`PT4.LocShp.Zr`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zr), [`PT4.LocSys.Fam`](VERIFY-DEFINITIONS.md#def-pt4-locsys-fam), [`PT4.LocShp.zrMap`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zrmap), [`PT4.LocSys.famMap`](VERIFY-DEFINITIONS.md#def-pt4-locsys-fammap).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Second reading: STRONGER, by the additional conclusion in the last note.
+- The Lean construction has the printed names, columns and square caps. It takes a chord cap for all four columns whose equation holds at all solutions, in place of the printed list of chords, and the partial sums of a linear equation run to its end.
+- The theorem has one more conclusion: each field that contains the coordinates of c contains Y.
+
+### text of the proof of Theorem 12.13 (a): the polytope of the system
+
+**Informal statement** (printed text):
+
+> Let $P(\mathcal C)$ be the polytope of Theorem 10.2 for a system of Proposition 12.23 with $N_1>N$. It is projectively unique and has more than $N$ vertices. It is not a pyramid.
+>
+> Then $(X_i)\mapsto(g(X_i))$ is a natural bijection from the classes of $A$-realizations of $P(\mathcal C)$ to those of $P'$.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.LocSys.polytope_of_zero` (file `Library/LocalSystems/PolytopeOfZero.lean`):
+
+```lean
+theorem PT4.LocSys.polytope_of_zero {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : PT4.LocSco.IsoZ g c)
+  (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ),
+    N < Fintype.card V ∧
+      PU6.IsPolytope v ∧
+        PU6.ProjectivelyUnique v ∧
+          ¬PT4FlagP.IsPyramid v ∧
+            (∀ (S : Subfield ℝ), (∀ (i : Fin n), c i ∈ S) → ∀ (i : V) (k : Fin 4), v i k ∈ S) ∧
+              ∃ (F :
+                (A : Type) →
+                  [inst : CommRing A] →
+                    [inst_1 : Algebra ℝ A] → (L : PT4.LocSch.Loc A) → PT4.LocShp.Zr g c L → PT4.LocSch.Def L v),
+                (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A),
+                    Function.Bijective (F A L)) ∧
+                  ∀ (A B : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] [inst_2 : CommRing B]
+                    [inst_3 : Algebra ℝ B] (LA : PT4.LocSch.Loc A) (LB : PT4.LocSch.Loc B) (φ : A →ₐ[ℝ] B)
+                    (hφ : ∀ (a : A), LB.π (φ a) = LA.π a) (x : PT4.LocShp.Zr g c LA),
+                    F B LB (PT4.LocShp.zrMap g c φ hφ x) = PT4.LocSch.dmap φ hφ v (F A LA x)
+```
+
+```text
+'PT4.LocSys.polytope_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PT4.LocSco.IsoZ g c` (named `hc`)
+
+**Definitions of the project:** [`PT4.LocSco.IsoZ`](VERIFY-DEFINITIONS.md#def-pt4-locsco-isoz), [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PT4FlagP.IsPyramid`](VERIFY-DEFINITIONS.md#def-pt4flagp-ispyramid), [`PT4.LocSch.Loc`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc), [`PT4.LocShp.Zr`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zr), [`PT4.LocSch.Def`](VERIFY-DEFINITIONS.md#def-pt4-locsch-def), [`PT4.LocShp.zrMap`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zrmap), [`PT4.LocSch.dmap`](VERIFY-DEFINITIONS.md#def-pt4-locsch-dmap).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- The polytope in Lean is the one for the set `PT4.PapLay.C0`; the entry of Theorem 10.2 says how this set differs from the printed one.
+- The vertices of the polytope in Lean are in each field that contains the coordinates of c. For c = 0 they are rational, so for this polytope no projective image is needed.
+
+### text of the proof of Corollary 12.14: rational vertices, and the classes of a projective image
+
+**Informal statement** (printed text):
+
+> Let $P(\mathcal C)$ be the polytope of Theorem 10.2 for a system of Proposition 12.23 with $N_1>N$. It is projectively unique and has more than $N$ vertices. It is not a pyramid.
+>
+> Then $(X_i)\mapsto(g(X_i))$ is a natural bijection from the classes of $A$-realizations of $P(\mathcal C)$ to those of $P'$.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.LocSys.polytope_of_zero` (file `Library/LocalSystems/PolytopeOfZero.lean`):
+
+```lean
+theorem PT4.LocSys.polytope_of_zero {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : PT4.LocSco.IsoZ g c)
+  (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ),
+    N < Fintype.card V ∧
+      PU6.IsPolytope v ∧
+        PU6.ProjectivelyUnique v ∧
+          ¬PT4FlagP.IsPyramid v ∧
+            (∀ (S : Subfield ℝ), (∀ (i : Fin n), c i ∈ S) → ∀ (i : V) (k : Fin 4), v i k ∈ S) ∧
+              ∃ (F :
+                (A : Type) →
+                  [inst : CommRing A] →
+                    [inst_1 : Algebra ℝ A] → (L : PT4.LocSch.Loc A) → PT4.LocShp.Zr g c L → PT4.LocSch.Def L v),
+                (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A),
+                    Function.Bijective (F A L)) ∧
+                  ∀ (A B : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] [inst_2 : CommRing B]
+                    [inst_3 : Algebra ℝ B] (LA : PT4.LocSch.Loc A) (LB : PT4.LocSch.Loc B) (φ : A →ₐ[ℝ] B)
+                    (hφ : ∀ (a : A), LB.π (φ a) = LA.π a) (x : PT4.LocShp.Zr g c LA),
+                    F B LB (PT4.LocShp.zrMap g c φ hφ x) = PT4.LocSch.dmap φ hφ v (F A LA x)
+```
+
+```text
+'PT4.LocSys.polytope_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PT4.LocSco.IsoZ g c` (named `hc`)
+
+**Lean theorem** `PT4.LocSys.classes_proj` (file `Library/LocalSystems/PolytopeOfZero.lean`):
+
+```lean
+theorem PT4.LocSys.classes_proj {V W : Type} {d : ℕ} {v : V → Fin d → ℝ} {w : W → Fin d → ℝ} {σ : V ≃ W}
+  (h : PU6.IsProjIso v w σ) :
+  ∃ (F :
+    (A : Type) →
+      [inst : CommRing A] →
+        [inst_1 : Algebra ℝ A] → (L : PT4.LocSch.Loc A) → PT4.LocSch.Def L w → PT4.LocSch.Def L v),
+    (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A), Function.Bijective (F A L)) ∧
+      ∀ (A B : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] [inst_2 : CommRing B] [inst_3 : Algebra ℝ B]
+        (LA : PT4.LocSch.Loc A) (LB : PT4.LocSch.Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ (a : A), LB.π (φ a) = LA.π a)
+        (x : PT4.LocSch.Def LA w), F B LB (PT4.LocSch.dmap φ hφ w x) = PT4.LocSch.dmap φ hφ v (F A LA x)
+```
+
+```text
+'PT4.LocSys.classes_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsProjIso v w σ` (named `h`)
+
+**Definitions of the project:** [`PT4.LocSco.IsoZ`](VERIFY-DEFINITIONS.md#def-pt4-locsco-isoz), [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PT4FlagP.IsPyramid`](VERIFY-DEFINITIONS.md#def-pt4flagp-ispyramid), [`PT4.LocSch.Loc`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc), [`PT4.LocShp.Zr`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zr), [`PT4.LocSch.Def`](VERIFY-DEFINITIONS.md#def-pt4-locsch-def), [`PT4.LocShp.zrMap`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zrmap), [`PT4.LocSch.dmap`](VERIFY-DEFINITIONS.md#def-pt4-locsch-dmap), [`PU6.IsProjIso`](VERIFY-DEFINITIONS.md#def-pu6-isprojiso).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- The polytope in Lean is the one for the set `PT4.PapLay.C0`; the entry of Theorem 10.2 says how this set differs from the printed one.
+- The vertices of the polytope in Lean are in each field that contains the coordinates of c. For c = 0 they are rational, so for this polytope no projective image is needed.
+
+### 12.24, lemma
+
+**Informal statement** (printed text):
+
+> Let $\sigma=(c_id_F\,a_F(x_i))$ with real numbers $c_i,d_F>0$.
+>
+> (a) Let $M$ be a matrix over $A$ with the residue $\sigma$. Let $M_{F,i}=0$ for $p_i\in F$, and let all $6\times6$ minors of $M$ be $0$. Then $M$ is a slack
+> matrix of an $A$-realization of $P$.
+>
+> (b) Let $M$ and $M'$ be slack matrices of two equivalent $A$-realizations of $P$. Then there are $r_F,s_i\in A$ with $M_{F,i}=r_Fs_iM'_{F,i}$ for all $F$ and $i$.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.Slk.real_of_slack` (file `UniquePolytopes/Remarks/SlackNotRadical.lean`):
+
+```lean
+theorem PT4.Slk.real_of_slack {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.LocSch.Loc A) {V : Type} [Fintype V] {d : ℕ}
+  {v : V → Fin d → ℝ} (hv : PU6.IsPolytope v) (a : PT4.Slk.Fct v → Fin (d + 1) → ℝ)
+  (h0 : ∀ (F : PT4.Slk.Fct v) (i : V), 0 ≤ a F ⬝ᵥ PT4.LocSch.hz (v i))
+  (h1 : ∀ (F : PT4.Slk.Fct v) (i : V), a F ⬝ᵥ PT4.LocSch.hz (v i) = 0 ↔ i ∈ ↑F) (ρ : V → ℝ) (hρ : ∀ (i : V), 0 < ρ i)
+  (M : Matrix (PT4.Slk.Fct v) V A)
+  (hM : ∀ (F : PT4.Slk.Fct v) (i : V), L.π (M F i) = a F ⬝ᵥ ρ i • PT4.LocSch.hz (v i))
+  (hz' : ∀ (F : PT4.Slk.Fct v), ∀ i ∈ ↑F, M F i = 0)
+  (h6 : ∀ (f : Fin (d + 2) → PT4.Slk.Fct v) (g : Fin (d + 2) → V), (M.submatrix f g).det = 0) :
+  ∃ (α : PT4.Slk.Fct v → Fin (d + 1) → A) (Y : V → Fin (d + 1) → A),
+    (∀ (F : PT4.Slk.Fct v) (i : V), M F i = α F ⬝ᵥ Y i) ∧ PT4.LocSch.AReal L v Y
+```
+
+```text
+'PT4.Slk.real_of_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `∀ (F : PT4.Slk.Fct v) (i : V), 0 ≤ a F ⬝ᵥ PT4.LocSch.hz (v i)` (named `h0`)
+  - `∀ (F : PT4.Slk.Fct v) (i : V), a F ⬝ᵥ PT4.LocSch.hz (v i) = 0 ↔ i ∈ ↑F` (named `h1`)
+  - `∀ (i : V), 0 < ρ i` (named `hρ`)
+  - `∀ (F : PT4.Slk.Fct v) (i : V), L.π (M F i) = a F ⬝ᵥ ρ i • PT4.LocSch.hz (v i)` (named `hM`)
+  - `∀ (F : PT4.Slk.Fct v), ∀ i ∈ ↑F, M F i = 0` (named `hz'`)
+  - `∀ (f : Fin (d + 2) → PT4.Slk.Fct v) (g : Fin (d + 2) → V), (M.submatrix f g).det = 0` (named `h6`)
+
+**Lean theorem** `PT4.Slk.scale_of_eqv` (file `UniquePolytopes/Remarks/SlackNotRadical.lean`):
+
+```lean
+theorem PT4.Slk.scale_of_eqv {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.LocSch.Loc A) {V : Type} [Fintype V] {d : ℕ}
+  {v : V → Fin d → ℝ} (hv : PU6.IsPolytope v) (T : V → Fin (d + 1) → A)
+  (hT : ∀ (i : V), ∃ (ρ : ℝ), 0 < ρ ∧ L.pv (T i) = ρ • PT4.LocSch.hz (v i)) (β : PT4.Slk.Fct v → Fin (d + 1) → A)
+  (b1 : ∀ (F : PT4.Slk.Fct v) (i : V), L.pv (β F) ⬝ᵥ PT4.LocSch.hz (v i) = 0 ↔ i ∈ ↑F)
+  (b2 : ∀ (F : PT4.Slk.Fct v), ∀ i ∈ ↑F, β F ⬝ᵥ T i = 0) (M : Matrix (PT4.Slk.Fct v) V A)
+  (hz' : ∀ (F : PT4.Slk.Fct v), ∀ i ∈ ↑F, M F i = 0) (α : PT4.Slk.Fct v → Fin (d + 1) → A) (Y : V → Fin (d + 1) → A)
+  (e : ∀ (F : PT4.Slk.Fct v) (i : V), M F i = α F ⬝ᵥ Y i) (q : PT4.LocSch.Eqv L T Y) :
+  ∃ (r : PT4.Slk.Fct v → A) (c : V → A), ∀ (F : PT4.Slk.Fct v) (i : V), M F i = r F * c i * β F ⬝ᵥ T i
+```
+
+```text
+'PT4.Slk.scale_of_eqv' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `∀ (i : V), ∃ (ρ : ℝ), 0 < ρ ∧ L.pv (T i) = ρ • PT4.LocSch.hz (v i)` (named `hT`)
+  - `∀ (F : PT4.Slk.Fct v) (i : V), L.pv (β F) ⬝ᵥ PT4.LocSch.hz (v i) = 0 ↔ i ∈ ↑F` (named `b1`)
+  - `∀ (F : PT4.Slk.Fct v), ∀ i ∈ ↑F, β F ⬝ᵥ T i = 0` (named `b2`)
+  - `∀ (F : PT4.Slk.Fct v), ∀ i ∈ ↑F, M F i = 0` (named `hz'`)
+  - `∀ (F : PT4.Slk.Fct v) (i : V), M F i = α F ⬝ᵥ Y i` (named `e`)
+  - `PT4.LocSch.Eqv L T Y` (named `q`)
+
+**Definitions of the project:** [`PT4.LocSch.Loc`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc), [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PT4.Slk.Fct`](VERIFY-DEFINITIONS.md#def-pt4-slk-fct), [`PT4.LocSch.hz`](VERIFY-DEFINITIONS.md#def-pt4-locsch-hz), [`PT4Fin.IsFacet`](VERIFY-DEFINITIONS.md#def-pt4fin-isfacet), [`PT4.LocSch.AReal`](VERIFY-DEFINITIONS.md#def-pt4-locsch-areal), [`PT4.LocSch.Loc.pv`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc-pv), [`PT4.LocSch.Eqv`](VERIFY-DEFINITIONS.md#def-pt4-locsch-eqv).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Statement reader: (a) SAME, (b) STRONGER, because the hypotheses on the forms are weaker. The dimension is any `d`.
+- The factors $d_F>0$ of the printed residue are in the forms `a`, which are any supporting forms.
+
+### 12.25, proposition
+
+**Informal statement** (printed text):
+
+> For all integers $m\ge2$ and $N\ge1$ there are a projectively unique $4$-polytope $P$ with rational vertices and more than $N$ vertices, and a polynomial $h$ in the unknowns $X_{F,i}$, such that
+> $h^m$ is in the slack ideal of $P$ and $h^{m-1}$ is not. In particular, there are infinitely many types of projectively unique $4$-polytopes whose slack ideal is not radical.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.Slk.slack_nilpotent` (file `UniquePolytopes/Remarks/SlackNotRadical.lean`):
+
+```lean
+theorem PT4.Slk.slack_nilpotent.{u_1} (m : ℕ) (hm : 2 ≤ m) (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ),
+    N < Fintype.card V ∧
+      PU6.IsPolytope v ∧
+        PU6.ProjectivelyUnique v ∧
+          (∀ (i : V) (k : Fin 4), ∃ (q : ℚ), v i k = ↑q) ∧
+            ∃ (h : MvPolynomial (PT4.Slk.Pr v) ℝ),
+              ∀ (K : Type u_1) [inst : Field K] [inst_1 : Algebra ℝ K],
+                (MvPolynomial.map (algebraMap ℝ K)) h ^ m ∈ PT4.Slk.slackIdeal K v ∧
+                  (MvPolynomial.map (algebraMap ℝ K)) h ^ (m - 1) ∉ PT4.Slk.slackIdeal K v
+```
+
+```text
+'PT4.Slk.slack_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `2 ≤ m` (named `hm`)
+
+**Lean theorem** `PT4.Slk.slack_not_radical` (file `UniquePolytopes/Remarks/SlackNotRadical.lean`):
+
+```lean
+theorem PT4.Slk.slack_not_radical (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ),
+    N < Fintype.card V ∧
+      PU6.IsPolytope v ∧
+        PU6.ProjectivelyUnique v ∧
+          (∀ (i : V) (k : Fin 4), ∃ (q : ℚ), v i k = ↑q) ∧
+            ¬(PT4.Slk.slackIdeal ℂ v).IsRadical ∧ ¬(PT4.Slk.slackIdeal ℝ v).IsRadical
+```
+
+```text
+'PT4.Slk.slack_not_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `PT4.Slk.slack_of_param` (file `UniquePolytopes/Remarks/SlackNotRadical.lean`):
+
+```lean
+theorem PT4.Slk.slack_of_param.{u_1} {V : Type} [Fintype V] {d : ℕ} {v : V → Fin d → ℝ} (hv : PU6.IsPolytope v) (m : ℕ)
+  (hm : 2 ≤ m)
+  (F :
+    (A : Type) →
+      [inst : CommRing A] → [inst_1 : Algebra ℝ A] → PT4.LocSch.Loc A → { y : A // y ^ m = 0 } → V → Fin (d + 1) → A)
+  (hF : PT4.Slk.Param m v F) :
+  ∃ (h : MvPolynomial (PT4.Slk.Pr v) ℝ),
+    ∀ (K : Type u_1) [inst : Field K] [inst_1 : Algebra ℝ K],
+      (MvPolynomial.map (algebraMap ℝ K)) h ^ m ∈ PT4.Slk.slackIdeal K v ∧
+        (MvPolynomial.map (algebraMap ℝ K)) h ^ (m - 1) ∉ PT4.Slk.slackIdeal K v
+```
+
+```text
+'PT4.Slk.slack_of_param' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `2 ≤ m` (named `hm`)
+  - `PT4.Slk.Param m v F` (named `hF`)
+
+**Lean theorem** `UniquePolytopes.UsualForms.slack_infinitely_many` (file `UniquePolytopes/UsualForms.lean`):
+
+```lean
+theorem UniquePolytopes.UsualForms.slack_infinitely_many (m : ℕ) (hm : 2 ≤ m) :
+  UniquePolytopes.Challenge.InfinitelyManyTypes fun {ι : Type} (v : ι → Fin 4 → ℝ) ↦
+    UniquePolytopes.Challenge.ProjectivelyUnique v ∧
+      (∀ (i : ι) (k : Fin 4), ∃ (q : ℚ), v i k = ↑q) ∧
+        (∃ (h : MvPolynomial (PT4.Slk.Pr v) ℂ),
+            h ^ m ∈ PT4.Slk.slackIdeal ℂ v ∧ h ^ (m - 1) ∉ PT4.Slk.slackIdeal ℂ v) ∧
+          ¬(PT4.Slk.slackIdeal ℂ v).IsRadical
+```
+
+```text
+'UniquePolytopes.UsualForms.slack_infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `2 ≤ m` (named `hm`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PT4.Slk.Pr`](VERIFY-DEFINITIONS.md#def-pt4-slk-pr), [`PT4.Slk.slackIdeal`](VERIFY-DEFINITIONS.md#def-pt4-slk-slackideal), [`PT4.LocSch.Loc`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc), [`PT4.Slk.Param`](VERIFY-DEFINITIONS.md#def-pt4-slk-param), [`UniquePolytopes.Challenge.InfinitelyManyTypes`](VERIFY.md#def-uniquepolytopes-challenge-infinitelymanytypes), [`UniquePolytopes.Challenge.ProjectivelyUnique`](VERIFY.md#def-uniquepolytopes-challenge-projectivelyunique).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Statement reader: STRONGER for the three theorems. The polynomial `h` has real coefficients, and the conclusion holds over ℝ and over each field that contains ℝ.
+- `slackIdeal K v` is the set of the polynomials whose product with some monomial is in the ideal of the 6-minors of the symbolic slack matrix (for `d = 4`).
+- "Infinitely many types" is "for each `N` more than `N` vertices" in `slack_nilpotent` and `slack_not_radical`. `slack_infinitely_many` has it as printed, over $\mathbb C$ and for each $m\ge2$. A separate reader compared this last theorem with the print: SAME as the statement in Section 1, and STRONGER than the last sentence of the proposition.
+
+### 11.9, proposition
+
+**Informal statement** (printed text):
+
+> There is a constant $C$ with the following property. Let a system consist of $B$ unknowns and conditions in all, where each condition has one of the forms
+> \[
+> x_a+x_b=x_c,\qquad x_ax_b=x_c,\qquad x_a=1,\qquad x_a>0,
+> \]
+> and let it have exactly one real solution $x$. Then there is a projectively unique $4$-polytope, not a pyramid, with at most $C(B+1)$ vertices and with the least field of realization $\mathbb Q(x)$, the field that the coordinates of $x$ generate.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.Ger.one_solution` (file `UniquePolytopes/Remarks/OneSolution.lean`):
+
+```lean
+theorem PT4.Ger.one_solution (P : PT4.Sz.Prog) (x : Fin P.n → ℝ) (hx : x ∈ P.Sol) (h1 : ∀ y ∈ P.Sol, y = x) :
+  ∃ (V : Type) (x_1 : Fintype V) (v : V → Fin 4 → ℝ),
+    Fintype.card V ≤ 53785 * P.size + 111373 ∧
+      PU6.IsPolytope v ∧
+        PU6.ProjectivelyUnique v ∧
+          ¬PT4FlagP.IsPyramid v ∧
+            ∀ (L : Subfield ℝ),
+              (∃ (κ : Type) (x : Fintype κ) (w : κ → Fin 4 → ℝ) (σ : V ≃ κ),
+                  PU6.IsPolytope w ∧ PU6.IsCombIso v w σ ∧ ∀ (i : κ) (l : Fin 4), w i l ∈ L) ↔
+                Subfield.closure (Set.range x) ≤ L
+```
+
+```text
+'PT4.Ger.one_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `x ∈ P.Sol` (named `hx`)
+  - `∀ y ∈ P.Sol, y = x` (named `h1`)
+
+**Definitions of the project:** [`PT4.Sz.Prog`](VERIFY-DEFINITIONS.md#def-pt4-sz-prog), [`PT4.Sz.Prog.Sol`](VERIFY-DEFINITIONS.md#def-pt4-sz-prog-sol), [`PT4.Sz.Prog.size`](VERIFY-DEFINITIONS.md#def-pt4-sz-prog-size), [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PT4FlagP.IsPyramid`](VERIFY-DEFINITIONS.md#def-pt4flagp-ispyramid), [`PU6.IsCombIso`](VERIFY-DEFINITIONS.md#def-pu6-iscombiso).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Statement reader: STRONGER. The constant is explicit: at most $53785B+111373$ vertices.
+- `P.size` counts the unknowns and the conditions of the system `P`, and `P.Sol` is the set of its real solutions.
+- The polytope in Lean is not the one of the printed proof: that proof makes the polytope from another list of caps. Both have the properties in the statement.
+
+### 12.26, proposition
+
+**Informal statement** (printed text):
+
+> Let $P=P(a,b)$ with $a,b\ge1$, and let the five vertices and the tree be chosen in any way.
+>
+> (a) The normalized system of $P$ at $p$ is locally isomorphic to the system of the $ab$ equations
+> \[
+> (28-20\zeta_c)\xi_c^2-36\,\xi_c\zeta_c+(135-150\xi_c)\zeta_c^2=0\qquad(c=1,\dots,ab)
+> \]
+> in the $2ab$ unknowns $\xi_c,\zeta_c$ at $0$. So holomorphic maps that are inverse to each other identify the set $Z$ of the complex solutions near $p$ with the product of $ab$ plane curves with a node, near $0$. There are no other complex solutions near $p$.
+>
+> (b) The dimension of $Z$ at $p$ is $ab$.
+>
+> (c) The linearized equations of the normalized system at $p$ have exactly $2ab$ independent solutions, and the space of flexes of $P$ modulo trivial flexes has dimension exactly $2ab$.
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.Germ.locIso_cubs` (file `UniquePolytopes/Remarks/AllNodes.lean`):
+
+```lean
+theorem UniquePolytopes.Germ.locIso_cubs {a b : ℕ} {P : PL.U3.NmP a b → Fin 4 → ℝ} (hP : PL.U3.IsPab a b P)
+  {α : PT4.GConv.Fac P → Fin 5 → ℝ} {B : Fin 5 → PL.U3.NmP a b} {T : SimpleGraph (PL.U3.NmP a b ⊕ PT4.GConv.Fac P)}
+  (N : PT4.Ger.Norm P α B T) :
+  PT4.Ger.LocIso (PT4.Ger.nsys P α B T) (PT4.Ger.npt P α) (UniquePolytopes.Germ.cubs a b)
+    fun (x : (Fin a × Fin b) × Fin 2) ↦ 0
+```
+
+```text
+'UniquePolytopes.Germ.locIso_cubs' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PL.U3.IsPab a b P` (named `hP`)
+  - `PT4.Ger.Norm P α B T` (named `N`)
+
+**Lean theorem** `UniquePolytopes.Germ.germ_nodes` (file `UniquePolytopes/Remarks/AllNodes.lean`):
+
+```lean
+theorem UniquePolytopes.Germ.germ_nodes {a b : ℕ} {P : PL.U3.NmP a b → Fin 4 → ℝ} (hP : PL.U3.IsPab a b P)
+  {α : PT4.GConv.Fac P → Fin 5 → ℝ} {B : Fin 5 → PL.U3.NmP a b} {T : SimpleGraph (PL.U3.NmP a b ⊕ PT4.GConv.Fac P)}
+  (N : PT4.Ger.Norm P α B T) [Fintype (PT4.Ger.Vr P)] :
+  ∃ (Λ : (PT4.Ger.Vr P → ℂ) → Fin a × Fin b → ℂ × ℂ) (Ψ : (Fin a × Fin b → ℂ × ℂ) → PT4.Ger.Vr P → ℂ),
+    (AnalyticAt ℂ Λ fun (s : PT4.Ger.Vr P) ↦ ↑(PT4.Ger.npt P α s)) ∧
+      AnalyticAt ℂ Ψ 0 ∧
+        (Λ fun (s : PT4.Ger.Vr P) ↦ ↑(PT4.Ger.npt P α s)) = 0 ∧
+          (Ψ 0 = fun (s : PT4.Ger.Vr P) ↦ ↑(PT4.Ger.npt P α s)) ∧
+            (∀ᶠ (x : PT4.Ger.Vr P → ℂ) in nhds fun (s : PT4.Ger.Vr P) ↦ ↑(PT4.Ger.npt P α s),
+                (∀ (k : PT4.Ger.Eq P T), (MvPolynomial.aeval x) (PT4.Ger.nsys P α B T k) = 0) →
+                  (∀ (c : Fin a × Fin b), UniquePolytopes.Strength.cubic (Λ x c).1 (Λ x c).2 = 0) ∧ Ψ (Λ x) = x) ∧
+              ∀ᶠ (t : Fin a × Fin b → ℂ × ℂ) in nhds 0,
+                (∀ (c : Fin a × Fin b), UniquePolytopes.Strength.cubic (t c).1 (t c).2 = 0) →
+                  (∀ (k : PT4.Ger.Eq P T), (MvPolynomial.aeval (Ψ t)) (PT4.Ger.nsys P α B T k) = 0) ∧ Λ (Ψ t) = t
+```
+
+```text
+'UniquePolytopes.Germ.germ_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PL.U3.IsPab a b P` (named `hP`)
+  - `PT4.Ger.Norm P α B T` (named `N`)
+
+**Lean theorem** `UniquePolytopes.Germ.dim_nsys` (file `UniquePolytopes/Remarks/AllNodes.lean`):
+
+```lean
+theorem UniquePolytopes.Germ.dim_nsys {a b : ℕ} {P : PL.U3.NmP a b → Fin 4 → ℝ} (hP : PL.U3.IsPab a b P)
+  {α : PT4.GConv.Fac P → Fin 5 → ℝ} {B : Fin 5 → PL.U3.NmP a b} {T : SimpleGraph (PL.U3.NmP a b ⊕ PT4.GConv.Fac P)}
+  (N : PT4.Ger.Norm P α B T) :
+  (PL.F2.LocDim (Ideal.span (Set.range fun (k : PT4.Ger.Eq P T) ↦ UniquePolytopes.Germ.mp (PT4.Ger.nsys P α B T k)))
+      fun (s : PT4.Ger.Vr P) ↦ ↑(PT4.Ger.npt P α s)) =
+    ↑(a * b)
+```
+
+```text
+'UniquePolytopes.Germ.dim_nsys' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PL.U3.IsPab a b P` (named `hP`)
+  - `PT4.Ger.Norm P α B T` (named `N`)
+
+**Lean theorem** `UniquePolytopes.Germ.lin_nsys` (file `UniquePolytopes/Remarks/AllNodes.lean`):
+
+```lean
+theorem UniquePolytopes.Germ.lin_nsys {a b : ℕ} (K : Type) [Field K] [Algebra ℝ K] {P : PL.U3.NmP a b → Fin 4 → ℝ}
+  (hP : PL.U3.IsPab a b P) {α : PT4.GConv.Fac P → Fin 5 → ℝ} {B : Fin 5 → PL.U3.NmP a b}
+  {T : SimpleGraph (PL.U3.NmP a b ⊕ PT4.GConv.Fac P)} (N : PT4.Ger.Norm P α B T) [Fintype (PT4.Ger.Vr P)] :
+  Module.finrank K ↥(UniquePolytopes.Germ.lin K (PT4.Ger.nsys P α B T) (PT4.Ger.npt P α)) = 2 * (a * b)
+```
+
+```text
+'UniquePolytopes.Germ.lin_nsys' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PL.U3.IsPab a b P` (named `hP`)
+  - `PT4.Ger.Norm P α B T` (named `N`)
+
+**Lean theorem** `UniquePolytopes.Germ.flexes_exact` (file `UniquePolytopes/Remarks/AllNodes.lean`):
+
+```lean
+theorem UniquePolytopes.Germ.flexes_exact (a b : ℕ) {P : PL.U3.NmP a b → Fin 4 → ℝ} (hP : PL.U3.IsPab a b P)
+  {β : UniquePolytopes.Challenge.Facet P → ℝ} {α : UniquePolytopes.Challenge.Facet P → Fin 4 → ℝ}
+  (hf : UniquePolytopes.Challenge.AreFacetForms P β α) :
+  Module.finrank ℝ
+      (↥(UniquePolytopes.Strength.flexes P β α) ⧸
+        Submodule.comap (UniquePolytopes.Strength.flexes P β α).subtype
+          (UniquePolytopes.Strength.trivialFlexes P β α)) =
+    2 * (a * b)
+```
+
+```text
+'UniquePolytopes.Germ.flexes_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PL.U3.IsPab a b P` (named `hP`)
+  - `UniquePolytopes.Challenge.AreFacetForms P β α` (named `hf`)
+
+**Definitions of the project:** [`PL.U3.NmP`](VERIFY-DEFINITIONS.md#def-pl-u3-nmp), [`PL.U3.IsPab`](VERIFY-DEFINITIONS.md#def-pl-u3-ispab), [`PT4.GConv.Fac`](VERIFY-DEFINITIONS.md#def-pt4-gconv-fac), [`PT4.Ger.Norm`](VERIFY-DEFINITIONS.md#def-pt4-ger-norm), [`PT4.Ger.LocIso`](VERIFY-DEFINITIONS.md#def-pt4-ger-lociso), [`PT4.Ger.Vr`](VERIFY-DEFINITIONS.md#def-pt4-ger-vr), [`PT4.Ger.Eq`](VERIFY-DEFINITIONS.md#def-pt4-ger-eq), [`PT4.Ger.nsys`](VERIFY-DEFINITIONS.md#def-pt4-ger-nsys), [`PT4.Ger.npt`](VERIFY-DEFINITIONS.md#def-pt4-ger-npt), [`UniquePolytopes.Germ.cubs`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-germ-cubs), [`UniquePolytopes.Strength.cubic`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-strength-cubic), [`PL.F2.LocDim`](VERIFY-DEFINITIONS.md#def-pl-f2-locdim), [`UniquePolytopes.Germ.mp`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-germ-mp), [`UniquePolytopes.Germ.lin`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-germ-lin), [`UniquePolytopes.Challenge.Facet`](VERIFY.md#def-uniquepolytopes-challenge-facet), [`UniquePolytopes.Challenge.AreFacetForms`](VERIFY.md#def-uniquepolytopes-challenge-arefacetforms), [`UniquePolytopes.Strength.flexes`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-strength-flexes), [`UniquePolytopes.Strength.trivialFlexes`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-strength-trivialflexes).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- (a) Statement reader: `locIso_cubs` SAME for the first sentence, `germ_nodes` SAME for the two other sentences. `LocIso` is the printed relation "locally isomorphic", for each commutative ℝ-algebra. In `germ_nodes` the maps `Λ` and `Ψ` are analytic at `p` and at 0, and "near" is "for all points of a neighbourhood". `Strength.cubic` is the left side of (12.5).
+- (a) That each plane curve has a node at 0 is not a separate statement: it is read from the quadratic part $28\xi^2-36\xi\zeta+135\zeta^2$, which has a discriminant that is not 0.
+- (b) Statement reader: `dim_nsys` SAME. The dimension is the Krull dimension of the local ring at `p` of the complex solutions.
+- (c) Statement reader: `lin_nsys` SAME, for each field that contains ℝ. `flexes_exact` SAME.
+- `exists_norm_pab` says that a polytope P(a,b) exists, and that for each P(a,b) and each choice of the forms there are five vertices and a tree. Statement reader: SAME, compared with the text on the choice.
+- In all these theorems `a = 0` and `b = 0` are allowed. `IsPab a b P` says that `P` is the polytope P(a,b), as in Proposition 12.6.
+- Parts (d) and (e) of Proposition 12.8 and part (c) of Proposition 12.10 give the lower bounds. The theorems here show that near `p` there are no other solutions and that the bounds $ab$ and $2ab$ are exact.
+
+### text on the choice of the five vertices and of the tree for P(a,b)
+
+**Informal statement** (printed text):
+
+> Let $P=P(a,b)$ with $a,b\ge1$, and let the five vertices and the tree be chosen in any way.
+>
+> (a) The normalized system of $P$ at $p$ is locally isomorphic to the system of the $ab$ equations
+> \[
+> (28-20\zeta_c)\xi_c^2-36\,\xi_c\zeta_c+(135-150\xi_c)\zeta_c^2=0\qquad(c=1,\dots,ab)
+> \]
+> in the $2ab$ unknowns $\xi_c,\zeta_c$ at $0$. So holomorphic maps that are inverse to each other identify the set $Z$ of the complex solutions near $p$ with the product of $ab$ plane curves with a node, near $0$. There are no other complex solutions near $p$.
+>
+> (b) The dimension of $Z$ at $p$ is $ab$.
+>
+> (c) The linearized equations of the normalized system at $p$ have exactly $2ab$ independent solutions, and the space of flexes of $P$ modulo trivial flexes has dimension exactly $2ab$.
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.Germ.exists_norm_pab` (file `UniquePolytopes/Remarks/AllNodes.lean`):
+
+```lean
+theorem UniquePolytopes.Germ.exists_norm_pab (a b : ℕ) :
+  (∃ (P : PL.U3.NmP a b → Fin 4 → ℝ), PL.U3.IsPab a b P) ∧
+    ∀ (P : PL.U3.NmP a b → Fin 4 → ℝ),
+      PL.U3.IsPab a b P →
+        ∀ (α : PT4.GConv.Fac P → Fin 5 → ℝ),
+          PT4.Ger.Supp P α →
+            ∃ (B : Fin (4 + 1) → PL.U3.NmP a b) (T : SimpleGraph (PL.U3.NmP a b ⊕ PT4.GConv.Fac P)),
+              PT4.Ger.Norm P α B T
+```
+
+```text
+'UniquePolytopes.Germ.exists_norm_pab' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Definitions of the project:** [`PL.U3.NmP`](VERIFY-DEFINITIONS.md#def-pl-u3-nmp), [`PL.U3.IsPab`](VERIFY-DEFINITIONS.md#def-pl-u3-ispab), [`PT4.GConv.Fac`](VERIFY-DEFINITIONS.md#def-pt4-gconv-fac), [`PT4.Ger.Supp`](VERIFY-DEFINITIONS.md#def-pt4-ger-supp), [`PT4.Ger.Norm`](VERIFY-DEFINITIONS.md#def-pt4-ger-norm).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- (a) Statement reader: `locIso_cubs` SAME for the first sentence, `germ_nodes` SAME for the two other sentences. `LocIso` is the printed relation "locally isomorphic", for each commutative ℝ-algebra. In `germ_nodes` the maps `Λ` and `Ψ` are analytic at `p` and at 0, and "near" is "for all points of a neighbourhood". `Strength.cubic` is the left side of (12.5).
+- (a) That each plane curve has a node at 0 is not a separate statement: it is read from the quadratic part $28\xi^2-36\xi\zeta+135\zeta^2$, which has a discriminant that is not 0.
+- (b) Statement reader: `dim_nsys` SAME. The dimension is the Krull dimension of the local ring at `p` of the complex solutions.
+- (c) Statement reader: `lin_nsys` SAME, for each field that contains ℝ. `flexes_exact` SAME.
+- `exists_norm_pab` says that a polytope P(a,b) exists, and that for each P(a,b) and each choice of the forms there are five vertices and a tree. Statement reader: SAME, compared with the text on the choice.
+- In all these theorems `a = 0` and `b = 0` are allowed. `IsPab a b P` says that `P` is the polytope P(a,b), as in Proposition 12.6.
+- Parts (d) and (e) of Proposition 12.8 and part (c) of Proposition 12.10 give the lower bounds. The theorems here show that near `p` there are no other solutions and that the bounds $ab$ and $2ab$ are exact.
+
+### 12.27, proposition
+
+**Informal statement** (printed text):
+
+> Let $d\ge2$, and let $P$ be a projectively unique $d$-polytope.
+>
+> (a) The inequality $f_0+d\,f_{d-1}\le f_{0,d-1}+d+1$ holds if and only if $f_0\ne d+2$ or $P$ is a pyramid.
+>
+> (b) The inequality $d\,f_0+f_{d-1}\le f_{0,d-1}+d+1$ holds if and only if $f_{d-1}\ne d+2$ or $P$ is a pyramid.
+>
+> (c) Let $d=4$. If $f_0\ge7$, then $\operatorname{NG}(P)\le3f_0+5$. If $f_3\ge7$, then $\operatorname{NG}(P)\le3f_3+5$.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.LinB.T1` (file `UniquePolytopes/Remarks/LinearFlagBound.lean`):
+
+```lean
+theorem PT4.LinB.T1 {ι : Type} [Fintype ι] (v : ι → Fin 4 → ℝ) (hv : PU6.IsPolytope v) (hU : PU6.ProjectivelyUnique v)
+  (h7 : 7 ≤ Fintype.card ι) :
+  Fintype.card ι + 4 * {Z : Set ι | PT4Fin.IsFacet v Z}.ncard ≤
+    {p : Set ι × ι | PT4Fin.IsFacet v p.1 ∧ p.2 ∈ p.1}.ncard + 5
+```
+
+```text
+'PT4.LinB.T1' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `PU6.ProjectivelyUnique v` (named `hU`)
+  - `7 ≤ Fintype.card ι` (named `h7`)
+
+**Lean theorem** `PT4.LinB.T2` (file `UniquePolytopes/Remarks/LinearFlagBound.lean`):
+
+```lean
+theorem PT4.LinB.T2 {ι : Type} [Fintype ι] (v : ι → Fin 4 → ℝ) (hv : PU6.IsPolytope v) (hU : PU6.ProjectivelyUnique v)
+  (h7 : 7 ≤ {Z : Set ι | PT4Fin.IsFacet v Z}.ncard) :
+  4 * Fintype.card ι + {Z : Set ι | PT4Fin.IsFacet v Z}.ncard ≤
+    {p : Set ι × ι | PT4Fin.IsFacet v p.1 ∧ p.2 ∈ p.1}.ncard + 5
+```
+
+```text
+'PT4.LinB.T2' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `PU6.ProjectivelyUnique v` (named `hU`)
+  - `7 ≤ {Z : Set ι | PT4Fin.IsFacet v Z}.ncard` (named `h7`)
+
+**Lean theorem** `PT4.LinB.vertices_iff` (file `UniquePolytopes/Remarks/LinearFlagBound.lean`):
+
+```lean
+theorem PT4.LinB.vertices_iff {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ) (hv : PU6.IsPolytope v)
+  (hU : PU6.ProjectivelyUnique v) (hd : 2 ≤ d) :
+  Fintype.card ι + d * Nat.card (PT4Fin.Fct v) ≤ Nat.card { p : PT4Fin.Fct v × ι // p.2 ∈ ↑p.1 } + (d + 1) ↔
+    Fintype.card ι ≠ d + 2 ∨ PT4FlagP.IsPyramid v
+```
+
+```text
+'PT4.LinB.vertices_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `PU6.ProjectivelyUnique v` (named `hU`)
+  - `2 ≤ d` (named `hd`)
+
+**Lean theorem** `PT4.LinB.facets_iff` (file `UniquePolytopes/Remarks/LinearFlagBound.lean`):
+
+```lean
+theorem PT4.LinB.facets_iff {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ) (hv : PU6.IsPolytope v)
+  (hU : PU6.ProjectivelyUnique v) (hd : 2 ≤ d) :
+  d * Fintype.card ι + Nat.card (PT4Fin.Fct v) ≤ Nat.card { p : PT4Fin.Fct v × ι // p.2 ∈ ↑p.1 } + (d + 1) ↔
+    Nat.card (PT4Fin.Fct v) ≠ d + 2 ∨ PT4FlagP.IsPyramid v
+```
+
+```text
+'PT4.LinB.facets_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `PU6.ProjectivelyUnique v` (named `hU`)
+  - `2 ≤ d` (named `hd`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PT4Fin.IsFacet`](VERIFY-DEFINITIONS.md#def-pt4fin-isfacet), [`PT4Fin.Fct`](VERIFY-DEFINITIONS.md#def-pt4fin-fct), [`PU6.IsFace`](VERIFY-DEFINITIONS.md#def-pu6-isface), [`PT4Fin.Eh`](VERIFY-DEFINITIONS.md#def-pt4fin-eh), [`PT4Fin.hom`](VERIFY-DEFINITIONS.md#def-pt4fin-hom), [`PT4FlagP.IsPyramid`](VERIFY-DEFINITIONS.md#def-pt4flagp-ispyramid).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Part (a) is `vertices_iff` and part (b) is `facets_iff`. Part (c) is `T1` and `T2`: `T1` is $f_0+4f_3\le f_{03}+5$. Add $3f_0$ to the two sides to get the printed form, with $\operatorname{NG}(P)=4(f_0+f_3)-f_{03}$; this step is not in the Lean statement.
+- `T2` is the same for at least 7 facets, with vertices and facets exchanged: $4f_0+f_3\le f_{03}+5$.
+- `vertices_iff` and `facets_iff` are for each dimension $d\ge2$: $f_0+d\,f_{d-1}\le f_{0,d-1}+d+1$ holds if and only if the polytope does not have exactly $d+2$ vertices or is a pyramid, and the same with vertices and facets exchanged.
+- Statement reader: `T1`, `T2`, `vertices_iff`, `facets_iff` SAME, for the inequalities in words. Second reading: `vertices_exception` and `facets_exception` STRONGER than the "only if" parts of (a) and (b): they do not assume projective uniqueness, and they give the exact equality with $d+2$. `simplicial`, `simple` and `T3_simplicial` have no printed statement; they follow from (a) and (b).
+- The proof of (b) in Lean does not use the polar polytope; the printed proof does.
+- `ProjectivelyUnique` is the labelled form for every realization. `Fct v` is the type of the facets as faces of dimension $d-1$, and `IsFacet` is "maximal proper face"; for a polytope the two are the same.
+- It is not claimed that the constant 5 is attained by a projectively unique 4-polytope with at least 7 vertices.
+
+### the exceptions to the linear bound, and polytopes with all facets simplices or all vertices simple
+
+**Informal statement** (printed text):
+
+> Let $d\ge2$, and let $P$ be a projectively unique $d$-polytope.
+>
+> (a) The inequality $f_0+d\,f_{d-1}\le f_{0,d-1}+d+1$ holds if and only if $f_0\ne d+2$ or $P$ is a pyramid.
+>
+> (b) The inequality $d\,f_0+f_{d-1}\le f_{0,d-1}+d+1$ holds if and only if $f_{d-1}\ne d+2$ or $P$ is a pyramid.
+>
+> (c) Let $d=4$. If $f_0\ge7$, then $\operatorname{NG}(P)\le3f_0+5$. If $f_3\ge7$, then $\operatorname{NG}(P)\le3f_3+5$.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.LinB.vertices_exception` (file `UniquePolytopes/Remarks/LinearFlagBound.lean`):
+
+```lean
+theorem PT4.LinB.vertices_exception {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ) (hc : Fintype.card ι = d + 2)
+  (hv : PU6.IsPolytope v) (hp : ¬PT4FlagP.IsPyramid v) :
+  Fintype.card ι + d * Nat.card (PT4Fin.Fct v) = Nat.card { p : PT4Fin.Fct v × ι // p.2 ∈ ↑p.1 } + (d + 2)
+```
+
+```text
+'PT4.LinB.vertices_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Fintype.card ι = d + 2` (named `hc`)
+  - `PU6.IsPolytope v` (named `hv`)
+  - `¬PT4FlagP.IsPyramid v` (named `hp`)
+
+**Lean theorem** `PT4.LinB.facets_exception` (file `UniquePolytopes/Remarks/LinearFlagBound.lean`):
+
+```lean
+theorem PT4.LinB.facets_exception {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ) (hc : Nat.card (PT4Fin.Fct v) = d + 2)
+  (hv : PU6.IsPolytope v) (hp : ¬PT4FlagP.IsPyramid v) :
+  d * Fintype.card ι + Nat.card (PT4Fin.Fct v) = Nat.card { p : PT4Fin.Fct v × ι // p.2 ∈ ↑p.1 } + (d + 2)
+```
+
+```text
+'PT4.LinB.facets_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Nat.card (PT4Fin.Fct v) = d + 2` (named `hc`)
+  - `PU6.IsPolytope v` (named `hv`)
+  - `¬PT4FlagP.IsPyramid v` (named `hp`)
+
+**Lean theorem** `PT4.LinB.simplicial` (file `UniquePolytopes/Remarks/LinearFlagBound.lean`):
+
+```lean
+theorem PT4.LinB.simplicial {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ) (hv : PU6.IsPolytope v)
+  (hU : PU6.ProjectivelyUnique v) (hd : 2 ≤ d) (hs : ∀ (F : PT4Fin.Fct v), (↑F).ncard = d) : Fintype.card ι ≤ d + 2
+```
+
+```text
+'PT4.LinB.simplicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `PU6.ProjectivelyUnique v` (named `hU`)
+  - `2 ≤ d` (named `hd`)
+  - `∀ (F : PT4Fin.Fct v), (↑F).ncard = d` (named `hs`)
+
+**Lean theorem** `PT4.LinB.simple` (file `UniquePolytopes/Remarks/LinearFlagBound.lean`):
+
+```lean
+theorem PT4.LinB.simple {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ) (hv : PU6.IsPolytope v)
+  (hU : PU6.ProjectivelyUnique v) (hd : 2 ≤ d) (hs : ∀ (i : ι), {F : PT4Fin.Fct v | i ∈ ↑F}.ncard = d) :
+  Nat.card (PT4Fin.Fct v) ≤ d + 2
+```
+
+```text
+'PT4.LinB.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `PU6.ProjectivelyUnique v` (named `hU`)
+  - `2 ≤ d` (named `hd`)
+  - `∀ (i : ι), {F : PT4Fin.Fct v | i ∈ ↑F}.ncard = d` (named `hs`)
+
+**Lean theorem** `PT4.LinB.T3_simplicial` (file `UniquePolytopes/Remarks/LinearFlagBound.lean`):
+
+```lean
+theorem PT4.LinB.T3_simplicial {ι : Type} [Fintype ι] (v : ι → Fin 4 → ℝ) (hv : PU6.IsPolytope v)
+  (hU : PU6.ProjectivelyUnique v) (hs : ∀ (Z : Set ι), PT4Fin.IsFacet v Z → Z.ncard = 4) : Fintype.card ι ≤ 6
+```
+
+```text
+'PT4.LinB.T3_simplicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `PU6.ProjectivelyUnique v` (named `hU`)
+  - `∀ (Z : Set ι), PT4Fin.IsFacet v Z → Z.ncard = 4` (named `hs`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PT4FlagP.IsPyramid`](VERIFY-DEFINITIONS.md#def-pt4flagp-ispyramid), [`PT4Fin.Fct`](VERIFY-DEFINITIONS.md#def-pt4fin-fct), [`PU6.IsFace`](VERIFY-DEFINITIONS.md#def-pu6-isface), [`PT4Fin.Eh`](VERIFY-DEFINITIONS.md#def-pt4fin-eh), [`PT4Fin.hom`](VERIFY-DEFINITIONS.md#def-pt4fin-hom), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PT4Fin.IsFacet`](VERIFY-DEFINITIONS.md#def-pt4fin-isfacet).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Part (a) is `vertices_iff` and part (b) is `facets_iff`. Part (c) is `T1` and `T2`: `T1` is $f_0+4f_3\le f_{03}+5$. Add $3f_0$ to the two sides to get the printed form, with $\operatorname{NG}(P)=4(f_0+f_3)-f_{03}$; this step is not in the Lean statement.
+- `T2` is the same for at least 7 facets, with vertices and facets exchanged: $4f_0+f_3\le f_{03}+5$.
+- `vertices_iff` and `facets_iff` are for each dimension $d\ge2$: $f_0+d\,f_{d-1}\le f_{0,d-1}+d+1$ holds if and only if the polytope does not have exactly $d+2$ vertices or is a pyramid, and the same with vertices and facets exchanged.
+- Statement reader: `T1`, `T2`, `vertices_iff`, `facets_iff` SAME, for the inequalities in words. Second reading: `vertices_exception` and `facets_exception` STRONGER than the "only if" parts of (a) and (b): they do not assume projective uniqueness, and they give the exact equality with $d+2$. `simplicial`, `simple` and `T3_simplicial` have no printed statement; they follow from (a) and (b).
+- The proof of (b) in Lean does not use the polar polytope; the printed proof does.
+- `ProjectivelyUnique` is the labelled form for every realization. `Fct v` is the type of the facets as faces of dimension $d-1$, and `IsFacet` is "maximal proper face"; for a polytope the two are the same.
+- It is not claimed that the constant 5 is attained by a projectively unique 4-polytope with at least 7 vertices.

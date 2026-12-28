@@ -13,6 +13,9 @@ import Library.Caps.Centre
 import Library.Caps.Polygon
 import Library.Caps.Levels
 import Library.Caps.Glue
+import Library.CapsFour.Defs
+import Library.CapsFour.Rigid
+import Library.CapsFour.Few
 
 /-!
 # Hand proof and fidelity statement
@@ -25,6 +28,8 @@ Objects. w is a family of points w_k in R^d with an index set K. A subset Z of K
 apex_map. Let s be an isomorphism from v to w and a an apex of v. Let Z and Z' be subsets of K that have the same elements different from s(a), and let Z be a face of w. Then the preimages of Z and Z' under s have the same elements different from a, and the preimage of Z is a face of v. So the preimage of Z' is a face of v, and Z' is a face of w.
 
 apex_swap. Let a and b be apexes of w, let Z be a face, and let t be the exchange of a and b. As a is an apex, Z minus {a} is a face. The set t(Z) minus {a} has the same elements different from b as Z minus {a}: neither contains a, and an index different from a and b is in t(Z) exactly if it is in Z. As b is an apex, t(Z) minus {a} is a face. As a is an apex, t(Z) is a face.
+
+The file also defines Many(c,d): for every eps > 0 there is N0 such that for every N >= N0 there are K >= N^((c - eps)*N) projectively unique d-polytopes, each with the vertex index set {0, ..., N-1}, pairwise not combinatorially equivalent. No statement about it is proved in this file.
 
 === STATEMENTS
 * apex_map : Let v be a family of points in R^d with index set I and w a family of points in R^d with index set K (the same d), let s : I -> K be a bijection such that for every subset Z of I, Z is a face of v if and only if s(Z) is a face of w. If a is an apex of v, then s(a) is an apex of w. Here a is an apex if for all subsets Z, Z' of the index set that agree on all indices different from a: if Z is a face, then Z' is a face.
@@ -69,5 +74,10 @@ theorem apex_swap {κ : Type} [DecidableEq κ] {d : ℕ} {w : κ → Fin d → �
   exact ha _ _ (fun j hj => by simp [hj]) h2
 
 end
+
+/-- at least N^((c-ε)N) projectively unique d-polytopes with N vertices, pairwise not combinatorially equivalent, for each ε > 0 and all large N -/
+def Many (c : ℝ) (d : ℕ) : Prop := ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+    ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ), (N : ℝ) ^ ((c - ε) * N) ≤ K ∧
+      (∀ t, IsPolytope (v t) ∧ ProjectivelyUnique (v t)) ∧ ∀ t t', t ≠ t' → ¬ CombEquiv (v t) (v t')
 
 end PT4.Cap.Pyr

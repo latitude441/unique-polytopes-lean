@@ -13,14 +13,14 @@ literature. It is a reading of definitions. It does not check proofs; Lean does 
 | 3 | isomorphism of face lattices, combinatorial type | `IsCombIso`, `CombEquiv` | textbook | SAME |
 | 4 | projective equivalence | `IsProjIso` | Richter-Gebert, Definition 2.3.3 | SAME (reflections are allowed) |
 | 5a | projectively unique, with labels | `ProjectivelyUnique` | Adiprasito and Ziegler, Definition 2.0.1 and Section 5.1; Section 2 of the paper | SAME WITH A CONVENTION (labels) |
-| 5b | the same Lean definition | `ProjectivelyUnique` | the form without labels, for example Gouveia, Macchia, Thomas and Wiebe, Section 4 | DIFFERS: the Lean form is strictly stronger |
+| 5b | the same Lean definition | `ProjectivelyUnique` | the form without labels, for example Gouveia, Macchia, Thomas and Wiebe, Section 4 | DIFFERS: the Lean form is stronger |
 | 6 | realization over a field | `HasRealizationOver` | the paper, before Theorem 1.4 | SAME |
 | 7 | infinitely many types | `InfinitelyManyTypes` | textbook | SAME |
 | 8 | facet, flag numbers, pyramid | `Facet`, `f0`, `f3`, `f03`, `IsPyramid` | textbook | SAME |
 | 9 | isolated over the complex numbers | `IsolatedOverC` and its parts | the paper, Definition 12.1 | SAME (a notion of the paper, not a textbook notion) |
 | 10 | the polytopes `P_{n,T}` | `points`, `caps`, `Allowed` | the paper, Section 3 and Table 3.2 | SAME for `n ≥ 42`, the range of the theorem |
 | 11 | normalized system, dimension at a point | `sys`, `IsNorm`, `LocDim` | the paper, Section 12 | SAME WITH A CONVENTION (dimension of a local ring) |
-| 12 | slack ideal, toric ideal | `slackIdeal`, `IsToric` | Gouveia, Macchia, Thomas and Wiebe, Sections 2 and 3 | SAME |
+| 12 | slack ideal (two Lean definitions), toric ideal | `PL.F2.slackIdeal`, `PT4.Slk.slackIdeal`, `IsToric` | Gouveia, Macchia, Thomas and Wiebe, Sections 2 and 3 | SAME |
 
 This reading found no hidden hypothesis that makes a printed theorem weaker than its words. Section 5 needs care.
 
@@ -93,6 +93,8 @@ lattices takes vertices to vertices. So it is the same as a bijection of the ver
 
 **Convention.** Both polytopes have the same dimension `d`. Nothing is lost, because polytopes with isomorphic face lattices have equal dimension.
 
+**In Lean.** `combEquiv_iff` in `UsualForms.lean`: `CombEquiv v w` holds if and only if the ordered sets of the exposed faces of the two convex hulls are isomorphic.
+
 **Mark: SAME.**
 
 **Test.** True for a square and any convex quadrilateral, with the corners matched in cyclic order. False for the bijection that keeps 1 and 2 and exchanges 3 and 4:
@@ -112,6 +114,8 @@ of the vector of the vertex `w (σ i)`.
 **Textbook.** Richter-Gebert, Definition 2.3.3: two polytopes are projectively equivalent if the cones over them are linearly equivalent. This is the same. A
 projective map `x ↦ (Ax + b)/(c·x + e)` that is defined on the whole polytope has a denominator without a zero there. So the denominator has one sign on the polytope, and
 after a change of the sign of the matrix it is positive.
+
+**In Lean.** `projIso_iff` in `UsualForms.lean`: `IsProjIso v w σ` holds if and only if the projective map of some linear bijection of `ℝ^(d+1)` is defined at all points of the convex hull of `v`, takes it onto the convex hull of `w`, and takes each `v i` to `w (σ i)`.
 
 **Conventions.** Reflections are allowed. The condition "positive" is necessary. It says that the hyperplane that goes to infinity does not meet the polytope.
 
@@ -137,12 +141,12 @@ def ProjectivelyUnique {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : Prop :
 - *Without labels.* Gouveia, Macchia, Thomas and Wiebe, Section 4: each polytope that is combinatorially equivalent to `P` is projectively equivalent to `P`. Here **some**
   projective map is enough, and it can match the vertices in another way.
 
-**The two forms are not equal.** The Lean form implies the form without labels (`UniquePolytopes.Text.labelled_implies_unlabelled` in `Remarks/LabelledForm.lean`). The converse
+**The Lean form is the stronger one.** It implies the form without labels (`UniquePolytopes.Text.labelled_implies_unlabelled` in `Remarks/LabelledForm.lean`). The converse
 is not claimed, and nothing here uses it.
 
 **Effect on the paper.**
 - The theorems that say "there is a projectively unique polytope" are proved in the stronger form. So they are true in both forms.
-- The number of types in Theorem 1.2 is a lower bound. So it also holds in both forms.
+- The numbers of types in Theorem 1.2 and Remark 1.3 (b) are lower bounds. So they also hold in both forms.
 - Theorem 1.5 (b) does not use the notion.
 - Lemma 2.1, Proposition 12.8 (a) and Proposition 12.9 (a) have "projectively unique" as a hypothesis. There the Lean form covers the definition with labels only, and this is the
   definition of the paper.
@@ -150,9 +154,9 @@ is not claimed, and nothing here uses it.
 **Special values.**
 - `v` itself is not asked to be a polytope. Each theorem says `IsPolytope v ∧ ProjectivelyUnique v`, or it has both as hypotheses.
 - If the list `v` is infinite, the statement is true for no reason: no finite set `κ` has a bijection with `ι`. In all theorems the list is finite.
-- `w` lies in the same `ℝ^d`. Nothing is lost, see 3.3.
+- `w` lies in the same `ℝ^d`. Nothing is lost, see 3.3. For the form without labels this is a theorem: `PU8.Lib.bridge_unique` (`Library/DimEight/Main.lean`) says that the convex hull of `v` is projectively unique among the convex hulls of finite sets in all spaces of finite dimension.
 
-**Marks: SAME WITH A CONVENTION** against Adiprasito and Ziegler and against the paper. **DIFFERS** (strictly stronger) against the form without labels.
+**Marks: SAME WITH A CONVENTION** against Adiprasito and Ziegler and against the paper. **DIFFERS** (stronger) against the form without labels.
 
 **Test.** True for a triangle and for a square. False for a regular pentagon: its cross ratios can change. For a square each of the 8 symmetries of the face lattice must
 come from a projective map, and it does.
@@ -354,6 +358,16 @@ def IsToric {σ : Type} (I : Ideal (MvPolynomial σ ℂ)) : Prop :=
 
 `slackIdeal v` is the ideal of all polynomials `f` for which `(∏ p, X p) ^ k * f` is in `minorIdeal v` for some `k`. Its Lean text also holds the proofs that this set is an ideal; see
 `Library/ComplexSolutions/SlackIdeal.lean`.
+
+**The second definition.** The definition above is `PL.F2.slackIdeal`, for Proposition 12.9. Proposition 12.25 uses `PT4.Slk.slackIdeal` (`Remarks/SlackNotRadical.lean`), for each commutative ring `K` and with the facets as maximal proper faces. Its elements are the polynomials `h` for which some
+monomial times `h` is in the ideal of the minors:
+
+```lean
+noncomputable def slackIdeal (K : Type*) [CommRing K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Ideal (MvPolynomial (Pr v) K) where
+  carrier := {h | ∃ s : Pr v →₀ ℕ, monomial s (1 : K) * h ∈ minorIdeal K v}
+```
+
+`UsualForms.lean` proves that this is the same notion: `slack_iff_pow` (the saturation by the product of all unknowns, for each `K`) and `slack_agree` (the two definitions give the same ideal over `ℂ`, up to the names of the facets).
 
 **In words.** There is one unknown for each pair of a facet and a vertex that is not on it. The matrix has these unknowns at their places and `0` at the other places. The slack ideal is the
 saturation of the ideal of the `(d+2)`-minors by the product of the unknowns, over `ℂ`. A toric ideal is the kernel of a homomorphism that takes each unknown to a Laurent monomial.

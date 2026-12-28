@@ -24,11 +24,11 @@ poly_rename, face_rename. If the names of a polytope w are changed by a bijectio
 all_names. Let w be a polytope and sigma an isomorphism of the face lattices from v to w. Put w'_x = w_{sigma(x)}. This is a polytope with the names of v by poly_rename. For each Z, Z is a face of v if and only if sigma(Z) is a face of w, that is, if and only if Z is a face of w'. So w' is in Real(v). By cl_eq, u and w' are in one class if and only if the identity is a projective isomorphism from u to w'. As w'_x = w_{sigma(x)}, this says exactly that sigma is a projective isomorphism from u to w.
 
 The other results of the file.
-Definitions for realization spaces of polytopes.
+Definitions for realization spaces of polytopes with prescribed faces.
 
 "every realization" and "some realization" of a class give the same restriction relation; a class has at most one restriction to a marked face. Each proof is a composition of linear maps with positive factors.
 
-Notes on the statements. A TYPE OF d-POLYTOPE WITH NAMES is given by one realization v : V → ℝ^d (V finite, `IsPolytope v`). `Real v` = all polytopes w : V → ℝ^d with the same face lattice by the identity of V. A realization whose vertices have other names κ is one of these after renaming (`all_names`). M(v) is `Cls v`: `Real v` modulo projective maps that are defined on the polytope and keep the names. Reflections are allowed. `Cls0 v`: the same with the names forgotten (any bijection of the vertices). `Over c L`: SOME realization in the class c has all coordinates in the subfield L of ℝ. `Basic S`: S is the set of the real solutions of finitely many polynomial equations and strict inequalities over ℚ. It can be empty. `FaceAs G w e`: the points w (e i) are the vertices of one face of w, each listed once, and an injective linear map carries (1, G i) to a POSITIVE multiple of (1, w (e i)). For G in the plane and w in ℝ^4 this is `PT4.Face.FaceProj` (`faceAs_faceProj`, by definition). `Restr v e c G`: EVERY realization in the class c has the face e projectively equal to G. This is the statement "rho_e(c) = class of G".
+Notes on the statements. A TYPE OF d-POLYTOPE WITH NAMES is given by one realization v : V → ℝ^d (V finite, `IsPolytope v`). `Real v` = all polytopes w : V → ℝ^d with the same face lattice by the identity of V. A realization whose vertices have other names κ is one of these after renaming (`all_names`). M(v) is `Cls v`: `Real v` modulo projective maps that are defined on the polytope and keep the names. Reflections are allowed. `Cls0 v`: the same with the names forgotten (any bijection of the vertices). `Over c L`: SOME realization in the class c has all coordinates in the subfield L of ℝ. `Basic S`: S is the set of the real solutions of finitely many polynomial equations and strict inequalities over ℚ. It can be empty. `FaceAs G w e`: the points w (e i) are the vertices of one face of w, each listed once, and an injective linear map carries (1, G i) to a POSITIVE multiple of (1, w (e i)). For G in the plane and w in ℝ^4 this is `PT4.Face.FaceProj` (`faceAs_faceProj`, by definition). `Restr v e c G`: EVERY realization in the class c has the face e projectively equal to G. This is the statement "rho_e(c) = class of G". A map from S to M(F) that is regular over ℚ is given by a family G y (y in S) of polytopes of ONE type whose coordinates are quotients of polynomials over ℚ without zeros of the denominators on S. In G1 the marked faces are pairwise disjoint; they are polygons (r = 2) or facets (r = 3).
 
 === STATEMENTS
 * face_iff : For every index set V, every d, every family v of points of R^d and every set Z of names: Z is a face of v (there are b in R and a in R^d with b + a.v_i >= 0 for all i and Z = {i : b + a.v_i = 0}) if and only if there is a linear form f on R x R^d with f(1, v_i) >= 0 for all i and Z = {i : f(1, v_i) = 0}.
@@ -43,7 +43,7 @@ Notes on the statements. A TYPE OF d-POLYTOPE WITH NAMES is given by one realiza
   Reader verdict: FAITHFUL
 * all_names : Let v be a family of points of R^d with names V, let w be a polytope in R^d with names in a set K, and let sigma: V -> K be a bijection such that for every set Z of names, Z is a face of v if and only if sigma(Z) is a face of w. Then there is an element w' of Real(v) (a polytope with the names V that has the same faces as v) with w'_x = w_{sigma(x)} for all x, such that for every u in Real(v): u and w' are in the same projective class (with the identity on the names) if and only if sigma is a projective isomorphism from u to w. (It is not assumed that v is a polytope or that V is finite.)
   Reader verdict: FAITHFUL
-* Real, Cls, cl, Cls0, Over, FaceAs, Restr, Basic, Reg, Homeo, Biregular, restr_iff, unique : Words. A d-polytope is given by the finite list of its vertices: points v_i of R^d in convex position (each point is a vertex, no point twice) that span R^d affinely; the vertices have names i in V. A face is the set of the vertices where an affine form that is >= 0 on all of them is 0; a facet is a maximal face that is not the whole polytope. A realization of v is a d-polytope w with the same names and the same faces. Two realizations are in one class if a projective map that is defined on the first (positive factors) carries each vertex to the vertex with the same name; reflections are allowed. M(v) is the set of the classes with the quotient topology. A class is over a subfield L of R if SOME member has all coordinates in L. A basic set over Q is the set of the real points at which finitely many polynomials over Q are 0 and finitely many are > 0; it can be empty. Regular over Q: one quotient of two polynomials over Q whose denominator has no zero on the set. Definitions for realization spaces, and elementary facts on them. `Real v`: the realizations of v. `Cls v`: M(v); `cl w`: the class of w; `Cls0 v`: the classes with the names forgotten. `Over c L`: the class c is over L. `FaceAs G w e`: the list e of vertices is injective, it is the vertex set of a face of w, and an injective linear map carries each (1,G_i) to a positive multiple of (1,w_e(i)); so the face is projectively G. `Restr v e c G`: the face e is projectively G in EVERY realization in the class c.
+* Real, Cls, cl, Cls0, Over, FaceAs, Restr, Basic, Reg, SameType, RegFam, Carries, Homeo, Biregular, Input, G2Gen, restr_iff, unique : Words. A d-polytope is given by the finite list of its vertices: points v_i of R^d in convex position (each point is a vertex, no point twice) that span R^d affinely; the vertices have names i in V. A face is the set of the vertices where an affine form that is >= 0 on all of them is 0; a facet is a maximal face that is not the whole polytope. A realization of v is a d-polytope w with the same names and the same faces. Two realizations are in one class if a projective map that is defined on the first (positive factors) carries each vertex to the vertex with the same name; reflections are allowed. M(v) is the set of the classes with the quotient topology. A class is over a subfield L of R if SOME member has all coordinates in L. A basic set over Q is the set of the real points at which finitely many polynomials over Q are 0 and finitely many are > 0; it can be empty. Regular over Q: one quotient of two polynomials over Q whose denominator has no zero on the set. Definitions for realization spaces with marked faces, and elementary facts on them. `Real v`: the realizations of v. `Cls v`: M(v); `cl w`: the class of w; `Cls0 v`: the classes with the names forgotten. `Over c L`: the class c is over L. `FaceAs G w e`: the list e of vertices is injective, it is the vertex set of a face of w, and an injective linear map carries each (1,G_i) to a positive multiple of (1,w_e(i)); so the face is projectively G. `Restr v e c G`: the face e is projectively G in EVERY realization in the class c.
 * face_move : The forms can be moved by a map that carries the points to positive multiples of points
 * proj_comb : a projective image has the same faces
 * move : a projective map with names carries marked faces to marked faces
@@ -248,7 +248,19 @@ def Reg {X ν : Type} (co : X → ν → ℝ) (f : X → ℝ) : Prop := ∃ p q 
 /-- the coordinates of a realization in one list -/
 def coord {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : Real v) : V × Fin d → ℝ := fun p => w.1 p.1 p.2
 
-/-! ## 4. The bijection with a basic set -/
+/-- a family of polytopes with one face lattice (names I) -/
+def SameType {X I : Type} {r : ℕ} (G : X → I → Fin r → ℝ) : Prop := (∀ y, IsPolytope (G y)) ∧ ∀ y z, IsCombIso (G y) (G z) (Equiv.refl I)
+
+/-- a map from S to M(F), regular over ℚ, given by representatives -/
+def RegFam {ν I : Type} {S : Set (ν → ℝ)} {r : ℕ} (G : S → I → Fin r → ℝ) : Prop := SameType G ∧ ∀ i a, Reg (Subtype.val : S → ν → ℝ) fun y => G y i a
+
+/-! ## 4. The three forms of "the restriction map of v is the map G on S" -/
+/-- FORM 1 (bijection with fields): Θ : M(v) → S is a bijection, a class is over L exactly if its point of S is over L, and the marked face number j is
+projectively G j (Θ c) in every realization of the class c -/
+def Carries {V ν J : Type} {I : J → Type} {r : J → ℕ} {d : ℕ} (v : V → Fin d → ℝ) (e : ∀ j, I j → V) (S : Set (ν → ℝ))
+    (G : ∀ j, S → I j → Fin (r j) → ℝ) (Θ : Cls v ≃ S) : Prop :=
+  (∀ c L, Over c L ↔ ∀ n, (Θ c).1 n ∈ L) ∧ ∀ j c, Restr v (e j) c (G j (Θ c))
+
 /-- the bijection is a homeomorphism -/
 def Homeo {V ν : Type} {d : ℕ} {v : V → Fin d → ℝ} {S : Set (ν → ℝ)} (Θ : Cls v ≃ S) : Prop := Continuous Θ ∧ Continuous Θ.symm
 
@@ -257,5 +269,28 @@ y ↦ W y (a realization in the class of y) whose coordinates are regular on S -
 def Biregular {V ν : Type} {d : ℕ} {v : V → Fin d → ℝ} {S : Set (ν → ℝ)} (Θ : Cls v ≃ S) : Prop :=
   (∀ n, Reg (coord (v := v)) fun w => (Θ (cl w)).1 n) ∧
     ∃ W : S → Real v, (∀ y, cl (W y) = Θ.symm y) ∧ ∀ x i, Reg (Subtype.val : S → ν → ℝ) fun y => (W y).1 x i
+
+/-! ## 5. G1: which restriction maps occur -/
+/-- the input of G1: a non-empty basic set S, finitely many face types I j of dimension r j, and for each j a map S → M(I j) that is regular over ℚ -/
+structure Input (R : ℕ → Prop) {ν J : Type} {I : J → Type} {r : J → ℕ} (S : Set (ν → ℝ)) (G : ∀ j, S → I j → Fin (r j) → ℝ) : Prop where
+  finν : Finite ν
+  finJ : Finite J
+  finI : ∀ j, Finite (I j)
+  dim : ∀ j, R (r j)
+  basic : Basic S
+  ne : S.Nonempty
+  fam : ∀ j, RegFam (G j)
+
+/-- the marked faces have no common vertex -/
+def Apart {V J : Type} {I : J → Type} (e : ∀ j, I j → V) : Prop := ∀ i j, i ≠ j → Disjoint (Set.range (e i)) (Set.range (e j))
+
+/-! ## 6. G2: nothing else occurs -/
+/-- The statement for the dimension d: for each d-polytope v with finitely many marked faces (F j is the shape of the face e j in v) there are a non-empty
+basic set S and regular families G j on S such that the restriction map of v is the map G on S -/
+def G2Gen (d : ℕ) (X : ∀ {V ν : Type} {v : V → Fin d → ℝ} {S : Set (ν → ℝ)}, (Cls v ≃ S) → Prop) : Prop :=
+  ∀ (V : Type) [Finite V] (v : V → Fin d → ℝ), IsPolytope v →
+    ∀ (J : Type) [Finite J] (I : J → Type) (r : J → ℕ) (F : ∀ j, I j → Fin (r j) → ℝ) (e : ∀ j, I j → V),
+      (∀ j, IsPolytope (F j)) → (∀ j, FaceAs (F j) v (e j)) →
+      ∃ (ν : Type) (S : Set (ν → ℝ)) (G : ∀ j, S → I j → Fin (r j) → ℝ) (Θ : Cls v ≃ S), Input (fun _ => True) S G ∧ Carries v e S G Θ ∧ X Θ
 
 end PT4.G

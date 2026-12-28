@@ -20,7 +20,7 @@ Tail (theorem `Cone.pos`): let V_1..V_5 be a basis with dual forms L_i / d, d > 
 Fidelity. No assumption on the data is hidden: `Tab` lists all that is used.
 
 === STATEMENTS
-The facts of this file have no statement in words yet; the Lean statement decides.
+The facts of this file are auxiliary; the Lean statements say what they are.
 -/
 
 /-! # Dim four: model abstract

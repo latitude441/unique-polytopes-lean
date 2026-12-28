@@ -1,8 +1,8 @@
 # Verification guide, third part: the other definitions
 
-This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v1`.
+This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2`.
 
-The definitions of the project that only the statements in `VERIFY-STATEMENTS.md` use, by file. The text is what Lean prints for the compiled definition. `SpecificationAudit.md` compares the main ones with the literature and gives examples on which you can test them.
+The definitions of the project that only the statements in `VERIFY-STATEMENTS.md` and `VERIFY-ADDED.md` use, by file. The text is what Lean prints for the compiled definition. `SpecificationAudit.md` compares the main ones with the literature and gives examples on which you can test them.
 
 ### File `Library/Caps/Defs.lean`
 
@@ -1861,6 +1861,47 @@ def PT4.PapLay.Par : ℝ × ℝ → ℝ × ℝ → ℝ × ℝ → ℝ × ℝ →
 fun (a b c d : ℝ × ℝ) ↦ a ≠ b ∧ c ≠ d ∧ (b.1 - a.1) * (d.2 - c.2) = (b.2 - a.2) * (d.1 - c.1)
 ```
 
+### File `Library/LinearSize/Programs.lean`
+
+<a id="def-pt4-sz-prog"></a>
+**`PT4.Sz.Prog`** (line 27). A PROGRAM on n real variables.
+
+```lean
+structure PT4.Sz.Prog : Type
+number of parameters: 0
+fields:
+  PT4.Sz.Prog.n : ℕ
+  PT4.Sz.Prog.add : List (Fin self.n × Fin self.n × Fin self.n)
+  PT4.Sz.Prog.mul : List (Fin self.n × Fin self.n × Fin self.n)
+  PT4.Sz.Prog.one : List (Fin self.n)
+  PT4.Sz.Prog.pos : List (Fin self.n)
+constructor:
+  PT4.Sz.Prog.mk (n : ℕ) (add mul : List (Fin n × Fin n × Fin n)) (one pos : List (Fin n)) : PT4.Sz.Prog
+```
+
+<a id="def-pt4-sz-prog-sol"></a>
+**`PT4.Sz.Prog.Sol`** (line 39). The set of the program.
+
+```lean
+def PT4.Sz.Prog.Sol : (P : PT4.Sz.Prog) → Set (Fin P.n → ℝ) :=
+fun (P : PT4.Sz.Prog) ↦
+  {x : Fin P.n → ℝ |
+    (∀ e ∈ P.add, x e.1 + x e.2.1 = x e.2.2) ∧
+      (∀ e ∈ P.mul, x e.1 * x e.2.1 = x e.2.2) ∧ (∀ a ∈ P.one, x a = 1) ∧ ∀ a ∈ P.pos, 0 < x a}
+```
+
+Uses: [`PT4.Sz.Prog`](#def-pt4-sz-prog).
+
+<a id="def-pt4-sz-prog-size"></a>
+**`PT4.Sz.Prog.size`** (line 43). The size of the program.
+
+```lean
+def PT4.Sz.Prog.size : PT4.Sz.Prog → ℕ :=
+fun (P : PT4.Sz.Prog) ↦ P.n + P.add.length + P.mul.length + P.one.length + P.pos.length
+```
+
+Uses: [`PT4.Sz.Prog`](#def-pt4-sz-prog).
+
 ### File `Library/LinkedCaps/Defs.lean`
 
 <a id="def-pt4-lnk-fam"></a>
@@ -2031,6 +2072,793 @@ def PT4.Lnk.Th : (ℝ × (Fin 4 → ℝ)) ≃ₗ[ℝ] PT4.Cap.E5 :=
 ```
 
 Uses: [`PT4.Cap.E5`](#def-pt4-cap-e5).
+
+### File `Library/LocalStructure/Equations.lean`
+
+<a id="def-pt4-locsco-isoz"></a>
+**`PT4.LocSco.IsoZ`** (line 48). c is an isolated real common zero of g.
+
+```lean
+def PT4.LocSco.IsoZ : {n r : ℕ} → (Fin r → MvPolynomial (Fin n) ℚ) → (Fin n → ℝ) → Prop :=
+fun {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) ↦
+  (∀ (j : Fin r), PT4.LocShp.pev (g j) c = 0) ∧
+    ∃ (ε : ℝ),
+      0 < ε ∧ ∀ (x : Fin n → ℝ), (∀ (j : Fin r), PT4.LocShp.pev (g j) x = 0) → (∀ (i : Fin n), |x i - c i| < ε) → x = c
+```
+
+Uses: [`PT4.LocShp.pev`](#def-pt4-locshp-pev).
+
+### File `Library/LocalStructure/Expressions.lean`
+
+<a id="def-pt4-locshp-pev"></a>
+**`PT4.LocShp.pev`** (line 479). The value of a polynomial over ℚ at a point of an ℝ-algebra.
+
+```lean
+def PT4.LocShp.pev : {n : ℕ} →
+  {A : Type} → [inst : CommRing A] → [Algebra ℝ A] → MvPolynomial (Fin n) ℚ → (Fin n → A) → A :=
+fun {n : ℕ} {A : Type} [CommRing A] [Algebra ℝ A] (g : MvPolynomial (Fin n) ℚ) (x : Fin n → A) ↦
+  (MvPolynomial.aeval x) ((MvPolynomial.map (algebraMap ℚ ℝ)) g)
+```
+
+### File `Library/LocalStructure/Germs.lean`
+
+<a id="def-pt4-locsb-powmap"></a>
+**`PT4.LocSb.powMap`** (line 150). A map over ℝ on the elements with y^m = 0.
+
+```lean
+def PT4.LocSb.powMap : {A B : Type} →
+  [inst : CommRing A] →
+    [inst_1 : Algebra ℝ A] →
+      [inst_2 : CommRing B] →
+        [inst_3 : Algebra ℝ B] → (m : ℕ) → (A →ₐ[ℝ] B) → { y : A // y ^ m = 0 } → { y : B // y ^ m = 0 } :=
+fun {A B : Type} [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (m : ℕ) (φ : A →ₐ[ℝ] B)
+    (y : { y : A // y ^ m = 0 }) ↦
+  ⟨φ ↑y, PT4.LocSb.powMap._proof_1 m φ y⟩
+```
+
+### File `Library/LocalStructure/IntegerFaces.lean`
+
+<a id="def-pt4-locsch-pta"></a>
+**`PT4.LocSch.ptA`** (line 37). The point (x, x^2) of the parabola over A.
+
+```lean
+def PT4.LocSch.ptA : {A : Type} → [CommRing A] → A → A × A :=
+fun {A : Type} [CommRing A] (x : A) ↦ (x, x ^ 2)
+```
+
+### File `Library/LocalStructure/LocalIsomorphism.lean`
+
+<a id="def-pt4-ger-zl"></a>
+**`PT4.Ger.Zl`** (line 36). The solutions of G over A with the residue p.
+
+```lean
+def PT4.Ger.Zl : {σ κ : Type} →
+  (κ → MvPolynomial σ ℝ) →
+    (σ → ℝ) → {A : Type} → [inst : CommRing A] → [inst_1 : Algebra ℝ A] → PT4.LocSch.Loc A → Type :=
+fun {σ κ : Type} (G : κ → MvPolynomial σ ℝ) (p : σ → ℝ) {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.LocSch.Loc A) ↦
+  { x : σ → A // (∀ (s : σ), L.π (x s) = p s) ∧ ∀ (k : κ), (MvPolynomial.aeval x) (G k) = 0 }
+```
+
+Uses: [`PT4.LocSch.Loc`](#def-pt4-locsch-loc).
+
+<a id="def-pt4-ger-zlmap"></a>
+**`PT4.Ger.zlMap`** (line 43). The image of a solution under a homomorphism that respects the residues.
+
+```lean
+def PT4.Ger.zlMap : {σ κ : Type} →
+  (G : κ → MvPolynomial σ ℝ) →
+    (p : σ → ℝ) →
+      {A B : Type} →
+        [inst : CommRing A] →
+          [inst_1 : Algebra ℝ A] →
+            [inst_2 : CommRing B] →
+              [inst_3 : Algebra ℝ B] →
+                {LA : PT4.LocSch.Loc A} →
+                  {LB : PT4.LocSch.Loc B} →
+                    (φ : A →ₐ[ℝ] B) → (∀ (a : A), LB.π (φ a) = LA.π a) → PT4.Ger.Zl G p LA → PT4.Ger.Zl G p LB :=
+fun {σ κ : Type} (G : κ → MvPolynomial σ ℝ) (p : σ → ℝ) {A B : Type} [CommRing A] [Algebra ℝ A] [CommRing B]
+    [Algebra ℝ B] {LA : PT4.LocSch.Loc A} {LB : PT4.LocSch.Loc B} (φ : A →ₐ[ℝ] B) (hφ : ∀ (a : A), LB.π (φ a) = LA.π a)
+    (x : PT4.Ger.Zl G p LA) ↦
+  ⟨fun (s : σ) ↦ φ (↑x s), PT4.Ger.zlMap._proof_1 G p φ hφ x⟩
+```
+
+Uses: [`PT4.Ger.Zl`](#def-pt4-ger-zl), [`PT4.LocSch.Loc`](#def-pt4-locsch-loc).
+
+<a id="def-pt4-ger-lociso"></a>
+**`PT4.Ger.LocIso`** (line 48). LOCALLY ISOMORPHIC: there are polynomials D, N_j with D(p) ≠ 0 and E, M_i with E(q) ≠ 0 such that x ↦ N(x)/D(x) and y ↦ M(y)/E(y) take p to q and q to p and are inverse bijections between the solutions of G at which D is a unit and the solutions of H at which E is a unit, over every commutative ℝ-algebra B.
+
+```lean
+def PT4.Ger.LocIso : {σ κ τ l : Type} → (κ → MvPolynomial σ ℝ) → (σ → ℝ) → (l → MvPolynomial τ ℝ) → (τ → ℝ) → Prop :=
+fun {σ κ τ l : Type} (G : κ → MvPolynomial σ ℝ) (p : σ → ℝ) (H : l → MvPolynomial τ ℝ) (q : τ → ℝ) ↦
+  ∃ (D : MvPolynomial σ ℝ) (N : τ → MvPolynomial σ ℝ) (E : MvPolynomial τ ℝ) (M : σ → MvPolynomial τ ℝ),
+    (MvPolynomial.aeval p) D ≠ 0 ∧
+      (MvPolynomial.aeval q) E ≠ 0 ∧
+        (∀ (j : τ), (MvPolynomial.aeval p) (N j) = q j * (MvPolynomial.aeval p) D) ∧
+          (∀ (i : σ), (MvPolynomial.aeval q) (M i) = p i * (MvPolynomial.aeval q) E) ∧
+            (∀ (B : Type) [inst : CommRing B] [inst_1 : Algebra ℝ B] (x : σ → B) (u : B),
+                (∀ (k : κ), (MvPolynomial.aeval x) (G k) = 0) →
+                  (MvPolynomial.aeval x) D * u = 1 →
+                    (∀ (k : l), (MvPolynomial.aeval fun (j : τ) ↦ (MvPolynomial.aeval x) (N j) * u) (H k) = 0) ∧
+                      ∃ (w : B),
+                        (MvPolynomial.aeval fun (j : τ) ↦ (MvPolynomial.aeval x) (N j) * u) E * w = 1 ∧
+                          ∀ (i : σ),
+                            (MvPolynomial.aeval fun (j : τ) ↦ (MvPolynomial.aeval x) (N j) * u) (M i) * w = x i) ∧
+              ∀ (B : Type) [inst : CommRing B] [inst_1 : Algebra ℝ B] (y : τ → B) (w : B),
+                (∀ (k : l), (MvPolynomial.aeval y) (H k) = 0) →
+                  (MvPolynomial.aeval y) E * w = 1 →
+                    (∀ (k : κ), (MvPolynomial.aeval fun (i : σ) ↦ (MvPolynomial.aeval y) (M i) * w) (G k) = 0) ∧
+                      ∃ (u : B),
+                        (MvPolynomial.aeval fun (i : σ) ↦ (MvPolynomial.aeval y) (M i) * w) D * u = 1 ∧
+                          ∀ (j : τ), (MvPolynomial.aeval fun (i : σ) ↦ (MvPolynomial.aeval y) (M i) * w) (N j) * u = y j
+```
+
+### File `Library/LocalStructure/Naturality.lean`
+
+<a id="def-pt4-locsch-dmap"></a>
+**`PT4.LocSch.dmap`** (line 75). THE FUNCTOR Def ON MAPS OVER ℝ.
+
+```lean
+def PT4.LocSch.dmap : {A B : Type} →
+  [inst : CommRing A] →
+    [inst_1 : Algebra ℝ A] →
+      [inst_2 : CommRing B] →
+        [inst_3 : Algebra ℝ B] →
+          {LA : PT4.LocSch.Loc A} →
+            {LB : PT4.LocSch.Loc B} →
+              (φ : A →ₐ[ℝ] B) →
+                (∀ (a : A), LB.π (φ a) = LA.π a) →
+                  {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → PT4.LocSch.Def LA v → PT4.LocSch.Def LB v :=
+fun {A B : Type} [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] {LA : PT4.LocSch.Loc A} {LB : PT4.LocSch.Loc B}
+    (φ : A →ₐ[ℝ] B) (hφ : ∀ (a : A), LB.π (φ a) = LA.π a) {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
+  Quotient.map
+    (fun (X : { X : V → Fin (d + 1) → A // PT4.LocSch.AReal LA v X }) ↦
+      ⟨fun (i : V) (k : Fin (d + 1)) ↦ φ (↑X i k), PT4.LocSch.dmap._proof_1 φ hφ v X⟩)
+    (PT4.LocSch.dmap._proof_2 φ hφ v)
+```
+
+Uses: [`PT4.LocSch.AReal`](#def-pt4-locsch-areal), [`PT4.LocSch.Loc`](#def-pt4-locsch-loc), [`PT4.LocSch.Def`](#def-pt4-locsch-def), [`PT4.LocSch.setoid`](#def-pt4-locsch-setoid).
+
+### File `Library/LocalStructure/NormalizedSystem.lean`
+
+<a id="def-pt4-ger-norm"></a>
+**`PT4.Ger.Norm`** (line 44). A normalization of v: supporting forms a, d + 1 vertices b with independent vectors, a spanning tree T of the non-incidences.
+
+```lean
+structure PT4.Ger.Norm {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (a : PT4.GConv.Fac v → Fin (d + 1) → ℝ)
+  (b : Fin (d + 1) → V) (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)) : Prop
+number of parameters: 6
+fields:
+  PT4.Ger.Norm.nn : ∀ (Z : PT4.GConv.Fac v) (i : V), 0 ≤ a Z ⬝ᵥ PT4.LocSch.hz (v i)
+  PT4.Ger.Norm.inc : ∀ (Z : PT4.GConv.Fac v) (i : V), a Z ⬝ᵥ PT4.LocSch.hz (v i) = 0 ↔ i ∈ ↑Z
+  PT4.Ger.Norm.ind : (Matrix.of fun (s : Fin (d + 1)) ↦ PT4.LocSch.hz (v (b s))).det ≠ 0
+  PT4.Ger.Norm.sub : T ≤ PT4.GConv.graph v
+  PT4.Ger.Norm.tree : T.IsTree
+constructor:
+  PT4.Ger.Norm.mk {V : Type} {d : ℕ} {v : V → Fin d → ℝ} {a : PT4.GConv.Fac v → Fin (d + 1) → ℝ} {b : Fin (d + 1) → V}
+    {T : SimpleGraph (V ⊕ PT4.GConv.Fac v)} (nn : ∀ (Z : PT4.GConv.Fac v) (i : V), 0 ≤ a Z ⬝ᵥ PT4.LocSch.hz (v i))
+    (inc : ∀ (Z : PT4.GConv.Fac v) (i : V), a Z ⬝ᵥ PT4.LocSch.hz (v i) = 0 ↔ i ∈ ↑Z)
+    (ind : (Matrix.of fun (s : Fin (d + 1)) ↦ PT4.LocSch.hz (v (b s))).det ≠ 0) (sub : T ≤ PT4.GConv.graph v)
+    (tree : T.IsTree) : PT4.Ger.Norm v a b T
+```
+
+Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.GConv.graph`](#def-pt4-gconv-graph), [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.LocSch.hz`](#def-pt4-locsch-hz).
+
+<a id="def-pt4-ger-vr"></a>
+**`PT4.Ger.Vr`** (line 52). The unknowns: the coordinates of the vectors and of the forms.
+
+```lean
+@[reducible] def PT4.Ger.Vr : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ (V ⊕ PT4.GConv.Fac v) × Fin (d + 1)
+```
+
+Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac).
+
+<a id="def-pt4-ger-eq"></a>
+**`PT4.Ger.Eq`** (line 55). The equations: the incidences, the chosen vertices, the edges of the tree.
+
+```lean
+@[reducible] def PT4.Ger.Eq : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ PT4.GConv.Fac v) → Type :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)) ↦
+  { p : V × PT4.GConv.Fac v // p.1 ∈ ↑p.2 } ⊕
+    Fin (d + 1) × Fin (d + 1) ⊕ { p : V × PT4.GConv.Fac v // T.Adj (Sum.inl p.1) (Sum.inr p.2) }
+```
+
+Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.GConv.Fac`](#def-pt4-gconv-fac).
+
+<a id="def-pt4-ger-val"></a>
+**`PT4.Ger.val`** (line 59). The value of the unknown form of Z at the unknown vector of i.
+
+```lean
+def PT4.Ger.val : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → PT4.GConv.Fac v → V → MvPolynomial (PT4.Ger.Vr v) ℝ :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : PT4.GConv.Fac v) (i : V) ↦
+  ∑ k : Fin (d + 1), MvPolynomial.X (Sum.inr Z, k) * MvPolynomial.X (Sum.inl i, k)
+```
+
+Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.Ger.Vr`](#def-pt4-ger-vr).
+
+<a id="def-pt4-ger-nsys"></a>
+**`PT4.Ger.nsys`** (line 62). The normalized system.
+
+```lean
+def PT4.Ger.nsys : {V : Type} →
+  {d : ℕ} →
+    (v : V → Fin d → ℝ) →
+      (PT4.GConv.Fac v → Fin (d + 1) → ℝ) →
+        (Fin (d + 1) → V) → (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)) → PT4.Ger.Eq v T → MvPolynomial (PT4.Ger.Vr v) ℝ :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (a : PT4.GConv.Fac v → Fin (d + 1) → ℝ) (b : Fin (d + 1) → V)
+    (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)) (x : PT4.Ger.Eq v T) ↦
+  match x with
+  | Sum.inl p => PT4.Ger.val v (↑p).2 (↑p).1
+  | Sum.inr (Sum.inl q) => MvPolynomial.X (Sum.inl (b q.1), q.2) - MvPolynomial.C (PT4.LocSch.hz (v (b q.1)) q.2)
+  | Sum.inr (Sum.inr p) => PT4.Ger.val v (↑p).2 (↑p).1 - MvPolynomial.C (a (↑p).2 ⬝ᵥ PT4.LocSch.hz (v (↑p).1))
+```
+
+Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.Ger.val`](#def-pt4-ger-val), [`PT4.Ger.Eq`](#def-pt4-ger-eq), [`PT4.Ger.Vr`](#def-pt4-ger-vr), [`PT4.LocSch.hz`](#def-pt4-locsch-hz).
+
+<a id="def-pt4-ger-npt"></a>
+**`PT4.Ger.npt`** (line 68). Its base point: the vectors (1, v_i) and the forms a_Z.
+
+```lean
+def PT4.Ger.npt : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → (PT4.GConv.Fac v → Fin (d + 1) → ℝ) → PT4.Ger.Vr v → ℝ :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (a : PT4.GConv.Fac v → Fin (d + 1) → ℝ) (x : PT4.Ger.Vr v) ↦
+  match x with
+  | (Sum.inl i, k) => PT4.LocSch.hz (v i) k
+  | (Sum.inr Z, k) => a Z k
+```
+
+Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.Ger.Vr`](#def-pt4-ger-vr), [`PT4.LocSch.hz`](#def-pt4-locsch-hz).
+
+<a id="def-pt4-ger-vc"></a>
+**`PT4.Ger.vc`** (line 77). The vectors and the forms of a point.
+
+```lean
+def PT4.Ger.vc : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → {A : Type} → (PT4.Ger.Vr v → A) → V → Fin (d + 1) → A :=
+fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} {A : Type} (x : PT4.Ger.Vr v → A) (i : V) (k : Fin (d + 1)) ↦
+  x (Sum.inl i, k)
+```
+
+Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.Ger.Vr`](#def-pt4-ger-vr).
+
+### File `Library/LocalStructure/PolynomialSystems.lean`
+
+<a id="def-pt4-locshp-zr"></a>
+**`PT4.LocShp.Zr`** (line 54). The solutions over A with residue c (c real).
+
+```lean
+def PT4.LocShp.Zr : {n r : ℕ} →
+  (Fin r → MvPolynomial (Fin n) ℚ) →
+    (Fin n → ℝ) → {A : Type} → [inst : CommRing A] → [inst_1 : Algebra ℝ A] → PT4.LocSch.Loc A → Type :=
+fun {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) {A : Type} [CommRing A] [Algebra ℝ A]
+    (L : PT4.LocSch.Loc A) ↦
+  { x : Fin n → A // (∀ (i : Fin n), L.π (x i) = c i) ∧ ∀ (j : Fin r), PT4.LocShp.pev (g j) x = 0 }
+```
+
+Uses: [`PT4.LocSch.Loc`](#def-pt4-locsch-loc), [`PT4.LocShp.pev`](#def-pt4-locshp-pev).
+
+<a id="def-pt4-locshp-zrmap"></a>
+**`PT4.LocShp.zrMap`** (line 58). The map that an algebra homomorphism `φ : A → B`, compatible with the residues, induces on solutions: it sends a solution over `A` with the residue `c` to the solution over `B` with the coordinates `φ(x_i)`.
+
+```lean
+def PT4.LocShp.zrMap : {n r : ℕ} →
+  (g : Fin r → MvPolynomial (Fin n) ℚ) →
+    (c : Fin n → ℝ) →
+      {A B : Type} →
+        [inst : CommRing A] →
+          [inst_1 : Algebra ℝ A] →
+            [inst_2 : CommRing B] →
+              [inst_3 : Algebra ℝ B] →
+                {LA : PT4.LocSch.Loc A} →
+                  {LB : PT4.LocSch.Loc B} →
+                    (φ : A →ₐ[ℝ] B) → (∀ (a : A), LB.π (φ a) = LA.π a) → PT4.LocShp.Zr g c LA → PT4.LocShp.Zr g c LB :=
+fun {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) {A B : Type} [CommRing A] [Algebra ℝ A] [CommRing B]
+    [Algebra ℝ B] {LA : PT4.LocSch.Loc A} {LB : PT4.LocSch.Loc B} (φ : A →ₐ[ℝ] B) (hφ : ∀ (a : A), LB.π (φ a) = LA.π a)
+    (x : PT4.LocShp.Zr g c LA) ↦
+  ⟨fun (i : Fin n) ↦ φ (↑x i), PT4.LocShp.zrMap._proof_1 g c φ hφ x⟩
+```
+
+Uses: [`PT4.LocSch.Loc`](#def-pt4-locsch-loc), [`PT4.LocShp.pev`](#def-pt4-locshp-pev), [`PT4.LocShp.Zr`](#def-pt4-locshp-zr).
+
+### File `Library/LocalStructure/Polytopes.lean`
+
+<a id="def-pt4-ger-supp"></a>
+**`PT4.Ger.Supp`** (line 31). The forms a_Z are supporting forms of the facets: nonnegative at the vertices, and 0 exactly at the vertices of the facet.
+
+```lean
+def PT4.Ger.Supp : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → (PT4.GConv.Fac v → Fin (d + 1) → ℝ) → Prop :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (a : PT4.GConv.Fac v → Fin (d + 1) → ℝ) ↦
+  (∀ (Z : PT4.GConv.Fac v) (i : V), 0 ≤ a Z ⬝ᵥ PT4.LocSch.hz (v i)) ∧
+    ∀ (Z : PT4.GConv.Fac v) (i : V), a Z ⬝ᵥ PT4.LocSch.hz (v i) = 0 ↔ i ∈ ↑Z
+```
+
+Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.LocSch.hz`](#def-pt4-locsch-hz).
+
+### File `Library/LocalStructure/TestRings.lean`
+
+<a id="def-pt4-locsch-loc"></a>
+**`PT4.LocSch.Loc`** (line 32). A TEST RING IN THE WIDE SENSE: a commutative ℝ-algebra with a residue map π to ℝ such that each element with a residue different from 0 is a unit; so A is a local ring with residue field ℝ.
+
+```lean
+structure PT4.LocSch.Loc (A : Type) [CommRing A] [Algebra ℝ A] : Type
+number of parameters: 3
+fields:
+  PT4.LocSch.Loc.π : A →ₐ[ℝ] ℝ
+  PT4.LocSch.Loc.unt : ∀ (a : A), self.π a ≠ 0 → IsUnit a
+constructor:
+  PT4.LocSch.Loc.mk {A : Type} [CommRing A] [Algebra ℝ A] (π : A →ₐ[ℝ] ℝ) (unt : ∀ (a : A), π a ≠ 0 → IsUnit a) :
+    PT4.LocSch.Loc A
+```
+
+<a id="def-pt4-locsch-loc-pv"></a>
+**`PT4.LocSch.Loc.pv`** (line 49). The reduction of a vector.
+
+```lean
+def PT4.LocSch.Loc.pv : {A : Type} →
+  [inst : CommRing A] → [inst_1 : Algebra ℝ A] → PT4.LocSch.Loc A → {n : ℕ} → (Fin n → A) → Fin n → ℝ :=
+fun {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.LocSch.Loc A) {n : ℕ} (x : Fin n → A) (k : Fin n) ↦ L.π (x k)
+```
+
+Uses: [`PT4.LocSch.Loc`](#def-pt4-locsch-loc).
+
+<a id="def-pt4-locsch-hz"></a>
+**`PT4.LocSch.hz`** (line 52). The homogeneous vector (1, v).
+
+```lean
+def PT4.LocSch.hz : {d : ℕ} → (Fin d → ℝ) → Fin (d + 1) → ℝ :=
+fun {d : ℕ} (v : Fin d → ℝ) ↦ Fin.cons 1 v
+```
+
+<a id="def-pt4-locsch-areal"></a>
+**`PT4.LocSch.AReal`** (line 55). AN A-REALIZATION OF THE POLYTOPE v (near v): points X i over A reducing to positive multiples of (1, v i); each facet has a form over A that vanishes on its points and reduces to a supporting form.
+
+```lean
+structure PT4.LocSch.AReal {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.LocSch.Loc A) {V : Type} {d : ℕ}
+  (v : V → Fin d → ℝ) (X : V → Fin (d + 1) → A) : Prop
+number of parameters: 8
+fields:
+  PT4.LocSch.AReal.res : ∀ (i : V), ∃ (ρ : ℝ), 0 < ρ ∧ L.pv (X i) = ρ • PT4.LocSch.hz (v i)
+  PT4.LocSch.AReal.fac : ∀ (Z : Set V),
+      PT4Fin.IsFacet v Z →
+        ∃ (α : Fin (d + 1) → A),
+          (∀ (i : V), 0 ≤ L.pv α ⬝ᵥ PT4.LocSch.hz (v i)) ∧
+            (∀ (i : V), L.pv α ⬝ᵥ PT4.LocSch.hz (v i) = 0 ↔ i ∈ Z) ∧ ∀ i ∈ Z, α ⬝ᵥ X i = 0
+constructor:
+  PT4.LocSch.AReal.mk {A : Type} [CommRing A] [Algebra ℝ A] {L : PT4.LocSch.Loc A} {V : Type} {d : ℕ}
+    {v : V → Fin d → ℝ} {X : V → Fin (d + 1) → A}
+    (res : ∀ (i : V), ∃ (ρ : ℝ), 0 < ρ ∧ L.pv (X i) = ρ • PT4.LocSch.hz (v i))
+    (fac :
+      ∀ (Z : Set V),
+        PT4Fin.IsFacet v Z →
+          ∃ (α : Fin (d + 1) → A),
+            (∀ (i : V), 0 ≤ L.pv α ⬝ᵥ PT4.LocSch.hz (v i)) ∧
+              (∀ (i : V), L.pv α ⬝ᵥ PT4.LocSch.hz (v i) = 0 ↔ i ∈ Z) ∧ ∀ i ∈ Z, α ⬝ᵥ X i = 0) :
+    PT4.LocSch.AReal L v X
+```
+
+Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.LocSch.Loc.pv`](#def-pt4-locsch-loc-pv), [`PT4.LocSch.Loc`](#def-pt4-locsch-loc), [`PT4.LocSch.hz`](#def-pt4-locsch-hz).
+
+<a id="def-pt4-locsch-eqv"></a>
+**`PT4.LocSch.Eqv`** (line 61). EQUIVALENCE: one element of GL over A and factors with positive reduction.
+
+```lean
+def PT4.LocSch.Eqv : {A : Type} →
+  [inst : CommRing A] →
+    [inst_1 : Algebra ℝ A] → PT4.LocSch.Loc A → {V : Type} → {n : ℕ} → (V → Fin n → A) → (V → Fin n → A) → Prop :=
+fun {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.LocSch.Loc A) {V : Type} {n : ℕ} (X Y : V → Fin n → A) ↦
+  ∃ (g : (Fin n → A) ≃ₗ[A] Fin n → A) (u : V → A), ∀ (i : V), 0 < L.π (u i) ∧ g (X i) = u i • Y i
+```
+
+Uses: [`PT4.LocSch.Loc`](#def-pt4-locsch-loc).
+
+<a id="def-pt4-locsch-setoid"></a>
+**`PT4.LocSch.setoid`** (line 84). The setoid and the set of classes Def(v)(A).
+
+```lean
+def PT4.LocSch.setoid : {A : Type} →
+  [inst : CommRing A] → [inst_1 : Algebra ℝ A] → PT4.LocSch.Loc A → (V : Type) → (n : ℕ) → Setoid (V → Fin n → A) :=
+fun {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.LocSch.Loc A) (V : Type) (n : ℕ) ↦
+  { r := PT4.LocSch.Eqv L, iseqv := PT4.LocSch.Eqv.equivalence L V n }
+```
+
+Uses: [`PT4.LocSch.Eqv`](#def-pt4-locsch-eqv), [`PT4.LocSch.Loc`](#def-pt4-locsch-loc).
+
+<a id="def-pt4-locsch-def"></a>
+**`PT4.LocSch.Def`** (line 87). Def(v)(A): the classes of A-realizations of v.
+
+```lean
+def PT4.LocSch.Def : {A : Type} →
+  [inst : CommRing A] → [inst_1 : Algebra ℝ A] → PT4.LocSch.Loc A → {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
+fun {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.LocSch.Loc A) {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
+  Quotient (Setoid.comap Subtype.val (PT4.LocSch.setoid L V (d + 1)))
+```
+
+Uses: [`PT4.LocSch.AReal`](#def-pt4-locsch-areal), [`PT4.LocSch.setoid`](#def-pt4-locsch-setoid), [`PT4.LocSch.Loc`](#def-pt4-locsch-loc).
+
+### File `Library/LocalSystems/Caps.lean`
+
+<a id="def-pt4-locsys-chordb"></a>
+**`PT4.LocSys.chordB`** (line 15). The chord cap for {x₁, x₂}, {x₃, x₄} with the row distances 1 and B: (x-c)^2 - (x₄-c)^2 + δ/(B^2-1) ((z-d)^2 - B^2), where c = (x₁+x₂)/2 and δ = (x₂-c)^2 - (x₄-c)^2.
+
+```lean
+def PT4.LocSys.chordB : ℝ → ℝ → ℝ → ℝ → ℝ → PT4.Arith.Ell :=
+fun (x₁ x₂ x₄ d B : ℝ) ↦
+  { la := 1, mu := ((x₂ - (x₁ + x₂) / 2) ^ 2 - (x₄ - (x₁ + x₂) / 2) ^ 2) / (B ^ 2 - 1),
+    rho := (x₄ - (x₁ + x₂) / 2) ^ 2 + ((x₂ - (x₁ + x₂) / 2) ^ 2 - (x₄ - (x₁ + x₂) / 2) ^ 2) / (B ^ 2 - 1) * B ^ 2,
+    c := (x₁ + x₂) / 2, d := d }
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-locsys-b1"></a>
+**`PT4.LocSys.b1`** (line 25). b₁ = |μ^2 - 2μν - ν^2|.
+
+```lean
+def PT4.LocSys.b1 : ℤ → ℤ → ℤ :=
+fun (μ ν : ℤ) ↦ |μ ^ 2 - 2 * μ * ν - ν ^ 2|
+```
+
+<a id="def-pt4-locsys-b2"></a>
+**`PT4.LocSys.b2`** (line 27). b₂ = μ^2 + ν^2.
+
+```lean
+def PT4.LocSys.b2 : ℤ → ℤ → ℤ :=
+fun (μ ν : ℤ) ↦ μ ^ 2 + ν ^ 2
+```
+
+<a id="def-pt4-locsys-b3"></a>
+**`PT4.LocSys.b3`** (line 29). b₃ = μ^2 + 2μν - ν^2.
+
+```lean
+def PT4.LocSys.b3 : ℤ → ℤ → ℤ :=
+fun (μ ν : ℤ) ↦ μ ^ 2 + 2 * μ * ν - ν ^ 2
+```
+
+<a id="def-pt4-locsys-en"></a>
+**`PT4.LocSys.eN`** (line 31). e = 4μν(μ^2 - ν^2).
+
+```lean
+def PT4.LocSys.eN : ℤ → ℤ → ℤ :=
+fun (μ ν : ℤ) ↦ 4 * μ * ν * (μ ^ 2 - ν ^ 2)
+```
+
+<a id="def-pt4-locsys-squareb"></a>
+**`PT4.LocSys.squareB`** (line 51). The translate by h of the square cap for p with the row distances b₁, b₂, b₃; here r = p^2/2 and Δ = (p+2)(r-p): (e/Δ)((x-h-r/2)^2 - (r/2+1)^2) + (z-d)^2 - b₂^2.
+
+```lean
+def PT4.LocSys.squareB : ℝ → ℝ → ℝ → ℤ → ℤ → PT4.Arith.Ell :=
+fun (p h d : ℝ) (μ ν : ℤ) ↦
+  { la := ↑(PT4.LocSys.eN μ ν) / ((p + 2) * (p ^ 2 / 2 - p)), mu := 1,
+    rho := ↑(PT4.LocSys.eN μ ν) / ((p + 2) * (p ^ 2 / 2 - p)) * (p ^ 2 / 2 / 2 + 1) ^ 2 + ↑(PT4.LocSys.b2 μ ν) ^ 2,
+    c := h + p ^ 2 / 2 / 2, d := d }
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.LocSys.eN`](#def-pt4-locsys-en), [`PT4.LocSys.b2`](#def-pt4-locsys-b2).
+
+### File `Library/LocalSystems/Families.lean`
+
+<a id="def-pt4-locsys-ext"></a>
+**`PT4.LocSys.ext`** (line 26). The family with α_x = (x, x²) for x ∉ Y.
+
+```lean
+def PT4.LocSys.ext : {A : Type} → [inst : CommRing A] → [Algebra ℝ A] → {Y : Finset ℝ} → (↥Y → A × A) → ℝ → A × A :=
+fun {A : Type} [CommRing A] [Algebra ℝ A] {Y : Finset ℝ} (α : ↥Y → A × A) (x : ℝ) ↦
+  if h : x ∈ Y then α ⟨x, h⟩ else PT4.LocSch.ptA ((algebraMap ℝ A) x)
+```
+
+Uses: [`PT4.LocSch.ptA`](#def-pt4-locsch-pta).
+
+### File `Library/LocalSystems/FourVertices.lean`
+
+<a id="def-pt4-locsys-condx"></a>
+**`PT4.LocSys.CondX`** (line 378). (X) for a set C of caps: if the ends s = (t,r), s' = (t',r') of a grid edge are in the holes of two different caps w, w', then w' > 0 at the point of this edge where w = 0.
+
+```lean
+def PT4.LocSys.CondX : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → Finset PT4.Arith.Ell → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (C : Finset PT4.Arith.Ell) ↦
+  ∀ w ∈ C,
+    ∀ w' ∈ C,
+      w ≠ w' →
+        ∀ (t r t' r' : ℕ),
+          t < n →
+            r < m →
+              t' < n →
+                r' < m →
+                  t = t' ∧ (r' = r + 1 ∨ r = r' + 1) ∨ r = r' ∧ (t' = t + 1 ∨ t = t' + 1) →
+                    w.F (x t) (z r) < 0 →
+                      w'.F (x t') (z r') < 0 →
+                        ∀ (θ : ℝ),
+                          0 < θ →
+                            θ < 1 →
+                              (1 - θ) * w.F (x t) (z r) + θ * w.F (x t') (z r') = 0 →
+                                0 < (1 - θ) * w'.F (x t) (z r) + θ * w'.F (x t') (z r')
+```
+
+Uses: [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-locsys-noborder"></a>
+**`PT4.LocSys.NoBorder`** (line 384). No hole cell is in the first or the last column or row.
+
+```lean
+def PT4.LocSys.NoBorder : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → Finset PT4.Arith.Ell → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (C : Finset PT4.Arith.Ell) ↦
+  ∀ w ∈ C, ∀ t < n, ∀ r < m, w.F (x t) (z r) < 0 → t ≠ 0 ∧ t ≠ n - 1 ∧ r ≠ 0 ∧ r ≠ m - 1
+```
+
+Uses: [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+### File `Library/LocalSystems/FourVerticesSystem.lean`
+
+<a id="def-pt4-locsys-a5"></a>
+**`PT4.LocSys.A5`** (line 22). The PRINTED condition (A5): the regions w ≤ 0 of the caps w in C₁ have disjoint projections to the axis of the rows, and w > 0 at all cells in the first column and in the first row.
+
+```lean
+structure PT4.LocSys.A5 (N1 M1 : ℕ) (Y : Finset ℝ) (C₁ : Finset PT4.Arith.Ell) : Prop
+number of parameters: 4
+fields:
+  PT4.LocSys.A5.proj : ∀ w ∈ C₁,
+      ∀ w' ∈ C₁, w ≠ w' → Disjoint {z : ℝ | ∃ (x : ℝ), w.F x z ≤ 0} {z : ℝ | ∃ (x : ℝ), w'.F x z ≤ 0}
+  PT4.LocSys.A5.col0 : ∀ w ∈ C₁, ∀ r < PT4.Arith.mm M1, 0 < w.F (PT4.Arith.col N1 Y 0) (PT4.PapLay.row r)
+  PT4.LocSys.A5.row0 : ∀ w ∈ C₁, ∀ t < PT4.Arith.nn N1 Y, 0 < w.F (PT4.Arith.col N1 Y t) (PT4.PapLay.row 0)
+constructor:
+  PT4.LocSys.A5.mk {N1 M1 : ℕ} {Y : Finset ℝ} {C₁ : Finset PT4.Arith.Ell}
+    (proj : ∀ w ∈ C₁, ∀ w' ∈ C₁, w ≠ w' → Disjoint {z : ℝ | ∃ (x : ℝ), w.F x z ≤ 0} {z : ℝ | ∃ (x : ℝ), w'.F x z ≤ 0})
+    (col0 : ∀ w ∈ C₁, ∀ r < PT4.Arith.mm M1, 0 < w.F (PT4.Arith.col N1 Y 0) (PT4.PapLay.row r))
+    (row0 : ∀ w ∈ C₁, ∀ t < PT4.Arith.nn N1 Y, 0 < w.F (PT4.Arith.col N1 Y t) (PT4.PapLay.row 0)) :
+    PT4.LocSys.A5 N1 M1 Y C₁
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PapLay.row`](#def-pt4-paplay-row).
+
+### File `Library/LocalSystems/LiftedCaps.lean`
+
+<a id="def-pt4-locsys-eva"></a>
+**`PT4.LocSys.evA`** (line 28). The value f(α) + g(z) of the function F = F₀ + F₁x + F₂x² + F₃z + F₄z² at the point α of A² and the real row z.
+
+```lean
+def PT4.LocSys.evA : {A : Type} → [inst : CommRing A] → [Algebra ℝ A] → (Fin 5 → A) → A × A → ℝ → A :=
+fun {A : Type} [CommRing A] [Algebra ℝ A] (F : Fin 5 → A) (α : A × A) (z : ℝ) ↦
+  F 0 + F 1 * α.1 + F 2 * α.2 + F 3 * (algebraMap ℝ A) z + F 4 * (algebraMap ℝ A) z ^ 2
+```
+
+<a id="def-pt4-locsys-lifts"></a>
+**`PT4.LocSys.Lifts`** (line 31). THE PRINTED CONDITION (eq:lift) FOR ONE CAP: the cap w can be lifted.
+
+```lean
+def PT4.LocSys.Lifts : {A : Type} →
+  [inst : CommRing A] →
+    [inst_1 : Algebra ℝ A] → PT4.LocSch.Loc A → Set ℝ → Set ℝ → (ℝ → A × A) → PT4.Arith.Ell → Prop :=
+fun {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.LocSch.Loc A) (cols rows : Set ℝ) (α : ℝ → A × A)
+    (w : PT4.Arith.Ell) ↦
+  ∃ (F : Fin 5 → A), L.pv F = w.vec ∧ ∀ x ∈ cols, ∀ z ∈ rows, w.F x z = 0 → PT4.LocSys.evA F (α x) z = 0
+```
+
+Uses: [`PT4.Arith.Ell.vec`](#def-pt4-arith-ell-vec), [`PT4.LocSch.Loc.pv`](#def-pt4-locsch-loc-pv), [`PT4.LocSys.evA`](#def-pt4-locsys-eva), [`PT4.LocSch.Loc`](#def-pt4-locsch-loc), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-locsys-resp"></a>
+**`PT4.LocSys.ResP`** (line 35). α_x has the residue (x, x²).
+
+```lean
+def PT4.LocSys.ResP : {A : Type} →
+  [inst : CommRing A] → [inst_1 : Algebra ℝ A] → PT4.LocSch.Loc A → (ℝ → A × A) → ℝ → Prop :=
+fun {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.LocSch.Loc A) (α : ℝ → A × A) (x : ℝ) ↦
+  L.π (α x).1 = x ∧ L.π (α x).2 = x ^ 2
+```
+
+Uses: [`PT4.LocSch.Loc`](#def-pt4-locsch-loc).
+
+<a id="def-pt4-locsys-good"></a>
+**`PT4.LocSys.Good`** (line 38). The column x is good with the value x'.
+
+```lean
+def PT4.LocSys.Good : {A : Type} → [CommRing A] → (ℝ → A × A) → ℝ → A → Prop :=
+fun {A : Type} [CommRing A] (α : ℝ → A × A) (x : ℝ) (x' : A) ↦ α x = (x', x' ^ 2)
+```
+
+<a id="def-pt4-locsys-mult"></a>
+**`PT4.LocSys.Mult`** (line 41). Two vectors of A² are multiples of each other.
+
+```lean
+def PT4.LocSys.Mult : {A : Type} → [CommRing A] → A × A → A × A → Prop :=
+fun {A : Type} [CommRing A] (u v : A × A) ↦ (∃ (t : A), u = t • v) ∧ ∃ (t : A), v = t • u
+```
+
+<a id="def-pt4-locsys-capof"></a>
+**`PT4.LocSys.CapOf`** (line 300). w is a chord cap for the pairs {a, b}, {c, e} of columns, in one of the possible orders, and it has only its named rim cells.
+
+```lean
+def PT4.LocSys.CapOf : Set ℝ → Set ℝ → PT4.Arith.Ell → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun (cols rows : Set ℝ) (w : PT4.Arith.Ell) (a b c e : ℝ) ↦
+  ∃ (x₁ : ℝ) (x₂ : ℝ) (x₃ : ℝ) (x₄ : ℝ) (d : ℝ) (B : ℝ),
+    w = PT4.LocSys.chordB x₁ x₂ x₄ d B ∧
+      x₁ < x₃ ∧
+        x₃ < x₄ ∧
+          x₁ + x₂ = x₃ + x₄ ∧
+            1 < B ∧
+              x₁ ∈ cols ∧
+                x₂ ∈ cols ∧
+                  x₃ ∈ cols ∧
+                    x₄ ∈ cols ∧
+                      d + 1 ∈ rows ∧
+                        d + B ∈ rows ∧
+                          (∀ x ∈ cols,
+                              ∀ z ∈ rows,
+                                (PT4.LocSys.chordB x₁ x₂ x₄ d B).F x z = 0 →
+                                  (x = x₁ ∨ x = x₂) ∧ (z = d + 1 ∨ z = d - 1) ∨
+                                    (x = x₃ ∨ x = x₄) ∧ (z = d + B ∨ z = d - B)) ∧
+                            ((x₁ = a ∧ x₂ = b ∨ x₁ = b ∧ x₂ = a) ∧ (x₃ = c ∧ x₄ = e ∨ x₃ = e ∧ x₄ = c) ∨
+                              (x₁ = c ∧ x₂ = e ∨ x₁ = e ∧ x₂ = c) ∧ (x₃ = a ∧ x₄ = b ∨ x₃ = b ∧ x₄ = a))
+```
+
+Uses: [`PT4.LocSys.chordB`](#def-pt4-locsys-chordb), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+### File `Library/LocalSystems/LocalCorrespondence.lean`
+
+<a id="def-pt4-locsys-cols"></a>
+**`PT4.LocSys.ColS`** (line 31). The columns.
+
+```lean
+def PT4.LocSys.ColS : ℕ → Finset ℝ → Set ℝ :=
+fun (N1 : ℕ) (Y : Finset ℝ) ↦ {x : ℝ | ∃ t < PT4.Arith.nn N1 Y, PT4.Arith.col N1 Y t = x}
+```
+
+Uses: [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.nn`](#def-pt4-arith-nn).
+
+<a id="def-pt4-locsys-rows"></a>
+**`PT4.LocSys.RowS`** (line 34). The rows.
+
+```lean
+def PT4.LocSys.RowS : ℕ → Set ℝ :=
+fun (M1 : ℕ) ↦ {z : ℝ | ∃ r < PT4.Arith.mm M1, PT4.PapLay.row r = z}
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.PapLay.row`](#def-pt4-paplay-row).
+
+<a id="def-pt4-locsys-famp"></a>
+**`PT4.LocSys.FamP`** (line 40). The families of the proposition: α_x has the residue (x, x²), and each cap in C₁ can be lifted.
+
+```lean
+def PT4.LocSys.FamP : {A : Type} →
+  [inst : CommRing A] →
+    [inst_1 : Algebra ℝ A] → ℕ → ℕ → {Y : Finset ℝ} → Finset PT4.Arith.Ell → PT4.LocSch.Loc A → (↥Y → A × A) → Prop :=
+fun {A : Type} [CommRing A] [Algebra ℝ A] (N1 M1 : ℕ) {Y : Finset ℝ} (C₁ : Finset PT4.Arith.Ell) (L : PT4.LocSch.Loc A)
+    (α : ↥Y → A × A) ↦
+  (∀ (x : ↥Y), L.π (α x).1 = ↑x ∧ L.π (α x).2 = ↑x ^ 2) ∧
+    ∀ w ∈ C₁, PT4.LocSys.Lifts L (PT4.LocSys.ColS N1 Y) (PT4.LocSys.RowS M1) (PT4.LocSys.ext α) w
+```
+
+Uses: [`PT4.LocSys.ColS`](#def-pt4-locsys-cols), [`PT4.LocSys.ext`](#def-pt4-locsys-ext), [`PT4.LocSch.Loc`](#def-pt4-locsch-loc), [`PT4.LocSys.Lifts`](#def-pt4-locsys-lifts), [`PT4.LocSys.RowS`](#def-pt4-locsys-rows), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-locsys-fam"></a>
+**`PT4.LocSys.Fam`** (line 44). The set of the families.
+
+```lean
+def PT4.LocSys.Fam : {A : Type} →
+  [inst : CommRing A] → [inst_1 : Algebra ℝ A] → ℕ → ℕ → Finset ℝ → Finset PT4.Arith.Ell → PT4.LocSch.Loc A → Type :=
+fun {A : Type} [CommRing A] [Algebra ℝ A] (N1 M1 : ℕ) (Y : Finset ℝ) (C₁ : Finset PT4.Arith.Ell)
+    (L : PT4.LocSch.Loc A) ↦
+  { α : ↥Y → A × A // PT4.LocSys.FamP N1 M1 C₁ L α }
+```
+
+Uses: [`PT4.LocSys.FamP`](#def-pt4-locsys-famp), [`PT4.LocSch.Loc`](#def-pt4-locsch-loc), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+### File `Library/LocalSystems/PointsOfClass.lean`
+
+<a id="def-pt4-locsys-fmap"></a>
+**`PT4.LocSys.fmap`** (line 199). The image of a family.
+
+```lean
+def PT4.LocSys.fmap : {Y : Finset ℝ} →
+  {A B : Type} →
+    [inst : CommRing A] →
+      [inst_1 : Algebra ℝ A] →
+        [inst_2 : CommRing B] → [inst_3 : Algebra ℝ B] → (A →ₐ[ℝ] B) → (↥Y → A × A) → ↥Y → B × B :=
+fun {Y : Finset ℝ} {A B : Type} [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (φ : A →ₐ[ℝ] B) (α : ↥Y → A × A)
+    (x : ↥Y) ↦
+  (φ (α x).1, φ (α x).2)
+```
+
+<a id="def-pt4-locsys-fammap"></a>
+**`PT4.LocSys.famMap`** (line 214). The map of the families for a homomorphism.
+
+```lean
+def PT4.LocSys.famMap : {N1 M1 : ℕ} →
+  {Y : Finset ℝ} →
+    {C₁ : Finset PT4.Arith.Ell} →
+      {A B : Type} →
+        [inst : CommRing A] →
+          [inst_1 : Algebra ℝ A] →
+            [inst_2 : CommRing B] →
+              [inst_3 : Algebra ℝ B] →
+                {LA : PT4.LocSch.Loc A} →
+                  {LB : PT4.LocSch.Loc B} →
+                    (φ : A →ₐ[ℝ] B) →
+                      (∀ (a : A), LB.π (φ a) = LA.π a) → PT4.LocSys.Fam N1 M1 Y C₁ LA → PT4.LocSys.Fam N1 M1 Y C₁ LB :=
+fun {N1 M1 : ℕ} {Y : Finset ℝ} {C₁ : Finset PT4.Arith.Ell} {A B : Type} [CommRing A] [Algebra ℝ A] [CommRing B]
+    [Algebra ℝ B] {LA : PT4.LocSch.Loc A} {LB : PT4.LocSch.Loc B} (φ : A →ₐ[ℝ] B) (hφ : ∀ (a : A), LB.π (φ a) = LA.π a)
+    (α : PT4.LocSys.Fam N1 M1 Y C₁ LA) ↦
+  ⟨PT4.LocSys.fmap φ ↑α, PT4.LocSys.famMap._proof_1 φ hφ α⟩
+```
+
+Uses: [`PT4.LocSch.Loc`](#def-pt4-locsch-loc), [`PT4.LocSys.fmap`](#def-pt4-locsys-fmap), [`PT4.LocSys.FamP`](#def-pt4-locsys-famp), [`PT4.LocSys.Fam`](#def-pt4-locsys-fam), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+### File `Library/LocalSystems/SquareForm.lean`
+
+<a id="def-pt4-locsys-nsys"></a>
+**`PT4.LocSys.NSys`** (line 21). A system in the form of the lemma: unknowns p_a (a ∈ I) and r_a (a ∈ S); equations r_a = ½p_a² and linear equations with integer coefficients.
+
+```lean
+structure PT4.LocSys.NSys (I K : Type) : Type
+number of parameters: 2
+fields:
+  PT4.LocSys.NSys.S : Finset I
+  PT4.LocSys.NSys.cp : K → I → ℤ
+  PT4.LocSys.NSys.cr : K → ↥self.S → ℤ
+  PT4.LocSys.NSys.n0 : K → ℤ
+constructor:
+  PT4.LocSys.NSys.mk {I K : Type} (S : Finset I) (cp : K → I → ℤ) (cr : K → ↥S → ℤ) (n0 : K → ℤ) : PT4.LocSys.NSys I K
+```
+
+<a id="def-pt4-locsys-nsys-sol"></a>
+**`PT4.LocSys.NSys.Sol`** (line 31). (p, r) is a solution over A.
+
+```lean
+def PT4.LocSys.NSys.Sol : {I K : Type} →
+  [Fintype I] →
+    (G : PT4.LocSys.NSys I K) → {A : Type} → [inst : CommRing A] → [Algebra ℝ A] → (I → A) → (↥G.S → A) → Prop :=
+fun {I K : Type} [Fintype I] (G : PT4.LocSys.NSys I K) {A : Type} [CommRing A] [Algebra ℝ A] (p : I → A)
+    (r : ↥G.S → A) ↦
+  (∀ (a : ↥G.S), r a = (algebraMap ℝ A) (1 / 2) * p ↑a ^ 2) ∧
+    ∀ (e : K), ∑ a : I, ↑(G.cp e a) * p a + ∑ a : ↥G.S, ↑(G.cr e a) * r a = ↑(G.n0 e)
+```
+
+Uses: [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-nsys-zs"></a>
+**`PT4.LocSys.NSys.Zs`** (line 35). The solutions of G over A with the residue (ζ, ρ).
+
+```lean
+def PT4.LocSys.NSys.Zs : {I K : Type} →
+  [Fintype I] →
+    (G : PT4.LocSys.NSys I K) →
+      (I → ℝ) → (↥G.S → ℝ) → {A : Type} → [inst : CommRing A] → [inst_1 : Algebra ℝ A] → PT4.LocSch.Loc A → Type :=
+fun {I K : Type} [Fintype I] (G : PT4.LocSys.NSys I K) (ζ : I → ℝ) (ρ : ↥G.S → ℝ) {A : Type} [CommRing A] [Algebra ℝ A]
+    (L : PT4.LocSch.Loc A) ↦
+  { x : (I → A) × (↥G.S → A) // (∀ (a : I), L.π (x.1 a) = ζ a) ∧ (∀ (a : ↥G.S), L.π (x.2 a) = ρ a) ∧ G.Sol x.1 x.2 }
+```
+
+Uses: [`PT4.LocSys.NSys.Sol`](#def-pt4-locsys-nsys-sol), [`PT4.LocSch.Loc`](#def-pt4-locsch-loc), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-nsys-zsmap"></a>
+**`PT4.LocSys.NSys.zsMap`** (line 45). The image of a solution under a homomorphism.
+
+```lean
+def PT4.LocSys.NSys.zsMap : {I K : Type} →
+  [inst : Fintype I] →
+    (G : PT4.LocSys.NSys I K) →
+      (ζ : I → ℝ) →
+        (ρ : ↥G.S → ℝ) →
+          {A B : Type} →
+            [inst_1 : CommRing A] →
+              [inst_2 : Algebra ℝ A] →
+                [inst_3 : CommRing B] →
+                  [inst_4 : Algebra ℝ B] →
+                    {LA : PT4.LocSch.Loc A} →
+                      {LB : PT4.LocSch.Loc B} →
+                        (φ : A →ₐ[ℝ] B) → (∀ (a : A), LB.π (φ a) = LA.π a) → G.Zs ζ ρ LA → G.Zs ζ ρ LB :=
+fun {I K : Type} [Fintype I] (G : PT4.LocSys.NSys I K) (ζ : I → ℝ) (ρ : ↥G.S → ℝ) {A B : Type} [CommRing A]
+    [Algebra ℝ A] [CommRing B] [Algebra ℝ B] {LA : PT4.LocSch.Loc A} {LB : PT4.LocSch.Loc B} (φ : A →ₐ[ℝ] B)
+    (hφ : ∀ (a : A), LB.π (φ a) = LA.π a) (x : G.Zs ζ ρ LA) ↦
+  ⟨(fun (a : I) ↦ φ ((↑x).1 a), fun (a : ↥G.S) ↦ φ ((↑x).2 a)), PT4.LocSys.NSys.zsMap._proof_1 G ζ ρ φ hφ x⟩
+```
+
+Uses: [`PT4.LocSys.NSys.Sol`](#def-pt4-locsys-nsys-sol), [`PT4.LocSch.Loc`](#def-pt4-locsch-loc), [`PT4.LocSys.NSys.Zs`](#def-pt4-locsys-nsys-zs), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-ni"></a>
+**`PT4.LocSys.NI`** (line 52). No integer.
+
+```lean
+def PT4.LocSys.NI : ℝ → Prop :=
+fun (x : ℝ) ↦ ∀ (k : ℤ), x ≠ ↑k
+```
 
 ### File `Library/NumberFields/Columns.lean`
 
@@ -2492,7 +3320,7 @@ Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.PapForm.row`](#def-pt4-papform-
 ### File `Library/PaperForms/CapTable.lean`
 
 <a id="def-pl-u1-points"></a>
-**`PL.U1.Points`** (line 112). The points v_t, u_r and the caps of P_{n,T}.
+**`PL.U1.Points`** (line 111). The points v_t, u_r and the caps of P_{n,T}.
 
 ```lean
 def PL.U1.Points : {n : ℕ} → Finset (PT4.Cap.Cl n) → Set (Fin 4 → ℝ) :=
@@ -2505,7 +3333,7 @@ fun {n : ℕ} (S : Finset (PT4.Cap.Cl n)) ↦
 Uses: [`PT4.Lnk.pr`](#def-pt4-lnk-pr), [`PT4.Cap.Cl`](#def-pt4-cap-cl), [`PT4.Lnk.v`](#def-pt4-lnk-v), [`PT4.PapForm.CapSet`](#def-pt4-papform-capset).
 
 <a id="def-pl-u1-phil"></a>
-**`PL.U1.phiL`** (line 145). The linear form phi_(t,r)(s, y, z) = s - a_t . y - a_r . z on R^5 = R x R^4.
+**`PL.U1.phiL`** (line 144). The linear form phi_(t,r)(s, y, z) = s - a_t . y - a_r . z on R^5 = R x R^4.
 
 ```lean
 def PL.U1.phiL : {n : ℕ} → PT4.Cap.Cl n → Module.Dual ℝ (ℝ × (Fin 4 → ℝ)) :=
@@ -2649,7 +3477,7 @@ Uses: [`PT4.PapForm.OpenC`](#def-pt4-papform-openc), [`PT4.Arith.Ell.F`](#def-pt
 ### File `Library/PaperForms/MainTheorems.lean`
 
 <a id="def-pl-u1-f0"></a>
-**`PL.U1.f0`** (line 122). f_0: the number of the vertices.
+**`PL.U1.f0`** (line 129). f_0: the number of the vertices.
 
 ```lean
 def PL.U1.f0 : {ι : Type} → (ι → Fin 4 → ℝ) → ℕ :=
@@ -2657,7 +3485,7 @@ fun {ι : Type} (x : ι → Fin 4 → ℝ) ↦ Nat.card ι
 ```
 
 <a id="def-pl-u1-f3"></a>
-**`PL.U1.f3`** (line 124). f_3: the number of the facets.
+**`PL.U1.f3`** (line 131). f_3: the number of the facets.
 
 ```lean
 def PL.U1.f3 : {ι : Type} → (ι → Fin 4 → ℝ) → ℕ :=
@@ -2667,7 +3495,7 @@ fun {ι : Type} (v : ι → Fin 4 → ℝ) ↦ Nat.card (PT4Fin.Fct v)
 Uses: [`PT4Fin.Fct`](#def-pt4fin-fct).
 
 <a id="def-pl-u1-f03"></a>
-**`PL.U1.f03`** (line 126). f_03: the number of the pairs of a facet and a vertex on it.
+**`PL.U1.f03`** (line 133). f_03: the number of the pairs of a facet and a vertex on it.
 
 ```lean
 def PL.U1.f03 : {ι : Type} → (ι → Fin 4 → ℝ) → ℕ :=
@@ -2812,6 +3640,30 @@ def PL.U3.Val : Fin 6 → Fin 7 → ℝ :=
   ![0, 0, 0, 0, 0, 672, 1568], ![0, 0, 0, 144, 48, 0, 0]]
 ```
 
+### File `Library/Restrict/Slack.lean`
+
+<a id="def-pt4-gconv-fac"></a>
+**`PT4.GConv.Fac`** (line 47). The facets of the polytope v (maximal proper faces).
+
+```lean
+def PT4.GConv.Fac : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ { Z : Set V // PT4Fin.IsFacet v Z }
+```
+
+Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet).
+
+<a id="def-pt4-gconv-graph"></a>
+**`PT4.GConv.graph`** (line 149). The graph of the places that are not 0: vertex i and facet Z are joined when i is not on Z.
+
+```lean
+def PT4.GConv.graph : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ PT4.GConv.Fac v) :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
+  SimpleGraph.fromRel fun (a b : V ⊕ PT4.GConv.Fac v) ↦
+    ∃ (i : V) (Z : PT4.GConv.Fac v), a = Sum.inl i ∧ b = Sum.inr Z ∧ i ∉ ↑Z
+```
+
+Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.GConv.Fac`](#def-pt4-gconv-fac).
+
 ### File `UniquePolytopes/Remarks/AcnodeArc.lean`
 
 <a id="def-uniquepolytopes-text-cubic"></a>
@@ -2844,6 +3696,53 @@ fun (m : ℝ) ↦ ((28 - 36 * m + 135 * m ^ 2) / (10 * m * (2 + 15 * m)), (28 - 
 ```lean
 def UniquePolytopes.Text.mEnd : ℝ :=
 (126 + √7236) / 270
+```
+
+### File `UniquePolytopes/Remarks/AllNodes.lean`
+
+<a id="def-uniquepolytopes-germ-cubs"></a>
+**`UniquePolytopes.Germ.cubs`** (line 910). The ab cubics in the 2ab unknowns (x_c, y_c).
+
+```lean
+def UniquePolytopes.Germ.cubs : (a b : ℕ) → Fin a × Fin b → MvPolynomial ((Fin a × Fin b) × Fin 2) ℝ :=
+fun (a b : ℕ) (c : Fin a × Fin b) ↦
+  (MvPolynomial.C 28 - MvPolynomial.C 20 * MvPolynomial.X (c, 1)) * MvPolynomial.X (c, 0) ^ 2 -
+      MvPolynomial.C 36 * (MvPolynomial.X (c, 0) * MvPolynomial.X (c, 1)) +
+    (MvPolynomial.C 135 - MvPolynomial.C 150 * MvPolynomial.X (c, 0)) * MvPolynomial.X (c, 1) ^ 2
+```
+
+<a id="def-uniquepolytopes-germ-dd"></a>
+**`UniquePolytopes.Germ.dd`** (line 981). The derivative of f at the real point p in the direction ξ.
+
+```lean
+def UniquePolytopes.Germ.dd : {σ : Type} →
+  [Fintype σ] → {K : Type} → [inst : Field K] → [Algebra ℝ K] → (σ → ℝ) → MvPolynomial σ ℝ → (σ → K) → K :=
+fun {σ : Type} [Fintype σ] {K : Type} [Field K] [Algebra ℝ K] (p : σ → ℝ) (f : MvPolynomial σ ℝ) (ξ : σ → K) ↦
+  ∑ s : σ, (algebraMap ℝ K) ((MvPolynomial.aeval p) ((MvPolynomial.pderiv s) f)) * ξ s
+```
+
+<a id="def-uniquepolytopes-germ-lin"></a>
+**`UniquePolytopes.Germ.lin`** (line 984). The solutions over K of the linearized equations of G at p.
+
+```lean
+def UniquePolytopes.Germ.lin : {σ κ : Type} →
+  [Fintype σ] →
+    (K : Type) → [inst : Field K] → [Algebra ℝ K] → (κ → MvPolynomial σ ℝ) → (σ → ℝ) → Submodule K (σ → K) :=
+fun {σ κ : Type} [inst : Fintype σ] (K : Type) [inst_1 : Field K] [inst_2 : Algebra ℝ K] (G : κ → MvPolynomial σ ℝ)
+    (p : σ → ℝ) ↦
+  { carrier := {ξ : σ → K | ∀ (k : κ), UniquePolytopes.Germ.dd p (G k) ξ = 0},
+    add_mem' := @UniquePolytopes.Germ.lin._proof_1 σ κ inst K inst_1 inst_2 G p,
+    zero_mem' := UniquePolytopes.Germ.lin._proof_2 K G p, smul_mem' := UniquePolytopes.Germ.lin._proof_3 K G p }
+```
+
+Uses: [`UniquePolytopes.Germ.dd`](#def-uniquepolytopes-germ-dd).
+
+<a id="def-uniquepolytopes-germ-mp"></a>
+**`UniquePolytopes.Germ.mp`** (line 1398). A real polynomial as a complex polynomial.
+
+```lean
+@[reducible] def UniquePolytopes.Germ.mp : {σ : Type} → MvPolynomial σ ℝ → MvPolynomial σ ℂ :=
+fun {σ : Type} (f : MvPolynomial σ ℝ) ↦ (MvPolynomial.map (algebraMap ℝ ℂ)) f
 ```
 
 ### File `UniquePolytopes/Remarks/CapTables.lean`
@@ -3311,6 +4210,65 @@ fun {ι : Type} (v : ι → Fin 4 → ℝ) (b : UniquePolytopes.Challenge.Facet 
 ```
 
 Uses: [`UniquePolytopes.Challenge.Facet`](VERIFY.md#def-uniquepolytopes-challenge-facet), [`UniquePolytopes.Strength.trivialMap`](#def-uniquepolytopes-strength-trivialmap).
+
+### File `UniquePolytopes/Remarks/FlexOrder.lean`
+
+<a id="def-pt4-ger-fam"></a>
+**`PT4.Ger.Fam`** (line 38). The families of vectors x_i(t) and forms a_Z(t) through the realization that solve the incidence equations up to order k (modulo t^(k+1)).
+
+```lean
+structure PT4.Ger.Fam {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (a : PT4.GConv.Fac v → Fin (d + 1) → ℝ) (k : ℕ)
+  (x : V → Fin (d + 1) → Polynomial ℝ) (α : PT4.GConv.Fac v → Fin (d + 1) → Polynomial ℝ) : Prop
+number of parameters: 7
+fields:
+  PT4.Ger.Fam.x0 : ∀ (i : V) (j : Fin (d + 1)), (x i j).coeff 0 = PT4.LocSch.hz (v i) j
+  PT4.Ger.Fam.a0 : ∀ (Z : PT4.GConv.Fac v) (j : Fin (d + 1)), (α Z j).coeff 0 = a Z j
+  PT4.Ger.Fam.inc : ∀ (Z : PT4.GConv.Fac v), ∀ i ∈ ↑Z, Polynomial.X ^ (k + 1) ∣ ∑ j : Fin (d + 1), α Z j * x i j
+constructor:
+  PT4.Ger.Fam.mk {V : Type} {d : ℕ} {v : V → Fin d → ℝ} {a : PT4.GConv.Fac v → Fin (d + 1) → ℝ} {k : ℕ}
+    {x : V → Fin (d + 1) → Polynomial ℝ} {α : PT4.GConv.Fac v → Fin (d + 1) → Polynomial ℝ}
+    (x0 : ∀ (i : V) (j : Fin (d + 1)), (x i j).coeff 0 = PT4.LocSch.hz (v i) j)
+    (a0 : ∀ (Z : PT4.GConv.Fac v) (j : Fin (d + 1)), (α Z j).coeff 0 = a Z j)
+    (inc : ∀ (Z : PT4.GConv.Fac v), ∀ i ∈ ↑Z, Polynomial.X ^ (k + 1) ∣ ∑ j : Fin (d + 1), α Z j * x i j) :
+    PT4.Ger.Fam v a k x α
+```
+
+Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.LocSch.hz`](#def-pt4-locsch-hz).
+
+<a id="def-pt4-ger-triv"></a>
+**`PT4.Ger.Triv`** (line 44). The trivial first-order flexes: ξ_i = A x_i + s_i x_i and η_Z = - a_Z ∘ A + t_Z a_Z.
+
+```lean
+def PT4.Ger.Triv : {V : Type} →
+  {d : ℕ} →
+    (v : V → Fin d → ℝ) →
+      (PT4.GConv.Fac v → Fin (d + 1) → ℝ) → (V → Fin (d + 1) → ℝ) → (PT4.GConv.Fac v → Fin (d + 1) → ℝ) → Prop :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (a : PT4.GConv.Fac v → Fin (d + 1) → ℝ) (ξ : V → Fin (d + 1) → ℝ)
+    (η : PT4.GConv.Fac v → Fin (d + 1) → ℝ) ↦
+  ∃ (A : Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ) (s : V → ℝ) (t : PT4.GConv.Fac v → ℝ),
+    (∀ (i : V), ξ i = A.mulVec (PT4.LocSch.hz (v i)) + s i • PT4.LocSch.hz (v i)) ∧
+      ∀ (Z : PT4.GConv.Fac v), η Z = -Matrix.vecMul (a Z) A + t Z • a Z
+```
+
+Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.LocSch.hz`](#def-pt4-locsch-hz).
+
+<a id="def-pt4-ger-powrep"></a>
+**`PT4.Ger.PowRep`** (line 177). The classes of realizations of v over all test rings are the solutions of y^m = 0, naturally.
+
+```lean
+def PT4.Ger.PowRep : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → ℕ → Prop :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (m : ℕ) ↦
+  ∃ (f :
+    (A : Type) →
+      [inst : CommRing A] →
+        [inst_1 : Algebra ℝ A] → (L : PT4.LocSch.Loc A) → { y : A // y ^ m = 0 } → PT4.LocSch.Def L v),
+    (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A), Function.Bijective (f A L)) ∧
+      ∀ (A B : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] [inst_2 : CommRing B] [inst_3 : Algebra ℝ B]
+        (LA : PT4.LocSch.Loc A) (LB : PT4.LocSch.Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ (a : A), LB.π (φ a) = LA.π a)
+        (y : { y : A // y ^ m = 0 }), PT4.LocSch.dmap φ hφ v (f A LA y) = f B LB (PT4.LocSb.powMap m φ y)
+```
+
+Uses: [`PT4.LocSch.Loc`](#def-pt4-locsch-loc), [`PT4.LocSch.Def`](#def-pt4-locsch-def), [`PT4.LocSb.powMap`](#def-pt4-locsb-powmap), [`PT4.LocSch.dmap`](#def-pt4-locsch-dmap).
 
 ### File `UniquePolytopes/Remarks/FreeSum.lean`
 
@@ -3940,7 +4898,7 @@ def UniquePolytopes.Remark124.cubicPoly : MvPolynomial (Fin 2) ℂ :=
 ### File `UniquePolytopes/Remarks/S1_3.lean`
 
 <a id="def-uniquepolytopes-remark13-pol"></a>
-**`UniquePolytopes.Remark13.Pol`** (line 38). The labelled `d`-polytopes with `N` vertices: the vertices are named by `0, .., N - 1`.
+**`UniquePolytopes.Remark13.Pol`** (line 46). The labelled `d`-polytopes with `N` vertices: the vertices are named by `0, .., N - 1`.
 
 ```lean
 @[reducible] def UniquePolytopes.Remark13.Pol : ℕ → ℕ → Type :=
@@ -3950,7 +4908,7 @@ fun (N d : ℕ) ↦ { p : Fin N → Fin d → ℝ // PU6.IsPolytope p }
 Uses: [`PU6.IsPolytope`](#def-pu6-ispolytope).
 
 <a id="def-uniquepolytopes-remark13-labelled"></a>
-**`UniquePolytopes.Remark13.Labelled`** (line 41). The labelled types: a labelled type is the family of the vertex sets of the faces.
+**`UniquePolytopes.Remark13.Labelled`** (line 49). The labelled types: a labelled type is the family of the vertex sets of the faces.
 
 ```lean
 def UniquePolytopes.Remark13.Labelled : (N : ℕ) → ℕ → Set (Set (Set (Fin N))) :=
@@ -3961,7 +4919,7 @@ fun (N d : ℕ) ↦
 Uses: [`PU6.IsFace`](#def-pu6-isface), [`UniquePolytopes.Remark13.Pol`](#def-uniquepolytopes-remark13-pol), [`PU6.IsPolytope`](#def-pu6-ispolytope).
 
 <a id="def-uniquepolytopes-remark13-typesetoid"></a>
-**`UniquePolytopes.Remark13.typeSetoid`** (line 54). Two polytopes have the same type if their face lattices are isomorphic.
+**`UniquePolytopes.Remark13.typeSetoid`** (line 62). Two polytopes have the same type if their face lattices are isomorphic.
 
 ```lean
 @[instance_reducible] def UniquePolytopes.Remark13.typeSetoid : (N d : ℕ) → Setoid (UniquePolytopes.Remark13.Pol N d) :=
@@ -3973,7 +4931,7 @@ fun (N d : ℕ) ↦
 Uses: [`PU6.CombEquiv`](#def-pu6-combequiv), [`UniquePolytopes.Remark13.Pol`](#def-uniquepolytopes-remark13-pol), [`PU6.IsPolytope`](#def-pu6-ispolytope).
 
 <a id="def-uniquepolytopes-remark13-types"></a>
-**`UniquePolytopes.Remark13.Types`** (line 57). The types without labels of the `d`-polytopes with `N` vertices.
+**`UniquePolytopes.Remark13.Types`** (line 65). The types without labels of the `d`-polytopes with `N` vertices.
 
 ```lean
 @[reducible] def UniquePolytopes.Remark13.Types : ℕ → ℕ → Type :=
@@ -3983,7 +4941,7 @@ fun (N d : ℕ) ↦ Quotient (UniquePolytopes.Remark13.typeSetoid N d)
 Uses: [`UniquePolytopes.Remark13.Pol`](#def-uniquepolytopes-remark13-pol), [`UniquePolytopes.Remark13.typeSetoid`](#def-uniquepolytopes-remark13-typesetoid).
 
 <a id="def-uniquepolytopes-remark13-labellednumber"></a>
-**`UniquePolytopes.Remark13.labelledNumber`** (line 60). The number of the labelled types.
+**`UniquePolytopes.Remark13.labelledNumber`** (line 68). The number of the labelled types.
 
 ```lean
 def UniquePolytopes.Remark13.labelledNumber : ℕ → ℕ → ℕ :=
@@ -3993,7 +4951,7 @@ fun (N d : ℕ) ↦ (UniquePolytopes.Remark13.Labelled N d).ncard
 Uses: [`UniquePolytopes.Remark13.Labelled`](#def-uniquepolytopes-remark13-labelled).
 
 <a id="def-uniquepolytopes-remark13-typenumber"></a>
-**`UniquePolytopes.Remark13.typeNumber`** (line 62). The number of the types without labels.
+**`UniquePolytopes.Remark13.typeNumber`** (line 70). The number of the types without labels.
 
 ```lean
 def UniquePolytopes.Remark13.typeNumber : ℕ → ℕ → ℕ :=
@@ -4003,7 +4961,7 @@ fun (N d : ℕ) ↦ Nat.card (UniquePolytopes.Remark13.Types N d)
 Uses: [`UniquePolytopes.Remark13.Types`](#def-uniquepolytopes-remark13-types).
 
 <a id="def-uniquepolytopes-remark13-uniquenumber"></a>
-**`UniquePolytopes.Remark13.uniqueNumber`** (line 64). The number of the types without labels of the projectively unique polytopes.
+**`UniquePolytopes.Remark13.uniqueNumber`** (line 72). The number of the types without labels of the projectively unique polytopes.
 
 ```lean
 def UniquePolytopes.Remark13.uniqueNumber : ℕ → ℕ → ℕ :=
@@ -4015,7 +4973,7 @@ fun (N d : ℕ) ↦
 Uses: [`UniquePolytopes.Remark13.Types`](#def-uniquepolytopes-remark13-types), [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`UniquePolytopes.Remark13.Pol`](#def-uniquepolytopes-remark13-pol), [`UniquePolytopes.Remark13.typeSetoid`](#def-uniquepolytopes-remark13-typesetoid), [`PU6.IsPolytope`](#def-pu6-ispolytope).
 
 <a id="def-uniquepolytopes-remark13-padrolphilippesantos-theorem-1-1"></a>
-**`UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1`** (line 117). The statement of a published theorem, Padrol, Philippe and Santos 2024, Theorem 1.1: a lower bound for the number of the labelled types. It is assumed where it is used, and it is not proved here.
+**`UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1`** (line 125). The statement of a published theorem, Padrol, Philippe and Santos 2024, Theorem 1.1: a lower bound for the number of the labelled types. It is assumed where it is used, and it is not proved here.
 
 ```lean
 def UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1 : Prop :=
@@ -4028,10 +4986,23 @@ def UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1 : Prop :=
 
 Uses: [`UniquePolytopes.Remark13.labelledNumber`](#def-uniquepolytopes-remark13-labellednumber).
 
+<a id="def-uniquepolytopes-remark13-alon-theorem-5-1"></a>
+**`UniquePolytopes.Remark13.Alon_Theorem_5_1`** (line 130). The statement of a published theorem, Alon 1986, Theorem 5.1: an upper bound for the number of the labelled types. It is assumed where it is used, and it is not proved here.
+
+```lean
+def UniquePolytopes.Remark13.Alon_Theorem_5_1 : Prop :=
+∀ (d : ℕ),
+  4 ≤ d →
+    ∀ (ε : ℝ),
+      0 < ε → ∃ (N0 : ℕ), ∀ (N : ℕ), N0 ≤ N → ↑(UniquePolytopes.Remark13.labelledNumber N d) ≤ ↑N ^ ((↑d ^ 2 + ε) * ↑N)
+```
+
+Uses: [`UniquePolytopes.Remark13.labelledNumber`](#def-uniquepolytopes-remark13-labellednumber).
+
 ### File `UniquePolytopes/Remarks/S1_3b.lean`
 
 <a id="def-uniquepolytopes-remark13-labellings"></a>
-**`UniquePolytopes.Remark13.labellings`** (line 36). The labellings of the type `t`: the labelled types of the polytopes of the type `t`.
+**`UniquePolytopes.Remark13.labellings`** (line 60). The labellings of the type `t`: the labelled types of the polytopes of the type `t`.
 
 ```lean
 def UniquePolytopes.Remark13.labellings : {N d : ℕ} → UniquePolytopes.Remark13.Types N d → Set (Set (Set (Fin N))) :=
@@ -4069,6 +5040,103 @@ def UniquePolytopes.Remarks.sumTetrahedronSegment : Fin 6 → Fin 4 → ℝ :=
 def UniquePolytopes.Remarks.sumTriangles : Fin 6 → Fin 4 → ℝ :=
 ![![1, 0, 0, 0], ![0, 1, 0, 0], ![-1, -1, 0, 0], ![0, 0, 1, 0], ![0, 0, 0, 1], ![0, 0, -1, -1]]
 ```
+
+### File `UniquePolytopes/Remarks/SlackNotRadical.lean`
+
+<a id="def-pt4-slk-fct"></a>
+**`PT4.Slk.Fct`** (line 50). The facets of the polytope with the vertex list `v`, as sets of vertices.
+
+```lean
+@[reducible] def PT4.Slk.Fct : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ { Z : Set V // PT4Fin.IsFacet v Z }
+```
+
+Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet).
+
+<a id="def-pt4-slk-pr"></a>
+**`PT4.Slk.Pr`** (line 53). The pairs of a facet and a vertex that is not on it.
+
+```lean
+@[reducible] def PT4.Slk.Pr : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ { p : PT4.Slk.Fct v × V // p.2 ∉ ↑p.1 }
+```
+
+Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.Slk.Fct`](#def-pt4-slk-fct).
+
+<a id="def-pt4-slk-slackmatrix"></a>
+**`PT4.Slk.slackMatrix`** (line 58). The symbolic slack matrix: an unknown for each facet and each vertex not on it, and 0 at the incidences.
+
+```lean
+def PT4.Slk.slackMatrix.{u_1} : (K : Type u_1) →
+  [inst : CommRing K] →
+    {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → Matrix (PT4.Slk.Fct v) V (MvPolynomial (PT4.Slk.Pr v) K) :=
+fun (K : Type u_1) [CommRing K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (F : PT4.Slk.Fct v) (i : V) ↦
+  if h : i ∈ ↑F then 0 else MvPolynomial.X ⟨(F, i), h⟩
+```
+
+Uses: [`PT4.Slk.Pr`](#def-pt4-slk-pr), [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.Slk.Fct`](#def-pt4-slk-fct).
+
+<a id="def-pt4-slk-minorideal"></a>
+**`PT4.Slk.minorIdeal`** (line 62). The ideal of the (d+2)-minors of the symbolic slack matrix.
+
+```lean
+def PT4.Slk.minorIdeal.{u_1} : (K : Type u_1) →
+  [inst : CommRing K] → {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → Ideal (MvPolynomial (PT4.Slk.Pr v) K) :=
+fun (K : Type u_1) [CommRing K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
+  Ideal.span
+    {g : MvPolynomial (PT4.Slk.Pr v) K |
+      ∃ (r : Fin (d + 2) → PT4.Slk.Fct v) (c : Fin (d + 2) → V), g = ((PT4.Slk.slackMatrix K v).submatrix r c).det}
+```
+
+Uses: [`PT4.Slk.Pr`](#def-pt4-slk-pr), [`PT4.Slk.slackMatrix`](#def-pt4-slk-slackmatrix), [`PT4.Slk.Fct`](#def-pt4-slk-fct).
+
+<a id="def-pt4-slk-slackideal"></a>
+**`PT4.Slk.slackIdeal`** (line 66). THE SLACK IDEAL: the polynomials h for which the product of h and some monomial is in the ideal of the (d+2)-minors.
+
+```lean
+def PT4.Slk.slackIdeal.{u_1} : (K : Type u_1) →
+  [inst : CommRing K] → {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → Ideal (MvPolynomial (PT4.Slk.Pr v) K) :=
+fun (K : Type u_1) [inst : CommRing K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
+  {
+    carrier :=
+      {h : MvPolynomial (PT4.Slk.Pr v) K |
+        ∃ (s : PT4.Slk.Pr v →₀ ℕ), (MvPolynomial.monomial s) 1 * h ∈ PT4.Slk.minorIdeal K v},
+    add_mem' := @PT4.Slk.slackIdeal._proof_1 K inst V d v, zero_mem' := PT4.Slk.slackIdeal._proof_2 K v,
+    smul_mem' := PT4.Slk.slackIdeal._proof_3 K v }
+```
+
+Uses: [`PT4.Slk.Pr`](#def-pt4-slk-pr), [`PT4.Slk.minorIdeal`](#def-pt4-slk-minorideal).
+
+<a id="def-pt4-slk-param"></a>
+**`PT4.Slk.Param`** (line 663). The functor property: F_A(y), y in A with y^m = 0, are A-realizations of v, one in each class, for each test ring A, compatible with homomorphisms.
+
+```lean
+def PT4.Slk.Param : (m : ℕ) →
+  {V : Type} →
+    {d : ℕ} →
+      (V → Fin d → ℝ) →
+        ((A : Type) →
+            [inst : CommRing A] →
+              [inst_1 : Algebra ℝ A] → PT4.LocSch.Loc A → { y : A // y ^ m = 0 } → V → Fin (d + 1) → A) →
+          Prop :=
+fun (m : ℕ) {V : Type} {d : ℕ} (v : V → Fin d → ℝ)
+    (F :
+      (A : Type) →
+        [inst : CommRing A] →
+          [inst_1 : Algebra ℝ A] → PT4.LocSch.Loc A → { y : A // y ^ m = 0 } → V → Fin (d + 1) → A) ↦
+  (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A),
+      (∀ (y : { y : A // y ^ m = 0 }), PT4.LocSch.AReal L v (F A L y)) ∧
+        (∀ (y y' : { y : A // y ^ m = 0 }), PT4.LocSch.Eqv L (F A L y) (F A L y') → y = y') ∧
+          ∀ (X : V → Fin (d + 1) → A),
+            PT4.LocSch.AReal L v X → ∃ (y : { y : A // y ^ m = 0 }), PT4.LocSch.Eqv L (F A L y) X) ∧
+    ∀ (A B : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] [inst_2 : CommRing B] [inst_3 : Algebra ℝ B]
+      (LA : PT4.LocSch.Loc A) (LB : PT4.LocSch.Loc B) (φ : A →ₐ[ℝ] B),
+      (∀ (a : A), LB.π (φ a) = LA.π a) →
+        ∀ (y : { y : A // y ^ m = 0 }) (z : { z : B // z ^ m = 0 }),
+          ↑z = φ ↑y → PT4.LocSch.Eqv LB (fun (i : V) (k : Fin (d + 1)) ↦ φ (F A LA y i k)) (F B LB z)
+```
+
+Uses: [`PT4.LocSch.AReal`](#def-pt4-locsch-areal), [`PT4.LocSch.Loc`](#def-pt4-locsch-loc), [`PT4.LocSch.Eqv`](#def-pt4-locsch-eqv).
 
 ### File `UniquePolytopes/Remarks/SlackRank.lean`
 
@@ -4241,3 +5309,33 @@ fun (n m : ℕ) (x z : ℕ → ℝ) (C : Set PT4.Arith.Ell) ↦
 ```
 
 Uses: [`PT4.PapLay.ConvexPolygon`](#def-pt4-paplay-convexpolygon), [`PT4.PapLay.Fits`](#def-pt4-paplay-fits), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+### File `UniquePolytopes/UsualForms.lean`
+
+<a id="def-uniquepolytopes-usualforms-pm"></a>
+**`UniquePolytopes.UsualForms.pm`** (line 34). The projective map of a linear bijection `g` of `ℝ × ℝ^d`: the point `x` goes to the second part of `g (1, x)`, divided by the first part.
+
+```lean
+def UniquePolytopes.UsualForms.pm : {d : ℕ} → ((ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) → (Fin d → ℝ) → Fin d → ℝ :=
+fun {d : ℕ} (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (x : Fin d → ℝ) ↦ (g (1, x)).1⁻¹ • (g (1, x)).2
+```
+
+<a id="def-uniquepolytopes-usualforms-pairs"></a>
+**`UniquePolytopes.UsualForms.pairs`** (line 172). The two lists of unknowns, one with the facets as faces of dimension d - 1 and one with the facets as maximal proper faces, correspond to each other: the pair of a facet and a vertex stays the same.
+
+```lean
+def UniquePolytopes.UsualForms.pairs : {V : Type} →
+  [Fintype V] → {d : ℕ} → {v : V → Fin d → ℝ} → UniquePolytopes.Challenge.IsPolytope v → PL.F2.NI v ≃ PT4.Slk.Pr v :=
+fun {V : Type} [Fintype V] {d : ℕ} {v : V → Fin d → ℝ} (hv : UniquePolytopes.Challenge.IsPolytope v) ↦
+  {
+    toFun := fun (p : PL.F2.NI v) ↦
+      ⟨(⟨↑(↑p).1, UniquePolytopes.UsualForms.pairs._proof_1 hv p⟩, (↑p).2),
+        UniquePolytopes.UsualForms.pairs._proof_2 p⟩,
+    invFun := fun (p : PT4.Slk.Pr v) ↦
+      ⟨(⟨↑(↑p).1, UniquePolytopes.UsualForms.pairs._proof_3 hv p⟩, (↑p).2),
+        UniquePolytopes.UsualForms.pairs._proof_4 p⟩,
+    left_inv := UniquePolytopes.UsualForms.pairs._proof_7 hv,
+    right_inv := UniquePolytopes.UsualForms.pairs._proof_10 hv }
+```
+
+Uses: [`PT4.Slk.Pr`](#def-pt4-slk-pr), [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`PL.F2.NI`](#def-pl-f2-ni), [`PT4.Slk.Fct`](#def-pt4-slk-fct), [`PT4Fin.hom`](#def-pt4fin-hom), [`PU6.IsFace`](#def-pu6-isface), [`PT4Fin.Fct`](#def-pt4fin-fct), [`PT4Fin.Eh`](#def-pt4fin-eh).

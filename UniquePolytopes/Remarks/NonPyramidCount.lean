@@ -3,7 +3,7 @@ Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import UniquePolytopes.Remarks.NonPyramids
-import Library.PaperForms.Count
+import UniquePolytopes.ShortProofs.Count
 
 set_option linter.unusedSectionVars false
 
@@ -13,8 +13,8 @@ set_option linter.unusedSectionVars false
 HAND PROOF. The names are those of the module NonPyramids. (1) `link`. The faces of the split family that contain the vertex `(x_v, 1)` are in bijection with the faces of `x`, if the second new vertex takes the place
 of `v`: from `H` one gets `H - H(x_v) t`, and back one restricts to `t = 0`. So the split type together with the name of this vertex determines the type of `x` (`unsplit`). A split type with `M + 1`
 vertices comes from at most `M + 1` types (`Fam.step`). After `r` splittings at least `K / N^r` types are left from `K` types, if no polytope has more than `N` vertices (`Fam.steps`).
-(2) The proof of Theorem 1.2 in dimension 4 gives `K >= N^((1-3h)N)` types `P_{n,T}` with `N - r` vertices, where `r = d - 4` (`base`, with the multiplicity `N^8`, the choice of `n` and the estimates of the module
-PL.Count). (3) `N^((1-3h)N) / N^r >= N^((1-e)N) + 1` for all large `N`, if `6h <= e`.
+(2) The proof of the first count of Section 7 in dimension 4 gives `K >= N^((1-3h)N)` types `P_{n,T}` with `N - r` vertices, where `r = d - 4` (`base`, with the multiplicity `N^8`, the choice of `n` and the estimates of the module
+ShortProofs.Count). (3) `N^((1-3h)N) / N^r >= N^((1-e)N) + 1` for all large `N`, if `6h <= e`.
 
 PRINTED TEXT.
 Proposition 7.1:
@@ -23,10 +23,10 @@ Let $d\ge4$.
 (b) Let $\varepsilon>0$. For all sufficiently large $N$ there are at least $N^{(1-\varepsilon)N}$ projectively unique $d$-polytopes with exactly $N$ vertices that are not pyramids, no two of them combinatorially equivalent.
 
 STATEMENTS.
-* `non_pyramid_count` : the statement `Theorem_1_2` of `UniquePolytopes.Challenge` with the additional property `not IsPyramid`.
+* `non_pyramid_count` : the statement `Theorem_1_2` of `UniquePolytopes.Challenge` with `1 - ε` in place of `4 - ε` and with the additional property `not IsPyramid`.
 
 Fidelity. The reader saw the Lean statements without their comments and without the paper; the words SAME, STRONGER and WEAKER are the result of a comparison of that reading with the printed statement.
-* `non_pyramid_count` : SAME, for part (b). STRONGER than Theorem 1.2.
+* `non_pyramid_count` : SAME, for part (b).
 -/
 
 namespace UniquePolytopes.Strength.Split
@@ -208,7 +208,7 @@ theorem Fam.steps {K M N : ℕ} {E : Type} [AddCommGroup E] [Module ℝ E] [Fini
 
 open PT4.Lnk in
 open PT4.Cap (Cl) in
-open private PL.Count.multiplicity from Library.PaperForms.Count in
+open private ShortProofs.Count.multiplicity from UniquePolytopes.ShortProofs.Count in
 theorem base {n N k K : ℕ} (hn : 42 ≤ n) (h5 : n.Coprime 5) (hN : 8 * n + k ≤ N) (hK : K * N ^ 8 ≤ (n * ((n - 46) / 2)).choose k) :
     Fam K (8 * n + k) PT4.Cap.E5 := by
   classical
@@ -226,7 +226,7 @@ theorem base {n N k K : ℕ} (hn : 42 ≤ n) (h5 : n.Coprime 5) (hN : 8 * n + k 
     exact face_iff Th ht
   obtain ⟨f, hf⟩ := PT4.Cap.Cnt.classes (fun S T : D => CombEquiv (P S.val) (P T.val))
     (fun _ => PT4.Cap.Cnt.ce_refl _) (fun _ _ h => PT4.Cap.Cnt.ce_symm h) (fun _ _ _ h h' => PT4.Cap.Cnt.ce_trans h h')
-    (N ^ 8) (pow_pos (by omega) _) (PL.Count.multiplicity hn h5 hN A hA) K hsize
+    (N ^ 8) (pow_pos (by omega) _) (ShortProofs.Count.multiplicity hn h5 hN A hA) K hsize
   refine ⟨fun i => Vx n (f i).val, fun i => inferInstance, fun i => vx fun s : (f i).val => (s : Cl n), fun i => ?_, fun i j hij h => hf i j hij ?_⟩
   · have hg := good_of_allowed (good (f i))
     have hp := hpoly hn (unit5 h5) _ hg
@@ -265,8 +265,8 @@ theorem not_pyr {ι E : Type} [Fintype ι] [AddCommGroup E] [Module ℝ E] {d : 
   rw [this, finrank_top, finrank_prod, finrank_self, finrank_fin_fun] at hd
   omega
 
-open private PL.Count.budget PL.Count.parameters PL.Count.log_bound from Library.PaperForms.Count in
-/-- **Theorem 1.2 without pyramids.** Let `d ≥ 4` and `ε > 0`. For all sufficiently large `N` there are at least `N ^ ((1 - ε) N)` projectively unique `d`-polytopes with
+open private ShortProofs.Count.budget ShortProofs.Count.parameters ShortProofs.Count.log_bound from UniquePolytopes.ShortProofs.Count in
+/-- **Proposition 7.1 (b).** Let `d ≥ 4` and `ε > 0`. For all sufficiently large `N` there are at least `N ^ ((1 - ε) N)` projectively unique `d`-polytopes with
 exactly `N` vertices that are not pyramids, no two of them combinatorially equivalent. -/
 theorem non_pyramid_count (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
     ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ), (N : ℝ) ^ ((1 - ε) * N) ≤ K ∧
@@ -286,9 +286,9 @@ theorem non_pyramid_count (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : �
   have hn : 2 ≤ (N : ℝ) := by exact_mod_cast (show 2 ≤ N by omega)
   have hn₀ : 0 < (N : ℝ) := by linarith
   have hl : B ≤ Real.log N := (Real.le_log_iff_exp_le hn₀).mpr (h₀.trans (by exact_mod_cast (show N₀ ≤ N by omega)))
-  have hb := PL.Count.log_bound hn₀ hd₀ ((le_max_right _ _).trans hl)
-  obtain ⟨n, k, h42, h5, he, hk, h9, hm⟩ := PL.Count.parameters r N δ hd₀ hd₁ hn ((le_max_left _ _).trans hl) hb
-  obtain ⟨K, hK, hc⟩ := PL.Count.budget hd₀ hd₁ hn hk h9 hm
+  have hb := ShortProofs.Count.log_bound hn₀ hd₀ ((le_max_right _ _).trans hl)
+  obtain ⟨n, k, h42, h5, he, hk, h9, hm⟩ := ShortProofs.Count.parameters r N δ hd₀ hd₁ hn ((le_max_left _ _).trans hl) hb
+  obtain ⟨K, hK, hc⟩ := ShortProofs.Count.budget hd₀ hd₁ hn hk h9 hm
   obtain ⟨E', i1, i2, i3, h1, ι, i4, x, h2, h3⟩ := (Split.base h42 h5 (show 8 * n + k ≤ N by omega) hc).steps (N := N) r (K / N ^ r) (Nat.div_mul_le_self _ _) (by omega)
   rw [he] at h2
   have h1' : finrank ℝ E' = 4 + r + 1 := by rw [h1, finrank_fin_fun]; omega

@@ -1,12 +1,12 @@
 printed	label	kind	lean	challenge	status	assumptions	second_proof
 1.1	thm:main	theorem	UniquePolytopes.thm_main	UniquePolytopes.Solution.theorem_1_1	proved	none	-
-1.2	thm:count	theorem	UniquePolytopes.thm_count	UniquePolytopes.Solution.theorem_1_2	proved	none	-
-1.3	thm:strong	remark, parts (a) and (b)	-	-	not proved here	-	-
-1.3	thm:strong	remark, comparison with the published lower bound for d = 4	UniquePolytopes.comparison_dim_four	-	proved	Padrol, Philippe and Santos, Math. Ann. 389 (2024), Theorem 1.1, is the named hypothesis PadrolPhilippeSantos_Theorem_1_1.	-
-1.3	thm:strong	remark, the sentence that each type has at most N! labellings	UniquePolytopes.Remark13.labellings_le	-	proved	none	-
+1.2	thm:count	theorem	UniquePolytopes.count_four	UniquePolytopes.Solution.theorem_1_2	proved	none	-
+1.3	thm:strong	remark, parts (a) and (b)	UniquePolytopes.thm_strong_hub UniquePolytopes.thm_strong_dim UniquePolytopes.Remark13.remark_1_3_a	UniquePolytopes.Solution.remark_1_3_a UniquePolytopes.Solution.remark_1_3_b	proved	none	-
+1.3	thm:strong	remark, comparison with the published lower bound	UniquePolytopes.Remark13.lower_bound_all_types UniquePolytopes.Remark13.comparison_dim_four	-	proved relative to a cited hypothesis	Padrol, Philippe and Santos, Math. Ann. 389 (2024), Theorem 1.1, is the named hypothesis PadrolPhilippeSantos_Theorem_1_1.	-
+1.3	thm:strong	remark, comparison with published bounds, with an upper bound	UniquePolytopes.Remark13.remark_1_3_comparison UniquePolytopes.Remark13.labellings_le	-	proved relative to a cited hypothesis	Padrol, Philippe and Santos, Math. Ann. 389 (2024), Theorem 1.1, is the named hypothesis PadrolPhilippeSantos_Theorem_1_1. Alon, Mathematika 33 (1986), Theorem 5.1, is the named hypothesis Alon_Theorem_5_1; it gives an upper bound that the printed remark does not have.	-
 1.4	thm:field	theorem	UniquePolytopes.thm_field	UniquePolytopes.Solution.theorem_1_4	proved	none	-
 1.5	thm:flag	theorem	UniquePolytopes.thm_flag_false UniquePolytopes.thm_flag_iso	UniquePolytopes.Solution.theorem_1_5_a UniquePolytopes.Solution.theorem_1_5_b	proved	none	-
-2.1	lem:pyramid	lemma	UniquePolytopes.lem_pyramid_pu UniquePolytopes.lem_pyramid_type	-	proved	none	-
+2.1	lem:pyramid	lemma	UniquePolytopes.lem_pyramid_pu UniquePolytopes.lem_pyramid_type UniquePolytopes.PyramidField.pyramid_realization	-	proved	none	-
 3.1	lem:holes	lemma	UniquePolytopes.lem_holes	-	proved	none	-
 3.2	lem:samecap	lemma	UniquePolytopes.lem_samecap	-	proved	none	ShortProofs.SameCap.lem_samecap_short
 3.3	(no label)	definition	PL.U1.Points UniquePolytopes.PrintedDefinitions.P UniquePolytopes.PrintedDefinitions.definition_3_3 UniquePolytopes.PrintedDefinitions.points_formal	-	definition	none	-
@@ -22,7 +22,7 @@ printed	label	kind	lean	challenge	status	assumptions	second_proof
 8.2	prop:reduction	proposition	UniquePolytopes.prop_reduction	-	proved	none	ShortProofs.Reduction.prop_reduction_short
 9.1	prop:integer	proposition	UniquePolytopes.prop_integer	-	proved	none	ShortProofs.IntegerPoints.prop_integer_short
 10.1	def:system	definition	PT4.PapLay.System UniquePolytopes.PrintedDefinitions.ArithmeticSystem UniquePolytopes.PrintedDefinitions.definition_10_1 UniquePolytopes.PrintedDefinitions.caps_by_numbers	-	definition	none	-
-10.2	thm:completion	theorem	UniquePolytopes.thm_completion	-	proved	none	-
+10.2	thm:completion	theorem	UniquePolytopes.thm_completion_printed UniquePolytopes.printed_caps UniquePolytopes.printed_blocks UniquePolytopes.thm_completion	-	proved	none	-
 10.3	lem:host	lemma	UniquePolytopes.lem_host	-	proved	none	-
 11.1	lem:arith	lemma	UniquePolytopes.lem_arith_par UniquePolytopes.lem_arith_new UniquePolytopes.lem_arith_sum UniquePolytopes.lem_arith_square	-	proved	none	-
 11.2	prop:system	proposition	UniquePolytopes.prop_system	-	proved	none	ShortProofs.FieldSystem.prop_system_short
@@ -47,20 +47,21 @@ printed	label	kind	lean	challenge	status	assumptions	second_proof
 12.10	prop:flex	proposition	UniquePolytopes.Strength.first_order UniquePolytopes.Strength.unique_with_flexes UniquePolytopes.Strength.flexes_pab	-	proved	none	-
 12.11	cor:small	corollary	UniquePolytopes.Strength.small_example	-	proved	none	-
 12.12	cor:least	corollary	UniquePolytopes.Strength.least_example UniquePolytopes.Remarks.least_count UniquePolytopes.Remarks.pair_qualifies UniquePolytopes.Remarks.least_f0	-	proved	none	-
--	-	text of Section 1: dimension at most three, and four is the smallest dimension with infinitely many types	UniquePolytopes.Text.low_dimension UniquePolytopes.Text.four_smallest	-	proved	Adiprasito and Ziegler, Invent. Math. 199 (2015), Section 1, is the named hypothesis AdiprasitoZiegler_Section_1.	-
+-	-	text of Section 1: dimension at most three, and four is the smallest dimension with infinitely many types	UniquePolytopes.Text.low_dimension UniquePolytopes.Text.four_smallest	-	proved relative to a cited hypothesis	Adiprasito and Ziegler, Invent. Math. 199 (2015), Section 1, is the named hypothesis AdiprasitoZiegler_Section_1.	-
 -	-	text of Section 1, after Theorem 1.1: the list of eleven types	UniquePolytopes.Text.no_finite_list	-	proved	none	-
--	-	text of Section 1: large d from published results	UniquePolytopes.Text.large_dimension UniquePolytopes.Text.every_number_of_published	-	proved	Three published theorems are named hypotheses: AdiprasitoZiegler_Theorem_II (Invent. Math. 199 (2015), Theorem II); McMullen_Theorem_5_2 and McMullen_Section_6 (Discrete Math. 14 (1976), Theorem 5.2 and Section 6).	-
--	-	text of Section 1: large d, the step on the small excesses	UniquePolytopes.Text.small	-	proved	McMullen_Section_6 (Discrete Math. 14 (1976), Section 6) is a named hypothesis.	-
--	-	text of Section 1: large d, the steps on products of two simplices, pyramids and vertex sums	UniquePolytopes.Text.Occurs.pyramid UniquePolytopes.Text.Occurs.product UniquePolytopes.Text.Occurs.sum UniquePolytopes.RemarkForms.product_two_simplices UniquePolytopes.RemarkForms.pyramid_excess UniquePolytopes.RemarkForms.vertex_sum_excess	-	proved	McMullen_Theorem_5_2 (Discrete Math. 14 (1976), Theorem 5.2) is a named hypothesis.	-
--	-	text of Section 1: large d, the excesses 83, 95, 107, ... of the 69-dimensional polytopes	UniquePolytopes.RemarkForms.excess_69	-	proved	AdiprasitoZiegler_Theorem_II (Invent. Math. 199 (2015), Theorem II) is a named hypothesis.	-
--	-	text of Section 1: large d, the gaps in the progression are filled by vertex sums with small polytopes	UniquePolytopes.RemarkForms.gaps_filled_unique	-	proved	Three published theorems are named hypotheses: AdiprasitoZiegler_Theorem_II (Invent. Math. 199 (2015), Theorem II); McMullen_Theorem_5_2 and McMullen_Section_6 (Discrete Math. 14 (1976), Theorem 5.2 and Section 6).	-
--	-	text of Section 1: large d, each excess from 83 on in each dimension from 76 on	UniquePolytopes.RemarkForms.every_excess	-	proved	Three published theorems are named hypotheses: AdiprasitoZiegler_Theorem_II (Invent. Math. 199 (2015), Theorem II); McMullen_Theorem_5_2 and McMullen_Section_6 (Discrete Math. 14 (1976), Theorem 5.2 and Section 6).	-
+-	-	text of Sections 1 and 7: large d from published results	UniquePolytopes.Text.large_dimension UniquePolytopes.Text.every_number_of_published	-	proved relative to a cited hypothesis	Three published theorems are named hypotheses: AdiprasitoZiegler_Theorem_II (Invent. Math. 199 (2015), Theorem II); McMullen_Theorem_5_2 and McMullen_Section_6 (Discrete Math. 14 (1976), Theorem 5.2 and Section 6).	-
+-	-	text of Sections 1 and 7: large d, the step on the small excesses	UniquePolytopes.Text.small	-	proved relative to a cited hypothesis	McMullen_Section_6 (Discrete Math. 14 (1976), Section 6) is a named hypothesis.	-
+-	-	text of Sections 1 and 7: large d, the steps on products of two simplices, pyramids and vertex sums	UniquePolytopes.Text.Occurs.pyramid UniquePolytopes.Text.Occurs.product UniquePolytopes.Text.Occurs.sum UniquePolytopes.RemarkForms.product_two_simplices UniquePolytopes.RemarkForms.pyramid_excess UniquePolytopes.RemarkForms.vertex_sum_excess	-	proved relative to a cited hypothesis	McMullen_Theorem_5_2 (Discrete Math. 14 (1976), Theorem 5.2) is a named hypothesis.	-
+-	-	text of Sections 1 and 7: large d, the excesses 83, 95, 107, ... of the 69-dimensional polytopes	UniquePolytopes.RemarkForms.excess_69	-	proved relative to a cited hypothesis	AdiprasitoZiegler_Theorem_II (Invent. Math. 199 (2015), Theorem II) is a named hypothesis.	-
+-	-	text of Sections 1 and 7: large d, the gaps in the progression are filled by vertex sums with small polytopes	UniquePolytopes.RemarkForms.gaps_filled_unique	-	proved relative to a cited hypothesis	Three published theorems are named hypotheses: AdiprasitoZiegler_Theorem_II (Invent. Math. 199 (2015), Theorem II); McMullen_Theorem_5_2 and McMullen_Section_6 (Discrete Math. 14 (1976), Theorem 5.2 and Section 6).	-
+-	-	text of Sections 1 and 7: large d, each excess from 83 on in each dimension from 76 on	UniquePolytopes.RemarkForms.every_excess	-	proved relative to a cited hypothesis	Three published theorems are named hypotheses: AdiprasitoZiegler_Theorem_II (Invent. Math. 199 (2015), Theorem II); McMullen_Theorem_5_2 and McMullen_Section_6 (Discrete Math. 14 (1976), Theorem 5.2 and Section 6).	-
 -	-	text of Section 1, before Theorem 1.4: three real number fields	UniquePolytopes.Text.three_fields	-	proved	none	-
 -	-	text of Section 1, before (1.1): the dimension 24	UniquePolytopes.Text.dimension_24 UniquePolytopes.Text.projective_maps_free UniquePolytopes.Text.join_is_pyramid UniquePolytopes.Text.dimension_pyramid	-	proved	none	-
+-	-	text of Section 1, after Theorem 1.4: a polytope and the pyramid over it have the same least field	UniquePolytopes.PyramidField.pyramid_leastField	-	proved	none	-
 -	-	text of Section 1, after Theorem 1.4: a space that is stably equivalent to a point and has positive dimension modulo projective maps	UniquePolytopes.Pentagon.pentagon_space	-	proved	none	-
 -	-	text of Section 1, after Theorem 1.5: the equation x^2 + y^2 = 0	UniquePolytopes.Model.sum_of_squares	-	proved	none	-
 -	-	text of Section 1, after Theorem 1.5: the linearized equations	UniquePolytopes.Tangent.flex_of_positive_dimension	-	proved	none	-
--	-	text of Section 1, after Theorem 1.5: the real solutions near P	UniquePolytopes.Text.near_real_solutions	-	proved	none	-
+-	-	text of Section 1, after Theorem 1.1: the real solutions near P	UniquePolytopes.Text.near_real_solutions	-	proved	none	-
 -	-	text of Section 1, the idea: the facets of the free sum of two polygons	UniquePolytopes.Text.free_sum_facets_general UniquePolytopes.Text.free_sum_facets	-	proved	none	-
 -	-	text of Section 1, the idea: one recurrence for the regular polygon and the parabola, and what forces the two values of kappa	UniquePolytopes.Conics.recurrence_parabola_polygon UniquePolytopes.KappaForced.closed_polygon UniquePolytopes.KappaForced.caps_force_two UniquePolytopes.Recurrence.parallels_give_recurrence UniquePolytopes.Recurrence.closed_recurrence UniquePolytopes.Recurrence.chain_recurrence PT4.PapForm.prop_8_2_a	-	proved	none	-
 -	-	text of Section 1, the idea, and Section 13, Question 5: the conics	UniquePolytopes.Conics.recurrence_conic	-	proved	none	-
@@ -72,6 +73,7 @@ printed	label	kind	lean	challenge	status	assumptions	second_proof
 -	-	text of Section 3: (P1)	UniquePolytopes.Text.rim_open	-	proved	none	-
 -	-	text of Section 3: (P2), (P3), (P4)	UniquePolytopes.Text.fact_P2 UniquePolytopes.Text.open_in_four UniquePolytopes.Text.fact_P3 UniquePolytopes.Text.fact_P4	-	proved	none	-
 -	-	text of Section 5, the proof of Lemma 5.2: star polygons	UniquePolytopes.Star.star_parallel UniquePolytopes.Star.star_not_convex	-	proved	none	-
+-	-	text of Section 7: the first count, Theorem 1.2 with the exponent 1 in place of 4	UniquePolytopes.thm_count	-	proved	none	ShortProofs.Count.thm_count_short
 -	-	text of Section 7: Steps 1 to 4 of the proof of Proposition 7.1	UniquePolytopes.Strength.Split.rig_of_far UniquePolytopes.Strength.Split.HPU_spl UniquePolytopes.Strength.Split.link UniquePolytopes.Strength.Split.Rig_spl UniquePolytopes.Strength.Split.far UniquePolytopes.Strength.Split.np UniquePolytopes.FaceCondition.hpu_iff	-	proved	none	-
 -	-	(8.2)	PT4.PapForm.rigid_crit	-	proved	none	-
 -	-	text of Section 8, after Lemma 8.1	UniquePolytopes.Text.grid_polytope UniquePolytopes.Text.disjoint_holes_not_proportional UniquePolytopes.Text.not_proportional	-	proved	none	-
@@ -91,4 +93,31 @@ printed	label	kind	lean	challenge	status	assumptions	second_proof
 -	-	(12.8)	PT4.Acn.classify	-	proved	none	-
 -	-	text of Section 12, before Proposition 12.8: the point p of Z	UniquePolytopes.Text.equivalent_point_eq	-	proved	none	-
 -	-	text of Section 12, the proof of Proposition 12.9 (b): a toric slack ideal, the matrix with the entries 0 and 1, and the bound 32	UniquePolytopes.Text.zero_one_matrix ShortProofs.Slack.toric_vertices_le	-	proved	none	-
--	-	text of Section 12, after Proposition 12.9: the positive semidefinite rank	UniquePolytopes.PsdRank.rank_of_unique UniquePolytopes.PsdRank.rank_larger	-	proved	Gouveia, Pashkovich, Robinson and Thomas 2017 (J. Combin. Theory Ser. A 145), Theorem 4.1 and Section 1, is the named hypothesis GPRT.	-
+-	-	text of Section 12, after Proposition 12.9: the positive semidefinite rank	UniquePolytopes.PsdRank.rank_of_unique UniquePolytopes.PsdRank.rank_larger	-	proved relative to a cited hypothesis	Gouveia, Pashkovich, Robinson and Thomas 2017 (J. Combin. Theory Ser. A 145), Theorem 4.1 and Section 1, is the named hypothesis GPRT.	-
+-	-	the definitions of Sections 2 and 12 in their usual form (projective map, combinatorial type, slack ideal)	UniquePolytopes.UsualForms.projIso_iff UniquePolytopes.UsualForms.combEquiv_iff UniquePolytopes.UsualForms.slack_iff_pow UniquePolytopes.UsualForms.slack_agree	-	proved	none	-
+11.8	prop:degreeupper	proposition	UniquePolytopes.Degree.least_field_degree_printed UniquePolytopes.Degree.least_field_degree UniquePolytopes.Degree.small_field	-	proved	none	-
+-	-	text after Proposition 11.8: the bound for d = 4	UniquePolytopes.Degree.vertices_ge UniquePolytopes.Degree.least_field_degree_printed	-	proved	none	-
+-	-	text before the proof of Proposition 11.8: the degree of the field of an isolated real zero	UniquePolytopes.Degree.isolated_degree	-	proved	none	-
+11.7	prop:degreecount	proposition	UniquePolytopes.Strength.degree_count UniquePolytopes.Strength.finrank_two	-	proved	none	-
+-	-	text after Proposition 11.7: a degree that is exponential in N	UniquePolytopes.Strength.degree_count_large UniquePolytopes.Strength.degree_large UniquePolytopes.Strength.degree_count_field	-	proved	none	-
+12.15	lem:normal	lemma	PT4.Ger.norm_iso PT4.LocSys.class_of_vectors	-	proved	none	-
+12.16	lem:yoneda	lemma	PT4.Ger.locIso_of	-	proved	none	-
+12.13	thm:local	theorem	PT4.Ger.germ_zero PT4.Ger.germ_conv	-	proved	none	-
+12.14	cor:order	corollary	PT4.Ger.germ_pow PT4.Ger.flex_order_locIso PT4.Ger.flex_order	-	proved	none	-
+-	-	text of the proof of Theorem 12.13 (a): a projectively unique 4-polytope with many vertices is not a pyramid	PT4.Ger.not_pyramid	-	proved	none	-
+12.17	lem:four	lemma	PT4.LocSys.four_vertices	-	proved	none	-
+12.18	lem:foursys	lemma	PT4.LocSys.four_vertices_system PT4.LocSys.exists_union	-	proved	none	-
+12.19	prop:local	proposition	PT4.LocSys.local_correspondence PT4.LocSys.exists_polytope	-	proved	none	-
+12.20	lem:nform	lemma	PT4.LocSys.square_form	-	proved	none	-
+12.21	lem:norim	lemma	PT4.LocSys.chordB_rim PT4.LocSys.squareB_rim	-	proved	none	-
+12.22	lem:arithA	lemma	PT4.LocSys.chord_lift PT4.LocSys.good_mult PT4.LocSys.new_good PT4.LocSys.new_mult PT4.LocSys.sum_good PT4.LocSys.sum_mult PT4.LocSys.square_lift	-	proved	none	-
+12.23	prop:sysA	proposition	PT4.LocSys.arithmetic_system	-	proved	none	-
+-	-	text of the proof of Theorem 12.13 (a): the polytope of the system	PT4.LocSys.polytope_of_zero	-	proved	none	-
+-	-	text of the proof of Corollary 12.14: rational vertices, and the classes of a projective image	PT4.LocSys.polytope_of_zero PT4.LocSys.classes_proj	-	proved	none	-
+12.24	lem:slackA	lemma	PT4.Slk.real_of_slack PT4.Slk.scale_of_eqv	-	proved	none	-
+12.25	prop:notradical	proposition	PT4.Slk.slack_nilpotent PT4.Slk.slack_not_radical PT4.Slk.slack_of_param UniquePolytopes.UsualForms.slack_infinitely_many	-	proved	none	-
+11.9	prop:length	proposition	PT4.Ger.one_solution	-	proved	none	-
+12.26	prop:pabgerm	proposition	UniquePolytopes.Germ.locIso_cubs UniquePolytopes.Germ.germ_nodes UniquePolytopes.Germ.dim_nsys UniquePolytopes.Germ.lin_nsys UniquePolytopes.Germ.flexes_exact	-	proved	none	-
+-	-	text on the choice of the five vertices and of the tree for P(a,b)	UniquePolytopes.Germ.exists_norm_pab	-	proved	none	-
+12.27	prop:linbound	proposition	PT4.LinB.T1 PT4.LinB.T2 PT4.LinB.vertices_iff PT4.LinB.facets_iff	-	proved	none	-
+-	-	the exceptions to the linear bound, and polytopes with all facets simplices or all vertices simple	PT4.LinB.vertices_exception PT4.LinB.facets_exception PT4.LinB.simplicial PT4.LinB.simple PT4.LinB.T3_simplicial	-	proved	none	-

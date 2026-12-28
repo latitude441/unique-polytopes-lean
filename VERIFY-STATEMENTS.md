@@ -1,6 +1,6 @@
 # Verification guide, second part: the other statements
 
-This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v1`. "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
+This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2`. "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
 
 One entry for each row of `CLAIMS.tsv` that Section 1 does not cover, in the order of that table. The printed text is quoted from `CORRESPONDENCE.md`. In a quotation the keys [CU], [AZ] and [McM] stand for references of the paper; the first part of `CORRESPONDENCE.md` says which, and it explains the words of the readers (SAME, STRONGER, WEAKER). Commit and toolchain: Section 4. Reproduction: Section 5.
 
@@ -8,56 +8,44 @@ A long statement can use many definitions. The entry names those that the statem
 
 **One habit of the printer.** Lean prints `(⋃ t, f t) = S` without the brackets, as `⋃ t, f t = S`, and the same for `⋂`, `⨅` and `⨆`. The brackets are in the source file. This concerns: `UniquePolytopes.Remark13.labellings_le`, `UniquePolytopes.lem_kernel`, `UniquePolytopes.Text.grid_polytope`, `ShortProofs.Kernel.lem_kernel_short`.
 
-### 1.3, remark, parts (a) and (b)
+### 1.3, remark, comparison with the published lower bound
 
 **Informal statement** (printed text):
 
-> The following bounds are Theorems 1.1 and 1.2 of the companion paper *Projective uniqueness and the number of convex polytopes* [CU], and the proofs there do not use the present paper. Here we prove only the case $d=4$ of part (b), in Proposition 11.6, and none of our proofs uses the two bounds. Let $d\ge4$.
->
-> **(a)** For each $N\ge d+17$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge21$.
->
-> **(b)** Let $\varepsilon>0$. For all sufficiently large $N$ there are at least $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N}$ projectively unique $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.
->
-> We do not claim that the constant $d(\lfloor d/2\rfloor-1)$ in (b) or the bound $d+17$ in (a) is the best possible.
->
-> For $d=4$ the bound in (b) is $N^{(4-\varepsilon)N}$. We compare it with a published lower bound for the number of all $4$-polytopes. There are at least $(N!)^{2-o(1)}$ labelled types of $4$-polytopes with $N$ vertices [Padrol, Philippe and Santos 2024, Theorem 1.1].
-> Each type has at most $N!$ labellings, so this gives at least $N^{(1-\varepsilon)N}$ types without labels for all sufficiently large $N$. Our types are counted without labels too. So Theorem 1.2 for $d=4$ has the same exponent as this bound for all types, and the exponent in (b) is larger. These are comparisons of lower bounds. They do not say that the projectively unique types are a positive proportion of all types.
+Printed text: the text of Remark 1.3 above, after part (b).
 
-**Status:** not proved here.
-
-There is no Lean statement for this text.
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- Reader: `comparison_dim_four` SAME as the printed comparison for `d = 4`. It has the cited theorem as a hypothesis, so it does not give part (b), which is printed without a condition.
-- Reader: `labellings_le` STRONGER than the sentence: all `N` and `d`, and the bound for the total number too.
-- Part (b) with $d=4$: Proposition 11.6 has the bound for each real number field, and any one field gives the bound for all types. This step is the lemma `UniquePolytopes.Remark13.unique_dim_four` in the proof of `comparison_dim_four`, and it has no hypothesis. The lemma had no reading of its own, so `CLAIMS.tsv` does not list it.
-- `typeNumber N d` is the number of the types without labels, `labelledNumber N d` that of the labelled types, and `uniqueNumber N d` that of the types without labels of projectively unique polytopes.
-- The sentences on what is not claimed have no Lean statement.
-
-### 1.3, remark, comparison with the published lower bound for d = 4
-
-**Informal statement** (printed text):
-
-> The following bounds are Theorems 1.1 and 1.2 of the companion paper *Projective uniqueness and the number of convex polytopes* [CU], and the proofs there do not use the present paper. Here we prove only the case $d=4$ of part (b), in Proposition 11.6, and none of our proofs uses the two bounds. Let $d\ge4$.
->
-> **(a)** For each $N\ge d+17$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge21$.
->
-> **(b)** Let $\varepsilon>0$. For all sufficiently large $N$ there are at least $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N}$ projectively unique $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.
->
-> We do not claim that the constant $d(\lfloor d/2\rfloor-1)$ in (b) or the bound $d+17$ in (a) is the best possible.
->
-> For $d=4$ the bound in (b) is $N^{(4-\varepsilon)N}$. We compare it with a published lower bound for the number of all $4$-polytopes. There are at least $(N!)^{2-o(1)}$ labelled types of $4$-polytopes with $N$ vertices [Padrol, Philippe and Santos 2024, Theorem 1.1].
-> Each type has at most $N!$ labellings, so this gives at least $N^{(1-\varepsilon)N}$ types without labels for all sufficiently large $N$. Our types are counted without labels too. So Theorem 1.2 for $d=4$ has the same exponent as this bound for all types, and the exponent in (b) is larger. These are comparisons of lower bounds. They do not say that the projectively unique types are a positive proportion of all types.
-
-**Status:** proved.
+**Status:** proved relative to a cited hypothesis.
 
 **Assumption of this entry** (from `CLAIMS.tsv`): Padrol, Philippe and Santos, Math. Ann. 389 (2024), Theorem 1.1, is the named hypothesis PadrolPhilippeSantos_Theorem_1_1.
 
-**Lean theorem** `UniquePolytopes.comparison_dim_four` (file `UniquePolytopes/Separate.lean`):
+**Lean theorem** `UniquePolytopes.Remark13.lower_bound_all_types` (file `UniquePolytopes/Remarks/AllTypesLowerBound.lean`):
 
 ```lean
-theorem UniquePolytopes.comparison_dim_four (pps : UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1) (ε : ℝ)
+theorem UniquePolytopes.Remark13.lower_bound_all_types (pps : UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1)
+  (d : ℕ) (hd : 4 ≤ d) :
+  ↑d - 3 < ↑d * (↑(d / 2) - 1) ∧
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ (N0 : ℕ),
+          ∀ (N : ℕ),
+            N0 ≤ N →
+              ↑N ^ ((↑d - 3 - ε) * ↑N) ≤ ↑(UniquePolytopes.Remark13.typeNumber N d) ∧
+                ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑(UniquePolytopes.Remark13.uniqueNumber N d) ∧
+                  UniquePolytopes.Remark13.uniqueNumber N d ≤ UniquePolytopes.Remark13.typeNumber N d
+```
+
+```text
+'UniquePolytopes.Remark13.lower_bound_all_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- **Published theorem, assumed and not proved here:** `pps : UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1`. Source: A. Padrol, E. Philippe and F. Santos, Math. Ann. 389 (2024), Theorem 1.1.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+
+**Lean theorem** `UniquePolytopes.Remark13.comparison_dim_four` (file `UniquePolytopes/Remarks/AllTypesLowerBound.lean`):
+
+```lean
+theorem UniquePolytopes.Remark13.comparison_dim_four (pps : UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1) (ε : ℝ)
   (hε : 0 < ε) :
   ∃ (N0 : ℕ),
     ∀ (N : ℕ),
@@ -67,7 +55,7 @@ theorem UniquePolytopes.comparison_dim_four (pps : UniquePolytopes.Remark13.Padr
 ```
 
 ```text
-'UniquePolytopes.comparison_dim_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniquePolytopes.Remark13.comparison_dim_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 - **Published theorem, assumed and not proved here:** `pps : UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1`. Source: A. Padrol, E. Philippe and F. Santos, Math. Ann. 389 (2024), Theorem 1.1.
@@ -78,28 +66,55 @@ theorem UniquePolytopes.comparison_dim_four (pps : UniquePolytopes.Remark13.Padr
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Reader: `comparison_dim_four` SAME as the printed comparison for `d = 4`. It has the cited theorem as a hypothesis, so it does not give part (b), which is printed without a condition.
-- Reader: `labellings_le` STRONGER than the sentence: all `N` and `d`, and the bound for the total number too.
-- Part (b) with $d=4$: Proposition 11.6 has the bound for each real number field, and any one field gives the bound for all types. This step is the lemma `UniquePolytopes.Remark13.unique_dim_four` in the proof of `comparison_dim_four`, and it has no hypothesis. The lemma had no reading of its own, so `CLAIMS.tsv` does not list it.
-- `typeNumber N d` is the number of the types without labels, `labelledNumber N d` that of the labelled types, and `uniqueNumber N d` that of the types without labels of projectively unique polytopes.
-- The sentences on what is not claimed have no Lean statement.
+- Statement reader: `remark_1_3_comparison` WEAKER. Missing: part (a) and the step on the N! labellings; `remark_1_3_a` and `labellings_le` have them. Its lower bound for the number of all types also has the hypothesis Alon_Theorem_5_1, which the print does not use. `lower_bound_all_types` and `comparison_dim_four` have the printed comparison without this hypothesis.
+- Reader: `comparison_dim_four` SAME as the printed comparison for `d = 4`. `lower_bound_all_types` STRONGER: each `d ≥ 4`. Both have the cited theorem as a hypothesis, so they do not give part (b), which is printed without a condition.
+- Reader: `remark_1_3_comparison` WEAKER than the whole remark, missing part (a) and the step on the `N!` labellings; these are `remark_1_3_a` (SAME) and `labellings_le` (STRONGER). No reading compared all of them together with the print.
+- The print compares the bounds for `d = 4`, where the exponents are 4 and 1. The theorem has this for each `d ≥ 4`, with the exponents `d(⌊d/2⌋ - 1)` and `d - 3`.
+- "So for $d=4$ the exponent $4$ in Theorem 1.2 is larger" is `comparison_dim_four`, which has the two exponents `1 - ε` and `4 - ε`. The last two sentences of the remark say what the comparison does not claim.
+- The upper bound `N^((d^2+ε)N)` and the values of the constant for `d = 5, .., 9` are not in the print. The hypothesis `Alon_Theorem_5_1` serves the upper bound only.
+- `typeNumber N d` is the number of the types without labels, `labelledNumber N d` that of the labelled types, and `uniqueNumber N d` that of the types of the projectively unique polytopes.
 
-### 1.3, remark, the sentence that each type has at most N! labellings
+### 1.3, remark, comparison with published bounds, with an upper bound
 
 **Informal statement** (printed text):
 
-> The following bounds are Theorems 1.1 and 1.2 of the companion paper *Projective uniqueness and the number of convex polytopes* [CU], and the proofs there do not use the present paper. Here we prove only the case $d=4$ of part (b), in Proposition 11.6, and none of our proofs uses the two bounds. Let $d\ge4$.
->
-> **(a)** For each $N\ge d+17$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge21$.
->
-> **(b)** Let $\varepsilon>0$. For all sufficiently large $N$ there are at least $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N}$ projectively unique $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.
->
-> We do not claim that the constant $d(\lfloor d/2\rfloor-1)$ in (b) or the bound $d+17$ in (a) is the best possible.
->
-> For $d=4$ the bound in (b) is $N^{(4-\varepsilon)N}$. We compare it with a published lower bound for the number of all $4$-polytopes. There are at least $(N!)^{2-o(1)}$ labelled types of $4$-polytopes with $N$ vertices [Padrol, Philippe and Santos 2024, Theorem 1.1].
-> Each type has at most $N!$ labellings, so this gives at least $N^{(1-\varepsilon)N}$ types without labels for all sufficiently large $N$. Our types are counted without labels too. So Theorem 1.2 for $d=4$ has the same exponent as this bound for all types, and the exponent in (b) is larger. These are comparisons of lower bounds. They do not say that the projectively unique types are a positive proportion of all types.
+Printed text: the text of Remark 1.3 above, after part (b).
 
-**Status:** proved.
+**Status:** proved relative to a cited hypothesis.
+
+**Assumption of this entry** (from `CLAIMS.tsv`): Padrol, Philippe and Santos, Math. Ann. 389 (2024), Theorem 1.1, is the named hypothesis PadrolPhilippeSantos_Theorem_1_1. Alon, Mathematika 33 (1986), Theorem 5.1, is the named hypothesis Alon_Theorem_5_1; it gives an upper bound that the printed remark does not have.
+
+**Lean theorem** `UniquePolytopes.Remark13.remark_1_3_comparison` (file `UniquePolytopes/Remarks/S1_3.lean`):
+
+```lean
+theorem UniquePolytopes.Remark13.remark_1_3_comparison (pps : UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1)
+  (alon : UniquePolytopes.Remark13.Alon_Theorem_5_1) :
+  ((4 * (4 / 2 - 1) = 4 ∧
+        5 * (5 / 2 - 1) = 5 ∧
+          6 * (6 / 2 - 1) = 12 ∧ 7 * (7 / 2 - 1) = 14 ∧ 8 * (8 / 2 - 1) = 24 ∧ 9 * (9 / 2 - 1) = 27) ∧
+      (∀ (d : ℕ), Even d → ↑d * (↑(d / 2) - 1) = ↑d * (↑d - 2) / 2) ∧
+        (∀ (d : ℕ), Odd d → ↑d * (↑(d / 2) - 1) = ↑d * (↑d - 3) / 2) ∧
+          ∀ (d : ℕ), 4 ≤ d → ↑d - 3 < ↑d * (↑(d / 2) - 1)) ∧
+    ∀ (d : ℕ),
+      4 ≤ d →
+        ∀ (ε : ℝ),
+          0 < ε →
+            ∃ (N0 : ℕ),
+              ∀ (N : ℕ),
+                N0 ≤ N →
+                  ↑N ^ ((↑d - 3 - ε) * ↑N) ≤ ↑(UniquePolytopes.Remark13.typeNumber N d) ∧
+                    ↑(UniquePolytopes.Remark13.typeNumber N d) ≤ ↑N ^ ((↑d ^ 2 + ε) * ↑N) ∧
+                      ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑(UniquePolytopes.Remark13.uniqueNumber N d) ∧
+                        UniquePolytopes.Remark13.uniqueNumber N d ≤ UniquePolytopes.Remark13.typeNumber N d
+```
+
+```text
+'UniquePolytopes.Remark13.remark_1_3_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- **Published theorem, assumed and not proved here:** `pps : UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1`. Source: A. Padrol, E. Philippe and F. Santos, Math. Ann. 389 (2024), Theorem 1.1.
+- **Published theorem, assumed and not proved here:** `alon : UniquePolytopes.Remark13.Alon_Theorem_5_1`. Source: N. Alon, Mathematika 33 (1986), Theorem 5.1. It gives an upper bound that the printed remark does not have.
+- Conditions in front of the statement: none. Lean lists none.
 
 **Lean theorem** `UniquePolytopes.Remark13.labellings_le` (file `UniquePolytopes/Remarks/S1_3b.lean`):
 
@@ -116,18 +131,20 @@ theorem UniquePolytopes.Remark13.labellings_le (N d : ℕ) :
 'UniquePolytopes.Remark13.labellings_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Cited theorems taken as hypotheses: no condition of this theorem carries the name of a published theorem. If the assumption of this entry concerns this theorem, it is one of the conditions below.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`UniquePolytopes.Remark13.Types`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-remark13-types), [`UniquePolytopes.Remark13.labellings`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-remark13-labellings), [`UniquePolytopes.Remark13.Labelled`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-remark13-labelled), [`UniquePolytopes.Remark13.labelledNumber`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-remark13-labellednumber), [`UniquePolytopes.Remark13.typeNumber`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-remark13-typenumber).
+**Definitions of the project:** [`UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-remark13-padrolphilippesantos-theorem-1-1), [`UniquePolytopes.Remark13.Alon_Theorem_5_1`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-remark13-alon-theorem-5-1), [`UniquePolytopes.Remark13.typeNumber`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-remark13-typenumber), [`UniquePolytopes.Remark13.uniqueNumber`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-remark13-uniquenumber), [`UniquePolytopes.Remark13.Types`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-remark13-types), [`UniquePolytopes.Remark13.labellings`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-remark13-labellings), [`UniquePolytopes.Remark13.Labelled`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-remark13-labelled), [`UniquePolytopes.Remark13.labelledNumber`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-remark13-labellednumber).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Reader: `comparison_dim_four` SAME as the printed comparison for `d = 4`. It has the cited theorem as a hypothesis, so it does not give part (b), which is printed without a condition.
-- Reader: `labellings_le` STRONGER than the sentence: all `N` and `d`, and the bound for the total number too.
-- Part (b) with $d=4$: Proposition 11.6 has the bound for each real number field, and any one field gives the bound for all types. This step is the lemma `UniquePolytopes.Remark13.unique_dim_four` in the proof of `comparison_dim_four`, and it has no hypothesis. The lemma had no reading of its own, so `CLAIMS.tsv` does not list it.
-- `typeNumber N d` is the number of the types without labels, `labelledNumber N d` that of the labelled types, and `uniqueNumber N d` that of the types without labels of projectively unique polytopes.
-- The sentences on what is not claimed have no Lean statement.
+- Statement reader: `remark_1_3_comparison` WEAKER. Missing: part (a) and the step on the N! labellings; `remark_1_3_a` and `labellings_le` have them. Its lower bound for the number of all types also has the hypothesis Alon_Theorem_5_1, which the print does not use. `lower_bound_all_types` and `comparison_dim_four` have the printed comparison without this hypothesis.
+- Reader: `comparison_dim_four` SAME as the printed comparison for `d = 4`. `lower_bound_all_types` STRONGER: each `d ≥ 4`. Both have the cited theorem as a hypothesis, so they do not give part (b), which is printed without a condition.
+- Reader: `remark_1_3_comparison` WEAKER than the whole remark, missing part (a) and the step on the `N!` labellings; these are `remark_1_3_a` (SAME) and `labellings_le` (STRONGER). No reading compared all of them together with the print.
+- The print compares the bounds for `d = 4`, where the exponents are 4 and 1. The theorem has this for each `d ≥ 4`, with the exponents `d(⌊d/2⌋ - 1)` and `d - 3`.
+- "So for $d=4$ the exponent $4$ in Theorem 1.2 is larger" is `comparison_dim_four`, which has the two exponents `1 - ε` and `4 - ε`. The last two sentences of the remark say what the comparison does not claim.
+- The upper bound `N^((d^2+ε)N)` and the values of the constant for `d = 5, .., 9` are not in the print. The hypothesis `Alon_Theorem_5_1` serves the upper bound only.
+- `typeNumber N d` is the number of the types without labels, `labelledNumber N d` that of the labelled types, and `uniqueNumber N d` that of the types of the projectively unique polytopes.
 
 ### 2.1, lemma
 
@@ -138,6 +155,8 @@ theorem UniquePolytopes.Remark13.labellings_le (N d : ℕ) :
 > **(a)** The pyramid over a projectively unique $d$-polytope is a projectively unique $(d+1)$-polytope.
 >
 > **(b)** If the pyramids over two $d$-polytopes $P$ and $P'$ are combinatorially equivalent, then $P$ and $P'$ are combinatorially equivalent.
+>
+> **(c)** Let $L$ be a subfield of $\mathbb R$. The pyramid over a $d$-polytope $P$ has a realization over $L$ if and only if $P$ has one.
 
 **Status:** proved.
 
@@ -177,13 +196,34 @@ theorem UniquePolytopes.lem_pyramid_type {V V' : Type} {d : ℕ} {v : V → Fin 
   - `PL.U1.IsPyramidOver v' w'` (named `h'`)
   - `PU6.CombEquiv w w'` (named `hc`)
 
-**Definitions of the project:** [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PL.U1.IsPyramidOver`](VERIFY-DEFINITIONS.md#def-pl-u1-ispyramidover), [`PU6.CombEquiv`](VERIFY-DEFINITIONS.md#def-pu6-combequiv).
+**Lean theorem** `UniquePolytopes.PyramidField.pyramid_realization` (file `UniquePolytopes/Remarks/PyramidField.lean`):
+
+```lean
+theorem UniquePolytopes.PyramidField.pyramid_realization {V : Type} [Finite V] {d : ℕ} {v : V → Fin d → ℝ}
+  (hv : UniquePolytopes.Challenge.IsPolytope v) {w : Option V → Fin (d + 1) → ℝ} (hw : PL.U1.IsPyramidOver v w)
+  (L : Subfield ℝ) :
+  UniquePolytopes.Challenge.HasRealizationOver w L ↔ UniquePolytopes.Challenge.HasRealizationOver v L
+```
+
+```text
+'UniquePolytopes.PyramidField.pyramid_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Finite V` (instance)
+  - `UniquePolytopes.Challenge.IsPolytope v` (named `hv`)
+  - `PL.U1.IsPyramidOver v w` (named `hw`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PL.U1.IsPyramidOver`](VERIFY-DEFINITIONS.md#def-pl-u1-ispyramidover), [`PU6.CombEquiv`](VERIFY-DEFINITIONS.md#def-pu6-combequiv), [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.HasRealizationOver`](VERIFY.md#def-uniquepolytopes-challenge-hasrealizationover).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - Statement reader: `lem_pyramid_pu` STRONGER. Each natural number d, not only d >= 2. `lem_pyramid_type` STRONGER. Each natural number d, and the two families need not be polytopes.
 - `IsPyramidOver v w`: the base of `w` is the image of `v` under an injective affine map, and the apex is outside of the affine hull of the base.
 - More general than the print: `d` is any natural number, and part (b) holds for all families of points.
+- Reader for part (c): STRONGER, only in the range of `d`: `pyramid_realization` has every `d`. The pyramid is any pyramid over `v`, with any apex, and `v` need not be projectively unique. The Lean proof is the printed one.
+- The Lean proof of (b) is not the printed one: it exchanges the two possible apexes, and the print compares two facets.
 
 ### 3.1, lemma
 
@@ -723,7 +763,7 @@ theorem UniquePolytopes.Strength.non_pyramid_count (d : ℕ) (hd : 4 ≤ d) (ε 
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Reader: `non_pyramids` SAME, for the first sentence of part (a). STRONGER than the first sentence of Theorem 1.1. `non_pyramids_infinite` SAME, for the second sentence of part (a). STRONGER than the second sentence of Theorem 1.1. `non_pyramid_count` SAME, for part (b). STRONGER than Theorem 1.2.
+- Reader: `non_pyramids` SAME, for the first sentence of part (a). STRONGER than the first sentence of Theorem 1.1. `non_pyramids_infinite` SAME, for the second sentence of part (a). STRONGER than the second sentence of Theorem 1.1. `non_pyramid_count` SAME, for part (b). The exponent is 1 here and 4 in Theorem 1.2.
 - The definitions `IsPolytope`, `ProjectivelyUnique` and `CombEquiv` are those of `Challenge.lean`; `IsPyramid` says that a facet contains all vertices except one.
 
 ### 8.1, lemma
@@ -1349,6 +1389,86 @@ theorem UniquePolytopes.PrintedDefinitions.caps_by_numbers {C₁ : Set (ℝ → 
 
 **Status:** proved.
 
+**Lean theorem** `UniquePolytopes.thm_completion_printed` (file `UniquePolytopes/PrintedCompletion.lean`):
+
+```lean
+theorem UniquePolytopes.thm_completion_printed {N1 M1 : ℕ} {Y : Finset ℝ} {C₁ : Finset PT4.Arith.Ell}
+  (hs : PT4.PapLay.System N1 M1 Y C₁) :
+  ∃ (C₀ : Finset PT4.Arith.Ell) (C : Finset PT4.Arith.Ell),
+    ↑C₀ = PT4.PapForm.C0 N1 M1 Y ∧
+      (∀ (w : PT4.Arith.Ell), w ∈ C ↔ w ∈ C₀ ∨ w ∈ C₁) ∧
+        (∀ w ∈ C₀,
+            PT4.PapLay.IsCap w ∧
+              PT4.PapLay.Rigid (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row w) ∧
+          PT4.PapLay.G1 (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row C ∧
+            PT4.PapLay.G2 (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row C ∧
+              PT4.PapLay.G3 (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row C ∧
+                PT4.PapLay.G4 (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row C ∧
+                  (∃ (p : PT4.PapLay.Name (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) C → Fin 4 → ℝ),
+                      PT4.PapLay.IsP (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row C p) ∧
+                    ∀ (p : PT4.PapLay.Name (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) C → Fin 4 → ℝ),
+                      PT4.PapLay.IsP (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row C p →
+                        PU6.ProjectivelyUnique p ∧
+                          ∀ (L : Subfield ℝ),
+                            (∃ (κ : Type) (x : Fintype κ) (w : κ → Fin 4 → ℝ),
+                                PU6.IsPolytope w ∧ PU6.CombEquiv p w ∧ ∀ (i : κ) (j : Fin 4), w i j ∈ L) ↔
+                              ∀ y ∈ Y, y ∈ L
+```
+
+```text
+'UniquePolytopes.thm_completion_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PT4.PapLay.System N1 M1 Y C₁` (named `hs`)
+
+**Lean theorem** `UniquePolytopes.printed_caps` (file `UniquePolytopes/PrintedCompletion.lean`):
+
+```lean
+theorem UniquePolytopes.printed_caps {N1 : ℕ} {Y : Finset ℝ} :
+  (∀ (t j : ℕ) (y z : ℝ),
+      (PT4.PapForm.Dcol N1 Y t j).F y z =
+        (y - PT4.Arith.col N1 Y (t - 1)) * (y - PT4.Arith.col N1 Y (t + 1)) /
+            ((PT4.Arith.col N1 Y t - PT4.Arith.col N1 Y (t - 1)) *
+              (PT4.Arith.col N1 Y (t + 1) - PT4.Arith.col N1 Y t)) +
+          1 / 2 * (z - ↑j) * (z - ↑j - 1)) ∧
+    ∀ (i j x z : ℝ),
+      (PT4.Arith.eD i j).F x z = 1 / 2 * (x - i) * (x - i - 1) + (z - j) ^ 2 - 1 ∧
+        (PT4.Arith.eD' i j).F x z = (x - i) ^ 2 - 1 + 1 / 2 * (z - j) * (z - j - 1) ∧
+          (PT4.Arith.eX i j).F x z = 1 / 3 * ((x - i) ^ 2 - 1) + (z - j) ^ 2 - 1 ∧
+            (PT4.Arith.eX' i j).F x z = (x - i) ^ 2 - 1 + 1 / 3 * ((z - j) ^ 2 - 1) ∧
+              { la := 15, mu := 1, rho := 64, c := i, d := j }.F x z = 15 * (x - i) ^ 2 + (z - j) ^ 2 - 64 ∧
+                { la := 15, mu := 4, rho := 256, c := i, d := j }.F x z = 15 * (x - i) ^ 2 + 4 * (z - j) ^ 2 - 256 ∧
+                  { la := 1, mu := 15, rho := 64, c := i, d := j }.F x z = (x - i) ^ 2 + 15 * (z - j) ^ 2 - 64
+```
+
+```text
+'UniquePolytopes.printed_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.printed_blocks` (file `UniquePolytopes/PrintedCompletion.lean`):
+
+```lean
+theorem UniquePolytopes.printed_blocks {N1 M1 : ℕ} :
+  (∀ (j : ℕ),
+      (M1 + 57 ≤ j ∧ j ≤ M1 + 97 → PT4.PapForm.pj N1 M1 j = N1 + 60) ∧
+        (¬(M1 + 57 ≤ j ∧ j ≤ M1 + 97) → PT4.PapForm.pj N1 M1 j = N1)) ∧
+    ∀ (x : ℝ),
+      (↑N1 - 3 ≤ x ∧ x ≤ ↑N1 + 37 → PT4.PapForm.qx N1 M1 x = M1 + 60) ∧
+        (¬(↑N1 - 3 ≤ x ∧ x ≤ ↑N1 + 37) → PT4.PapForm.qx N1 M1 x = M1)
+```
+
+```text
+'UniquePolytopes.printed_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
 **Lean theorem** `UniquePolytopes.thm_completion` (file `UniquePolytopes/Statements.lean`):
 
 ```lean
@@ -1382,11 +1502,14 @@ theorem UniquePolytopes.thm_completion {N1 M1 : ℕ} {Y : Finset ℝ} {C₁ : Fi
 - Conditions of the statement itself:
   - `PT4.PapLay.System N1 M1 Y C₁` (named `hs`)
 
-**Definitions of the project:** [`PT4.Arith.Ell`](VERIFY-DEFINITIONS.md#def-pt4-arith-ell), [`PT4.PapLay.System`](VERIFY-DEFINITIONS.md#def-pt4-paplay-system), [`PT4.PapLay.IsCap`](VERIFY-DEFINITIONS.md#def-pt4-paplay-iscap), [`PT4.PapLay.Rigid`](VERIFY-DEFINITIONS.md#def-pt4-paplay-rigid), [`PT4.Arith.nn`](VERIFY-DEFINITIONS.md#def-pt4-arith-nn), [`PT4.Arith.mm`](VERIFY-DEFINITIONS.md#def-pt4-arith-mm), [`PT4.Arith.col`](VERIFY-DEFINITIONS.md#def-pt4-arith-col), [`PT4.PapLay.row`](VERIFY-DEFINITIONS.md#def-pt4-paplay-row), [`PT4.PapLay.G1`](VERIFY-DEFINITIONS.md#def-pt4-paplay-g1), [`PT4.PapLay.G2`](VERIFY-DEFINITIONS.md#def-pt4-paplay-g2), [`PT4.PapLay.G3`](VERIFY-DEFINITIONS.md#def-pt4-paplay-g3), [`PT4.PapLay.G4`](VERIFY-DEFINITIONS.md#def-pt4-paplay-g4), [`PT4.PapLay.Name`](VERIFY-DEFINITIONS.md#def-pt4-paplay-name), [`PT4.PapLay.IsP`](VERIFY-DEFINITIONS.md#def-pt4-paplay-isp), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.CombEquiv`](VERIFY-DEFINITIONS.md#def-pu6-combequiv).
+**Definitions of the project:** [`PT4.Arith.Ell`](VERIFY-DEFINITIONS.md#def-pt4-arith-ell), [`PT4.PapLay.System`](VERIFY-DEFINITIONS.md#def-pt4-paplay-system), [`PT4.PapForm.C0`](VERIFY-DEFINITIONS.md#def-pt4-papform-c0), [`PT4.PapLay.IsCap`](VERIFY-DEFINITIONS.md#def-pt4-paplay-iscap), [`PT4.PapLay.Rigid`](VERIFY-DEFINITIONS.md#def-pt4-paplay-rigid), [`PT4.Arith.nn`](VERIFY-DEFINITIONS.md#def-pt4-arith-nn), [`PT4.Arith.mm`](VERIFY-DEFINITIONS.md#def-pt4-arith-mm), [`PT4.Arith.col`](VERIFY-DEFINITIONS.md#def-pt4-arith-col), [`PT4.PapLay.row`](VERIFY-DEFINITIONS.md#def-pt4-paplay-row), [`PT4.PapLay.G1`](VERIFY-DEFINITIONS.md#def-pt4-paplay-g1), [`PT4.PapLay.G2`](VERIFY-DEFINITIONS.md#def-pt4-paplay-g2), [`PT4.PapLay.G3`](VERIFY-DEFINITIONS.md#def-pt4-paplay-g3), [`PT4.PapLay.G4`](VERIFY-DEFINITIONS.md#def-pt4-paplay-g4), [`PT4.PapLay.Name`](VERIFY-DEFINITIONS.md#def-pt4-paplay-name), [`PT4.PapLay.IsP`](VERIFY-DEFINITIONS.md#def-pt4-paplay-isp), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.CombEquiv`](VERIFY-DEFINITIONS.md#def-pu6-combequiv), [`PT4.Arith.Ell.F`](VERIFY-DEFINITIONS.md#def-pt4-arith-ell-f), [`PT4.PapForm.Dcol`](VERIFY-DEFINITIONS.md#def-pt4-papform-dcol), [`PT4.Arith.eD`](VERIFY-DEFINITIONS.md#def-pt4-arith-ed), [`PT4.Arith.eD'`](VERIFY-DEFINITIONS.md#def-pt4-arith-ed-prime), [`PT4.Arith.eX`](VERIFY-DEFINITIONS.md#def-pt4-arith-ex), [`PT4.Arith.eX'`](VERIFY-DEFINITIONS.md#def-pt4-arith-ex-prime), [`PT4.PapForm.pj`](VERIFY-DEFINITIONS.md#def-pt4-papform-pj), [`PT4.PapForm.qx`](VERIFY-DEFINITIONS.md#def-pt4-papform-qx).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Statement reader: `thm_completion` SAME.
+- Reader: `thm_completion_printed` STRONGER than the printed sentence, because it names the set $\mathcal C_0$; SAME together with the description of the set that the paper gives after the theorem. The reader saw only the Lean statements and their definitions, and another reader compared this reading with the print.
+- The set $\mathcal C_0$ of the paper is `PT4.PapForm.C0`. `printed_caps` compares its caps with (10.1) and with the functions of Table 9.1; the table has also the rim cells of the caps, and they are not in this theorem. `printed_blocks` is the printed rule for the numbers $p$ and $q$.
+- `thm_completion` says only that some set $\mathcal C_0$ exists, as the printed sentence does (statement reader: SAME for that sentence). Its proof uses another set, `PT4.PapLay.C0`: there the rows of the three caps $D'_x$ depend on the number of the column $x$ in the order of the columns, and in the print they depend on the value of $x$. So `thm_completion` alone does not give the theorem for the set that the paper describes.
+- The proof of `thm_completion_printed` follows the print with one difference: that $Y\subset L$ if $P(\mathcal C)$ has a realization over $L$ is shown with linear relations between the functions $v_t$, and not with affine coordinates of the points.
 - The condition `Y ⊂ L` is `∀ y ∈ Y, y ∈ L`.
 - `IsP p` says that `p` is the polytope `P(𝒞)`, by parts (a) and (b) of Lemma 8.1. The theorem says that such a `p` exists, and that the two properties hold for each of them.
 
@@ -2451,7 +2574,7 @@ theorem ShortProofs.FlagCount.prop_acncount_short (a b : ℕ) {P : PL.U3.NmP a b
 - Reader: `flag_exact` has the second equation of part (a), also for `a = 0` and `b = 0`; WEAKER than part (a), because the formula for `f_0` is not in it. That formula is `UniquePolytopes.prop_acncount`. `every_integer` WEAKER than part (b), because the realization over the rational numbers is not in it; `every_integer_rational` has it. STRONGER than Theorem 1.5 (a). `every_integer_rational` SAME, for part (b). STRONGER than Theorem 1.5 (a).
 - `prop_acncount` has the formula for `f_0` and one direction of the equation. `flag_exact` has the equation. The product `(a-84)(b-102) - 9758` is the same number by expansion.
 - The facets are the maximal proper faces, and `f_03` counts the pairs of a facet and a vertex on it. The inequality and the equation are stated in the integers. They hold for all `a, b ≥ 0`.
-- Second proof: `ShortProofs.FlagCount.prop_acncount_short` in `ShortProofs/FlagCount.lean`, with the same statement. It follows a proof of the inequality that the paper does not print, with two differences: the step on the domino caps takes the least value of a sum of forms on the section (that proof uses a convex combination), and the boxes have coordinates that are multiples of 1/2.
+- Second proof: `ShortProofs.FlagCount.prop_acncount_short` in `ShortProofs/FlagCount.lean`, with the same statement. It follows the printed proof of the inequality, with two differences: the step on the domino caps takes the least value of a sum of forms on the section (the print uses a convex combination), and the boxes have coordinates that are multiples of 1/2.
 
 ### 12.7, text after the proof of Theorem 1.5 (a): the polytope P(173,212)
 
@@ -2810,7 +2933,7 @@ theorem UniquePolytopes.Strength.jacobian_kernel (a b : ℕ) {P : PL.U3.NmP a b 
 
 Printed text after the proof:
 
-> The smallest polytope to which (d) and (e) apply is $P(1,1)$, with $1393$ vertices; see Corollary 12.11. It has only one realization up to projective maps. For each choice of the five vertices and of the tree, $p$ is an isolated real point of $Z$ by (a). But by (e) the image under $\Psi$ of the curve $\Delta$ near $0$ lies in $Z$ and passes through $p$. Here the count of parameters in (b) gives nothing, because $\operatorname{NG}(P(1,1))=-1375$. We do not claim that the bounds in (b) to (e) are sharp.
+> The smallest polytope to which (d) and (e) apply is $P(1,1)$, with $1393$ vertices; see Corollary 12.11. It has only one realization up to projective maps. For each choice of the five vertices and of the tree, $p$ is an isolated real point of $Z$ by (a). But by (e) the image under $\Psi$ of the curve $\Delta$ near $0$ lies in $Z$ and passes through $p$. Here the count of parameters in (b) gives nothing, because $\operatorname{NG}(P(1,1))=-1375$. The bounds in (d) and (e) are sharp by Proposition 12.26. The bounds in (b) and (c) are not sharp for $P(t,t)$, where the dimension is $t^2$.
 
 **Status:** proved.
 
@@ -2883,7 +3006,7 @@ theorem UniquePolytopes.prop_acncount (a b : ℕ) {P : PL.U3.NmP a b → Fin 4 �
 - "The smallest": by `prop_acncount` the number of vertices of `P(a,b)` is `6ab + 102a + 84b + 1201`. For `a, b ≥ 1` it is at least 1393, with equality only for `a = b = 1`. This is `smallest_family_member`. "Smallest" is read as the least number of vertices.
 - Reader: `smallest_family_member` WEAKER. Missing: that the names counted by `f0` are the vertices of `P(a,b)`; the number 1393 and the minimum are numbers of names. `smallest_family_member_polytope` has the missing words.
 - Statement reader: `smallest_family_member_polytope` SAME, for the words on the smallest polytope, the number 1393 and the one realization up to projective maps. The vertices are the extreme points of the convex hull. The range `a, b ≥ 1` is the printed one for (d) and (e); the two parts themselves are not restated in this theorem.
-- Section 1 has a part of this text: "this happens already for a polytope with $1393$ vertices".
+- Section 1 has a part of this text: "Such a family exists already for a polytope with $1393$ vertices, which satisfies (1.1)". The inequality (1.1) for this polytope follows from Corollary 12.11.
 
 ### 12.8, text after the proof: P(1,1) is the smallest
 
@@ -2891,7 +3014,7 @@ theorem UniquePolytopes.prop_acncount (a b : ℕ) {P : PL.U3.NmP a b → Fin 4 �
 
 Printed text after the proof:
 
-> The smallest polytope to which (d) and (e) apply is $P(1,1)$, with $1393$ vertices; see Corollary 12.11. It has only one realization up to projective maps. For each choice of the five vertices and of the tree, $p$ is an isolated real point of $Z$ by (a). But by (e) the image under $\Psi$ of the curve $\Delta$ near $0$ lies in $Z$ and passes through $p$. Here the count of parameters in (b) gives nothing, because $\operatorname{NG}(P(1,1))=-1375$. We do not claim that the bounds in (b) to (e) are sharp.
+> The smallest polytope to which (d) and (e) apply is $P(1,1)$, with $1393$ vertices; see Corollary 12.11. It has only one realization up to projective maps. For each choice of the five vertices and of the tree, $p$ is an isolated real point of $Z$ by (a). But by (e) the image under $\Psi$ of the curve $\Delta$ near $0$ lies in $Z$ and passes through $p$. Here the count of parameters in (b) gives nothing, because $\operatorname{NG}(P(1,1))=-1375$. The bounds in (d) and (e) are sharp by Proposition 12.26. The bounds in (b) and (c) are not sharp for $P(t,t)$, where the dimension is $t^2$.
 
 **Status:** proved.
 
@@ -2954,7 +3077,7 @@ theorem UniquePolytopes.Strength.smallest_family_member_polytope :
 - "The smallest": by `prop_acncount` the number of vertices of `P(a,b)` is `6ab + 102a + 84b + 1201`. For `a, b ≥ 1` it is at least 1393, with equality only for `a = b = 1`. This is `smallest_family_member`. "Smallest" is read as the least number of vertices.
 - Reader: `smallest_family_member` WEAKER. Missing: that the names counted by `f0` are the vertices of `P(a,b)`; the number 1393 and the minimum are numbers of names. `smallest_family_member_polytope` has the missing words.
 - Statement reader: `smallest_family_member_polytope` SAME, for the words on the smallest polytope, the number 1393 and the one realization up to projective maps. The vertices are the extreme points of the convex hull. The range `a, b ≥ 1` is the printed one for (d) and (e); the two parts themselves are not restated in this theorem.
-- Section 1 has a part of this text: "this happens already for a polytope with $1393$ vertices".
+- Section 1 has a part of this text: "Such a family exists already for a polytope with $1393$ vertices, which satisfies (1.1)". The inequality (1.1) for this polytope follows from Corollary 12.11.
 
 ### 12.9, proposition
 
@@ -3353,7 +3476,7 @@ theorem UniquePolytopes.Remarks.least_f0 :
 >
 > The main point of the theorem is the dimension: four is the smallest dimension with infinitely many types.
 
-**Status:** proved.
+**Status:** proved relative to a cited hypothesis.
 
 **Assumption of this entry** (from `CLAIMS.tsv`): Adiprasito and Ziegler, Invent. Math. 199 (2015), Section 1, is the named hypothesis AdiprasitoZiegler_Section_1.
 
@@ -3424,15 +3547,19 @@ theorem UniquePolytopes.Text.no_finite_list {k : ℕ} (V : Fin k → Type) (w : 
 - Reader: STRONGER. No finite list of any length is complete.
 - The printed reason, that the eleven types have at most nine vertices, is a fact of the cited table. It is not stated in Lean, and the theorem does not use it.
 
-### text of Section 1: large d from published results
+### text of Sections 1 and 7: large d from published results
 
 **Informal statement** (printed text):
 
-> For $d\ge76$ the statement on the numbers of vertices in Theorem 1.1 also follows from published results, and we claim no novelty there.
+> For $d\ge76$ the statement on the numbers of vertices in Theorem 1.1 also follows from results of Adiprasito and Ziegler and of McMullen, and we claim no novelty there.
 
-> We call $N-d-1$ the excess of a $d$-polytope with $N$ vertices. The $69$-dimensional polytopes in [AZ, Theorem II] have the excesses $83,95,107,\dots$, an arithmetic progression with difference $12$. We fill the gaps in this progression by vertex sums with small polytopes. The other facts that we need are in [McM, Sections 3, 5 and 6]. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$. Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So for $d\ge76$ each excess $\ge83$ occurs, and Theorem 1.1 needs only those $\ge379$. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
+> We call $N-d-1$ the excess of a $d$-polytope with $N$ vertices. The $69$-dimensional polytopes in [AZ, Theorem II] have the excesses $83,95,107,\dots$, an arithmetic progression with difference $12$. The other facts that we need are in [McM, Sections 3, 5 and 6].
+>
+> To fill the gaps in the progression, we first need small polytopes with all excesses below its difference. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$.
+>
+> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge379$. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
 
-**Status:** proved.
+**Status:** proved relative to a cited hypothesis.
 
 **Assumption of this entry** (from `CLAIMS.tsv`): Three published theorems are named hypotheses: AdiprasitoZiegler_Theorem_II (Invent. Math. 199 (2015), Theorem II); McMullen_Theorem_5_2 and McMullen_Section_6 (Discrete Math. 14 (1976), Theorem 5.2 and Section 6).
 
@@ -3486,17 +3613,21 @@ theorem UniquePolytopes.Text.every_number_of_published (AZ : UniquePolytopes.Tex
 - The excess of a `d`-polytope with `N` vertices is `N - d - 1`. So the excesses $\ge83$ are the numbers `N ≥ d + 84`, and `every_excess` is the sentence on them. `Occurs d e` says that there is a projectively unique `d`-polytope with the excess `e`. The steps: `Occurs.product` (the product of two simplices; for `b = 0` the simplex with the excess 0), `Occurs.pyramid` (a pyramid keeps the excess), `Occurs.sum` (in a vertex sum the dimensions and the excesses add; from `McMullen_Theorem_5_2`) and `small` (each excess up to 12 occurs in dimension 7; from `McMullen_Section_6`). The polytopes with the excess `ab - 1` are the hypothesis `McMullen_Section_6`.
 - Reader: `Occurs.product` WEAKER: missing is that the polytope is the product of two simplices. `Occurs.pyramid` WEAKER: missing is that the pyramid over the given polytope is projectively unique. `Occurs.sum` WEAKER: missing is that the vertex sum is projectively unique; that is the hypothesis `McMullen_Theorem_5_2`. `small` STRONGER: each excess from 0 to 12, in dimension exactly 7. The theorems of `Remarks/Constructions.lean` have the missing words.
 - Statement reader: `product_two_simplices` STRONGER: all `a, b ≥ 0`, with coordinates and without a cited theorem; `b = 0` is the sentence on a simplex. `pyramid_excess` SAME, without a cited theorem. `vertex_sum_excess` SAME, from `McMullen_Theorem_5_2`; it asks `d, d' ≥ 1`, and the print names no bound. `excess_69` SAME, from `AdiprasitoZiegler_Theorem_II`; for each `j` such a polytope exists. `every_excess` SAME, from the three published theorems.
-- `gaps_filled_unique` is the sentence "We fill the gaps in this progression by vertex sums with small polytopes": the two summands and the vertex sum are projectively unique polytopes. A separate reader compared it with that sentence and found them the same. An earlier form, `gaps_filled` in the same file, was read as WEAKER: missing is that the two summands are projectively unique polytopes.
+- `gaps_filled_unique` is the step "So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$": the two summands and the vertex sum are projectively unique polytopes. A separate reader compared it with an earlier wording of this step ("We fill the gaps in this progression by vertex sums with small polytopes") and found them the same. An earlier form, `gaps_filled` in the same file, was read as WEAKER: missing is that the two summands are projectively unique polytopes.
 
-### text of Section 1: large d, the step on the small excesses
+### text of Sections 1 and 7: large d, the step on the small excesses
 
 **Informal statement** (printed text):
 
-> For $d\ge76$ the statement on the numbers of vertices in Theorem 1.1 also follows from published results, and we claim no novelty there.
+> For $d\ge76$ the statement on the numbers of vertices in Theorem 1.1 also follows from results of Adiprasito and Ziegler and of McMullen, and we claim no novelty there.
 
-> We call $N-d-1$ the excess of a $d$-polytope with $N$ vertices. The $69$-dimensional polytopes in [AZ, Theorem II] have the excesses $83,95,107,\dots$, an arithmetic progression with difference $12$. We fill the gaps in this progression by vertex sums with small polytopes. The other facts that we need are in [McM, Sections 3, 5 and 6]. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$. Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So for $d\ge76$ each excess $\ge83$ occurs, and Theorem 1.1 needs only those $\ge379$. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
+> We call $N-d-1$ the excess of a $d$-polytope with $N$ vertices. The $69$-dimensional polytopes in [AZ, Theorem II] have the excesses $83,95,107,\dots$, an arithmetic progression with difference $12$. The other facts that we need are in [McM, Sections 3, 5 and 6].
+>
+> To fill the gaps in the progression, we first need small polytopes with all excesses below its difference. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$.
+>
+> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge379$. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
 
-**Status:** proved.
+**Status:** proved relative to a cited hypothesis.
 
 **Assumption of this entry** (from `CLAIMS.tsv`): McMullen_Section_6 (Discrete Math. 14 (1976), Section 6) is a named hypothesis.
 
@@ -3526,17 +3657,21 @@ theorem UniquePolytopes.Text.small (M6 : UniquePolytopes.Text.McMullen_Section_6
 - The excess of a `d`-polytope with `N` vertices is `N - d - 1`. So the excesses $\ge83$ are the numbers `N ≥ d + 84`, and `every_excess` is the sentence on them. `Occurs d e` says that there is a projectively unique `d`-polytope with the excess `e`. The steps: `Occurs.product` (the product of two simplices; for `b = 0` the simplex with the excess 0), `Occurs.pyramid` (a pyramid keeps the excess), `Occurs.sum` (in a vertex sum the dimensions and the excesses add; from `McMullen_Theorem_5_2`) and `small` (each excess up to 12 occurs in dimension 7; from `McMullen_Section_6`). The polytopes with the excess `ab - 1` are the hypothesis `McMullen_Section_6`.
 - Reader: `Occurs.product` WEAKER: missing is that the polytope is the product of two simplices. `Occurs.pyramid` WEAKER: missing is that the pyramid over the given polytope is projectively unique. `Occurs.sum` WEAKER: missing is that the vertex sum is projectively unique; that is the hypothesis `McMullen_Theorem_5_2`. `small` STRONGER: each excess from 0 to 12, in dimension exactly 7. The theorems of `Remarks/Constructions.lean` have the missing words.
 - Statement reader: `product_two_simplices` STRONGER: all `a, b ≥ 0`, with coordinates and without a cited theorem; `b = 0` is the sentence on a simplex. `pyramid_excess` SAME, without a cited theorem. `vertex_sum_excess` SAME, from `McMullen_Theorem_5_2`; it asks `d, d' ≥ 1`, and the print names no bound. `excess_69` SAME, from `AdiprasitoZiegler_Theorem_II`; for each `j` such a polytope exists. `every_excess` SAME, from the three published theorems.
-- `gaps_filled_unique` is the sentence "We fill the gaps in this progression by vertex sums with small polytopes": the two summands and the vertex sum are projectively unique polytopes. A separate reader compared it with that sentence and found them the same. An earlier form, `gaps_filled` in the same file, was read as WEAKER: missing is that the two summands are projectively unique polytopes.
+- `gaps_filled_unique` is the step "So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$": the two summands and the vertex sum are projectively unique polytopes. A separate reader compared it with an earlier wording of this step ("We fill the gaps in this progression by vertex sums with small polytopes") and found them the same. An earlier form, `gaps_filled` in the same file, was read as WEAKER: missing is that the two summands are projectively unique polytopes.
 
-### text of Section 1: large d, the steps on products of two simplices, pyramids and vertex sums
+### text of Sections 1 and 7: large d, the steps on products of two simplices, pyramids and vertex sums
 
 **Informal statement** (printed text):
 
-> For $d\ge76$ the statement on the numbers of vertices in Theorem 1.1 also follows from published results, and we claim no novelty there.
+> For $d\ge76$ the statement on the numbers of vertices in Theorem 1.1 also follows from results of Adiprasito and Ziegler and of McMullen, and we claim no novelty there.
 
-> We call $N-d-1$ the excess of a $d$-polytope with $N$ vertices. The $69$-dimensional polytopes in [AZ, Theorem II] have the excesses $83,95,107,\dots$, an arithmetic progression with difference $12$. We fill the gaps in this progression by vertex sums with small polytopes. The other facts that we need are in [McM, Sections 3, 5 and 6]. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$. Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So for $d\ge76$ each excess $\ge83$ occurs, and Theorem 1.1 needs only those $\ge379$. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
+> We call $N-d-1$ the excess of a $d$-polytope with $N$ vertices. The $69$-dimensional polytopes in [AZ, Theorem II] have the excesses $83,95,107,\dots$, an arithmetic progression with difference $12$. The other facts that we need are in [McM, Sections 3, 5 and 6].
+>
+> To fill the gaps in the progression, we first need small polytopes with all excesses below its difference. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$.
+>
+> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge379$. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
 
-**Status:** proved.
+**Status:** proved relative to a cited hypothesis.
 
 **Assumption of this entry** (from `CLAIMS.tsv`): McMullen_Theorem_5_2 (Discrete Math. 14 (1976), Theorem 5.2) is a named hypothesis.
 
@@ -3661,17 +3796,21 @@ theorem UniquePolytopes.RemarkForms.vertex_sum_excess (M : UniquePolytopes.Text.
 - The excess of a `d`-polytope with `N` vertices is `N - d - 1`. So the excesses $\ge83$ are the numbers `N ≥ d + 84`, and `every_excess` is the sentence on them. `Occurs d e` says that there is a projectively unique `d`-polytope with the excess `e`. The steps: `Occurs.product` (the product of two simplices; for `b = 0` the simplex with the excess 0), `Occurs.pyramid` (a pyramid keeps the excess), `Occurs.sum` (in a vertex sum the dimensions and the excesses add; from `McMullen_Theorem_5_2`) and `small` (each excess up to 12 occurs in dimension 7; from `McMullen_Section_6`). The polytopes with the excess `ab - 1` are the hypothesis `McMullen_Section_6`.
 - Reader: `Occurs.product` WEAKER: missing is that the polytope is the product of two simplices. `Occurs.pyramid` WEAKER: missing is that the pyramid over the given polytope is projectively unique. `Occurs.sum` WEAKER: missing is that the vertex sum is projectively unique; that is the hypothesis `McMullen_Theorem_5_2`. `small` STRONGER: each excess from 0 to 12, in dimension exactly 7. The theorems of `Remarks/Constructions.lean` have the missing words.
 - Statement reader: `product_two_simplices` STRONGER: all `a, b ≥ 0`, with coordinates and without a cited theorem; `b = 0` is the sentence on a simplex. `pyramid_excess` SAME, without a cited theorem. `vertex_sum_excess` SAME, from `McMullen_Theorem_5_2`; it asks `d, d' ≥ 1`, and the print names no bound. `excess_69` SAME, from `AdiprasitoZiegler_Theorem_II`; for each `j` such a polytope exists. `every_excess` SAME, from the three published theorems.
-- `gaps_filled_unique` is the sentence "We fill the gaps in this progression by vertex sums with small polytopes": the two summands and the vertex sum are projectively unique polytopes. A separate reader compared it with that sentence and found them the same. An earlier form, `gaps_filled` in the same file, was read as WEAKER: missing is that the two summands are projectively unique polytopes.
+- `gaps_filled_unique` is the step "So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$": the two summands and the vertex sum are projectively unique polytopes. A separate reader compared it with an earlier wording of this step ("We fill the gaps in this progression by vertex sums with small polytopes") and found them the same. An earlier form, `gaps_filled` in the same file, was read as WEAKER: missing is that the two summands are projectively unique polytopes.
 
-### text of Section 1: large d, the excesses 83, 95, 107, ... of the 69-dimensional polytopes
+### text of Sections 1 and 7: large d, the excesses 83, 95, 107, ... of the 69-dimensional polytopes
 
 **Informal statement** (printed text):
 
-> For $d\ge76$ the statement on the numbers of vertices in Theorem 1.1 also follows from published results, and we claim no novelty there.
+> For $d\ge76$ the statement on the numbers of vertices in Theorem 1.1 also follows from results of Adiprasito and Ziegler and of McMullen, and we claim no novelty there.
 
-> We call $N-d-1$ the excess of a $d$-polytope with $N$ vertices. The $69$-dimensional polytopes in [AZ, Theorem II] have the excesses $83,95,107,\dots$, an arithmetic progression with difference $12$. We fill the gaps in this progression by vertex sums with small polytopes. The other facts that we need are in [McM, Sections 3, 5 and 6]. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$. Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So for $d\ge76$ each excess $\ge83$ occurs, and Theorem 1.1 needs only those $\ge379$. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
+> We call $N-d-1$ the excess of a $d$-polytope with $N$ vertices. The $69$-dimensional polytopes in [AZ, Theorem II] have the excesses $83,95,107,\dots$, an arithmetic progression with difference $12$. The other facts that we need are in [McM, Sections 3, 5 and 6].
+>
+> To fill the gaps in the progression, we first need small polytopes with all excesses below its difference. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$.
+>
+> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge379$. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
 
-**Status:** proved.
+**Status:** proved relative to a cited hypothesis.
 
 **Assumption of this entry** (from `CLAIMS.tsv`): AdiprasitoZiegler_Theorem_II (Invent. Math. 199 (2015), Theorem II) is a named hypothesis.
 
@@ -3700,17 +3839,21 @@ theorem UniquePolytopes.RemarkForms.excess_69 (AZ : UniquePolytopes.Text.Adipras
 - The excess of a `d`-polytope with `N` vertices is `N - d - 1`. So the excesses $\ge83$ are the numbers `N ≥ d + 84`, and `every_excess` is the sentence on them. `Occurs d e` says that there is a projectively unique `d`-polytope with the excess `e`. The steps: `Occurs.product` (the product of two simplices; for `b = 0` the simplex with the excess 0), `Occurs.pyramid` (a pyramid keeps the excess), `Occurs.sum` (in a vertex sum the dimensions and the excesses add; from `McMullen_Theorem_5_2`) and `small` (each excess up to 12 occurs in dimension 7; from `McMullen_Section_6`). The polytopes with the excess `ab - 1` are the hypothesis `McMullen_Section_6`.
 - Reader: `Occurs.product` WEAKER: missing is that the polytope is the product of two simplices. `Occurs.pyramid` WEAKER: missing is that the pyramid over the given polytope is projectively unique. `Occurs.sum` WEAKER: missing is that the vertex sum is projectively unique; that is the hypothesis `McMullen_Theorem_5_2`. `small` STRONGER: each excess from 0 to 12, in dimension exactly 7. The theorems of `Remarks/Constructions.lean` have the missing words.
 - Statement reader: `product_two_simplices` STRONGER: all `a, b ≥ 0`, with coordinates and without a cited theorem; `b = 0` is the sentence on a simplex. `pyramid_excess` SAME, without a cited theorem. `vertex_sum_excess` SAME, from `McMullen_Theorem_5_2`; it asks `d, d' ≥ 1`, and the print names no bound. `excess_69` SAME, from `AdiprasitoZiegler_Theorem_II`; for each `j` such a polytope exists. `every_excess` SAME, from the three published theorems.
-- `gaps_filled_unique` is the sentence "We fill the gaps in this progression by vertex sums with small polytopes": the two summands and the vertex sum are projectively unique polytopes. A separate reader compared it with that sentence and found them the same. An earlier form, `gaps_filled` in the same file, was read as WEAKER: missing is that the two summands are projectively unique polytopes.
+- `gaps_filled_unique` is the step "So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$": the two summands and the vertex sum are projectively unique polytopes. A separate reader compared it with an earlier wording of this step ("We fill the gaps in this progression by vertex sums with small polytopes") and found them the same. An earlier form, `gaps_filled` in the same file, was read as WEAKER: missing is that the two summands are projectively unique polytopes.
 
-### text of Section 1: large d, the gaps in the progression are filled by vertex sums with small polytopes
+### text of Sections 1 and 7: large d, the gaps in the progression are filled by vertex sums with small polytopes
 
 **Informal statement** (printed text):
 
-> For $d\ge76$ the statement on the numbers of vertices in Theorem 1.1 also follows from published results, and we claim no novelty there.
+> For $d\ge76$ the statement on the numbers of vertices in Theorem 1.1 also follows from results of Adiprasito and Ziegler and of McMullen, and we claim no novelty there.
 
-> We call $N-d-1$ the excess of a $d$-polytope with $N$ vertices. The $69$-dimensional polytopes in [AZ, Theorem II] have the excesses $83,95,107,\dots$, an arithmetic progression with difference $12$. We fill the gaps in this progression by vertex sums with small polytopes. The other facts that we need are in [McM, Sections 3, 5 and 6]. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$. Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So for $d\ge76$ each excess $\ge83$ occurs, and Theorem 1.1 needs only those $\ge379$. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
+> We call $N-d-1$ the excess of a $d$-polytope with $N$ vertices. The $69$-dimensional polytopes in [AZ, Theorem II] have the excesses $83,95,107,\dots$, an arithmetic progression with difference $12$. The other facts that we need are in [McM, Sections 3, 5 and 6].
+>
+> To fill the gaps in the progression, we first need small polytopes with all excesses below its difference. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$.
+>
+> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge379$. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
 
-**Status:** proved.
+**Status:** proved relative to a cited hypothesis.
 
 **Assumption of this entry** (from `CLAIMS.tsv`): Three published theorems are named hypotheses: AdiprasitoZiegler_Theorem_II (Invent. Math. 199 (2015), Theorem II); McMullen_Theorem_5_2 and McMullen_Section_6 (Discrete Math. 14 (1976), Theorem 5.2 and Section 6).
 
@@ -3755,17 +3898,21 @@ theorem UniquePolytopes.RemarkForms.gaps_filled_unique (AZ : UniquePolytopes.Tex
 - The excess of a `d`-polytope with `N` vertices is `N - d - 1`. So the excesses $\ge83$ are the numbers `N ≥ d + 84`, and `every_excess` is the sentence on them. `Occurs d e` says that there is a projectively unique `d`-polytope with the excess `e`. The steps: `Occurs.product` (the product of two simplices; for `b = 0` the simplex with the excess 0), `Occurs.pyramid` (a pyramid keeps the excess), `Occurs.sum` (in a vertex sum the dimensions and the excesses add; from `McMullen_Theorem_5_2`) and `small` (each excess up to 12 occurs in dimension 7; from `McMullen_Section_6`). The polytopes with the excess `ab - 1` are the hypothesis `McMullen_Section_6`.
 - Reader: `Occurs.product` WEAKER: missing is that the polytope is the product of two simplices. `Occurs.pyramid` WEAKER: missing is that the pyramid over the given polytope is projectively unique. `Occurs.sum` WEAKER: missing is that the vertex sum is projectively unique; that is the hypothesis `McMullen_Theorem_5_2`. `small` STRONGER: each excess from 0 to 12, in dimension exactly 7. The theorems of `Remarks/Constructions.lean` have the missing words.
 - Statement reader: `product_two_simplices` STRONGER: all `a, b ≥ 0`, with coordinates and without a cited theorem; `b = 0` is the sentence on a simplex. `pyramid_excess` SAME, without a cited theorem. `vertex_sum_excess` SAME, from `McMullen_Theorem_5_2`; it asks `d, d' ≥ 1`, and the print names no bound. `excess_69` SAME, from `AdiprasitoZiegler_Theorem_II`; for each `j` such a polytope exists. `every_excess` SAME, from the three published theorems.
-- `gaps_filled_unique` is the sentence "We fill the gaps in this progression by vertex sums with small polytopes": the two summands and the vertex sum are projectively unique polytopes. A separate reader compared it with that sentence and found them the same. An earlier form, `gaps_filled` in the same file, was read as WEAKER: missing is that the two summands are projectively unique polytopes.
+- `gaps_filled_unique` is the step "So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$": the two summands and the vertex sum are projectively unique polytopes. A separate reader compared it with an earlier wording of this step ("We fill the gaps in this progression by vertex sums with small polytopes") and found them the same. An earlier form, `gaps_filled` in the same file, was read as WEAKER: missing is that the two summands are projectively unique polytopes.
 
-### text of Section 1: large d, each excess from 83 on in each dimension from 76 on
+### text of Sections 1 and 7: large d, each excess from 83 on in each dimension from 76 on
 
 **Informal statement** (printed text):
 
-> For $d\ge76$ the statement on the numbers of vertices in Theorem 1.1 also follows from published results, and we claim no novelty there.
+> For $d\ge76$ the statement on the numbers of vertices in Theorem 1.1 also follows from results of Adiprasito and Ziegler and of McMullen, and we claim no novelty there.
 
-> We call $N-d-1$ the excess of a $d$-polytope with $N$ vertices. The $69$-dimensional polytopes in [AZ, Theorem II] have the excesses $83,95,107,\dots$, an arithmetic progression with difference $12$. We fill the gaps in this progression by vertex sums with small polytopes. The other facts that we need are in [McM, Sections 3, 5 and 6]. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$. Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So for $d\ge76$ each excess $\ge83$ occurs, and Theorem 1.1 needs only those $\ge379$. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
+> We call $N-d-1$ the excess of a $d$-polytope with $N$ vertices. The $69$-dimensional polytopes in [AZ, Theorem II] have the excesses $83,95,107,\dots$, an arithmetic progression with difference $12$. The other facts that we need are in [McM, Sections 3, 5 and 6].
+>
+> To fill the gaps in the progression, we first need small polytopes with all excesses below its difference. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$.
+>
+> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge379$. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
 
-**Status:** proved.
+**Status:** proved relative to a cited hypothesis.
 
 **Assumption of this entry** (from `CLAIMS.tsv`): Three published theorems are named hypotheses: AdiprasitoZiegler_Theorem_II (Invent. Math. 199 (2015), Theorem II); McMullen_Theorem_5_2 and McMullen_Section_6 (Discrete Math. 14 (1976), Theorem 5.2 and Section 6).
 
@@ -3799,7 +3946,7 @@ theorem UniquePolytopes.RemarkForms.every_excess (AZ : UniquePolytopes.Text.Adip
 - The excess of a `d`-polytope with `N` vertices is `N - d - 1`. So the excesses $\ge83$ are the numbers `N ≥ d + 84`, and `every_excess` is the sentence on them. `Occurs d e` says that there is a projectively unique `d`-polytope with the excess `e`. The steps: `Occurs.product` (the product of two simplices; for `b = 0` the simplex with the excess 0), `Occurs.pyramid` (a pyramid keeps the excess), `Occurs.sum` (in a vertex sum the dimensions and the excesses add; from `McMullen_Theorem_5_2`) and `small` (each excess up to 12 occurs in dimension 7; from `McMullen_Section_6`). The polytopes with the excess `ab - 1` are the hypothesis `McMullen_Section_6`.
 - Reader: `Occurs.product` WEAKER: missing is that the polytope is the product of two simplices. `Occurs.pyramid` WEAKER: missing is that the pyramid over the given polytope is projectively unique. `Occurs.sum` WEAKER: missing is that the vertex sum is projectively unique; that is the hypothesis `McMullen_Theorem_5_2`. `small` STRONGER: each excess from 0 to 12, in dimension exactly 7. The theorems of `Remarks/Constructions.lean` have the missing words.
 - Statement reader: `product_two_simplices` STRONGER: all `a, b ≥ 0`, with coordinates and without a cited theorem; `b = 0` is the sentence on a simplex. `pyramid_excess` SAME, without a cited theorem. `vertex_sum_excess` SAME, from `McMullen_Theorem_5_2`; it asks `d, d' ≥ 1`, and the print names no bound. `excess_69` SAME, from `AdiprasitoZiegler_Theorem_II`; for each `j` such a polytope exists. `every_excess` SAME, from the three published theorems.
-- `gaps_filled_unique` is the sentence "We fill the gaps in this progression by vertex sums with small polytopes": the two summands and the vertex sum are projectively unique polytopes. A separate reader compared it with that sentence and found them the same. An earlier form, `gaps_filled` in the same file, was read as WEAKER: missing is that the two summands are projectively unique polytopes.
+- `gaps_filled_unique` is the step "So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$": the two summands and the vertex sum are projectively unique polytopes. A separate reader compared it with an earlier wording of this step ("We fill the gaps in this progression by vertex sums with small polytopes") and found them the same. An earlier form, `gaps_filled` in the same file, was read as WEAKER: missing is that the two summands are projectively unique polytopes.
 
 ### text of Section 1, before Theorem 1.4: three real number fields
 
@@ -3836,7 +3983,7 @@ theorem UniquePolytopes.Text.three_fields :
 
 **Informal statement** (printed text):
 
-> If $P$ is projectively unique and not a pyramid, then the dimension of its realization space is $24$, the dimension of the group of projective transformations of $\mathbb R^4$. Indeed, the transformations that are defined on a given realization form an open part of this group. So the group acts on the realization space only in this partial sense, and this action is free if $P$ is not a join of two proper faces [Adiprasito and Ziegler, Section 1]. A $4$-polytope that is such a join is a pyramid. If $P$ is a projectively unique pyramid, then the dimension is smaller, because a family of projective maps with one real parameter fixes the apex and all points of the base.
+> If $P$ is projectively unique and not a pyramid, then the dimension of its realization space is $24$, the dimension of the group of projective transformations of $\mathbb R^4$. Indeed, the transformations that are defined on a given realization form an open part of this group. So the group acts on the realization space only in this partial sense, and this action is free if $P$ is not a join of two proper faces [Adiprasito and Ziegler, Section 1]. A $4$-polytope that is such a join is a pyramid, so here the action is free. All realizations are images of one of them, and so the realization space has the dimension of the group. If $P$ is a projectively unique pyramid, then the dimension is smaller, because a family of projective maps with one real parameter fixes the apex and all points of the base.
 
 **Status:** proved.
 
@@ -3935,6 +4082,41 @@ theorem UniquePolytopes.Text.dimension_pyramid {ι : Type} [Fintype ι] {p : ι 
 - Reader: `dimension_24` SAME; `projective_maps_free` SAME; `join_is_pyramid` STRONGER (any two non-empty vertex sets that cover, with independent spans; they need not be faces); `dimension_pyramid` STRONGER (the space is not empty, its dimension is at most 23, and the family of maps is given).
 - `projective_maps_free` is stated on linear maps of `ℝ⁵`. The number 24 for the group appears as `25 = 24 + 1`, and the quotient by scalars is not formed. The paper cites the free action; here it is proved, for each 4-polytope that is not a pyramid.
 
+### text of Section 1, after Theorem 1.4: a polytope and the pyramid over it have the same least field
+
+**Informal statement** (printed text):
+
+> By taking pyramids over these polytopes, we get the same in each dimension $d\ge4$, because a polytope and the pyramid over it have the same least field (Lemma 2.1 (c)), and the pyramid is again projectively unique (Lemma 2.1 (a)).
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.PyramidField.pyramid_leastField` (file `UniquePolytopes/Remarks/PyramidField.lean`):
+
+```lean
+theorem UniquePolytopes.PyramidField.pyramid_leastField {V : Type} [Finite V] {d : ℕ} {v : V → Fin d → ℝ}
+  (hv : UniquePolytopes.Challenge.IsPolytope v) {w : Option V → Fin (d + 1) → ℝ} (hw : PL.U1.IsPyramidOver v w)
+  (K : Subfield ℝ) :
+  (∀ (L : Subfield ℝ), UniquePolytopes.Challenge.HasRealizationOver w L ↔ K ≤ L) ↔
+    ∀ (L : Subfield ℝ), UniquePolytopes.Challenge.HasRealizationOver v L ↔ K ≤ L
+```
+
+```text
+'UniquePolytopes.PyramidField.pyramid_leastField' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Finite V` (instance)
+  - `UniquePolytopes.Challenge.IsPolytope v` (named `hv`)
+  - `PL.U1.IsPyramidOver v w` (named `hw`)
+
+**Definitions of the project:** [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`PL.U1.IsPyramidOver`](VERIFY-DEFINITIONS.md#def-pl-u1-ispyramidover), [`UniquePolytopes.Challenge.HasRealizationOver`](VERIFY.md#def-uniquepolytopes-challenge-hasrealizationover).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Reader: STRONGER than "a polytope and the pyramid over it have the same least field": every polytope with finitely many vertices, projectively unique or not, in every dimension. The statement does not say that a least field exists; for a projectively unique polytope this is Proposition 11.3.
+- The conclusion for each dimension $d\ge4$ is not a Lean statement of its own. It follows from Theorem 1.4, this theorem and `lem_pyramid_pu`, used $d-4$ times.
+
 ### text of Section 1, after Theorem 1.4: a space that is stably equivalent to a point and has positive dimension modulo projective maps
 
 **Informal statement** (printed text):
@@ -4014,7 +4196,7 @@ theorem UniquePolytopes.Model.sum_of_squares :
 
 **Informal statement** (printed text):
 
-> So a polytope can be projectively unique although the normalized complex solutions near it have positive dimension. The linearized equations always have solutions that come from projective maps and from the factors of the vectors and forms. These solutions are called trivial. For such a polytope the linearized equations have other solutions too.
+> So a polytope can be projectively unique although the normalized complex solutions near it have positive dimension, and this limits how one can prove this property. The linearized equations always have solutions that come from projective maps and from the factors of the vectors and forms. These solutions are called trivial. If the normalized complex solutions near $P$ have positive dimension, then the linearized equations have other solutions too.
 
 **Status:** proved.
 
@@ -4047,11 +4229,11 @@ theorem UniquePolytopes.Tangent.flex_of_positive_dimension {ι : Type} {d : ℕ}
 - "Positive dimension" is `1 ≤ LocDim` for the normalized system of Section 12. The theorem says nothing if there is no such tree; this happens for pyramids, which the paper excludes.
 - The theorem gives one solution that is not trivial. The bound in a later sentence of the text is Proposition 12.10.
 
-### text of Section 1, after Theorem 1.5: the real solutions near P
+### text of Section 1, after Theorem 1.1: the real solutions near P
 
 **Informal statement** (printed text):
 
-> Let $P$ be a projectively unique $4$-polytope that is not a pyramid. Near $P$, each real solution of the incidence equations is an image of $P$ under a projective map.
+> If $P$ is a projectively unique $4$-polytope that is not a pyramid, then $P$ is an isolated real solution of its normalized equations (Proposition 12.8 (a)).
 
 **Status:** proved.
 
@@ -4086,7 +4268,8 @@ theorem UniquePolytopes.Text.near_real_solutions {ι : Type} {d : ℕ} {v : ι �
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Reader: STRONGER. Every dimension `d`, pyramids included; the factors of the vectors and of the forms are positive.
+- The sentence itself is Proposition 12.8 (a); its Lean theorem is `UniquePolytopes.prop_cxdim_real`. The theorem of this entry is the same fact before the normalization: near $P$, each real solution of the incidence equations is an image of $P$ under a projective map. An earlier version of the paper printed it in this form.
+- Reader, for that form: STRONGER. Every dimension `d`, pyramids included; the factors of the vectors and of the forms are positive.
 - `U` is the neighbourhood of `P`. The system is all incidence equations, without a normalization.
 
 ### text of Section 1, the idea: the facets of the free sum of two polygons
@@ -4168,7 +4351,9 @@ theorem UniquePolytopes.Text.free_sum_facets {n : ℕ} [NeZero n] (hn : 7 ≤ n)
 
 **Informal statement** (printed text):
 
-> The regular polygon and the parabola are two cases of one recurrence. In both cases the parallel chords give $e_{i-1}+e_{i+1}=\kappa e_i$ with one number $\kappa$. In the first case the $e_i$ are the edge vectors of the polar polygon, and in the second case they are the differences of the points for consecutive integers $x$. The regular polygon closes up after $n$ steps, and this forces $\kappa=2\cos(2\pi/n)$. On the parabola there is only an open chain of points, and further caps force $\kappa=2$.
+> The regular polygon and the parabola are two cases of one recurrence. In both cases there are vectors $e_i$, the steps from one point to the next, and the dominoes make the chord $e_{i-1}+e_i+e_{i+1}$ parallel to $e_i$. So $e_{i-1}+e_{i+1}$ is a multiple of $e_i$. The crosses show that the factor is the same for all $i$, so $e_{i-1}+e_{i+1}=\kappa e_i$ with one number $\kappa$.
+>
+> In the first case the $e_i$ are the edge vectors of the polar polygon, and in the second case they are the differences of the points for consecutive integers $x$. The regular polygon closes up after $n$ steps, and this forces $\kappa=2\cos(2\pi/n)$. On the parabola there is only an open chain of points, and further caps force $\kappa=2$.
 
 **Status:** proved.
 
@@ -4916,15 +5101,70 @@ theorem UniquePolytopes.Star.star_not_convex {n : ℕ} {h : ℤ} (h2 : 2 ≤ h) 
 - `P n h t` is the point `a_{ht}`. `star_parallel` has all conditions of Lemma 5.1, for `n ≥ 5` and `h` prime to `n`.
 - `star_not_convex`: for `2 ≤ h ≤ n-2` the vertices `a_1` and `a_{h+1}` are strictly on different sides of the line through `a_0` and `a_h`. A rotation gives the same for each other chord.
 
+### text of Section 7: the first count, Theorem 1.2 with the exponent 1 in place of 4
+
+**Informal statement** (printed text):
+
+> In this section we count the polytopes $P_{n,T}$. This gives Theorem 1.2 with the exponent $1$ in place of $4$: *Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least $N^{(1-\varepsilon)N}$ projectively unique $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.*
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.thm_count` (file `UniquePolytopes/Statements.lean`):
+
+```lean
+theorem UniquePolytopes.thm_count (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+          ↑N ^ ((1 - ε) * ↑N) ≤ ↑K ∧
+            (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
+              ∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')
+```
+
+```text
+'UniquePolytopes.thm_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `0 < ε` (named `hε`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PU6.CombEquiv`](VERIFY-DEFINITIONS.md#def-pu6-combequiv).
+
+**Second proof** `ShortProofs.Count.thm_count_short` (file `UniquePolytopes/ShortProofs/Count.lean`):
+
+```lean
+theorem ShortProofs.Count.thm_count_short (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+          ↑N ^ ((1 - ε) * ↑N) ≤ ↑K ∧
+            (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
+              ∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')
+```
+
+```text
+'ShortProofs.Count.thm_count_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Statement reader: `thm_count_short` SAME, for this statement, which is also that of `thm_count`.
+- The proof of `thm_count` in `Library/` is not the printed one. It takes the polytopes of Remark 1.3 (b), whose exponent is larger.
+- Second proof: `ShortProofs.Count.thm_count_short` in `ShortProofs/Count.lean`, with the same statement. It follows the printed proof, with the polytopes `P_{n,T}` and their pyramids. An explicit threshold takes the place of the term `o(1)`.
+
 ### text of Section 7: Steps 1 to 4 of the proof of Proposition 7.1
 
 **Informal statement** (printed text):
 
-> *Step 1. If $w\ne v$ is a vertex such that no proper face of $P$ contains $v$ and $w$, then $v$ satisfies (7.1).*
+> *Step 1. If $w\ne v$ is a vertex such that no proper face of $P$ contains $v$ and $w$, then $v$ satisfies (7.1).* [...]
 >
-> *Step 2. If $P$ is projectively unique and $v$ satisfies (7.1), then $P^v$ is projectively unique.* [...] The faces of $P^v$ that contain $(x_v,1)$ correspond to the faces of $P$
+> *Step 2. If $P$ is projectively unique and $v$ satisfies (7.1), then $P^v$ is projectively unique.* [...] The faces of $P^v$ that contain $(x_v,1)$ correspond to the faces of $P$ [...]
 >
-> *Step 3. If $P$ is not a pyramid and $v$ satisfies (7.1), then the vertex $(x_v,1)$ of $P^v$ satisfies (7.1) too.*
+> *Step 3. If $P$ is not a pyramid and $v$ satisfies (7.1), then the vertex $(x_v,1)$ of $P^v$ satisfies (7.1) too.* [...]
 >
 > *Step 4. No proper face of $P_{n,T}$ contains $v_0$ and $v_2$, and $P_{n,T}$ is not a pyramid.*
 
@@ -5881,7 +6121,7 @@ theorem UniquePolytopes.Text.figure_12_1 :
 
 > Completing squares puts all six centres inside the box, and the least value of a cap on the four boundary lines is $59/4$. [...] The least of the minima of the ten functions in (e) is $16539/2404$.
 >
-> Substitution on the $224$ enclosed integer cells gives the listed rims. Over their union with $\{(-3,1),(4,1)\}$ the respective minima are $(0,0,0,0,120,36)$. [...] Evaluating $(1,x,z,z^2)$ at each cap's first four listed zeros (rim cells for $R_i$, the first four points of its list in (c) for $W_i$) gives determinants
+> Substitution on the $224$ enclosed integer cells gives the listed rims. The least values of the six caps on the set of all listed rim cells and the two cells $(-3,1),(4,1)$ are $0,0,0,0,120,36$, in the order of the table. [...] Evaluating $(1,x,z,z^2)$ at each cap's first four listed zeros (rim cells for $R_i$, the first four points of its list in (c) for $W_i$) gives determinants
 >
 > $$102,\quad-38,\quad-42,\quad144,\quad108/5,\quad-168/5$$
 >
@@ -6333,7 +6573,7 @@ theorem ShortProofs.Slack.toric_vertices_le {ι : Type} [Fintype ι] {v : ι →
 
 > It is at least $5$ for each $4$-polytope, and there are exactly $31$ combinatorial types of $4$-polytopes for which it can be equal to $5$. In eleven of them each realization has the rank $5$, and these are the types in the list of Shephard [GPRT]. So all but finitely many types in Theorem 1.1 for $d=4$ have a rank larger than $5$.
 
-**Status:** proved.
+**Status:** proved relative to a cited hypothesis.
 
 **Assumption of this entry** (from `CLAIMS.tsv`): Gouveia, Pashkovich, Robinson and Thomas 2017 (J. Combin. Theory Ser. A 145), Theorem 4.1 and Section 1, is the named hypothesis GPRT.
 
@@ -6387,3 +6627,92 @@ theorem UniquePolytopes.PsdRank.rank_larger (cited : UniquePolytopes.PsdRank.GPR
 - `GPRT` is a hypothesis: the rank is at least 5 for each 4-polytope, and there are exactly 31 types for which it can be 5 (Gouveia, Pashkovich, Robinson and Thomas, J. Combin. Theory Ser. A 145 (2017), Theorem 4.1 and Section 1; read in arXiv:1506.00187). The paper cites the same source.
 - `rank_of_unique` is the sentence on Theorem 1.1. `rank_larger` is the same for each family of 4-polytopes of pairwise different types.
 - Not stated: that for the eleven types in the list of Shephard each realization has the rank 5. This is a citation.
+
+### the definitions of Sections 2 and 12 in their usual form (projective map, combinatorial type, slack ideal)
+
+**Informal statement** (printed text):
+
+> A *projective map* of a polytope $P\subset\mathbb R^d$ is a map that is induced by a linear bijection of $\mathbb R^{d+1}$ and is defined at all points of $P$. [...] Two polytopes are *combinatorially equivalent*, or have the same *combinatorial type*, if their face lattices are isomorphic. [...]
+>
+> The slack ideal consists of all complex polynomials $h$ in the unknowns for which the product of $h$ and some monomial is in the ideal of the $6\times6$ minors of this matrix.
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.UsualForms.projIso_iff` (file `UniquePolytopes/UsualForms.lean`):
+
+```lean
+theorem UniquePolytopes.UsualForms.projIso_iff {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) :
+  UniquePolytopes.Challenge.IsProjIso v w σ ↔
+    ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)),
+      (∀ x ∈ (convexHull ℝ) (Set.range v), (g (1, x)).1 ≠ 0) ∧
+        UniquePolytopes.UsualForms.pm g '' (convexHull ℝ) (Set.range v) = (convexHull ℝ) (Set.range w) ∧
+          ∀ (i : ι), UniquePolytopes.UsualForms.pm g (v i) = w (σ i)
+```
+
+```text
+'UniquePolytopes.UsualForms.projIso_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.UsualForms.combEquiv_iff` (file `UniquePolytopes/UsualForms.lean`):
+
+```lean
+theorem UniquePolytopes.UsualForms.combEquiv_iff {ι κ : Type} [Fintype ι] [Fintype κ] {d : ℕ} {v : ι → Fin d → ℝ}
+  {w : κ → Fin d → ℝ} (hv : UniquePolytopes.Challenge.IsPolytope v) (hw : UniquePolytopes.Challenge.IsPolytope w) :
+  UniquePolytopes.Challenge.CombEquiv v w ↔
+    Nonempty
+      ({ F : Set (Fin d → ℝ) // IsExposed ℝ ((convexHull ℝ) (Set.range v)) F } ≃o
+        { F : Set (Fin d → ℝ) // IsExposed ℝ ((convexHull ℝ) (Set.range w)) F })
+```
+
+```text
+'UniquePolytopes.UsualForms.combEquiv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `UniquePolytopes.Challenge.IsPolytope v` (named `hv`)
+  - `UniquePolytopes.Challenge.IsPolytope w` (named `hw`)
+
+**Lean theorem** `UniquePolytopes.UsualForms.slack_iff_pow` (file `UniquePolytopes/UsualForms.lean`):
+
+```lean
+theorem UniquePolytopes.UsualForms.slack_iff_pow.{u_1} (K : Type u_1) [CommRing K] {V : Type} [Finite V] {d : ℕ}
+  (v : V → Fin d → ℝ) (f : MvPolynomial (PT4.Slk.Pr v) K) :
+  f ∈ PT4.Slk.slackIdeal K v ↔ ∃ (k : ℕ), (∏ᶠ (p : PT4.Slk.Pr v), MvPolynomial.X p) ^ k * f ∈ PT4.Slk.minorIdeal K v
+```
+
+```text
+'UniquePolytopes.UsualForms.slack_iff_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Finite V` (instance)
+
+**Lean theorem** `UniquePolytopes.UsualForms.slack_agree` (file `UniquePolytopes/UsualForms.lean`):
+
+```lean
+theorem UniquePolytopes.UsualForms.slack_agree {V : Type} [Fintype V] {d : ℕ} {v : V → Fin d → ℝ}
+  (hv : UniquePolytopes.Challenge.IsPolytope v) (f : MvPolynomial (PL.F2.NI v) ℂ) :
+  f ∈ PL.F2.slackIdeal v ↔ (MvPolynomial.rename ⇑(UniquePolytopes.UsualForms.pairs hv)) f ∈ PT4.Slk.slackIdeal ℂ v
+```
+
+```text
+'UniquePolytopes.UsualForms.slack_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `UniquePolytopes.Challenge.IsPolytope v` (named `hv`)
+
+**Definitions of the project:** [`UniquePolytopes.Challenge.IsProjIso`](VERIFY.md#def-uniquepolytopes-challenge-isprojiso), [`UniquePolytopes.UsualForms.pm`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-usualforms-pm), [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.CombEquiv`](VERIFY.md#def-uniquepolytopes-challenge-combequiv), [`PT4.Slk.Pr`](VERIFY-DEFINITIONS.md#def-pt4-slk-pr), [`PT4.Slk.slackIdeal`](VERIFY-DEFINITIONS.md#def-pt4-slk-slackideal), [`PT4.Slk.minorIdeal`](VERIFY-DEFINITIONS.md#def-pt4-slk-minorideal), [`PL.F2.NI`](VERIFY-DEFINITIONS.md#def-pl-f2-ni), [`PL.F2.slackIdeal`](VERIFY-DEFINITIONS.md#def-pl-f2-slackideal), [`UniquePolytopes.UsualForms.pairs`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-usualforms-pairs).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- These theorems are not in the paper. They show that the Lean definitions, which are for lists of vertices, are the printed ones. A separate reader read the Lean statements, without comments and proofs, and compared them with the print: `projIso_iff`, `combEquiv_iff` and `slack_agree` SAME, `slack_iff_pow` STRONGER (each dimension and each commutative ring).
+- `projIso_iff`: `IsProjIso` has one condition for each vertex. It is the same as a projective map that is defined at all points of the convex hull, takes it onto the other convex hull, and induces the given bijection of the vertices.
+- `combEquiv_iff`: `CombEquiv` is the same as an isomorphism of the ordered sets of all exposed faces of the two convex hulls. The empty face and the whole polytope are in these sets.
+- `slack_iff_pow`: the slack ideal of Proposition 12.25 (`PT4.Slk.slackIdeal`) is the saturation of the ideal of the minors by the product of all unknowns. `slack_agree`: over $\mathbb C$ it is the slack ideal of Proposition 12.9 (`PL.F2.slackIdeal`), up to the names of the facets.

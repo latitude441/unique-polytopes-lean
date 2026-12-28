@@ -13,8 +13,8 @@ the span of the facet, which has dimension `d`, so they are proportional, with a
 `equivalent_point_eq`. Let `x_i' = c_i g(x_i)`, `a_F' ∘ g = e_F a_F`. For each edge of the tree the normalization gives `a_F'(x_i') = a_F(x_i) ≠ 0`, so `c_i e_F = 1`. The tree is connected, so
 all `c_i` and all `1/e_F` are one number `c`. The chosen vertices are fixed, so `g = c⁻¹` on a basis. So `x' = x` and `a' = a`.
 
-FIDELITY. Printed (Section 1): "Let $P$ be a projectively unique $4$-polytope that is not a pyramid. Near $P$, each real solution of the incidence
-equations is an image of $P$ under a projective map." Lean
+FIDELITY. Printed (Section 1): "If $P$ is a projectively unique $4$-polytope that is not a pyramid, then $P$ is an isolated real solution of its normalized equations." An earlier version of the paper had the form before the normalization:
+"Near $P$, each real solution of the incidence equations is an image of $P$ under a projective map." Lean
 (`near_real_solutions`): for a projectively unique `d`-polytope there is an open set `U` of real vectors and forms that contains the system of `P`, and each system in `U` with all
 incidences `a_F'(x_i') = 0` (`p_i` in `F`) is `x_i' = c_i g(x_i)`, `a_F' ∘ g = e_F a_F` with positive `c_i`, `e_F`. No normalization is assumed.
 Lean needs no condition on pyramids and holds in each dimension `d`.

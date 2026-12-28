@@ -179,7 +179,8 @@ theorem excess_69 (AZ : AdiprasitoZiegler_Theorem_II) (j : ℕ) : Occurs 69 (83 
 /-- **The gaps are filled by vertex sums with small polytopes.** For each `j` and each `r ≤ 11` a vertex sum of a 69-polytope with the
 excess `83 + 12 j` and a 7-polytope with the excess `r` is a projectively unique 76-polytope with the excess `83 + 12 j + r`.
 
-PRINTED (Section 1): "We fill the gaps in this progression by vertex sums with small polytopes".
+PRINTED (the end of Section 7): "So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess ≥ 83 in a dimension at most 69 + 7 = 76". An earlier version of the paper had: "We fill the gaps in
+this progression by vertex sums with small polytopes".
 
 HAND PROOF. Take the first polytope from `excess_69`, the second from `small` (products of two simplices and McMullen's Section 6, with
 pyramids up to dimension 7), a vertex of each, and their vertex sum. Apply `vertex_sum_excess`.
@@ -203,8 +204,7 @@ theorem gaps_filled (AZ : AdiprasitoZiegler_Theorem_II) (M5 : McMullen_Theorem_5
 unique 69-polytope `v` with the excess `83 + 12 j` and a projectively unique 7-polytope `w` with the excess `r`, and a vertex sum of
 the two, which is a projectively unique 76-polytope with the excess `83 + 12 j + r`.
 
-PRINTED (Section 1): "We fill the gaps in this progression by vertex sums with small polytopes. [...] So each excess from 0 to 11 occurs
-in a dimension at most 7."
+PRINTED (the end of Section 7): "So each excess from 0 to 11 occurs in a dimension at most 7. [...] So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess ≥ 83 in a dimension at most 69 + 7 = 76".
 
 HAND PROOF. Take `v` from `excess_69` and `w` from `small`; both are projectively unique polytopes. Take a vertex of each one and their
 vertex sum `u` (`vertexSum_exists`). By `vertex_sum_excess` it is a projectively unique polytope of dimension `69 + 7 = 76`, and the

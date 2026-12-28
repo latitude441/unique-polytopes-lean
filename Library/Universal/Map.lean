@@ -19,7 +19,7 @@ First let Z be a face of G, given by the form g on R x R^r. Let f be a form that
 Conversely let e(Z) be a face of w, given by the form f. The form f phi has at (1, G_i) the value c_i f(1, w_(e(i))) >= 0, and this is 0 exactly for e(i) in e(Z), that is, for i in Z. So Z is a face of G.
 
 The other results of the file.
-The restriction to a marked face is defined on EVERY class, so it is a map M(v) → M(F).
+The restriction to a marked face is defined on EVERY class, so it is a map M(v) → M(F); and the classification implies G2.
 
 Write W(Z) for the span of the vectors (1, w_i), i in Z, in ℝ × ℝ^d.
 (1) `coords`: if W(range e) has dimension ρ + 1, the points w (e i) have affine coordinates G i in ℝ^ρ: (1, G i) ↦ (1, w (e i)) by an injective linear map, and the (1, G i) span ℝ × ℝ^ρ. (Take one point as the origin and a basis of the kernel of the first coordinate on W.)

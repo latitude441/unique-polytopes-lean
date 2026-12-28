@@ -1,8 +1,8 @@
 # Verification guide: *Projectively unique polytopes in every dimension at least four: their number and their fields of realization*
 
-This guide says, for each theorem of the paper, what Lean has proved and how you can check it yourself. It is for release `unique-polytopes-v1`.
+This guide says, for each theorem of the paper, what Lean has proved and how you can check it yourself. It is for release `unique-polytopes-v2`.
 The repository is https://github.com/latitude441/unique-polytopes-lean. The statements and the axiom lists below were printed by Lean from the compiled files. `CORRESPONDENCE.md` compares each statement with the printed text.
-The numbers and the quotations are those of the version of the paper dated December 2026 (DOI [10.5281/zenodo.25703394](https://doi.org/10.5281/zenodo.25703394)).
+The numbers and the quotations are those of the version of the paper dated December 2026, version 2 ([10.5281/zenodo.25703393](https://doi.org/10.5281/zenodo.25703393) is the DOI of all versions; it leads to the newest one).
 
 What you must trust, and what you need not:
 
@@ -12,8 +12,8 @@ What you must trust, and what you need not:
 
 | Section | Content |
 |---|---|
-| 1 | The main theorems (6) |
-| 2 | The other statements of the paper: a pointer to `VERIFY-STATEMENTS.md` |
+| 1 | The main theorems (8) |
+| 2 | The other statements of the paper: a pointer to `VERIFY-STATEMENTS.md` and `VERIFY-ADDED.md` |
 | 3 | The definitions that the main theorems use; the others are in `VERIFY-DEFINITIONS.md` |
 | 4 | Commit, toolchain and versions |
 | 5 | How to repeat the check |
@@ -70,16 +70,16 @@ def UniquePolytopes.Challenge.Theorem_1_1 : Prop :=
 
 **Hand proof** (the proof in words): the first comment of `UniquePolytopes/Solution.lean` (the deduction), then the first comments of `UniquePolytopes/Statements.lean` and `Library/PaperForms/MainTheorems.lean` (entry thm_main), and of `Library/LinkedCaps/Main.lean` (the polytopes and the pyramids).
 
-**Commit and toolchain.** Release `unique-polytopes-v1` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
+**Commit and toolchain.** Release `unique-polytopes-v2` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
 
 ### Theorem 1.2
 
 **Informal statement.** (printed text)
 
-> Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least $N^{(1-\varepsilon)N}$ projectively unique
+> Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least $N^{(4-\varepsilon)N}$ projectively unique
 > $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.
 
-**Lean theorem.** `UniquePolytopes.Solution.theorem_1_2` (file `UniquePolytopes/Solution.lean`). Names for the same printed entry in the terms of `Library/`: `UniquePolytopes.thm_count`.
+**Lean theorem.** `UniquePolytopes.Solution.theorem_1_2` (file `UniquePolytopes/Solution.lean`). Names for the same printed entry in the terms of `Library/`: `UniquePolytopes.count_four`.
 
 **Exact statement**, printed by Lean:
 
@@ -95,7 +95,7 @@ def UniquePolytopes.Challenge.Theorem_1_2 : Prop :=
           ∀ (N : ℕ),
             N₀ ≤ N →
               ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
-                ↑N ^ ((1 - ε) * ↑N) ≤ ↑K ∧
+                ↑N ^ ((4 - ε) * ↑N) ≤ ↑K ∧
                   (∀ (t : Fin K), IsPolytope (v t) ∧ ProjectivelyUnique (v t)) ∧
                     ∀ (s t : Fin K), s ≠ t → ¬CombEquiv (v s) (v t)
 ```
@@ -124,11 +124,132 @@ def UniquePolytopes.Challenge.Theorem_1_2 : Prop :=
   - `4 ≤ d`
   - `0 < ε`
 
-**Note.** The proof follows the printed one: it counts the polytopes `P_{n,T}`. The power is the power of real numbers.
+**Note.** The power is the power of real numbers. This statement has two proofs. `theorem_1_2` follows from Remark 1.3 (b), whose exponent `d(⌊d/2⌋ - 1)` is at least 4. The printed proof takes pyramids over the `4`-polytopes of Proposition 11.6; it is `UniquePolytopes.count_four` in `UniquePolytopes/Separate.lean`, and the last line of that file checks that the two statements are the same.
 
-**Hand proof** (the proof in words): the first comment of `UniquePolytopes/Solution.lean` (the deduction), then the first comments of `Library/PaperForms/Count.lean` (the count, in five steps) and `Library/PaperForms/MainTheorems.lean` (entry thm_count).
+**Hand proof** (the proof in words): the first comment of `UniquePolytopes/Solution.lean` (the deduction), then the first comments of `Library/CapsAllDims/Main.lean` (entry count_dim). The printed proof in words is the first comment of `UniquePolytopes/Remarks/CountFour.lean`.
 
-**Commit and toolchain.** Release `unique-polytopes-v1` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
+**Commit and toolchain.** Release `unique-polytopes-v2` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
+
+### Remark 1.3 (a)
+
+**Informal statement.** (printed text)
+
+> The following bounds are [CU, Theorems 1.1 and 1.2], and the proofs there do not use the present paper. Here we prove only the case $d=4$ of part (b), which is the case $d=4$ of Theorem 1.2, and none of our proofs uses any other case of the two bounds. Let $d\ge4$.
+>
+> **(a)** For each $N\ge d+17$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge21$.
+>
+> **(b)** Let $\varepsilon>0$. For all sufficiently large $N$ there are at least $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N}$ projectively unique $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.
+>
+> We do not claim that the constant $d(\lfloor d/2\rfloor-1)$ in (b) or the bound $d+17$ in (a) is the best possible.
+>
+> For $d=4$ we compare the bound $N^{(4-\varepsilon)N}$ of Theorem 1.2 with a published lower bound for the number of all $4$-polytopes. There are at least $(N!)^{2-o(1)}$ labelled types of $4$-polytopes with $N$ vertices [Padrol, Philippe and Santos 2024, Theorem 1.1].
+> Each type has at most $N!$ labellings, so this gives at least $N^{(1-\varepsilon)N}$ types without labels for all sufficiently large $N$. Our types are counted without labels too. So for $d=4$ the exponent $4$ in Theorem 1.2 is larger than the exponent $1$ of this bound for all types. These are comparisons of lower bounds. They do not say that the projectively unique types are a positive proportion of all types.
+
+**Lean theorem.** `UniquePolytopes.Solution.remark_1_3_a` (file `UniquePolytopes/Solution.lean`). Names for the same printed entry in the terms of `Library/`: `UniquePolytopes.thm_strong_hub`.
+
+**Exact statement**, printed by Lean:
+
+```lean
+theorem UniquePolytopes.Solution.remark_1_3_a : UniquePolytopes.Challenge.Remark_1_3_a
+
+def UniquePolytopes.Challenge.Remark_1_3_a : Prop :=
+∀ (d : ℕ), 4 ≤ d → ∀ (N : ℕ), d + 17 ≤ N → ∃ (v : Fin N → Fin d → ℝ), IsPolytope v ∧ ProjectivelyUnique v
+```
+
+**The principal definitions, in words.** A `d`-polytope is given by the list `v` of its vertices in `ℝ^d` (`IsPolytope`): no point of the list is in the convex hull of the others, and the points do not all lie in one hyperplane. A face is given by the set of its vertices (`IsFace`): the vertices where an affine function is 0 that is `≥ 0` at all of them. Two polytopes are combinatorially equivalent (`CombEquiv`) if a bijection of the vertices carries faces to faces in both directions (`IsCombIso`). The list is projectively unique (`ProjectivelyUnique`) if each such bijection to the vertices of any other polytope comes from a projective map (`IsProjIso`). A projective map is written as an invertible linear map of `ℝ × ℝ^d` that carries each `(1, vertex)` to a positive multiple of `(1, image vertex)`.
+
+**All definitions of the statement.** The statement uses these definitions of the project; everything else is from Mathlib.
+
+- [`UniquePolytopes.Challenge.IsPolytope`](#def-uniquepolytopes-challenge-ispolytope): `v` lists the vertices of a `d`-polytope in `ℝ^d`, each of them once: the points are in convex position, and they span `ℝ^d` affinely.
+- [`UniquePolytopes.Challenge.ProjectivelyUnique`](#def-uniquepolytopes-challenge-projectivelyunique): `v` is projectively unique: each isomorphism from its face lattice to the face lattice of a polytope is induced by a projective map.
+- [`UniquePolytopes.Challenge.IsCombIso`](#def-uniquepolytopes-challenge-iscombiso): The bijection `σ` of the vertices is an isomorphism of the face lattices.
+- [`UniquePolytopes.Challenge.IsProjIso`](#def-uniquepolytopes-challenge-isprojiso): `σ` is induced by a projective map: a linear bijection of `ℝ × ℝ^d` carries each vector `(1, v i)` to a positive multiple of `(1, w (σ i))`.
+- [`UniquePolytopes.Challenge.IsFace`](#def-uniquepolytopes-challenge-isface): `Z` is the set of the vertices of a face: an affine function `b + ∑ a_k y_k` is `≥ 0` at all vertices, and `Z` is the set where it is `0`.
+
+**`#print axioms`:**
+
+```text
+'UniquePolytopes.Solution.remark_1_3_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**Hypotheses.**
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d`
+  - `d + 17 ≤ N`
+
+**Note.** This entry is part (a). The paper cites another paper for it and prints no proof; the Lean proof has no hypothesis. The sentence for `d = 4` is the case `d = 4` of the statement.
+
+**Hand proof** (the proof in words): the first comment of `UniquePolytopes/Solution.lean` (the deduction), then the first comments of `Library/TwentyOne/Main.lean` (the polytopes with 21 and 22 vertices) and `Library/Hub/Main.lean` (the family for the larger numbers and the pyramids).
+
+**Commit and toolchain.** Release `unique-polytopes-v2` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
+
+### Remark 1.3 (b)
+
+**Informal statement.** (printed text)
+
+> The following bounds are [CU, Theorems 1.1 and 1.2], and the proofs there do not use the present paper. Here we prove only the case $d=4$ of part (b), which is the case $d=4$ of Theorem 1.2, and none of our proofs uses any other case of the two bounds. Let $d\ge4$.
+>
+> **(a)** For each $N\ge d+17$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge21$.
+>
+> **(b)** Let $\varepsilon>0$. For all sufficiently large $N$ there are at least $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N}$ projectively unique $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.
+>
+> We do not claim that the constant $d(\lfloor d/2\rfloor-1)$ in (b) or the bound $d+17$ in (a) is the best possible.
+>
+> For $d=4$ we compare the bound $N^{(4-\varepsilon)N}$ of Theorem 1.2 with a published lower bound for the number of all $4$-polytopes. There are at least $(N!)^{2-o(1)}$ labelled types of $4$-polytopes with $N$ vertices [Padrol, Philippe and Santos 2024, Theorem 1.1].
+> Each type has at most $N!$ labellings, so this gives at least $N^{(1-\varepsilon)N}$ types without labels for all sufficiently large $N$. Our types are counted without labels too. So for $d=4$ the exponent $4$ in Theorem 1.2 is larger than the exponent $1$ of this bound for all types. These are comparisons of lower bounds. They do not say that the projectively unique types are a positive proportion of all types.
+
+**Lean theorem.** `UniquePolytopes.Solution.remark_1_3_b` (file `UniquePolytopes/Solution.lean`). Names for the same printed entry in the terms of `Library/`: `UniquePolytopes.thm_strong_dim`.
+
+**Exact statement**, printed by Lean:
+
+```lean
+theorem UniquePolytopes.Solution.remark_1_3_b : UniquePolytopes.Challenge.Remark_1_3_b
+
+def UniquePolytopes.Challenge.Remark_1_3_b : Prop :=
+∀ (d : ℕ),
+  4 ≤ d →
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ (N₀ : ℕ),
+          ∀ (N : ℕ),
+            N₀ ≤ N →
+              ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+                ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑K ∧
+                  (∀ (t : Fin K), IsPolytope (v t) ∧ ProjectivelyUnique (v t)) ∧
+                    ∀ (s t : Fin K), s ≠ t → ¬CombEquiv (v s) (v t)
+```
+
+**The principal definitions, in words.** A `d`-polytope is given by the list `v` of its vertices in `ℝ^d` (`IsPolytope`): no point of the list is in the convex hull of the others, and the points do not all lie in one hyperplane. A face is given by the set of its vertices (`IsFace`): the vertices where an affine function is 0 that is `≥ 0` at all of them. Two polytopes are combinatorially equivalent (`CombEquiv`) if a bijection of the vertices carries faces to faces in both directions (`IsCombIso`). The list is projectively unique (`ProjectivelyUnique`) if each such bijection to the vertices of any other polytope comes from a projective map (`IsProjIso`). A projective map is written as an invertible linear map of `ℝ × ℝ^d` that carries each `(1, vertex)` to a positive multiple of `(1, image vertex)`. `K` is the length of the list of polytopes, and "sufficiently large" is a number `N₀` that depends on `d` and `ε`.
+
+**All definitions of the statement.** The statement uses these definitions of the project; everything else is from Mathlib.
+
+- [`UniquePolytopes.Challenge.IsPolytope`](#def-uniquepolytopes-challenge-ispolytope): `v` lists the vertices of a `d`-polytope in `ℝ^d`, each of them once: the points are in convex position, and they span `ℝ^d` affinely.
+- [`UniquePolytopes.Challenge.CombEquiv`](#def-uniquepolytopes-challenge-combequiv): Combinatorial equivalence: the face lattices are isomorphic.
+- [`UniquePolytopes.Challenge.ProjectivelyUnique`](#def-uniquepolytopes-challenge-projectivelyunique): `v` is projectively unique: each isomorphism from its face lattice to the face lattice of a polytope is induced by a projective map.
+- [`UniquePolytopes.Challenge.IsCombIso`](#def-uniquepolytopes-challenge-iscombiso): The bijection `σ` of the vertices is an isomorphism of the face lattices.
+- [`UniquePolytopes.Challenge.IsFace`](#def-uniquepolytopes-challenge-isface): `Z` is the set of the vertices of a face: an affine function `b + ∑ a_k y_k` is `≥ 0` at all vertices, and `Z` is the set where it is `0`.
+- [`UniquePolytopes.Challenge.IsProjIso`](#def-uniquepolytopes-challenge-isprojiso): `σ` is induced by a projective map: a linear bijection of `ℝ × ℝ^d` carries each vector `(1, v i)` to a positive multiple of `(1, w (σ i))`.
+
+**`#print axioms`:**
+
+```text
+'UniquePolytopes.Solution.remark_1_3_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**Hypotheses.**
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d`
+  - `0 < ε`
+
+**Note.** This entry is part (b). The paper cites another paper for it and prints a proof for `d = 4` only (Proposition 11.6); the Lean proof has no hypothesis. In the Lean text `d / 2` between natural numbers is the quotient without remainder, `⌊d/2⌋`.
+
+**Hand proof** (the proof in words): the first comment of `UniquePolytopes/Solution.lean` (the deduction), then the first comments of `Library/CapsAllDims/Main.lean` (entry count_dim).
+
+**Commit and toolchain.** Release `unique-polytopes-v2` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
 
 ### Theorem 1.4
 
@@ -180,7 +301,7 @@ def UniquePolytopes.Challenge.Theorem_1_4 : Prop :=
 
 **Hand proof** (the proof in words): the first comment of `UniquePolytopes/Solution.lean` (the deduction), then the first comments of `Library/PaperForms/MainTheorems.lean` (entry thm_field) and `Library/NumberFields/Main.lean` (the polytope of an arithmetic system).
 
-**Commit and toolchain.** Release `unique-polytopes-v1` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
+**Commit and toolchain.** Release `unique-polytopes-v2` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
 
 ### Theorem 1.5 (a)
 
@@ -240,7 +361,7 @@ def UniquePolytopes.Challenge.Theorem_1_5_a : Prop :=
 
 **Hand proof** (the proof in words): the first comments of `Library/PaperForms/MainTheorems.lean` (entries flag_family and thm_flag_a), `Library/PaperForms/AcnodeFamily.lean` (the polytopes `P(a,b)` and their numbers), `Library/FlagCounterexample/End.lean` and `Library/FlagCounterexample/Main.lean`; `UniquePolytopes/Statements.lean` has a short form.
 
-**Commit and toolchain.** Release `unique-polytopes-v1` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
+**Commit and toolchain.** Release `unique-polytopes-v2` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
 
 ### Theorem 1.5 (b)
 
@@ -300,7 +421,7 @@ def UniquePolytopes.Challenge.Theorem_1_5_b : Prop :=
 
 **Hand proof** (the proof in words): the first comments of `Library/PaperForms/MainTheorems.lean` (entry thm_flag_b) and `Library/FlagInequality/Main.lean`; `UniquePolytopes/Statements.lean` has a short form.
 
-**Commit and toolchain.** Release `unique-polytopes-v1` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
+**Commit and toolchain.** Release `unique-polytopes-v2` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
 
 ### Theorem 3.4
 
@@ -365,15 +486,228 @@ def UniquePolytopes.Challenge.Theorem_3_4 : Prop :=
   - `n.Coprime 5`
   - `UniquePolytopes.Challenge.Allowed T`
 
-**Note.** "A set of cells as above" in the print is the condition `Allowed T`. Theorems 1.1 and 1.2 are proved from it, so it is in this list.
+**Note.** "A set of cells as above" in the print is the condition `Allowed T`. The introduction names this theorem as the source of Theorem 1.1, so it is in this list.
 
 **Hand proof** (the proof in words): the first comments of `UniquePolytopes/Statements.lean` (entry thm_PnT) and `Library/PaperForms/CapTable.lean`, and of the files in `Library/LinkedCaps/`.
 
-**Commit and toolchain.** Release `unique-polytopes-v1` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
+**Commit and toolchain.** Release `unique-polytopes-v2` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
+
+### Other theorems of the axiom list
+
+These theorems have no entry of their own above or in the other files. Most of them are the main theorems again, in the terms of `Library/`; `UniquePolytopes.Solution.vertex_spec` gives the two equations that define the points `vertex t` of `Challenge.lean`, and `UniquePolytopes.Solution.isPyramid_iff` shows that the two definitions of a pyramid agree.
+
+**Lean theorem** `UniquePolytopes.Solution.isPyramid_iff` (file `UniquePolytopes/Solution.lean`):
+
+```lean
+theorem UniquePolytopes.Solution.isPyramid_iff {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ)
+  (hv : UniquePolytopes.Challenge.IsPolytope v) : UniquePolytopes.Challenge.IsPyramid v ↔ PT4FlagP.IsPyramid v
+```
+
+```text
+'UniquePolytopes.Solution.isPyramid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `UniquePolytopes.Challenge.IsPolytope v` (named `hv`)
+
+**Lean theorem** `UniquePolytopes.Solution.vertex_spec` (file `UniquePolytopes/Solution.lean`):
+
+```lean
+theorem UniquePolytopes.Solution.vertex_spec {n : ℕ} (hn : 7 ≤ n) (t : ZMod n) :
+  UniquePolytopes.Challenge.a t ⬝ᵥ UniquePolytopes.Challenge.vertex t = 1 ∧
+    UniquePolytopes.Challenge.a (t + 1) ⬝ᵥ UniquePolytopes.Challenge.vertex t = 1
+```
+
+```text
+'UniquePolytopes.Solution.vertex_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `7 ≤ n` (named `hn`)
+
+**Lean theorem** `UniquePolytopes.thm_main` (file `UniquePolytopes/Statements.lean`):
+
+```lean
+theorem UniquePolytopes.thm_main (d : ℕ) (hd : 4 ≤ d) :
+  (∀ (N : ℕ), 384 + (d - 4) ≤ N → ∃ (v : Fin N → Fin d → ℝ), PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v) ∧
+    ∃ (V : ℕ → Type) (x : (t : ℕ) → Fintype (V t)) (v : (t : ℕ) → V t → Fin d → ℝ),
+      (∀ (t : ℕ), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
+        ∀ (s t : ℕ), s ≠ t → ¬PU6.CombEquiv (v s) (v t)
+```
+
+```text
+'UniquePolytopes.thm_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+
+**Lean theorem** `UniquePolytopes.thm_strong_hub` (file `UniquePolytopes/Statements.lean`):
+
+```lean
+theorem UniquePolytopes.thm_strong_hub (d : ℕ) (hd : 4 ≤ d) (v : ℕ) (hv : d + 17 ≤ v) :
+  ∃ (p : Fin v → Fin d → ℝ), PU6.IsPolytope p ∧ PU6.ProjectivelyUnique p
+```
+
+```text
+'UniquePolytopes.thm_strong_hub' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `d + 17 ≤ v` (named `hv`)
+
+**Lean theorem** `UniquePolytopes.thm_strong_dim` (file `UniquePolytopes/Statements.lean`):
+
+```lean
+theorem UniquePolytopes.thm_strong_dim (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+          ↑N ^ ((↑d * (↑(d / 2) - 1) - ε) * ↑N) ≤ ↑K ∧
+            (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
+              ∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')
+```
+
+```text
+'UniquePolytopes.thm_strong_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `0 < ε` (named `hε`)
+
+**Lean theorem** `UniquePolytopes.Remark13.remark_1_3_a` (file `UniquePolytopes/Remarks/S1_3b.lean`):
+
+```lean
+theorem UniquePolytopes.Remark13.remark_1_3_a :
+  (∀ (d : ℕ), 4 ≤ d → ∀ (N : ℕ), d + 17 ≤ N → ∃ (p : UniquePolytopes.Remark13.Pol N d), PU6.ProjectivelyUnique ↑p) ∧
+    ∀ (N : ℕ), 21 ≤ N → ∃ (p : UniquePolytopes.Remark13.Pol N 4), PU6.ProjectivelyUnique ↑p
+```
+
+```text
+'UniquePolytopes.Remark13.remark_1_3_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.thm_field` (file `UniquePolytopes/Statements.lean`):
+
+```lean
+theorem UniquePolytopes.thm_field (K : Subfield ℝ) (hK : FiniteDimensional ℚ ↥K) :
+  ∃ (V : ℕ → Type) (x : (t : ℕ) → Fintype (V t)) (v : (t : ℕ) → V t → Fin 4 → ℝ),
+    (∀ (t : ℕ),
+        PU6.IsPolytope (v t) ∧
+          PU6.ProjectivelyUnique (v t) ∧
+            ∀ (L : Subfield ℝ),
+              (∃ (κ : Type) (x : Fintype κ) (w : κ → Fin 4 → ℝ),
+                  PU6.IsPolytope w ∧ PU6.CombEquiv (v t) w ∧ ∀ (i : κ) (j : Fin 4), w i j ∈ L) ↔
+                K ≤ L) ∧
+      ∀ (s t : ℕ), s ≠ t → ¬PU6.CombEquiv (v s) (v t)
+```
+
+```text
+'UniquePolytopes.thm_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `FiniteDimensional ℚ ↥K` (named `hK`)
+
+**Lean theorem** `UniquePolytopes.thm_flag_false` (file `UniquePolytopes/Statements.lean`):
+
+```lean
+theorem UniquePolytopes.thm_flag_false :
+  (∀ (k : ℕ),
+      ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ),
+        PU6.IsPolytope v ∧
+          PU6.ProjectivelyUnique v ∧ ¬PT4FlagP.IsPyramid v ∧ PL.U1.f03 v + k < 4 * (PL.U1.f0 v + PL.U1.f3 v)) ∧
+    ∀ (C : ℝ),
+      ∃ (V : ℕ → Type) (x : (t : ℕ) → Fintype (V t)) (v : (t : ℕ) → V t → Fin 4 → ℝ),
+        (∀ (t : ℕ),
+            PU6.IsPolytope (v t) ∧
+              PU6.ProjectivelyUnique (v t) ∧
+                ¬PT4FlagP.IsPyramid (v t) ∧ ¬4 * (↑(PL.U1.f0 (v t)) + ↑(PL.U1.f3 (v t))) - C ≤ ↑(PL.U1.f03 (v t))) ∧
+          ∀ (s t : ℕ), s ≠ t → ¬PU6.CombEquiv (v s) (v t)
+```
+
+```text
+'UniquePolytopes.thm_flag_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.thm_flag_iso` (file `UniquePolytopes/Statements.lean`):
+
+```lean
+theorem UniquePolytopes.thm_flag_iso {ι : Type} [Fintype ι] (v : ι → Fin 4 → ℝ) (hv : PU6.IsPolytope v)
+  (hnp : ¬PT4FlagP.IsPyramid v) (hiso : PT4FlagP.ComplexIsolated v) :
+  4 * (↑(PL.U1.f0 v) + ↑(PL.U1.f3 v)) - 24 ≤ ↑(PL.U1.f03 v)
+```
+
+```text
+'UniquePolytopes.thm_flag_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PU6.IsPolytope v` (named `hv`)
+  - `¬PT4FlagP.IsPyramid v` (named `hnp`)
+  - `PT4FlagP.ComplexIsolated v` (named `hiso`)
+
+**Lean theorem** `UniquePolytopes.thm_PnT` (file `UniquePolytopes/Statements.lean`):
+
+```lean
+theorem UniquePolytopes.thm_PnT {n : ℕ} (hn : 42 ≤ n) (h5 : n.Coprime 5) (S : Finset (PT4.Cap.Cl n))
+  (hS : PT4.Lnk.Allowed S) :
+  Set.extremePoints ℝ ((convexHull ℝ) (PL.U1.Points S)) = PL.U1.Points S ∧
+    (PL.U1.Points S).ncard = 8 * n + S.card ∧
+      ∃ (p : PT4.Lnk.Vx n ↥S → Fin 4 → ℝ), Set.range p = PL.U1.Points S ∧ PU6.IsPolytope p ∧ PU6.ProjectivelyUnique p
+```
+
+```text
+'UniquePolytopes.thm_PnT' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `42 ≤ n` (named `hn`)
+  - `n.Coprime 5` (named `h5`)
+  - `PT4.Lnk.Allowed S` (named `hS`)
+
+**Lean theorem** `UniquePolytopes.count_four` (file `UniquePolytopes/Separate.lean`):
+
+```lean
+theorem UniquePolytopes.count_four (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ (N0 : ℕ),
+    ∀ (N : ℕ),
+      N0 ≤ N →
+        ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ),
+          ↑N ^ ((4 - ε) * ↑N) ≤ ↑K ∧
+            (∀ (t : Fin K), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧
+              ∀ (t t' : Fin K), t ≠ t' → ¬PU6.CombEquiv (v t) (v t')
+```
+
+```text
+'UniquePolytopes.count_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `0 < ε` (named `hε`)
 
 ## 2. The other statements of the paper
 
-The other rows of `CLAIMS.tsv` are in [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md), in the same form: printed text, Lean name, exact statement, axioms and hypotheses. The definitions that only these statements use are in [VERIFY-DEFINITIONS.md](VERIFY-DEFINITIONS.md).
+The other rows of `CLAIMS.tsv` are in [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md) and, for the statements that version 2 adds, in [VERIFY-ADDED.md](VERIFY-ADDED.md), in the same form: printed text, Lean name, exact statement, axioms and hypotheses. The definitions that only these statements use are in [VERIFY-DEFINITIONS.md](VERIFY-DEFINITIONS.md).
 
 ## 3. The definitions that the main theorems use
 
@@ -382,7 +716,7 @@ Each definition of the project that a statement of Section 1 uses, directly or t
 ### File `UniquePolytopes/Challenge.lean`
 
 <a id="def-uniquepolytopes-challenge-ispolytope"></a>
-**`UniquePolytopes.Challenge.IsPolytope`** (line 48). `v` lists the vertices of a `d`-polytope in `ℝ^d`, each of them once: the points are in convex position, and they span `ℝ^d` affinely.
+**`UniquePolytopes.Challenge.IsPolytope`** (line 50). `v` lists the vertices of a `d`-polytope in `ℝ^d`, each of them once: the points are in convex position, and they span `ℝ^d` affinely.
 
 ```lean
 def UniquePolytopes.Challenge.IsPolytope : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop :=
@@ -390,7 +724,7 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦ affineSpan ℝ (Set.ran
 ```
 
 <a id="def-uniquepolytopes-challenge-isface"></a>
-**`UniquePolytopes.Challenge.IsFace`** (line 52). `Z` is the set of the vertices of a face: an affine function `b + ∑ a_k y_k` is `≥ 0` at all vertices, and `Z` is the set where it is `0`.
+**`UniquePolytopes.Challenge.IsFace`** (line 54). `Z` is the set of the vertices of a face: an affine function `b + ∑ a_k y_k` is `≥ 0` at all vertices, and `Z` is the set where it is `0`.
 
 ```lean
 def UniquePolytopes.Challenge.IsFace : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop :=
@@ -400,7 +734,7 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) ↦
 ```
 
 <a id="def-uniquepolytopes-challenge-iscombiso"></a>
-**`UniquePolytopes.Challenge.IsCombIso`** (line 57). The bijection `σ` of the vertices is an isomorphism of the face lattices.
+**`UniquePolytopes.Challenge.IsCombIso`** (line 59). The bijection `σ` of the vertices is an isomorphism of the face lattices.
 
 ```lean
 def UniquePolytopes.Challenge.IsCombIso : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop :=
@@ -411,7 +745,7 @@ fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → �
 Uses: [`UniquePolytopes.Challenge.IsFace`](#def-uniquepolytopes-challenge-isface).
 
 <a id="def-uniquepolytopes-challenge-combequiv"></a>
-**`UniquePolytopes.Challenge.CombEquiv`** (line 61). Combinatorial equivalence: the face lattices are isomorphic.
+**`UniquePolytopes.Challenge.CombEquiv`** (line 63). Combinatorial equivalence: the face lattices are isomorphic.
 
 ```lean
 def UniquePolytopes.Challenge.CombEquiv : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → Prop :=
@@ -421,7 +755,7 @@ fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → �
 Uses: [`UniquePolytopes.Challenge.IsCombIso`](#def-uniquepolytopes-challenge-iscombiso).
 
 <a id="def-uniquepolytopes-challenge-isprojiso"></a>
-**`UniquePolytopes.Challenge.IsProjIso`** (line 65). `σ` is induced by a projective map: a linear bijection of `ℝ × ℝ^d` carries each vector `(1, v i)` to a positive multiple of `(1, w (σ i))`.
+**`UniquePolytopes.Challenge.IsProjIso`** (line 67). `σ` is induced by a projective map: a linear bijection of `ℝ × ℝ^d` carries each vector `(1, v i)` to a positive multiple of `(1, w (σ i))`.
 
 ```lean
 def UniquePolytopes.Challenge.IsProjIso : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop :=
@@ -430,7 +764,7 @@ fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → �
 ```
 
 <a id="def-uniquepolytopes-challenge-projectivelyunique"></a>
-**`UniquePolytopes.Challenge.ProjectivelyUnique`** (line 71). `v` is projectively unique: each isomorphism from its face lattice to the face lattice of a polytope is induced by a projective map.
+**`UniquePolytopes.Challenge.ProjectivelyUnique`** (line 73). `v` is projectively unique: each isomorphism from its face lattice to the face lattice of a polytope is induced by a projective map.
 
 ```lean
 def UniquePolytopes.Challenge.ProjectivelyUnique : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop :=
@@ -441,7 +775,7 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦
 Uses: [`UniquePolytopes.Challenge.IsPolytope`](#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.IsCombIso`](#def-uniquepolytopes-challenge-iscombiso), [`UniquePolytopes.Challenge.IsProjIso`](#def-uniquepolytopes-challenge-isprojiso).
 
 <a id="def-uniquepolytopes-challenge-hasrealizationover"></a>
-**`UniquePolytopes.Challenge.HasRealizationOver`** (line 75). `v` has a realization over the subfield `L` of `ℝ`: a polytope with the same face lattice whose vertices have all coordinates in `L`.
+**`UniquePolytopes.Challenge.HasRealizationOver`** (line 77). `v` has a realization over the subfield `L` of `ℝ`: a polytope with the same face lattice whose vertices have all coordinates in `L`.
 
 ```lean
 def UniquePolytopes.Challenge.HasRealizationOver : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Subfield ℝ → Prop :=
@@ -452,7 +786,7 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (L : Subfield ℝ) ↦
 Uses: [`UniquePolytopes.Challenge.IsPolytope`](#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.CombEquiv`](#def-uniquepolytopes-challenge-combequiv).
 
 <a id="def-uniquepolytopes-challenge-infinitelymanytypes"></a>
-**`UniquePolytopes.Challenge.InfinitelyManyTypes`** (line 79). There are infinitely many combinatorial types of polytopes with the property `P`: a sequence of such polytopes, no two of them combinatorially equivalent.
+**`UniquePolytopes.Challenge.InfinitelyManyTypes`** (line 81). There are infinitely many combinatorial types of polytopes with the property `P`: a sequence of such polytopes, no two of them combinatorially equivalent.
 
 ```lean
 def UniquePolytopes.Challenge.InfinitelyManyTypes : {d : ℕ} → ({ι : Type} → (ι → Fin d → ℝ) → Prop) → Prop :=
@@ -464,7 +798,7 @@ fun {d : ℕ} (P : {ι : Type} → (ι → Fin d → ℝ) → Prop) ↦
 Uses: [`UniquePolytopes.Challenge.IsPolytope`](#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.CombEquiv`](#def-uniquepolytopes-challenge-combequiv).
 
 <a id="def-uniquepolytopes-challenge-facet"></a>
-**`UniquePolytopes.Challenge.Facet`** (line 87). The facets, as sets of vertices: the faces of dimension `d - 1`, that is, the faces `Z` for which the vectors `(1, v i)` with `i ∈ Z` span a space of dimension `d`.
+**`UniquePolytopes.Challenge.Facet`** (line 89). The facets, as sets of vertices: the faces of dimension `d - 1`, that is, the faces `Z` for which the vectors `(1, v i)` with `i ∈ Z` span a space of dimension `d`.
 
 ```lean
 def UniquePolytopes.Challenge.Facet : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Type :=
@@ -475,7 +809,7 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦
 Uses: [`UniquePolytopes.Challenge.IsFace`](#def-uniquepolytopes-challenge-isface).
 
 <a id="def-uniquepolytopes-challenge-f0"></a>
-**`UniquePolytopes.Challenge.f0`** (line 92). The number of the vertices.
+**`UniquePolytopes.Challenge.f0`** (line 94). The number of the vertices.
 
 ```lean
 def UniquePolytopes.Challenge.f0 : {ι : Type} → (ι → Fin 4 → ℝ) → ℕ :=
@@ -483,7 +817,7 @@ fun {ι : Type} (x : ι → Fin 4 → ℝ) ↦ Nat.card ι
 ```
 
 <a id="def-uniquepolytopes-challenge-f3"></a>
-**`UniquePolytopes.Challenge.f3`** (line 95). The number of the facets.
+**`UniquePolytopes.Challenge.f3`** (line 97). The number of the facets.
 
 ```lean
 def UniquePolytopes.Challenge.f3 : {ι : Type} → (ι → Fin 4 → ℝ) → ℕ :=
@@ -493,7 +827,7 @@ fun {ι : Type} (v : ι → Fin 4 → ℝ) ↦ Nat.card (Facet v)
 Uses: [`UniquePolytopes.Challenge.Facet`](#def-uniquepolytopes-challenge-facet).
 
 <a id="def-uniquepolytopes-challenge-f03"></a>
-**`UniquePolytopes.Challenge.f03`** (line 98). The number of the pairs of a facet and a vertex on it.
+**`UniquePolytopes.Challenge.f03`** (line 100). The number of the pairs of a facet and a vertex on it.
 
 ```lean
 def UniquePolytopes.Challenge.f03 : {ι : Type} → (ι → Fin 4 → ℝ) → ℕ :=
@@ -503,7 +837,7 @@ fun {ι : Type} (v : ι → Fin 4 → ℝ) ↦ Nat.card { p : Facet v × ι // p
 Uses: [`UniquePolytopes.Challenge.Facet`](#def-uniquepolytopes-challenge-facet), [`UniquePolytopes.Challenge.IsFace`](#def-uniquepolytopes-challenge-isface).
 
 <a id="def-uniquepolytopes-challenge-ispyramid"></a>
-**`UniquePolytopes.Challenge.IsPyramid`** (line 101). `v` is a pyramid: some facet contains all vertices except one.
+**`UniquePolytopes.Challenge.IsPyramid`** (line 103). `v` is a pyramid: some facet contains all vertices except one.
 
 ```lean
 def UniquePolytopes.Challenge.IsPyramid : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop :=
@@ -513,7 +847,7 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦ ∃ (F : Facet v) (i : 
 Uses: [`UniquePolytopes.Challenge.Facet`](#def-uniquepolytopes-challenge-facet), [`UniquePolytopes.Challenge.IsFace`](#def-uniquepolytopes-challenge-isface).
 
 <a id="def-uniquepolytopes-challenge-vertexvector"></a>
-**`UniquePolytopes.Challenge.vertexVector`** (line 106). The vector `(1, v i)` with complex coordinates.
+**`UniquePolytopes.Challenge.vertexVector`** (line 108). The vector `(1, v i)` with complex coordinates.
 
 ```lean
 def UniquePolytopes.Challenge.vertexVector : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → ι → Fin (d + 1) → ℂ :=
@@ -521,7 +855,7 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (i : ι) ↦ Fin.cons 1 fun
 ```
 
 <a id="def-uniquepolytopes-challenge-formvector"></a>
-**`UniquePolytopes.Challenge.formVector`** (line 109). The affine function `b + ∑ a_k y_k` as a linear form on `ℂ^(d+1)`, given by its coefficients.
+**`UniquePolytopes.Challenge.formVector`** (line 111). The affine function `b + ∑ a_k y_k` as a linear form on `ℂ^(d+1)`, given by its coefficients.
 
 ```lean
 def UniquePolytopes.Challenge.formVector : {d : ℕ} → ℝ → (Fin d → ℝ) → Fin (d + 1) → ℂ :=
@@ -529,7 +863,7 @@ fun {d : ℕ} (b : ℝ) (a : Fin d → ℝ) ↦ Fin.cons ↑b fun (k : Fin d) �
 ```
 
 <a id="def-uniquepolytopes-challenge-arefacetforms"></a>
-**`UniquePolytopes.Challenge.AreFacetForms`** (line 112). The affine function of the facet `F` is `b F + ∑ a F k * y_k`: it is `≥ 0` at all vertices, and it is `0` exactly at the vertices on `F`.
+**`UniquePolytopes.Challenge.AreFacetForms`** (line 114). The affine function of the facet `F` is `b F + ∑ a F k * y_k`: it is `≥ 0` at all vertices, and it is `0` exactly at the vertices on `F`.
 
 ```lean
 def UniquePolytopes.Challenge.AreFacetForms : {ι : Type} →
@@ -541,7 +875,7 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (b : Facet v → ℝ) (a : 
 Uses: [`UniquePolytopes.Challenge.Facet`](#def-uniquepolytopes-challenge-facet), [`UniquePolytopes.Challenge.IsFace`](#def-uniquepolytopes-challenge-isface).
 
 <a id="def-uniquepolytopes-challenge-coordinates"></a>
-**`UniquePolytopes.Challenge.coordinates`** (line 116). All coordinates of a system of vectors `x` and of linear forms `a` on `ℂ^r`, in one family.
+**`UniquePolytopes.Challenge.coordinates`** (line 118). All coordinates of a system of vectors `x` and of linear forms `a` on `ℂ^r`, in one family.
 
 ```lean
 def UniquePolytopes.Challenge.coordinates : {ι Φ : Type} →
@@ -550,7 +884,7 @@ fun {ι Φ : Type} {r : ℕ} (x : ι → Fin r → ℂ) (a : Φ → Fin r → �
 ```
 
 <a id="def-uniquepolytopes-challenge-systemequiv"></a>
-**`UniquePolytopes.Challenge.SystemEquiv`** (line 119). Two systems of vectors and linear forms on `ℂ^r` are equivalent: `x' i = c i • g (x i)` and `a' F = d F • (a F ∘ g⁻¹)` for a linear bijection `g` and numbers `c i, d F ≠ 0`.
+**`UniquePolytopes.Challenge.SystemEquiv`** (line 121). Two systems of vectors and linear forms on `ℂ^r` are equivalent: `x' i = c i • g (x i)` and `a' F = d F • (a F ∘ g⁻¹)` for a linear bijection `g` and numbers `c i, d F ≠ 0`.
 
 ```lean
 def UniquePolytopes.Challenge.SystemEquiv : {ι Φ : Type} →
@@ -561,7 +895,7 @@ fun {ι Φ : Type} {r : ℕ} (x : ι → Fin r → ℂ) (a : Φ → Fin r → �
 ```
 
 <a id="def-uniquepolytopes-challenge-isolatedoverc"></a>
-**`UniquePolytopes.Challenge.IsolatedOverC`** (line 125). `v` is isolated over `ℂ`: there is a complex polynomial `h` in the coordinates of vectors and forms that is not `0` at the vertices and facet forms of `v`, such that each complex system `x', a'` with `a' F (x' i) = 0` for `i ∈ F` and with `h ≠ 0` is equivalent to that of `v`.
+**`UniquePolytopes.Challenge.IsolatedOverC`** (line 127). `v` is isolated over `ℂ`: there is a complex polynomial `h` in the coordinates of vectors and forms that is not `0` at the vertices and facet forms of `v`, such that each complex system `x', a'` with `a' F (x' i) = 0` for `i ∈ F` and with `h ≠ 0` is equivalent to that of `v`.
 
 ```lean
 def UniquePolytopes.Challenge.IsolatedOverC : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop :=
@@ -579,7 +913,7 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦
 Uses: [`UniquePolytopes.Challenge.vertexVector`](#def-uniquepolytopes-challenge-vertexvector), [`UniquePolytopes.Challenge.coordinates`](#def-uniquepolytopes-challenge-coordinates), [`UniquePolytopes.Challenge.Facet`](#def-uniquepolytopes-challenge-facet), [`UniquePolytopes.Challenge.AreFacetForms`](#def-uniquepolytopes-challenge-arefacetforms), [`UniquePolytopes.Challenge.SystemEquiv`](#def-uniquepolytopes-challenge-systemequiv), [`UniquePolytopes.Challenge.IsFace`](#def-uniquepolytopes-challenge-isface), [`UniquePolytopes.Challenge.formVector`](#def-uniquepolytopes-challenge-formvector).
 
 <a id="def-uniquepolytopes-challenge-theta"></a>
-**`UniquePolytopes.Challenge.theta`** (line 135). The angle `2π/n`.
+**`UniquePolytopes.Challenge.theta`** (line 137). The angle `2π/n`.
 
 ```lean
 def UniquePolytopes.Challenge.theta : ℕ → ℝ :=
@@ -587,7 +921,7 @@ fun (n : ℕ) ↦ 2 * Real.pi / ↑n
 ```
 
 <a id="def-uniquepolytopes-challenge-angle"></a>
-**`UniquePolytopes.Challenge.angle`** (line 138). The angle `t θ` of a residue `t` modulo `n`.
+**`UniquePolytopes.Challenge.angle`** (line 140). The angle `t θ` of a residue `t` modulo `n`.
 
 ```lean
 def UniquePolytopes.Challenge.angle : {n : ℕ} → ZMod n → ℝ :=
@@ -597,7 +931,7 @@ fun {n : ℕ} (t : ZMod n) ↦ ↑t.val * theta n
 Uses: [`UniquePolytopes.Challenge.theta`](#def-uniquepolytopes-challenge-theta).
 
 <a id="def-uniquepolytopes-challenge-a"></a>
-**`UniquePolytopes.Challenge.a`** (line 141). `a_t = (cos t θ, sin t θ)`.
+**`UniquePolytopes.Challenge.a`** (line 143). `a_t = (cos t θ, sin t θ)`.
 
 ```lean
 def UniquePolytopes.Challenge.a : {n : ℕ} → ZMod n → Fin 2 → ℝ :=
@@ -607,7 +941,7 @@ fun {n : ℕ} (t : ZMod n) ↦ ![Real.cos (angle t), Real.sin (angle t)]
 Uses: [`UniquePolytopes.Challenge.angle`](#def-uniquepolytopes-challenge-angle).
 
 <a id="def-uniquepolytopes-challenge-vertex"></a>
-**`UniquePolytopes.Challenge.vertex`** (line 144). `v_t`, the point with `a_t · v_t = a_{t+1} · v_t = 1`: it has the angle `(t + 1/2) θ` and the length `1 / cos (θ/2)`.
+**`UniquePolytopes.Challenge.vertex`** (line 146). `v_t`, the point with `a_t · v_t = a_{t+1} · v_t = 1`: it has the angle `(t + 1/2) θ` and the length `1 / cos (θ/2)`.
 
 ```lean
 def UniquePolytopes.Challenge.vertex : {n : ℕ} → ZMod n → Fin 2 → ℝ :=
@@ -619,7 +953,7 @@ fun {n : ℕ} (t : ZMod n) ↦
 Uses: [`UniquePolytopes.Challenge.angle`](#def-uniquepolytopes-challenge-angle), [`UniquePolytopes.Challenge.theta`](#def-uniquepolytopes-challenge-theta).
 
 <a id="def-uniquepolytopes-challenge-pair"></a>
-**`UniquePolytopes.Challenge.pair`** (line 149). The point `(y, z)` of `ℝ^4 = ℝ^2 × ℝ^2`.
+**`UniquePolytopes.Challenge.pair`** (line 151). The point `(y, z)` of `ℝ^4 = ℝ^2 × ℝ^2`.
 
 ```lean
 def UniquePolytopes.Challenge.pair : (Fin 2 → ℝ) → (Fin 2 → ℝ) → Fin 4 → ℝ :=
@@ -627,7 +961,7 @@ fun (y z : Fin 2 → ℝ) ↦ ![y 0, y 1, z 0, z 1]
 ```
 
 <a id="def-uniquepolytopes-challenge-c"></a>
-**`UniquePolytopes.Challenge.c`** (line 152). `c = cos θ`.
+**`UniquePolytopes.Challenge.c`** (line 154). `c = cos θ`.
 
 ```lean
 def UniquePolytopes.Challenge.c : ℕ → ℝ :=
@@ -637,7 +971,7 @@ fun (n : ℕ) ↦ Real.cos (theta n)
 Uses: [`UniquePolytopes.Challenge.theta`](#def-uniquepolytopes-challenge-theta).
 
 <a id="def-uniquepolytopes-challenge-capd"></a>
-**`UniquePolytopes.Challenge.capD`** (line 155). The cap `D(i,j) = (v_i, 2 a_j) / (1 + 2c)`.
+**`UniquePolytopes.Challenge.capD`** (line 157). The cap `D(i,j) = (v_i, 2 a_j) / (1 + 2c)`.
 
 ```lean
 def UniquePolytopes.Challenge.capD : {n : ℕ} → ZMod n → ZMod n → Fin 4 → ℝ :=
@@ -647,7 +981,7 @@ fun {n : ℕ} (i j : ZMod n) ↦ (1 / (1 + 2 * c n)) • pair (vertex i) (2 • 
 Uses: [`UniquePolytopes.Challenge.pair`](#def-uniquepolytopes-challenge-pair), [`UniquePolytopes.Challenge.vertex`](#def-uniquepolytopes-challenge-vertex), [`UniquePolytopes.Challenge.a`](#def-uniquepolytopes-challenge-a), [`UniquePolytopes.Challenge.c`](#def-uniquepolytopes-challenge-c).
 
 <a id="def-uniquepolytopes-challenge-capd-prime"></a>
-**`UniquePolytopes.Challenge.capD'`** (line 158). The cap `D'(i,j) = (2 a_i, v_j) / (1 + 2c)`.
+**`UniquePolytopes.Challenge.capD'`** (line 160). The cap `D'(i,j) = (2 a_i, v_j) / (1 + 2c)`.
 
 ```lean
 def UniquePolytopes.Challenge.capD' : {n : ℕ} → ZMod n → ZMod n → Fin 4 → ℝ :=
@@ -657,7 +991,7 @@ fun {n : ℕ} (i j : ZMod n) ↦ (1 / (1 + 2 * c n)) • pair (2 • a i) (verte
 Uses: [`UniquePolytopes.Challenge.pair`](#def-uniquepolytopes-challenge-pair), [`UniquePolytopes.Challenge.vertex`](#def-uniquepolytopes-challenge-vertex), [`UniquePolytopes.Challenge.a`](#def-uniquepolytopes-challenge-a), [`UniquePolytopes.Challenge.c`](#def-uniquepolytopes-challenge-c).
 
 <a id="def-uniquepolytopes-challenge-capx"></a>
-**`UniquePolytopes.Challenge.capX`** (line 161). The cap `X(i,j) = (a_i, (1 + 2c) a_j) / (2c (1 + c))`.
+**`UniquePolytopes.Challenge.capX`** (line 163). The cap `X(i,j) = (a_i, (1 + 2c) a_j) / (2c (1 + c))`.
 
 ```lean
 def UniquePolytopes.Challenge.capX : {n : ℕ} → ZMod n → ZMod n → Fin 4 → ℝ :=
@@ -667,7 +1001,7 @@ fun {n : ℕ} (i j : ZMod n) ↦ (1 / (2 * c n * (1 + c n))) • pair (a i) ((1 
 Uses: [`UniquePolytopes.Challenge.pair`](#def-uniquepolytopes-challenge-pair), [`UniquePolytopes.Challenge.a`](#def-uniquepolytopes-challenge-a), [`UniquePolytopes.Challenge.c`](#def-uniquepolytopes-challenge-c).
 
 <a id="def-uniquepolytopes-challenge-capx-prime"></a>
-**`UniquePolytopes.Challenge.capX'`** (line 164). The cap `X'(i,j) = ((1 + 2c) a_i, a_j) / (2c (1 + c))`.
+**`UniquePolytopes.Challenge.capX'`** (line 166). The cap `X'(i,j) = ((1 + 2c) a_i, a_j) / (2c (1 + c))`.
 
 ```lean
 def UniquePolytopes.Challenge.capX' : {n : ℕ} → ZMod n → ZMod n → Fin 4 → ℝ :=
@@ -677,7 +1011,7 @@ fun {n : ℕ} (i j : ZMod n) ↦ (1 / (2 * c n * (1 + c n))) • pair ((1 + 2 * 
 Uses: [`UniquePolytopes.Challenge.pair`](#def-uniquepolytopes-challenge-pair), [`UniquePolytopes.Challenge.a`](#def-uniquepolytopes-challenge-a), [`UniquePolytopes.Challenge.c`](#def-uniquepolytopes-challenge-c).
 
 <a id="def-uniquepolytopes-challenge-capo"></a>
-**`UniquePolytopes.Challenge.capO`** (line 167). The cap `O(i,j) = (a_i, a_j) / (1 + c)`.
+**`UniquePolytopes.Challenge.capO`** (line 169). The cap `O(i,j) = (a_i, a_j) / (1 + c)`.
 
 ```lean
 def UniquePolytopes.Challenge.capO : {n : ℕ} → ZMod n → ZMod n → Fin 4 → ℝ :=
@@ -687,7 +1021,7 @@ fun {n : ℕ} (i j : ZMod n) ↦ (1 / (1 + c n)) • pair (a i) (a j)
 Uses: [`UniquePolytopes.Challenge.pair`](#def-uniquepolytopes-challenge-pair), [`UniquePolytopes.Challenge.a`](#def-uniquepolytopes-challenge-a), [`UniquePolytopes.Challenge.c`](#def-uniquepolytopes-challenge-c).
 
 <a id="def-uniquepolytopes-challenge-caps"></a>
-**`UniquePolytopes.Challenge.caps`** (line 170). The set `𝒞` of caps in Table 3.2: the residue of the place `(i,j)` is `i - 5j` modulo `n`.
+**`UniquePolytopes.Challenge.caps`** (line 172). The set `𝒞` of caps in Table 3.2: the residue of the place `(i,j)` is `i - 5j` modulo `n`.
 
 ```lean
 def UniquePolytopes.Challenge.caps : {n : ℕ} → Finset (ZMod n × ZMod n) → Set (Fin 4 → ℝ) :=
@@ -703,7 +1037,7 @@ fun {n : ℕ} (T : Finset (ZMod n × ZMod n)) ↦
 Uses: [`UniquePolytopes.Challenge.capX`](#def-uniquepolytopes-challenge-capx), [`UniquePolytopes.Challenge.capO`](#def-uniquepolytopes-challenge-capo), [`UniquePolytopes.Challenge.capD`](#def-uniquepolytopes-challenge-capd), [`UniquePolytopes.Challenge.capX'`](#def-uniquepolytopes-challenge-capx-prime), [`UniquePolytopes.Challenge.capD'`](#def-uniquepolytopes-challenge-capd-prime).
 
 <a id="def-uniquepolytopes-challenge-points"></a>
-**`UniquePolytopes.Challenge.points`** (line 176). The points `v_t = (v_t, 0)`, `u_r = (0, v_r)` and the caps.
+**`UniquePolytopes.Challenge.points`** (line 178). The points `v_t = (v_t, 0)`, `u_r = (0, v_r)` and the caps.
 
 ```lean
 def UniquePolytopes.Challenge.points : {n : ℕ} → Finset (ZMod n × ZMod n) → Set (Fin 4 → ℝ) :=
@@ -714,7 +1048,7 @@ fun {n : ℕ} (T : Finset (ZMod n × ZMod n)) ↦
 Uses: [`UniquePolytopes.Challenge.caps`](#def-uniquepolytopes-challenge-caps), [`UniquePolytopes.Challenge.pair`](#def-uniquepolytopes-challenge-pair), [`UniquePolytopes.Challenge.vertex`](#def-uniquepolytopes-challenge-vertex).
 
 <a id="def-uniquepolytopes-challenge-allowed"></a>
-**`UniquePolytopes.Challenge.Allowed`** (line 180). The sets `T` that the paper allows: the residues of all cells of `T` are odd numbers from `37` to `n - 11`.
+**`UniquePolytopes.Challenge.Allowed`** (line 182). The sets `T` that the paper allows: the residues of all cells of `T` are odd numbers from `37` to `n - 11`.
 
 ```lean
 def UniquePolytopes.Challenge.Allowed : {n : ℕ} → Finset (ZMod n × ZMod n) → Prop :=
@@ -726,7 +1060,7 @@ fun {n : ℕ} (T : Finset (ZMod n × ZMod n)) ↦ ∀ s ∈ T, ∃ (r : ℕ), Od
 | What | Value |
 |---|---|
 | Repository | https://github.com/latitude441/unique-polytopes-lean |
-| Release tag | `unique-polytopes-v1` |
+| Release tag | `unique-polytopes-v2` |
 | Lean toolchain | `leanprover/lean4:v4.36.0-rc1` |
 | Mathlib | `957aaac3eedba59f06dde6e25469a7a0c556097c` |
 
@@ -749,45 +1083,45 @@ All packages, from `lake-manifest.json`:
 1. Ask git for the commit of the tag. This is the exact commit of the release. Write it down when you cite a check. If the paper or an archive record of the release prints a hash, compare the two:
 
 ```bash
-git rev-parse 'unique-polytopes-v1^{commit}'
+git rev-parse 'unique-polytopes-v2^{commit}'
 ```
 
 2. Compare the files with this guide. This guide lies outside the two folders of Lean files, so it can hold their hashes. The command must print exactly the lines below:
 
 ```bash
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library UniquePolytopes; do echo "$(git rev-parse "unique-polytopes-v1:$f")  $f"; done
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library UniquePolytopes; do echo "$(git rev-parse "unique-polytopes-v2:$f")  $f"; done
 ```
 
 ```text
-6a27f8ac97ecca6289c488517260ce28acc816bb  check.sh
+3389c7b28445983ff657ef6f7f40c84232cc3d1d  check.sh
 313d59cb42603aea5cacb3532c2ba69be01e3716  lakefile.toml
 4447f614203d2ed55c1f504c0b475e279dd1ddb9  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
-6ed28c5ca04498b92b77934d4903593361606065  Library
-a5f75008cf56c3b6ea98b3699952cc10e1bcb43c  UniquePolytopes
+a2c6911b3f02c161f34e9834c066b7264496720a  Library
+3b46bbab4ddce27dc7b000e28d3b93b330a9dbc7  UniquePolytopes
 ```
 
-These hashes cover the Lean files, the settings and the check script. This guide (three files `VERIFY*.md`), `README.md`, `CITATION.cff` and the licences are covered by the commit hash only.
+These hashes cover the Lean files, the settings and the check script. This guide (four files `VERIFY*.md`), `README.md`, `CITATION.cff` and the licences are covered by the commit hash only.
 
 If step 2 agrees, the Lean files, the settings and the check script are the ones that this guide describes, whatever the commit is. Run it before you build. If only step 1 fails, the tag was moved
-or a different revision was cited; `git log --oneline unique-polytopes-v1` and the changes of this file show what is new. A later revision gets a new tag (`-v2`, `-v3`); a published tag is not moved.
+or a different revision was cited; `git log --oneline unique-polytopes-v2` and the changes of this file show what is new. A later revision gets a new tag (`-v3`, `-v4`); a published tag is not moved.
 
 ## 5. How to repeat the check
 
-You need Linux or macOS, `git`, `curl`, `bash` and [elan](https://github.com/leanprover/elan). elan installs the Lean version that `lean-toolchain` names. The optional comparison at the end of this section also needs `python3`, Linux and the program `bwrap` (package `bubblewrap`).
+You need Linux (macOS is not tested), `git`, `curl`, `bash` and [elan](https://github.com/leanprover/elan). elan installs the Lean version that `lean-toolchain` names. The optional comparison at the end of this section also needs `python3`, Linux and the program `bwrap` (package `bubblewrap`).
 
 ```bash
 git clone https://github.com/latitude441/unique-polytopes-lean
 cd unique-polytopes-lean
-git checkout unique-polytopes-v1
+git checkout unique-polytopes-v2
 # now compare the hashes of Section 4
 lake exe cache get                          # compiled Mathlib
 bash check.sh UniquePolytopes
 ```
 
-The last line must be `CHECK PASS: UniquePolytopes`. The script builds the paper and its library, lists the axioms of 195 theorems, and compares the list with `UniquePolytopes/AXIOMS.txt`. The script prints the number 196 and the list has 196 lines, because `ShortProofs.Slack.toric_vertices_le` is in two columns of `CLAIMS.tsv`.
+The last line must be `CHECK PASS: UniquePolytopes`. After the line `step 1` the script prints nothing until the build is complete; the log `.lake/build-UniquePolytopes.log` shows the progress. The log has about 800 warnings (style, deprecated names, the module system), and none of them is on a `sorry`: `grep -c 'declaration uses' .lake/build-UniquePolytopes.log` prints `0`. The script builds the paper and its library, lists the axioms of 272 theorems, and compares the list with `UniquePolytopes/AXIOMS.txt`. The script prints the number 273 and the list has 273 lines, because `ShortProofs.Slack.toric_vertices_le` is in two columns of `CLAIMS.tsv`.
 
-**What it costs.** With a compiled Mathlib, `check.sh` took 197 seconds on a shared machine with 32 processors (all files of this repository compiled); the build folder had between 1.5 and 1.8 GB in our tests. On top of this: `lake exe cache get` took about one minute from an empty folder in a test (9,072 files, 7.3 GB on disk), and the Lean toolchain has 3.1 GB.
+**What it costs.** With a compiled Mathlib, `check.sh` took 14 minutes with ten threads on a shared and busy machine for an earlier state, with 360 Lean files; the build folder had 3 GB. After that only the modules that changed or import a changed file were compiled again, on top of that build: 81 modules, then 41, and then 194 for the last changes, most of them because a comment changed in a file that they import. On top of this: `lake exe cache get` took about one minute from an empty folder in a test (7.4 GB on disk), and the Lean toolchain has 3.1 GB.
 
 **Look at one theorem yourself.** This prints the type, the statement and the axioms from the compiled files:
 
@@ -801,6 +1135,15 @@ EOF
 lake env lean .lake/look.lean
 ```
 
+Replace the names by any other names of this guide. The text can differ from the guide in its layout, and Lean writes short names where a namespace is open. To see the types of the bound variables and the proofs inside a statement as the guide does, put these lines after the `import`:
+
+```lean
+set_option pp.funBinderTypes true
+set_option pp.piBinderTypes true
+set_option pp.proofs true
+```
+
+
 **Optional: compare the solution with the challenge.** `check.sh` does not need this step. The Lean toolchain has a program for this, `lake comparator`. It checks that each main theorem of `Solution.lean` has exactly the statement in
 `Challenge.lean`, that it uses only the three standard axioms, and that the kernel of Lean accepts the whole proof again from an export. The first file below states the main theorems again, from `Challenge.lean` only, without a proof.
 The `sorry` in it is the place of the proof that the solution must give.
@@ -811,6 +1154,8 @@ cat > .lake/compare/VerifyChallenge.lean <<'EOF'
 import UniquePolytopes.Challenge
 theorem UniquePolytopes.Solution.theorem_1_1 : UniquePolytopes.Challenge.Theorem_1_1 := sorry
 theorem UniquePolytopes.Solution.theorem_1_2 : UniquePolytopes.Challenge.Theorem_1_2 := sorry
+theorem UniquePolytopes.Solution.remark_1_3_a : UniquePolytopes.Challenge.Remark_1_3_a := sorry
+theorem UniquePolytopes.Solution.remark_1_3_b : UniquePolytopes.Challenge.Remark_1_3_b := sorry
 theorem UniquePolytopes.Solution.theorem_1_4 : UniquePolytopes.Challenge.Theorem_1_4 := sorry
 theorem UniquePolytopes.Solution.theorem_1_5_a : UniquePolytopes.Challenge.Theorem_1_5_a := sorry
 theorem UniquePolytopes.Solution.theorem_1_5_b : UniquePolytopes.Challenge.Theorem_1_5_b := sorry
@@ -818,7 +1163,7 @@ theorem UniquePolytopes.Solution.theorem_3_4 : UniquePolytopes.Challenge.Theorem
 EOF
 cat > .lake/compare/comparator.json <<'EOF'
 {"challenge_module": "VerifyChallenge", "solution_module": "UniquePolytopes.Solution",
- "theorem_names": ["UniquePolytopes.Solution.theorem_1_1", "UniquePolytopes.Solution.theorem_1_2", "UniquePolytopes.Solution.theorem_1_4", "UniquePolytopes.Solution.theorem_1_5_a", "UniquePolytopes.Solution.theorem_1_5_b", "UniquePolytopes.Solution.theorem_3_4"],
+ "theorem_names": ["UniquePolytopes.Solution.theorem_1_1", "UniquePolytopes.Solution.theorem_1_2", "UniquePolytopes.Solution.remark_1_3_a", "UniquePolytopes.Solution.remark_1_3_b", "UniquePolytopes.Solution.theorem_1_4", "UniquePolytopes.Solution.theorem_1_5_a", "UniquePolytopes.Solution.theorem_1_5_b", "UniquePolytopes.Solution.theorem_3_4"],
  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]}
 EOF
 KERNEL="Quot Quot.mk Quot.lift Quot.ind propext Classical.choice Quot.sound Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam"
@@ -832,7 +1177,11 @@ unset LEAN_PATH
 lake comparator --config .lake/compare/comparator.json --challenge-from-export .lake/compare/VerifyChallenge.ndjson --solution-from-export .lake/compare/Solution.ndjson
 ```
 
-Our run ended with the line `Your solution is okay!`, after 146 seconds: the statements and the axioms of the 6 theorems agree, and the kernel of Lean accepted the whole export. We also gave the program two false inputs, a challenge with one changed statement and a solution that uses `sorry`; it refused both. In this Lean version `lake comparator` runs on Linux only and needs the program `bwrap` (package `bubblewrap`). Our machine has no `bwrap`, so we ran it with the option `--inadvisably-no-sandbox`. Lean then prints that the run is not trustworthy, because the sandbox protects the verdict against hostile files. Run it with the sandbox, as above. The exports need 0.7 GB of disk.
+The first command that builds the challenge prints 8 warnings "declaration uses `sorry`"; they are expected. The last line of a complete run is `Your solution is okay!`.
+
+Our run ended with `Lean default kernel accepts the solution` and `Your solution is okay!` (exit code 0, 1731 seconds on a busy machine). Of the Lean files that `Solution.lean` or `Challenge.lean` import, we changed one after it: one sentence in a comment of `Library/DimFour/ModelAbstract.lean`. Most of this time is the last stage, where the kernel of Lean checks the whole export of the 8 theorems. We also gave the program two false inputs, a challenge with one changed statement (Theorem 1.2 replaced by the statement of Theorem 1.1) and a solution that uses `sorry`; it refused both in less than a minute.
+
+In this Lean version `lake comparator` runs on Linux only and needs the program `bwrap` (package `bubblewrap`). Our machine has no `bwrap`, so we ran it with the option `--inadvisably-no-sandbox`. Lean then prints that the run is not trustworthy, because the sandbox protects the verdict against hostile files. Run it with the sandbox, as above. The exports need 1 GB of disk.
 
 **Optional: run the kernel again on the compiled files.**
 
@@ -842,7 +1191,7 @@ lake env bash -c 'find Library UniquePolytopes -name "*.lean" | while read -r f;
   echo "$(wc -l < .lake/modules.txt) modules checked, $(wc -l < .lake/failed.txt) failed"'
 ```
 
-Our run ended with `190 modules checked, 0 failed`, in 228 seconds with twelve processes. Give `leanchecker` one module in each call: in this Lean version a call that checks two or more modules crashed in our tests (exit code 139), also for two modules that pass one by one. A name stands for all modules that begin with it. So the command leaves out `UniquePolytopes/Remarks.lean`, whose name stands for the whole folder `Remarks/`; this file only imports other modules, and a copy of it under another name passes.
+Our run on the earlier state ended with `359 modules checked, 0 failed`, in 23 minutes with nine processes on a busy machine; the command above uses four processes and takes longer. After that we ran it again for the modules that were compiled again (all but `UniquePolytopes/Remarks.lean`), 80 modules, then 40, and then 193: 0 failed. Give `leanchecker` one module in each call: in this Lean version a call that checks two or more modules crashed in our tests (exit code 139), also for two modules that pass one by one. A name stands for all modules that begin with it. So the command leaves out `UniquePolytopes/Remarks.lean`, whose name stands for the whole folder `Remarks/`; this file only imports other modules, and a copy of it under another name passes.
 
 This is the same kernel, not an independent one. It finds a file in which something other than the kernel put a theorem.
 
@@ -852,27 +1201,34 @@ This is the same kernel, not an independent one. It finds a file in which someth
 
 **Text without a Lean statement.**
 
-- Remark 1.3, parts (a) and (b): there is no Lean proof here. The paper names a companion paper for them, except for part (b) with `d = 4`. That case follows from Proposition 11.6, which is proved here (`UniquePolytopes.field_count_four`); the step from it is the lemma `UniquePolytopes.Remark13.unique_dim_four`, and no separate reader compared this lemma with the print.
 - After Proposition 12.8: the remark that `Z` has only points that are not equivalent to `p` near `p` has no statement of its own.
 - After Proposition 12.9: the sentences on published results (the classification of the 4-polytopes with a toric slack ideal; finitely many types in each dimension) are citations.
 - Section 1: the eleven known types have at most nine vertices. This is a fact of a cited table. The theorem on the list does not use it.
 - Section 1, the idea: the recurrence with one number `κ` is proved for the closed polygon of each realization of `P_{n,T}` and for the open chain. For the open chain the caps of Proposition 9.1 are a hypothesis; that the polytopes of the paper have these caps is not a part of that theorem.
+- Section 1, after Theorem 1.1: the smallest polytope of the construction has 336 vertices. This is the case `n = 42` of Theorem 3.4 with the empty set `T` (`8 · 42 = 336`); there is no separate Lean statement.
+- Section 12, before Theorem 12.13: the equation `y^m = 0` has the solution `y = t` over `ℝ[t]/(t^m)`. After Proposition 12.25: no power of the radical of the slack ideal with an exponent less than `m` is in the slack ideal. Both follow at once, the second from Proposition 12.25.
 - Section 1: seven types in the list of Shephard are not pyramids and satisfy (1.1) with equality. This is a fact of the same cited table.
+- Section 1, on least fields: the largest degree of the least field for `N` vertices lies between `2^{cN}` and `2^{c'N}`. The lower bound is `degree_large`, and the upper bound follows from `vertices_ge`; there is no Lean statement on the largest degree.
+- Section 1, the theorem on local structure: "infinitely many types". This follows from `germ_zero`, which gives for each `N` a polytope with more than `N` vertices; there is no separate Lean statement.
 - The drawings. For Figure 12.3 the statements of the caption are proved; the names of these theorems have the number 12.1 (`figure_12_1_caption` and three others). That the conditions on `w_1` and `w_2` give (12.3) and (12.5) is not part of that theorem.
 - The steps inside a printed proof have no entry of their own.
 
-**Published theorems that are assumed.** Several entries of `VERIFY-STATEMENTS.md` have them, all on remarks and on the text without a number: the comparison in Remark 1.3 (Padrol, Philippe and Santos, Theorem 1.1), the dimensions at most three (Adiprasito and Ziegler, Section 1), the large dimensions (Adiprasito and Ziegler, Theorem II; McMullen, Theorem 5.2 and Section 6), and the positive semidefinite rank (Gouveia, Pashkovich, Robinson and Thomas, Theorem 4.1 and Section 1). If one of them were false, the entry that uses it would show nothing. No main theorem and no numbered statement uses them.
+**Published theorems that are assumed.** Several entries of `VERIFY-STATEMENTS.md` have them, all on remarks and on the text without a number: the comparison in Remark 1.3 (Padrol, Philippe and Santos, Theorem 1.1; for an added upper bound that the paper does not print also Alon, Theorem 5.1), the dimensions at most three (Adiprasito and Ziegler, Section 1), the large dimensions (Adiprasito and Ziegler, Theorem II; McMullen, Theorem 5.2 and Section 6), and the positive semidefinite rank (Gouveia, Pashkovich, Robinson and Thomas, Theorem 4.1 and Section 1). If one of them were false, the entry that uses it would show nothing. No theorem, proposition, corollary or lemma of the paper uses them.
 
 **The readers were AI systems.** The Lean statements and proofs were written by AI systems. The "reader verdicts" in the comments and in `CORRESPONDENCE.md` are from separate AI readers. This repository has no record of a check of the statements by a person.
 
-**Examples.** The assumptions can be satisfied. `UniquePolytopes.Remarks.smallest_example` and `UniquePolytopes.Remarks.simplicial_six_isolated` give a counterexample to (1.1) and isolated polytopes (simplicial, with six vertices). `DefinitionsAgree.lean` shows that twelve definitions of `Challenge.lean` are the same as definitions of `Library/`. The two definitions of a pyramid agree for polytopes (`UniquePolytopes.Solution.isPyramid_iff`). `HasRealizationOver` and `InfinitelyManyTypes` have no such pair in that file: `Challenge.lean` is the only place that defines them for the main theorems.
+**Examples.** The assumptions can be satisfied. `UniquePolytopes.Remarks.smallest_example` and `UniquePolytopes.Remarks.simplicial_six_isolated` give a counterexample to (1.1) and isolated polytopes (simplicial, with six vertices). `DefinitionsAgree.lean` shows that twelve definitions of `Challenge.lean` are the same as definitions of `Library/`. The two definitions of a pyramid agree for polytopes (`UniquePolytopes.Solution.isPyramid_iff`). `UsualForms.lean` shows that the definitions of projective map, combinatorial type and slack ideal are the usual ones for convex hulls and ideals. `HasRealizationOver` and `InfinitelyManyTypes` have no such pair in that file: `Challenge.lean` is the only place that defines them for the main theorems.
 
 **A standard fact that is used in the reading only.** Proposition 12.8 (b) uses the Krull dimension of a local ring. The paper uses the largest dimension of a component through the point. That the two numbers agree is standard commutative algebra and is not proved here.
 
 **Where Lean and print differ.**
 
 - *Projectively unique* has two forms in the literature. The Lean form, with labels, is the form of the paper. It implies the form without labels. So the theorems that give such polytopes are true in both forms. Lemma 2.1, Proposition 12.8 (a) and Proposition 12.9 (a) assume the notion, and there Lean covers the form with labels only.
-- Theorem 1.2 follows the printed proof. For Proposition 12.9 (b) the main Lean proof is not the printed one; there is a second proof along the printed one (`ShortProofs/`).
+- Theorem 1.2 has two Lean proofs: `theorem_1_2` in `Solution.lean` follows from Remark 1.3 (b), and `count_four` in `Separate.lean` is the printed one. For Proposition 12.9 (b) the main Lean proof is not the printed one; `ShortProofs/Slack.lean` has a second proof along the print. The same holds for the first count at the beginning of Section 7 (`ShortProofs/Count.lean`).
+- The Lean proofs of Proposition 11.9, Theorem 12.13 (a) and Corollary 12.14 (a) use other polytopes than the paper, and the proof of Proposition 12.25 starts from them too. They confirm the statements and do not follow the printed proofs. The steps of the printed proof of Theorem 12.13 (a), that is, Lemmas 12.17, 12.18, 12.20, 12.21 and 12.22 and Propositions 12.19 and 12.23, have Lean proofs of their own.
+- *The set `C_0` of Section 10.* `thm_completion_printed` (Theorem 10.2), `four_vertices_system` (Lemma 12.18) and `local_correspondence` (Proposition 12.19) are for the set that the paper describes, `PT4.PapForm.C0`. `Library/` has a second set, `PT4.PapLay.C0`: there the rows of the three caps `D'_x` of a column `x` depend on the number of the column, and in the print they depend on the value of `x`. The other theorems on polytopes `P(C)` with a set of this kind, for example the polytope of an isolated zero in Section 12, use the second set. Theorems 1.4 and 12.13 do not name a set of caps, so their statements do not depend on this choice.
+- The Lean proofs of these results also differ from the printed ones, in the whole argument or in one step: Lemmas 2.1 (b), 5.2, 12.17, 12.20 and 12.21 (a), Theorem 10.2, Propositions 11.8, 12.8 (a), 12.19, 12.23 and 12.27 (b), and Corollary 12.12.
+- The statements that version 2 adds were read twice. The first statement readers saw them before the last wording of the paper. After it, a reader saw the Lean statements only, and another reader compared that reading with the final text. The entries of `CORRESPONDENCE.md` have the results ("Second reading"). The theorems of `UsualForms.lean` were read once. A separate reader compared `degree_count_large` and `degree_large` with the print, with the comments removed and the proofs visible, so this was not a blind reading: SAME for both. Separate AI readers also compared the Lean statements of all numbered items with the print once more, with the Lean files open. They found one difference: the hypothesis of `flex_order` is not the printed one of Corollary 12.14 (b). `flex_order_locIso` has the printed hypothesis. We added it after this reading, and no separate reader compared it with the print.
 - `prop_slack_not` (Proposition 12.9 (b)) has the condition `193 ≤ t`. The printed statement, for each `t ≥ 1`, is `ShortProofs.Slack.prop_slack_not_printed`.
 - Some Lean theorems state less than the printed text by themselves, for example `remark_12_4`, `prop_acncount`, `flag_exact`, `every_integer`, `least_example`, `small_example`, `smallest_family_member`, `prop_slack_not`, `recurrence_parabola_polygon`, `caps_force_two`, `table_10_1`, `least_count`, `least_f0`, `pair_qualifies`, `free_sum_facets`, `not_proportional`, `figure_12_1`, `figure_12_1_frame`, `Occurs.product`, `Occurs.pyramid`, `Occurs.sum`. The notes in `VERIFY-STATEMENTS.md` say for each what is missing and, where there is one, which other theorem has it. Some of these theorems are only steps of a printed proof.
 - The polytope that is compared with the given one (in *projectively unique*, and the realization over `L` in Theorem 1.4) lies in the same `ℝ^d` in Lean, and its vertices have names in a type of Lean's lowest universe. Nothing is lost: a `d`-polytope spans a space of dimension `d`, and it has finitely many vertices, so one can use numbers as names.

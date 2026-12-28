@@ -3,9 +3,9 @@ Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Library.LinkedCaps.Main
+import Library.CapsAllDims.Main
 import Library.NumberFields.Main
 import Library.FlagCounterexample.Main
-import Library.PaperForms.Count
 
 /-!
 # Hand proof and fidelity statement
@@ -19,7 +19,7 @@ types_of_sizes. Suppose that a property P of polytopes holds for polytopes with 
 
 thm_main. The first part is `every_number_all_dim`. For d = 4 write N = 8 n + k with n >= 48 prime to 5 and k small, and take the polytope P_(n,T) of Theorem 3.4 with |T| = k: a free sum of two regular n-gons with 8 n - 2 n = 6 n forced caps and k optional caps. For d > 4 take d - 4 pyramids over such a polytope with N - (d - 4) vertices; a pyramid over a projectively unique polytope is projectively unique, and it has one more vertex and one more dimension. The second part follows from types_of_sizes, since N can be as large as we want.
 
-thm_count. This is the theorem of the same name in the file on the count of types, and the proof there is the printed one. Take n prime to 5 with n close to N / log N and count the sets T of k = N - (d - 4) - 8 n optional caps. Each polytope P_(n,T) is projectively unique. Eight of its vertices determine a projective map, so at most N^8 of these polytopes are of one type. This leaves at least N^(-8) binomial(M, k) types, where M is about n^2 / 2, and this number is at least N^((1 - eps) N) for all large N. For d > 4 take d - 4 pyramids over each polytope.
+thm_count. The theorem `count_dim` gives, for each eps > 0 and all large N, at least N^((E - eps) N) projectively unique d-polytopes with N vertices that are pairwise not equivalent, where E = d (floor(d/2) - 1). For d >= 4 we have floor(d/2) >= 2, so E >= d >= 4 >= 1. For N >= 1 the power N^x does not decrease when x grows, so N^((1 - eps) N) <= N^((E - eps) N). This is not the printed proof: the printed proof counts the polytopes P_(n,T), and `count_dim` counts other polytopes, with free sums of floor(d/2) polygons.
 
 thm_field. The theorem `real_fields_many` gives, for each b, a projectively unique 4-polytope P with at least b vertices that has a realization over a subfield L of R if and only if K is contained in L. Its construction: there is an arithmetic system (Definition 10.1) with Q(Y) = K and N1 >= b (Proposition 11.2); its polytope is projectively unique, and it has a realization over L if and only if Y is contained in L (Theorem 10.2). Then use types_of_sizes.
 
@@ -43,7 +43,7 @@ thm_flag_b. This is `flag_inequality`, with natural numbers in place of real num
 -/
 
 /-! The printed forms of Theorems 1.1, 1.2, 1.4 and 1.5 of the paper "Projectively unique polytopes in every dimension at least four: their number and their fields of realization" (labels thm:main, thm:count, thm:field, thm:flag).
-All of them are short deductions from theorems: PT4.Lnk.every_number_all_dim, PL.Count.thm_count,
+All of them are short deductions from theorems: PT4.Lnk.every_number_all_dim, PT4.Dim.count_dim,
 PT4.Arith.real_fields_many, PT4.Acn.acn_count with PT4.Acn.acnode_family and PT4.Acn.acn_not_pyramid, PT4FlagP.flag_inequality.
 
 THE NOTIONS are those of the module Library.DimSix.Main. A d-polytope is the family of its vertices in R^d (`IsPolytope`: convex position,
@@ -92,15 +92,23 @@ theorem thm_main (d : ℕ) (hd : 4 ≤ d) :
   obtain ⟨v, hv⟩ := PT4.Lnk.every_number_all_dim d hd (384 + (d - 4) + b) (by omega)
   exact ⟨_, inferInstance, v, by rw [Nat.card_eq_fintype_card, Fintype.card_fin]; omega, hv⟩
 
-/-- **Theorem 1.2** (thm:count). Let d >= 4 and eps > 0. For all sufficiently large N there are at least
+/-- **The first count of Section 7**: Theorem 1.2 with the exponent 1 in place of 4. Let d >= 4 and eps > 0. For all sufficiently large N there are at least
 N^((1 - eps) N) projectively unique d-polytopes with exactly N vertices, no two of them combinatorially equivalent.
-HAND PROOF. This is the theorem `PL.Count.thm_count`; its proof is the printed one: it counts the polytopes P_{n,T}. Eight vertices determine
-a projective map, so at most N^8 of these polytopes have one type; pyramids give d > 4.
-FIDELITY. As printed. The power is the real power, K is the number of the polytopes in the list v. -/
+HAND PROOF. The theorem `PT4.Dim.count_dim` gives N^((E - eps) N) of them for all large N, with E = d ([d/2] - 1). For
+d >= 4 we have [d/2] >= 2, so E >= 4 >= 1, and for N >= 1 the power N^x grows with x.
+FIDELITY. As printed. The power is the real power, K is the number of the polytopes in the list v. The proof is not the printed one:
+the printed proof counts the polytopes P_{n,T}; the theorem uses other polytopes and gives more. -/
 theorem thm_count (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
     ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ), (N : ℝ) ^ ((1 - ε) * N) ≤ K ∧
-      (∀ t, IsPolytope (v t) ∧ ProjectivelyUnique (v t)) ∧ ∀ t t', t ≠ t' → ¬ CombEquiv (v t) (v t') :=
-  PL.Count.thm_count d hd ε hε
+      (∀ t, IsPolytope (v t) ∧ ProjectivelyUnique (v t)) ∧ ∀ t t', t ≠ t' → ¬ CombEquiv (v t) (v t') := by
+  obtain ⟨N0, h⟩ := PT4.Dim.count_dim d hd ε hε
+  refine ⟨N0 + 1, fun N hN => ?_⟩
+  obtain ⟨K, v, h1, h2, h3⟩ := h N (by omega)
+  refine ⟨K, v, le_trans (Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (by omega : 1 ≤ N)) ?_) h1, h2, h3⟩
+  have d4 : (4 : ℝ) ≤ d := by exact_mod_cast hd
+  have k2 : (2 : ℝ) ≤ ((d / 2 : ℕ) : ℝ) := by exact_mod_cast (by omega : 2 ≤ d / 2)
+  have e1 : (1 : ℝ) ≤ (d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) := by nlinarith
+  exact mul_le_mul_of_nonneg_right (by linarith) (Nat.cast_nonneg N)
 
 /-- **Theorem 1.4** (thm:field). Let K be a real number field (a subfield of R of finite degree over Q).
 There are infinitely many combinatorial types of projectively unique 4-polytopes P such that for each subfield L of R, the polytope P

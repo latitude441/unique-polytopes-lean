@@ -2,15 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.LinkedCaps.Main
-import Library.PaperForms.Pyramids
+import UniquePolytopes.Statements
 
 /-!
 # Hand proof and fidelity statement
 
 ## Hand proof
 
-This is the proof of Theorem 1.2. It follows the printed proof.
+This is the printed proof of the first count at the beginning of Section 7: Theorem 1.2 with the exponent 1 in place of 4.
 
 1. The family. For large N choose n prime to 5 with n close to N / log N. Put N' = N - (d - 4) and k = N' - 8n. Table 3.2 allows any set T of k cells among M(n) = n * floor((n - 46) / 2) cells, because k is of the size N and M(n) / k is of the size N / (2 log^2 N), which tends to infinity. By Theorem 3.4 each polytope P_{n,T} is projectively unique and has N' vertices (2n points v_t and u_r, 6n caps of the types X, X', D, D', and k caps O).
 
@@ -24,14 +23,14 @@ This is the proof of Theorem 1.2. It follows the printed proof.
 
 ## Fidelity statement
 
-The printed statement (Theorem 1.2):
+The printed statement (the first count, Section 7):
 
 Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least $N^{(1-\varepsilon)N}$ projectively unique
 $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.
 
 The Lean statement and all differences:
 
-- The theorem of this file is `PL.Count.thm_count`. `UniquePolytopes.thm_count` has the same statement and is one use of it.
+- `thm_count_short` has the statement of `UniquePolytopes.thm_count`, word for word. The last line of this file checks this.
 - The polytopes are given as a list `v 0, ..., v (K - 1)`. Each `v t` is the list of the N vertices of a polytope in `R^d`, and `K` is at least `N ^ ((1 - ε) N)`.
 - `IsPolytope` says that the N points are the vertices of a polytope of full dimension d. So "exactly N vertices" is a part of it.
 - `ProjectivelyUnique` is the labelled definition of Section 2: each isomorphism of face lattices is induced by a projective map.
@@ -45,7 +44,7 @@ Facts from other parts of the library: Theorem 3.4 on the polytopes P_{n,T}, the
 The proof in Lean uses explicit numbers in place of o(1) and O(1): it states one threshold for the losses in step 5.
 -/
 
-namespace PL.Count
+namespace ShortProofs.Count
 
 open PU6 (IsPolytope ProjectivelyUnique CombEquiv)
 open PT4.Cap (Cl th)
@@ -572,9 +571,7 @@ private lemma budget {N k M : ℕ} {δ : ℝ} (hd : 0 < δ) (hd' : δ ≤ 1/4)
   rw [eK]
   exact (Nat.lt_floor_add_one x).le
 
-/-- **Theorem 1.2.** Let d >= 4 and eps > 0. For all sufficiently large N there are at least N^((1 - eps) N) projectively unique
-d-polytopes with exactly N vertices, no two of them combinatorially equivalent. The proof is steps 1 to 5 of the first comment. -/
-theorem thm_count (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+theorem thm_count_short (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
     ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ), (N : ℝ) ^ ((1 - ε) * N) ≤ K ∧
       (∀ t, IsPolytope (v t) ∧ ProjectivelyUnique (v t)) ∧ ∀ t t', t ≠ t' → ¬ CombEquiv (v t) (v t') := by
   obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le hd
@@ -602,4 +599,8 @@ theorem thm_count (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : 
 
 end
 
-end PL.Count
+end ShortProofs.Count
+
+/-! The statement is the accepted one. -/
+
+example : type_of% @UniquePolytopes.thm_count := @ShortProofs.Count.thm_count_short

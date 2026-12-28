@@ -9,7 +9,7 @@ import UniquePolytopes.Statements
 
 ## Hand proof
 
-The proof is the one of the remark "earlier bounds in high dimensions" in Section 1, with the steps written out. `Occurs d e` says that there is a projectively unique d-polytope with d + 1 + e vertices; the number e is the excess.
+The proof is the one of the part "Earlier bounds in high dimensions" at the end of Section 7, with the steps written out. `Occurs d e` says that there is a projectively unique d-polytope with d + 1 + e vertices; the number e is the excess.
 
 1. `Occurs.pyramid`. A pyramid over a projectively unique polytope is projectively unique (Lemma 2.1 (a), proved in the library). It adds one dimension and one vertex, so it keeps the excess.
 
@@ -34,8 +34,8 @@ So for d ≥ 76 each number N ≥ d + 17 occurs (`every_number_of_published`). T
 
 ## Fidelity statement
 
-Printed (Section 1, the remark "earlier bounds in high dimensions"): "For d ≥ 76 the statement on the numbers of vertices in Theorem 1.1 also follows from published results, and we claim no novelty there." [...] "So for d ≥ 76 each excess ≥ 83 occurs, and
-Theorem 1.1 needs only those ≥ 379. Remark 1.3 (a) follows for d ≥ 76 in a similar way, with vertex sums of the small polytopes for the smaller excesses". The excess of a d-polytope with N vertices is N - d - 1.
+Printed (Section 1): "For d ≥ 76 the statement on the numbers of vertices in Theorem 1.1 also follows from results of Adiprasito and Ziegler and of McMullen, and we claim no novelty there." The part "Earlier bounds in high dimensions" at the end of Section 7 has the steps, and there:
+"Theorem 1.1 needs only the excesses ≥ 379. Remark 1.3 (a) follows for d ≥ 76 in a similar way, with vertex sums of the small polytopes for the smaller excesses". The excess of a d-polytope with N vertices is N - d - 1.
 The two conclusions on the numbers of vertices are `large_dimension`. An excess ≥ 83 is a number N ≥ d + 84, so it is in the second half of this theorem. The theorems on the steps in this file say that some projectively unique polytope has the dimension and the excess of the step.
 The module `Constructions` has the steps for the product, the pyramid and the vertex sum themselves, and the sentence on the excesses ≥ 83.
 

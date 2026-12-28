@@ -8,6 +8,7 @@
 #         Names that these last modules state are looked up in a second file, because they cannot be imported together with the others.
 #         The names in column 8 (`second_proof`) are looked up in a third file, which imports every module of PAPER/ShortProofs/.
 # Step 3: the list is compared with the committed PAPER/AXIOMS.txt. With --write the list replaces that file instead.
+# The script does not show that the statements are those of a release: a statement that was changed together with its proof passes. The file hashes in the VERIFY.md of the release show that.
 # Needs: elan, git, bash, and the Mathlib cache (lake exe cache get).
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -62,4 +63,5 @@ echo "$listed theorems, only the axioms propext, Classical.choice, Quot.sound"
 echo "step 3: $paper/AXIOMS.txt"
 if [ "$mode" = --write ]; then cp ".lake/axioms-$paper.txt" "$paper/AXIOMS.txt"; echo "written"
 else cmp ".lake/axioms-$paper.txt" "$paper/AXIOMS.txt" || { echo "FAIL: step 3 (the list differs from the committed file)"; exit 5; }; fi
+echo "note: this check does not compare the statements with those of the release; the file hashes in the VERIFY.md of the release do that"
 echo "CHECK PASS: $paper"

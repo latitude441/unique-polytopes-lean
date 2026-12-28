@@ -29,16 +29,17 @@ split. Let G be a polytope and FaceAs G w some, with w in R^(d+1). Let phi, c be
 proj_up. Let g, k be the projective isomorphism of the bases along s, and let F, F' be the bijections of split for w and w', with factors c, c'. The composition of F^{-1}, of (g, identity) and of F' is a linear bijection. It carries (1, apex) to (1, apex'), and (1, w_i) to c_i^{-1} k_i c'_{s(i)} (1, w'_{s(i)}). All factors are positive.
 
 The other results of the file.
-A pyramid and its base: the faces, the realizations and the projective maps.
+The pyramid over a polytope has the same projective classes as its base, with names and without names, in every dimension.
 
 v : V → ℝ^d is a polytope, pyr v : V + {none} → ℝ^(d+1) has the points (v_i, 0) and the apex (0, .., 0, 1). For a polytope w with these names write w_i for the vector (1, w_i) in ℝ × ℝ^(d+1).
 (1) `faces_pyr`: let the base be a face of w, T its form (0 at the base, > 0 at the apex). A form on the base extends to the whole space, and a multiple of T gives any value at the apex. So Z is a face of w exactly if Z without the apex is a face of the base. So the pyramids over two realizations of v have one face lattice.
 (2) (A) `pyr_base`: let w be any realization of pyr v. The base is a face, so T exists. T is not constant on the points, so its coefficient at some coordinate k is not 0; then the hyperplane T = 0 is mapped onto ℝ^d by "leave out the coordinate k", bijectively. Let G be the image of the base. The faces of G are the faces of w in the base, so the faces of v. G spans: a form that is 0 on G gives a form on ℝ × ℝ^(d+1) that is 0 on the base; minus a multiple of T it is 0 at the apex too, so it is 0.
 (3) (B) `proj_up`, `proj_down`: ℝ × ℝ^(d+1) is the direct sum of the span of the base and the line of the apex. A linear map of the bases with positive factors extends by apex ↦ apex. A map of the pyramids that carries apex to apex carries the span of the base to the span of the base.
 (4) (C) `projEquiv_iff`: let a projective map g of w onto w' carry the apex to a vertex q that is not the apex p of w'. Then w' has two forms: T', 0 at all vertices but p, and T'', 0 at all vertices but q (T'' is the form of the base of w, moved by g). The linear map z ↦ z + (T' z / T' p)(q - p) + (T'' z / T'' q)(p - q) exchanges p and q and fixes all other vertices. After g it gives a map that carries apex to apex; use (3). So (C) holds for ALL v, also if v is itself a pyramid.
+(5) `restr_bijective`: by (2) and (3) the restriction to the base, M(pyr v) → M(v), is a bijection. `over_pyr`: in (2) the coordinates of G are coordinates of w.
 (6) `faceAs_iff`: a list e of old names is a face of w of the shape F exactly if it is a face of G of the shape F (compose the linear maps; the range of the map of F lies in the span of the base).
 
-Notes on the statements. `Real (pyr v)` is the set of ALL polytopes in ℝ^(d+1) with the names V + {none} and the face lattice of pyr v; `pyr_base_names` says the same for all other names. (A) is stated with an affine map A : ℝ^d → ℝ^(d+1) and a hyperplane, not in homogeneous form. The projective maps can reverse the orientation, as in all files of this library. Every statement is for every realization. d = 0 is allowed; V is finite. NOT SAID: anything on bipyramids, prisms or joins. No cited theorem, no table, no computer search.
+Notes on the statements. `Real (pyr v)` is the set of ALL polytopes in ℝ^(d+1) with the names V + {none} and the face lattice of pyr v; `pyr_base_names` says the same for all other names. (A) is stated with an affine map A : ℝ^d → ℝ^(d+1) and a hyperplane, not in homogeneous form. "Corresponding classes" is `pyrCls`, which is the restriction map to the base. The projective maps can reverse the orientation, as in all files of this library. Every statement is for every realization. d = 0 is allowed; V is finite. NOT SAID: anything on bipyramids, prisms or joins. No cited theorem, no table, no computer search.
 
 === STATEMENTS
 * faceAs_pyr : For every type V, every natural number d and every v : V -> R^d (no polytope hypothesis), FaceAs v (pyr v) some holds: the inclusion "some" of V into V with the extra label "none" is injective, the old labels form a face of the pyramid pyr(v), and there are an injective linear map phi : R x R^d -> R x R^(d+1) and numbers c_i > 0 with phi(1, v_i) = c_i (1, pyr(v)_i) for all i in V.
@@ -53,7 +54,7 @@ Notes on the statements. `Real (pyr v)` is the set of ALL polytopes in ℝ^(d+1)
   Reader verdict: FAITHFUL
 * proj_up : Let G : V -> R^d and G' : V' -> R^d be polytopes, let w : Option V -> R^(d+1) and w' : Option V' -> R^(d+1) with FaceAs G w some and FaceAs G' w' some, and let s : V -> V' be a bijection. If there is a projective isomorphism of G onto G' along s, then there is a projective isomorphism of w onto w' along the bijection of Option V onto Option V' that is s on V and carries none to none.
   Reader verdict: FAITHFUL
-* pyr, poly_pyr, pyr_base, proj_iff, apex_swap, projEquiv_iff : Words. A d-polytope is given by the finite list of its vertices: points v_i of R^d in convex position (each point is a vertex, no point twice) that span R^d affinely; the vertices have names i in V. A face is the set of the vertices where an affine form that is >= 0 on all of them is 0. A realization of v is a d-polytope w with the same names and the same faces. Two realizations are in one class WITH NAMES if a projective map that is defined on the whole first polytope (positive factors) carries each vertex to the vertex with the same name; in one class WITHOUT NAMES if a projective map that is defined on the whole first polytope carries its vertices to those of the other in some matching. Reflections are allowed. A class is over a subfield L of R if SOME member has all coordinates in L. An algebraic polygon is a convex polygon in R^2 with real algebraic coordinates. "A list e of vertices is a face, projectively equivalent to F" means: e has each vertex once, its vertices are the vertex set of a face, and an injective linear map carries each (1,F_i) to a positive multiple of (1,w_e(i)). The pyramid over v: the points (v_i, 0) of R^(d+1) and one new point, the apex (0,..,0,1), with the new name `none`. Let v be a d-polytope, for any d >= 0. (A) `pyr_base`: let w be ANY (d+1)-polytope with the names and the faces of the pyramid over v. Then the old points of w lie in a hyperplane and are a facet of w, the apex is outside, and there is an affine injective map A of R^d onto the hyperplane and a realization G of v with A(G_i) = w_i for all old names i; G is w without one coordinate.
+* pyr, poly_pyr, pyr_base, proj_iff, apex_swap, projEquiv_iff, restr_bijective, pyrCls, pyrCls0, card_pyr : Words. A d-polytope is given by the finite list of its vertices: points v_i of R^d in convex position (each point is a vertex, no point twice) that span R^d affinely; the vertices have names i in V. A face is the set of the vertices where an affine form that is >= 0 on all of them is 0. A realization of v is a d-polytope w with the same names and the same faces. Two realizations are in one class WITH NAMES if a projective map that is defined on the whole first polytope (positive factors) carries each vertex to the vertex with the same name; in one class WITHOUT NAMES if a projective map that is defined on the whole first polytope carries its vertices to those of the other in some matching. Reflections are allowed. A class is over a subfield L of R if SOME member has all coordinates in L. An algebraic polygon is a convex polygon in R^2 with real algebraic coordinates. "A list e of vertices is a face, projectively equivalent to F" means: e has each vertex once, its vertices are the vertex set of a face, and an injective linear map carries each (1,F_i) to a positive multiple of (1,w_e(i)). The pyramid over v: the points (v_i, 0) of R^(d+1) and one new point, the apex (0,..,0,1), with the new name `none`. Let v be a d-polytope, for any d >= 0. (A) `pyr_base`: let w be ANY (d+1)-polytope with the names and the faces of the pyramid over v. Then the old points of w lie in a hyperplane and are a facet of w, the apex is outside, and there is an affine injective map A of R^d onto the hyperplane and a realization G of v with A(G_i) = w_i for all old names i; G is w without one coordinate.
 * proj_down : a projective map of the pyramids that keeps the apex restricts to the bases
 -/
 
@@ -466,5 +467,42 @@ theorem projEquiv_iff {V V' : Type} {d : ℕ} {G : V → Fin d → ℝ} {G' : V'
     refine (Equiv.removeNone_some τ' (Option.ne_none_iff_exists'.1 fun h0 => ?_)).symm
     exact Option.some_ne_none i (τ'.injective (h0.trans hn.symm))
   · rintro ⟨σ, H⟩; exact ⟨_, proj_up hG hG' h h' H⟩
+
+/-! ## 6. The bijections of the classes -/
+/-- (B) THE CLASSES OF THE PYRAMID ARE THE CLASSES OF THE BASE: the restriction map to the base is a bijection -/
+theorem restr_bijective {V : Type} [Finite V] {d : ℕ} {v : V → Fin d → ℝ} (hv : IsPolytope v) : Function.Bijective (restrMap hv (faceAs_pyr v)) := by
+  constructor
+  · intro a b hab
+    obtain ⟨w, rfl⟩ := cl_surj a
+    obtain ⟨w', rfl⟩ := cl_surj b
+    obtain ⟨G, hG⟩ := base_exists hv w
+    obtain ⟨G', hG'⟩ := base_exists hv w'
+    rw [(restrMap_spec hv (faceAs_pyr v) (cl w) G).2 ((restr_iff w).2 hG), (restrMap_spec hv (faceAs_pyr v) (cl w') G').2 ((restr_iff w').2 hG')] at hab
+    exact cl_eq.2 ((proj_iff G.2.1 G'.2.1 hG hG').2 (cl_eq.1 hab))
+  · intro c
+    obtain ⟨G, rfl⟩ := cl_surj c
+    exact ⟨cl (pyrR G), (restrMap_spec hv (faceAs_pyr v) _ G).2 ((restr_iff (pyrR G)).2 (faceAs_pyr G.1))⟩
+
+/-- the bijection M(pyr v) = M(v) -/
+noncomputable def pyrCls {V : Type} [Finite V] {d : ℕ} {v : V → Fin d → ℝ} (hv : IsPolytope v) : Cls (pyr v) ≃ Cls v :=
+  Equiv.ofBijective _ (restr_bijective hv)
+
+/-- (C) the bijection of the classes without names -/
+theorem pyrCls0 {V : Type} [Finite V] {d : ℕ} {v : V → Fin d → ℝ} (hv : IsPolytope v) :
+    ∃ Θ : Cls0 v ≃ Cls0 (pyr v), ∀ G : Real v, Θ (Quotient.mk (setoid0 v) G) = Quotient.mk (setoid0 (pyr v)) (pyrR G) := by
+  let f : Cls0 v → Cls0 (pyr v) := Quotient.map (sa := setoid0 v) (sb := setoid0 (pyr v)) pyrR
+    fun G G' h => (projEquiv_iff G.2.1 G'.2.1 (faceAs_pyr G.1) (faceAs_pyr G'.1)).2 h
+  refine ⟨Equiv.ofBijective f ⟨fun a b hab => ?_, fun c => ?_⟩, fun G => rfl⟩
+  · obtain ⟨G, rfl⟩ := Quotient.exists_rep a
+    obtain ⟨G', rfl⟩ := Quotient.exists_rep b
+    exact Quotient.sound (s := setoid0 v) ((projEquiv_iff G.2.1 G'.2.1 (faceAs_pyr G.1) (faceAs_pyr G'.1)).1 (Quotient.exact (s := setoid0 (pyr v)) hab))
+  · obtain ⟨w, rfl⟩ := Quotient.exists_rep c
+    obtain ⟨G, hG⟩ := base_exists hv w
+    exact ⟨Quotient.mk (setoid0 v) G, Quotient.sound (s := setoid0 (pyr v)) ((projEquiv_iff G.2.1 G.2.1 (faceAs_pyr G.1) hG).2 ⟨_, proj_refl G.1⟩)⟩
+
+theorem card_pyr {V : Type} [Finite V] {d : ℕ} {v : V → Fin d → ℝ} (hv : IsPolytope v) :
+    Nat.card (Cls (pyr v)) = Nat.card (Cls v) ∧ Nat.card (Cls0 (pyr v)) = Nat.card (Cls0 v) := by
+  obtain ⟨Θ, -⟩ := pyrCls0 hv
+  exact ⟨Nat.card_congr (pyrCls hv), (Nat.card_congr Θ).symm⟩
 
 end PT4.G

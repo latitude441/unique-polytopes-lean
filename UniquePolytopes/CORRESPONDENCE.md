@@ -3,25 +3,25 @@
 Paper: *Projectively unique polytopes in every dimension at least four: their number and their fields of realization*. The numbers are the printed ones.
 
 For each numbered statement: the printed text, the Lean statement, and every difference between them. The full files are `Statements.lean`
-(the numbered statements), the folder `Remarks/` (Propositions 7.1, 11.3 to 11.6 and 12.10, Corollaries 12.11 and 12.12, parts of Propositions 12.7 and 12.8, the remarks, the printed form of the definitions, and claims in the text), `Separate.lean` (Proposition 11.6, and the comparison in Remark 1.3 for `d = 4`, which uses it) and `Challenge.lean` (the main theorems, stated from Mathlib definitions only).
+(the numbered statements), the folder `Remarks/` (Propositions 7.1, 11.3 to 11.6 and 12.10, Corollaries 12.11 and 12.12, parts of Propositions 12.7 and 12.8, the remarks, the printed form of the definitions, and claims in the text), `Separate.lean` (Theorem 1.2 and Proposition 11.6), `PrintedCompletion.lean` (Theorem 10.2 for the printed set of caps), `UsualForms.lean` (the definitions in their usual form) and `Challenge.lean` (the main theorems, stated from Mathlib definitions only).
 `CLAIMS.tsv` is the same list as a table. "Proved" means that the theorem compiles without `sorry` and uses the axioms `propext`, `Classical.choice` and
 `Quot.sound` only; see `AXIOMS.txt`. These statements have published theorems as hypotheses, and no other statement of the folder uses them:
 
-- the comparison in Remark 1.3 (Padrol, Philippe and Santos 2024, Theorem 1.1);
+- the comparison in Remark 1.3 (Padrol, Philippe and Santos 2024, Theorem 1.1; for an added upper bound also Alon 1986, Theorem 5.1);
 - the text of Section 1 on the dimensions at most three (Adiprasito and Ziegler, Invent. Math. 199 (2015), Section 1);
-- the text of Section 1 on large dimensions from published results (Adiprasito and Ziegler, Theorem II; McMullen, Discrete Math. 14 (1976), Theorem 5.2 and Section 6);
+- the text of Sections 1 and 7 on earlier bounds in high dimensions (Adiprasito and Ziegler, Theorem II; McMullen, Discrete Math. 14 (1976), Theorem 5.2 and Section 6);
 - the text after Proposition 12.9 on the positive semidefinite rank (Gouveia, Pashkovich, Robinson and Thomas, J. Combin. Theory Ser. A 145 (2017), Theorem 4.1).
 
-Extracts: many files of `Library/` for this paper are extracts of larger files. A comment in such a file says so. An extract holds only the declarations that the
-theorems of this folder use, and each of these declarations is unchanged.
+Extracts: many files of `Library/` for this paper are extracts of larger files. A comment in such a file says so. An extract holds a part of the
+declarations of the larger file, and each of these declarations is unchanged.
 
-Proofs: each theorem of `Statements.lean` has a proof in `Library/`. For 9 statements the folder `ShortProofs/` has a second proof of the
+Proofs: each theorem of `Statements.lean` has a proof in `Library/`. For 10 statements the folder `ShortProofs/` has a second proof of the
 same statement, written along the proof that the paper prints. The last note of each such entry below names it and says where it differs from the print, and `CLAIMS.tsv` lists it
 in the column `second_proof`. Where the text uses another statement of the paper, a file of `ShortProofs/` can use the proof of that statement in `Library/`.
 
 Numbers of statements and of figures in the names and in the comments of the Lean files, and quotations of the paper in these comments, can be those of an earlier version of the paper; the numbers of `CLAIMS.tsv` and of this file are the printed ones.
 
-References: a printed text below is a quotation. The keys [CU], [AZ] and [McM] in a quotation stand for the numbers of these references in the paper: [CU] is W. J. Cahill, *Projective uniqueness and the number of convex polytopes*, in preparation; [AZ] is Adiprasito and Ziegler, Invent. Math. 199 (2015); [McM] is McMullen, Discrete Math. 14 (1976).
+References: a printed text below is a quotation. The keys [CU], [AZ], [McM], [HKLMT] and [GPRT] in a quotation stand for the numbers of these references in the paper: [CU] is W. J. Cahill, *Projective uniqueness and the number of convex polytopes*, preprint, December 2026, doi:10.5281/zenodo.25704680; [AZ] is Adiprasito and Ziegler, Invent. Math. 199 (2015); [McM] is McMullen, Discrete Math. 14 (1976); [HKLMT] is Hansen, Koucký, Lauritzen, Miltersen and Tsigaridas, arXiv:1202.3898; [GPRT] is Gouveia, Pashkovich, Robinson and Thomas, J. Combin. Theory Ser. A 145 (2017).
 
 Conventions of the Lean files:
 
@@ -30,7 +30,7 @@ Conventions of the Lean files:
 - A projective map is a linear bijection of `ℝ × ℝ^d` that carries each `(1, v i)` to a positive multiple of `(1, w (σ i))` (`IsProjIso`).
 - The space `ℝ^5` of the paper is `ℝ × ℝ^4` or `Fin 5 → ℝ`.
 
-Every theorem, proposition, corollary and lemma of the paper has a Lean proof. Of the remarks, parts (a) and (b) of Remark 1.3 have none, except for part (b) with `d = 4`. The last part of this file has the claims in the text without a number.
+Every numbered statement of the first version of the paper has a Lean proof. The part after these statements has the claims in the text without a number, and the last part has the statements that the second version adds.
 
 "Reader" in some entries is a reader who saw the Lean statement without its comments and without the paper; the words SAME, STRONGER and WEAKER are the result of a comparison of that reading with the print.
 "Statement reader" in the other entries is a reader who wrote no proof and no note of this folder and compared the Lean statement and its definitions, without their comments, with the printed statement. The three words have the same meaning: SAME, the Lean statement says what the print says; STRONGER, it says more and implies the print; WEAKER, it says less, and the note says what is missing.
@@ -63,31 +63,33 @@ Differences and notes:
 
 Printed text:
 
-> Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least $N^{(1-\varepsilon)N}$ projectively unique
+> Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least $N^{(4-\varepsilon)N}$ projectively unique
 > $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.
 
-Status: proved. Lean: `UniquePolytopes.thm_count`; in `Challenge.lean`: `Theorem_1_2`.
+Status: proved. Lean: `UniquePolytopes.count_four` (file `Separate.lean`; the proof is in `Remarks/CountFour.lean`); in `Challenge.lean`: `Theorem_1_2`.
 
 In `Challenge.lean`:
 
 ```lean
 def Theorem_1_2 : Prop :=
   ∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
-    ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ), (N : ℝ) ^ ((1 - ε) * N) ≤ K ∧
+    ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ), (N : ℝ) ^ ((4 - ε) * N) ≤ K ∧
       (∀ t, IsPolytope (v t) ∧ ProjectivelyUnique (v t)) ∧ ∀ s t, s ≠ t → ¬ CombEquiv (v s) (v t)
 ```
 
 Differences and notes:
 
-- Statement reader: SAME, for the statement of `UniquePolytopes.thm_count`.
-- The polytopes are listed as `v 0, .., v (K-1)` with `K ≥ N^((1-ε)N)`, and no two of them are combinatorially equivalent.
-- The proof is `PL.Count.thm_count` in `Library/PaperForms/Count.lean`. It follows the printed proof, with the polytopes `P_{n,T}` and their pyramids. An explicit threshold takes the place of the term `o(1)`.
+- Reader: `count_four` SAME. The reader saw only the Lean statement and its definitions, and another reader compared this reading with the print.
+- The polytopes are listed as `v 0, .., v (K-1)` with `K ≥ N^((4-ε)N)`, and no two of them are combinatorially equivalent.
+- `count_four` has the printed proof: Proposition 11.6 for $K=\mathbb Q$, and pyramids. The theorem `theorem_1_2` of `Solution.lean` has the same statement and another proof: it follows from Remark 1.3 (b), whose exponent is at least 4.
+- `field_count_four` uses a module that cannot be imported together with others, so `count_four` is in `Separate.lean`; the last line of that file checks that its statement is `Theorem_1_2`.
+- The first count at the beginning of Section 7 has the exponent 1; it has an entry of its own below, among the claims in the text.
 
-## Remark 1.3
+## Remark 1.3 (parts (a) and (b))
 
 Printed text:
 
-> The following bounds are Theorems 1.1 and 1.2 of the companion paper *Projective uniqueness and the number of convex polytopes* [CU], and the proofs there do not use the present paper. Here we prove only the case $d=4$ of part (b), in Proposition 11.6, and none of our proofs uses the two bounds. Let $d\ge4$.
+> The following bounds are [CU, Theorems 1.1 and 1.2], and the proofs there do not use the present paper. Here we prove only the case $d=4$ of part (b), which is the case $d=4$ of Theorem 1.2, and none of our proofs uses any other case of the two bounds. Let $d\ge4$.
 >
 > **(a)** For each $N\ge d+17$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge21$.
 >
@@ -95,14 +97,39 @@ Printed text:
 >
 > We do not claim that the constant $d(\lfloor d/2\rfloor-1)$ in (b) or the bound $d+17$ in (a) is the best possible.
 >
-> For $d=4$ the bound in (b) is $N^{(4-\varepsilon)N}$. We compare it with a published lower bound for the number of all $4$-polytopes. There are at least $(N!)^{2-o(1)}$ labelled types of $4$-polytopes with $N$ vertices [Padrol, Philippe and Santos 2024, Theorem 1.1].
-> Each type has at most $N!$ labellings, so this gives at least $N^{(1-\varepsilon)N}$ types without labels for all sufficiently large $N$. Our types are counted without labels too. So Theorem 1.2 for $d=4$ has the same exponent as this bound for all types, and the exponent in (b) is larger. These are comparisons of lower bounds. They do not say that the projectively unique types are a positive proportion of all types.
+> For $d=4$ we compare the bound $N^{(4-\varepsilon)N}$ of Theorem 1.2 with a published lower bound for the number of all $4$-polytopes. There are at least $(N!)^{2-o(1)}$ labelled types of $4$-polytopes with $N$ vertices [Padrol, Philippe and Santos 2024, Theorem 1.1].
+> Each type has at most $N!$ labellings, so this gives at least $N^{(1-\varepsilon)N}$ types without labels for all sufficiently large $N$. Our types are counted without labels too. So for $d=4$ the exponent $4$ in Theorem 1.2 is larger than the exponent $1$ of this bound for all types. These are comparisons of lower bounds. They do not say that the projectively unique types are a positive proportion of all types.
 
-Status of parts (a) and (b): no Lean proof in this repository, except for part (b) with $d=4$, which follows from Proposition 11.6 (`UniquePolytopes.field_count_four`). The paper names [CU] for the proofs.
+Status: proved. Lean: `UniquePolytopes.thm_strong_hub`, `UniquePolytopes.thm_strong_dim`, `UniquePolytopes.Remark13.remark_1_3_a` (file `Remarks/S1_3b.lean`); in `Challenge.lean`: `Remark_1_3_a`, `Remark_1_3_b`.
 
-Status of the comparison for $d=4$: proved, with the theorem of Padrol, Philippe and Santos as a hypothesis. Lean: `UniquePolytopes.comparison_dim_four` (files `Separate.lean` and `Remarks/ComparisonDimFour.lean`).
+In `Challenge.lean`:
 
-Status of the sentence "Each type has at most $N!$ labellings": proved, with no hypothesis. Lean: `UniquePolytopes.Remark13.labellings_le` (file `Remarks/S1_3b.lean`).
+```lean
+def Remark_1_3_a : Prop :=
+  ∀ d : ℕ, 4 ≤ d → ∀ N : ℕ, d + 17 ≤ N → ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v
+```
+
+In `Challenge.lean`:
+
+```lean
+def Remark_1_3_b : Prop :=
+  ∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+    ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ), (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ K ∧
+      (∀ t, IsPolytope (v t) ∧ ProjectivelyUnique (v t)) ∧ ∀ s t, s ≠ t → ¬ CombEquiv (v s) (v t)
+```
+
+Differences and notes:
+
+- Statement reader, for `Remark_1_3_a` and `Remark_1_3_b` in `Challenge.lean` (proved in `Solution.lean`): SAME for parts (a) and (b).
+- The paper cites [CU] for the two parts and does not print a proof. The Lean proofs are in this repository.
+- The sentence "For d=4 this is each N ≥ 21" is the case `d = 4` of the first theorem. `remark_1_3_a` states part (a) with this sentence; reader: SAME.
+- The sentence on the best possible constants says what is not claimed.
+
+## Remark 1.3 (comparison with published bounds)
+
+Printed text: the text of Remark 1.3 above, after part (b).
+
+Status: proved relative to a cited hypothesis. Lean: `UniquePolytopes.Remark13.lower_bound_all_types`, `UniquePolytopes.Remark13.comparison_dim_four` (file `Remarks/AllTypesLowerBound.lean`), with the theorem of Padrol, Philippe and Santos as the only hypothesis; and `UniquePolytopes.Remark13.remark_1_3_comparison` (file `Remarks/S1_3.lean`), `UniquePolytopes.Remark13.labellings_le` (file `Remarks/S1_3b.lean`). Assumption: Padrol, Philippe and Santos, Math. Ann. 389 (2024), Theorem 1.1, is the named hypothesis PadrolPhilippeSantos_Theorem_1_1. Alon, Mathematika 33 (1986), Theorem 5.1, is the named hypothesis Alon_Theorem_5_1; it gives an upper bound that the printed remark does not have.
 
 Formal text:
 
@@ -114,8 +141,23 @@ def PadrolPhilippeSantos_Theorem_1_1 : Prop :=
 Formal text:
 
 ```lean
-theorem comparison_dim_four (pps : PadrolPhilippeSantos_Theorem_1_1) (ε : ℝ) (hε : 0 < ε) :
-    ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ ((1 - ε) * N) ≤ typeNumber N 4 ∧ (N : ℝ) ^ ((4 - ε) * N) ≤ uniqueNumber N 4
+def Alon_Theorem_5_1 : Prop :=
+  ∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (labelledNumber N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 + ε) * N)
+```
+
+Formal text:
+
+```lean
+theorem remark_1_3_comparison (pps : PadrolPhilippeSantos_Theorem_1_1) (alon : Alon_Theorem_5_1) :
+    ((4 * (4 / 2 - 1) = 4 ∧ 5 * (5 / 2 - 1) = 5 ∧ 6 * (6 / 2 - 1) = 12 ∧ 7 * (7 / 2 - 1) = 14 ∧ 8 * (8 / 2 - 1) = 24 ∧ 9 * (9 / 2 - 1) = 27) ∧
+      (∀ d : ℕ, Even d → (d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) = d * (d - 2) / 2) ∧
+      (∀ d : ℕ, Odd d → (d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) = d * (d - 3) / 2) ∧
+      ∀ d : ℕ, 4 ≤ d → (d : ℝ) - 3 < d * (((d / 2 : ℕ) : ℝ) - 1)) ∧
+    ∀ d : ℕ, 4 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+      (N : ℝ) ^ (((d : ℝ) - 3 - ε) * N) ≤ typeNumber N d ∧
+      (typeNumber N d : ℝ) ≤ (N : ℝ) ^ (((d : ℝ) ^ 2 + ε) * N) ∧
+      (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ uniqueNumber N d ∧
+      uniqueNumber N d ≤ typeNumber N d
 ```
 
 Formal text:
@@ -131,13 +173,33 @@ theorem labellings_le (N d : ℕ) :
     (∀ t : Types N d, (labellings t).Finite ∧ (labellings t).ncard ≤ N.factorial) ∧ (⋃ t : Types N d, labellings t) = Labelled N d ∧ labelledNumber N d ≤ N.factorial * typeNumber N d
 ```
 
+Formal text:
+
+```lean
+theorem lower_bound_all_types (pps : PadrolPhilippeSantos_Theorem_1_1) (d : ℕ) (hd : 4 ≤ d) :
+    (d : ℝ) - 3 < d * (((d / 2 : ℕ) : ℝ) - 1) ∧
+    ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+      (N : ℝ) ^ (((d : ℝ) - 3 - ε) * N) ≤ typeNumber N d ∧
+      (N : ℝ) ^ (((d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) - ε) * N) ≤ uniqueNumber N d ∧
+      uniqueNumber N d ≤ typeNumber N d
+```
+
+Formal text:
+
+```lean
+theorem comparison_dim_four (pps : PadrolPhilippeSantos_Theorem_1_1) (ε : ℝ) (hε : 0 < ε) :
+    ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ ((1 - ε) * N) ≤ typeNumber N 4 ∧ (N : ℝ) ^ ((4 - ε) * N) ≤ uniqueNumber N 4
+```
+
 Differences and notes:
 
-- Reader: `comparison_dim_four` SAME as the printed comparison for `d = 4`. It has the cited theorem as a hypothesis, so it does not give part (b), which is printed without a condition.
-- Reader: `labellings_le` STRONGER than the sentence: all `N` and `d`, and the bound for the total number too.
-- Part (b) with $d=4$: Proposition 11.6 has the bound for each real number field, and any one field gives the bound for all types. This step is the lemma `UniquePolytopes.Remark13.unique_dim_four` in the proof of `comparison_dim_four`, and it has no hypothesis. The lemma had no reading of its own, so `CLAIMS.tsv` does not list it.
-- `typeNumber N d` is the number of the types without labels, `labelledNumber N d` that of the labelled types, and `uniqueNumber N d` that of the types without labels of projectively unique polytopes.
-- The sentences on what is not claimed have no Lean statement.
+- Statement reader: `remark_1_3_comparison` WEAKER. Missing: part (a) and the step on the N! labellings; `remark_1_3_a` and `labellings_le` have them. Its lower bound for the number of all types also has the hypothesis Alon_Theorem_5_1, which the print does not use. `lower_bound_all_types` and `comparison_dim_four` have the printed comparison without this hypothesis.
+- Reader: `comparison_dim_four` SAME as the printed comparison for `d = 4`. `lower_bound_all_types` STRONGER: each `d ≥ 4`. Both have the cited theorem as a hypothesis, so they do not give part (b), which is printed without a condition.
+- Reader: `remark_1_3_comparison` WEAKER than the whole remark, missing part (a) and the step on the `N!` labellings; these are `remark_1_3_a` (SAME) and `labellings_le` (STRONGER). No reading compared all of them together with the print.
+- The print compares the bounds for `d = 4`, where the exponents are 4 and 1. The theorem has this for each `d ≥ 4`, with the exponents `d(⌊d/2⌋ - 1)` and `d - 3`.
+- "So for $d=4$ the exponent $4$ in Theorem 1.2 is larger" is `comparison_dim_four`, which has the two exponents `1 - ε` and `4 - ε`. The last two sentences of the remark say what the comparison does not claim.
+- The upper bound `N^((d^2+ε)N)` and the values of the constant for `d = 5, .., 9` are not in the print. The hypothesis `Alon_Theorem_5_1` serves the upper bound only.
+- `typeNumber N d` is the number of the types without labels, `labelledNumber N d` that of the labelled types, and `uniqueNumber N d` that of the types of the projectively unique polytopes.
 
 ## Theorem 1.4
 
@@ -208,8 +270,10 @@ Printed text:
 > **(a)** The pyramid over a projectively unique $d$-polytope is a projectively unique $(d+1)$-polytope.
 >
 > **(b)** If the pyramids over two $d$-polytopes $P$ and $P'$ are combinatorially equivalent, then $P$ and $P'$ are combinatorially equivalent.
+>
+> **(c)** Let $L$ be a subfield of $\mathbb R$. The pyramid over a $d$-polytope $P$ has a realization over $L$ if and only if $P$ has one.
 
-Status: proved. Lean: `UniquePolytopes.lem_pyramid_pu`, `UniquePolytopes.lem_pyramid_type`.
+Status: proved. Lean: `UniquePolytopes.lem_pyramid_pu`, `UniquePolytopes.lem_pyramid_type`, `UniquePolytopes.PyramidField.pyramid_realization` (part (c); file `Remarks/PyramidField.lean`).
 
 Formal text:
 
@@ -225,11 +289,20 @@ theorem lem_pyramid_type {V V' : Type} {d : ℕ} {v : V → Fin d → ℝ} {v' :
     {w' : Option V' → Fin (d + 1) → ℝ} (h : IsPyramidOver v w) (h' : IsPyramidOver v' w') (hc : CombEquiv w w') : CombEquiv v v'
 ```
 
+Formal text:
+
+```lean
+theorem pyramid_realization {V : Type} [Finite V] {d : ℕ} {v : V → Fin d → ℝ} (hv : IsPolytope v) {w : Option V → Fin (d + 1) → ℝ}
+    (hw : PL.U1.IsPyramidOver v w) (L : Subfield ℝ) : HasRealizationOver w L ↔ HasRealizationOver v L
+```
+
 Differences and notes:
 
 - Statement reader: `lem_pyramid_pu` STRONGER. Each natural number d, not only d >= 2. `lem_pyramid_type` STRONGER. Each natural number d, and the two families need not be polytopes.
 - `IsPyramidOver v w`: the base of `w` is the image of `v` under an injective affine map, and the apex is outside of the affine hull of the base.
 - More general than the print: `d` is any natural number, and part (b) holds for all families of points.
+- Reader for part (c): STRONGER, only in the range of `d`: `pyramid_realization` has every `d`. The pyramid is any pyramid over `v`, with any apex, and `v` need not be projectively unique. The Lean proof is the printed one.
+- The Lean proof of (b) is not the printed one: it exchanges the two possible apexes, and the print compares two facets.
 
 ## Lemma 3.1
 
@@ -525,7 +598,7 @@ theorem non_pyramid_count (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : �
 
 Differences and notes:
 
-- Reader: `non_pyramids` SAME, for the first sentence of part (a). STRONGER than the first sentence of Theorem 1.1. `non_pyramids_infinite` SAME, for the second sentence of part (a). STRONGER than the second sentence of Theorem 1.1. `non_pyramid_count` SAME, for part (b). STRONGER than Theorem 1.2.
+- Reader: `non_pyramids` SAME, for the first sentence of part (a). STRONGER than the first sentence of Theorem 1.1. `non_pyramids_infinite` SAME, for the second sentence of part (a). STRONGER than the second sentence of Theorem 1.1. `non_pyramid_count` SAME, for part (b). The exponent is 1 here and 4 in Theorem 1.2.
 - The definitions `IsPolytope`, `ProjectivelyUnique` and `CombEquiv` are those of `Challenge.lean`; `IsPyramid` says that a facet contains all vertices except one.
 
 ## Lemma 8.1
@@ -726,12 +799,27 @@ Printed text:
 
 > Let an arithmetic system be given. There is a finite set $\mathcal C_0$ of rigid caps such that the set $\mathcal C=\mathcal C_0\cup\mathcal C_1$ satisfies (G1) to (G4), and the polytope $P(\mathcal C)$ is projectively unique. For each subfield $L$ of $\mathbb R$, the polytope $P(\mathcal C)$ has a realization over $L$ if and only if $Y\subset L$.
 
-Status: proved. Lean: `UniquePolytopes.thm_completion`.
+Status: proved. Lean: `UniquePolytopes.thm_completion_printed`, `UniquePolytopes.printed_caps`, `UniquePolytopes.printed_blocks` (file `PrintedCompletion.lean`), `UniquePolytopes.thm_completion` (file `Statements.lean`).
 
 Formal text:
 
 ```lean
 variable {N1 M1 : ℕ} {Y : Finset ℝ} {C₁ : Finset Ell}
+theorem thm_completion_printed (hs : System N1 M1 Y C₁) :
+    ∃ C₀ C : Finset Ell, (C₀ : Set Ell) = PT4.PapForm.C0 N1 M1 Y ∧ (∀ w, w ∈ C ↔ w ∈ C₀ ∨ w ∈ C₁) ∧ (∀ w ∈ C₀, IsCap w ∧ Rigid (nn N1 Y) (mm M1) (col N1 Y) row w) ∧
+      G1 (nn N1 Y) (mm M1) (col N1 Y) row C ∧ G2 (nn N1 Y) (mm M1) (col N1 Y) row C ∧ G3 (nn N1 Y) (mm M1) (col N1 Y) row C ∧ G4 (nn N1 Y) (mm M1) (col N1 Y) row C ∧
+      (∃ p, IsP (nn N1 Y) (mm M1) (col N1 Y) row C p) ∧
+      ∀ p, IsP (nn N1 Y) (mm M1) (col N1 Y) row C p → PU6.ProjectivelyUnique p ∧
+        ∀ L : Subfield ℝ, (∃ (κ : Type) (_ : Fintype κ) (w : κ → Fin 4 → ℝ), PU6.IsPolytope w ∧ PU6.CombEquiv p w ∧ ∀ i j, w i j ∈ L) ↔ ∀ y ∈ Y, y ∈ L
+theorem printed_caps :
+    (∀ t j : ℕ, ∀ y z : ℝ, (PT4.PapForm.Dcol N1 Y t j).F y z =
+      (y - col N1 Y (t - 1)) * (y - col N1 Y (t + 1)) / ((col N1 Y t - col N1 Y (t - 1)) * (col N1 Y (t + 1) - col N1 Y t)) + 1 / 2 * (z - j) * (z - j - 1)) ∧
+    ∀ i j x z : ℝ, (PT4.Arith.eD i j).F x z = 1 / 2 * (x - i) * (x - i - 1) + (z - j) ^ 2 - 1 ∧ (PT4.Arith.eD' i j).F x z = (x - i) ^ 2 - 1 + 1 / 2 * (z - j) * (z - j - 1) ∧
+      (PT4.Arith.eX i j).F x z = 1 / 3 * ((x - i) ^ 2 - 1) + (z - j) ^ 2 - 1 ∧ (PT4.Arith.eX' i j).F x z = (x - i) ^ 2 - 1 + 1 / 3 * ((z - j) ^ 2 - 1) ∧
+      (⟨15, 1, 64, i, j⟩ : Ell).F x z = 15 * (x - i) ^ 2 + (z - j) ^ 2 - 64 ∧ (⟨15, 4, 256, i, j⟩ : Ell).F x z = 15 * (x - i) ^ 2 + 4 * (z - j) ^ 2 - 256 ∧
+      (⟨1, 15, 64, i, j⟩ : Ell).F x z = (x - i) ^ 2 + 15 * (z - j) ^ 2 - 64
+theorem printed_blocks : (∀ j : ℕ, (M1 + 57 ≤ j ∧ j ≤ M1 + 97 → PT4.PapForm.pj N1 M1 j = N1 + 60) ∧ (¬ (M1 + 57 ≤ j ∧ j ≤ M1 + 97) → PT4.PapForm.pj N1 M1 j = N1)) ∧
+    ∀ x : ℝ, ((N1 : ℝ) - 3 ≤ x ∧ x ≤ N1 + 37 → PT4.PapForm.qx N1 M1 x = M1 + 60) ∧ (¬ ((N1 : ℝ) - 3 ≤ x ∧ x ≤ N1 + 37) → PT4.PapForm.qx N1 M1 x = M1)
 theorem thm_completion (hs : System N1 M1 Y C₁) :
     ∃ C₀ C : Finset Ell, (∀ w, w ∈ C ↔ w ∈ C₀ ∨ w ∈ C₁) ∧ (∀ w ∈ C₀, IsCap w ∧ Rigid (nn N1 Y) (mm M1) (col N1 Y) row w) ∧
       G1 (nn N1 Y) (mm M1) (col N1 Y) row C ∧ G2 (nn N1 Y) (mm M1) (col N1 Y) row C ∧ G3 (nn N1 Y) (mm M1) (col N1 Y) row C ∧ G4 (nn N1 Y) (mm M1) (col N1 Y) row C ∧
@@ -742,7 +830,10 @@ theorem thm_completion (hs : System N1 M1 Y C₁) :
 
 Differences and notes:
 
-- Statement reader: `thm_completion` SAME.
+- Reader: `thm_completion_printed` STRONGER than the printed sentence, because it names the set $\mathcal C_0$; SAME together with the description of the set that the paper gives after the theorem. The reader saw only the Lean statements and their definitions, and another reader compared this reading with the print.
+- The set $\mathcal C_0$ of the paper is `PT4.PapForm.C0`. `printed_caps` compares its caps with (10.1) and with the functions of Table 9.1; the table has also the rim cells of the caps, and they are not in this theorem. `printed_blocks` is the printed rule for the numbers $p$ and $q$.
+- `thm_completion` says only that some set $\mathcal C_0$ exists, as the printed sentence does (statement reader: SAME for that sentence). Its proof uses another set, `PT4.PapLay.C0`: there the rows of the three caps $D'_x$ depend on the number of the column $x$ in the order of the columns, and in the print they depend on the value of $x$. So `thm_completion` alone does not give the theorem for the set that the paper describes.
+- The proof of `thm_completion_printed` follows the print with one difference: that $Y\subset L$ if $P(\mathcal C)$ has a realization over $L$ is shown with linear relations between the functions $v_t$, and not with affine coordinates of the points.
 - The condition `Y ⊂ L` is `∀ y ∈ Y, y ∈ L`.
 - `IsP p` says that `p` is the polytope `P(𝒞)`, by parts (a) and (b) of Lemma 8.1. The theorem says that such a `p` exists, and that the two properties hold for each of them.
 
@@ -1247,7 +1338,7 @@ Differences and notes:
 - Reader: `flag_exact` has the second equation of part (a), also for `a = 0` and `b = 0`; WEAKER than part (a), because the formula for `f_0` is not in it. That formula is `UniquePolytopes.prop_acncount`. `every_integer` WEAKER than part (b), because the realization over the rational numbers is not in it; `every_integer_rational` has it. STRONGER than Theorem 1.5 (a). `every_integer_rational` SAME, for part (b). STRONGER than Theorem 1.5 (a).
 - `prop_acncount` has the formula for `f_0` and one direction of the equation. `flag_exact` has the equation. The product `(a-84)(b-102) - 9758` is the same number by expansion.
 - The facets are the maximal proper faces, and `f_03` counts the pairs of a facet and a vertex on it. The inequality and the equation are stated in the integers. They hold for all `a, b ≥ 0`.
-- Second proof: `ShortProofs.FlagCount.prop_acncount_short` in `ShortProofs/FlagCount.lean`, with the same statement. It follows a proof of the inequality that the paper does not print, with two differences: the step on the domino caps takes the least value of a sum of forms on the section (that proof uses a convex combination), and the boxes have coordinates that are multiples of 1/2.
+- Second proof: `ShortProofs.FlagCount.prop_acncount_short` in `ShortProofs/FlagCount.lean`, with the same statement. It follows the printed proof of the inequality, with two differences: the step on the domino caps takes the least value of a sum of forms on the section (the print uses a convex combination), and the boxes have coordinates that are multiples of 1/2.
 
 Printed text after the proof of Theorem 1.5 (a):
 
@@ -1400,7 +1491,7 @@ Differences and notes:
 
 Printed text after the proof:
 
-> The smallest polytope to which (d) and (e) apply is $P(1,1)$, with $1393$ vertices; see Corollary 12.11. It has only one realization up to projective maps. For each choice of the five vertices and of the tree, $p$ is an isolated real point of $Z$ by (a). But by (e) the image under $\Psi$ of the curve $\Delta$ near $0$ lies in $Z$ and passes through $p$. Here the count of parameters in (b) gives nothing, because $\operatorname{NG}(P(1,1))=-1375$. We do not claim that the bounds in (b) to (e) are sharp.
+> The smallest polytope to which (d) and (e) apply is $P(1,1)$, with $1393$ vertices; see Corollary 12.11. It has only one realization up to projective maps. For each choice of the five vertices and of the tree, $p$ is an isolated real point of $Z$ by (a). But by (e) the image under $\Psi$ of the curve $\Delta$ near $0$ lies in $Z$ and passes through $p$. Here the count of parameters in (b) gives nothing, because $\operatorname{NG}(P(1,1))=-1375$. The bounds in (d) and (e) are sharp by Proposition 12.26. The bounds in (b) and (c) are not sharp for $P(t,t)$, where the dimension is $t^2$.
 
 Status of this text: proved. Lean: `UniquePolytopes.Strength.smallest_family_member_polytope` (file `Remarks/SmallestPolytope.lean`), `UniquePolytopes.Strength.small_example` (file `Remarks/TwoExamples.lean`), `UniquePolytopes.Strength.smallest_family_member` (file `Remarks/SmallestFamilyMember.lean`), `UniquePolytopes.Strength.complex_family` (file `Remarks/ComplexFamily.lean`), `UniquePolytopes.prop_acncount` (file `Statements.lean`).
 
@@ -1434,7 +1525,7 @@ Differences and notes:
 - "The smallest": by `prop_acncount` the number of vertices of `P(a,b)` is `6ab + 102a + 84b + 1201`. For `a, b ≥ 1` it is at least 1393, with equality only for `a = b = 1`. This is `smallest_family_member`. "Smallest" is read as the least number of vertices.
 - Reader: `smallest_family_member` WEAKER. Missing: that the names counted by `f0` are the vertices of `P(a,b)`; the number 1393 and the minimum are numbers of names. `smallest_family_member_polytope` has the missing words.
 - Statement reader: `smallest_family_member_polytope` SAME, for the words on the smallest polytope, the number 1393 and the one realization up to projective maps. The vertices are the extreme points of the convex hull. The range `a, b ≥ 1` is the printed one for (d) and (e); the two parts themselves are not restated in this theorem.
-- Section 1 has a part of this text: "this happens already for a polytope with $1393$ vertices".
+- Section 1 has a part of this text: "Such a family exists already for a polytope with $1393$ vertices, which satisfies (1.1)". The inequality (1.1) for this polytope follows from Corollary 12.11.
 
 ## Proposition 12.9
 
@@ -1640,7 +1731,7 @@ Printed text:
 >
 > The main point of the theorem is the dimension: four is the smallest dimension with infinitely many types.
 
-Status: proved. Lean: `UniquePolytopes.Text.low_dimension`, `UniquePolytopes.Text.four_smallest` (file `Remarks/SmallestDimension.lean`).
+Status: proved relative to a cited hypothesis. Lean: `UniquePolytopes.Text.low_dimension`, `UniquePolytopes.Text.four_smallest` (file `Remarks/SmallestDimension.lean`).
 
 Formal text:
 
@@ -1682,13 +1773,17 @@ Notes:
 - Reader: STRONGER. No finite list of any length is complete.
 - The printed reason, that the eleven types have at most nine vertices, is a fact of the cited table. It is not stated in Lean, and the theorem does not use it.
 
-### Section 1, the remark on earlier bounds in high dimensions
+### Section 1 and the end of Section 7: earlier bounds in high dimensions
 
 Printed text:
 
-> For $d\ge76$ the statement on the numbers of vertices in Theorem 1.1 also follows from published results, and we claim no novelty there.
+> For $d\ge76$ the statement on the numbers of vertices in Theorem 1.1 also follows from results of Adiprasito and Ziegler and of McMullen, and we claim no novelty there.
 
-> We call $N-d-1$ the excess of a $d$-polytope with $N$ vertices. The $69$-dimensional polytopes in [AZ, Theorem II] have the excesses $83,95,107,\dots$, an arithmetic progression with difference $12$. We fill the gaps in this progression by vertex sums with small polytopes. The other facts that we need are in [McM, Sections 3, 5 and 6]. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$. Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So for $d\ge76$ each excess $\ge83$ occurs, and Theorem 1.1 needs only those $\ge379$. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
+> We call $N-d-1$ the excess of a $d$-polytope with $N$ vertices. The $69$-dimensional polytopes in [AZ, Theorem II] have the excesses $83,95,107,\dots$, an arithmetic progression with difference $12$. The other facts that we need are in [McM, Sections 3, 5 and 6].
+>
+> To fill the gaps in the progression, we first need small polytopes with all excesses below its difference. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$.
+>
+> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge379$. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
 
 Status: proved, for each sentence on polytopes that is not a citation, from published theorems as hypotheses where the notes say so. Lean, for the two conclusions on the numbers of vertices: `UniquePolytopes.Text.large_dimension`, `UniquePolytopes.Text.every_number_of_published` (file `Remarks/LargeDimension.lean`). Lean, for the steps: `UniquePolytopes.RemarkForms.product_two_simplices`, `UniquePolytopes.RemarkForms.pyramid_excess`, `UniquePolytopes.RemarkForms.vertex_sum_excess`, `UniquePolytopes.RemarkForms.excess_69`, `UniquePolytopes.RemarkForms.gaps_filled_unique`, `UniquePolytopes.RemarkForms.every_excess` (file `Remarks/Constructions.lean`); with the numbers only: `UniquePolytopes.Text.Occurs.pyramid`, `UniquePolytopes.Text.Occurs.product`, `UniquePolytopes.Text.Occurs.sum`, `UniquePolytopes.Text.small` (file `Remarks/LargeDimension.lean`).
 
@@ -1760,7 +1855,7 @@ Notes:
 - The excess of a `d`-polytope with `N` vertices is `N - d - 1`. So the excesses $\ge83$ are the numbers `N ≥ d + 84`, and `every_excess` is the sentence on them. `Occurs d e` says that there is a projectively unique `d`-polytope with the excess `e`. The steps: `Occurs.product` (the product of two simplices; for `b = 0` the simplex with the excess 0), `Occurs.pyramid` (a pyramid keeps the excess), `Occurs.sum` (in a vertex sum the dimensions and the excesses add; from `McMullen_Theorem_5_2`) and `small` (each excess up to 12 occurs in dimension 7; from `McMullen_Section_6`). The polytopes with the excess `ab - 1` are the hypothesis `McMullen_Section_6`.
 - Reader: `Occurs.product` WEAKER: missing is that the polytope is the product of two simplices. `Occurs.pyramid` WEAKER: missing is that the pyramid over the given polytope is projectively unique. `Occurs.sum` WEAKER: missing is that the vertex sum is projectively unique; that is the hypothesis `McMullen_Theorem_5_2`. `small` STRONGER: each excess from 0 to 12, in dimension exactly 7. The theorems of `Remarks/Constructions.lean` have the missing words.
 - Statement reader: `product_two_simplices` STRONGER: all `a, b ≥ 0`, with coordinates and without a cited theorem; `b = 0` is the sentence on a simplex. `pyramid_excess` SAME, without a cited theorem. `vertex_sum_excess` SAME, from `McMullen_Theorem_5_2`; it asks `d, d' ≥ 1`, and the print names no bound. `excess_69` SAME, from `AdiprasitoZiegler_Theorem_II`; for each `j` such a polytope exists. `every_excess` SAME, from the three published theorems.
-- `gaps_filled_unique` is the sentence "We fill the gaps in this progression by vertex sums with small polytopes": the two summands and the vertex sum are projectively unique polytopes. A separate reader compared it with that sentence and found them the same. An earlier form, `gaps_filled` in the same file, was read as WEAKER: missing is that the two summands are projectively unique polytopes.
+- `gaps_filled_unique` is the step "So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$": the two summands and the vertex sum are projectively unique polytopes. A separate reader compared it with an earlier wording of this step ("We fill the gaps in this progression by vertex sums with small polytopes") and found them the same. An earlier form, `gaps_filled` in the same file, was read as WEAKER: missing is that the two summands are projectively unique polytopes.
 
 ### Section 1, before Theorem 1.4: three real number fields
 
@@ -1786,7 +1881,7 @@ Notes:
 
 Printed text:
 
-> If $P$ is projectively unique and not a pyramid, then the dimension of its realization space is $24$, the dimension of the group of projective transformations of $\mathbb R^4$. Indeed, the transformations that are defined on a given realization form an open part of this group. So the group acts on the realization space only in this partial sense, and this action is free if $P$ is not a join of two proper faces [Adiprasito and Ziegler, Section 1]. A $4$-polytope that is such a join is a pyramid. If $P$ is a projectively unique pyramid, then the dimension is smaller, because a family of projective maps with one real parameter fixes the apex and all points of the base.
+> If $P$ is projectively unique and not a pyramid, then the dimension of its realization space is $24$, the dimension of the group of projective transformations of $\mathbb R^4$. Indeed, the transformations that are defined on a given realization form an open part of this group. So the group acts on the realization space only in this partial sense, and this action is free if $P$ is not a join of two proper faces [Adiprasito and Ziegler, Section 1]. A $4$-polytope that is such a join is a pyramid, so here the action is free. All realizations are images of one of them, and so the realization space has the dimension of the group. If $P$ is a projectively unique pyramid, then the dimension is smaller, because a family of projective maps with one real parameter fixes the apex and all points of the base.
 
 Status: proved. Lean: `UniquePolytopes.Text.dimension_24`, `UniquePolytopes.Text.projective_maps_free`, `UniquePolytopes.Text.join_is_pyramid`, `UniquePolytopes.Text.dimension_pyramid` (files `Remarks/RealizationDimension.lean`, `Remarks/Introduction.lean`).
 
@@ -1878,6 +1973,27 @@ Notes:
 - The stable equivalence is stated for this normalized space, not for the full realization space of the pentagon.
 - The definition of stable equivalence is Definition 3 in Richter-Gebert and Ziegler, with integer coefficients for the rational functions.
 
+### Section 1, after Theorem 1.4: the least field of a pyramid
+
+Printed text:
+
+> By taking pyramids over these polytopes, we get the same in each dimension $d\ge4$, because a polytope and the pyramid over it have the same least field (Lemma 2.1 (c)), and the pyramid is again projectively unique (Lemma 2.1 (a)).
+
+Status: proved. Lean: `UniquePolytopes.PyramidField.pyramid_leastField` (file `Remarks/PyramidField.lean`).
+
+Formal text:
+
+```lean
+theorem pyramid_leastField {V : Type} [Finite V] {d : ℕ} {v : V → Fin d → ℝ} (hv : IsPolytope v) {w : Option V → Fin (d + 1) → ℝ}
+    (hw : PL.U1.IsPyramidOver v w) (K : Subfield ℝ) :
+    (∀ L : Subfield ℝ, HasRealizationOver w L ↔ K ≤ L) ↔ ∀ L : Subfield ℝ, HasRealizationOver v L ↔ K ≤ L
+```
+
+Differences and notes:
+
+- Reader: STRONGER than "a polytope and the pyramid over it have the same least field": every polytope with finitely many vertices, projectively unique or not, in every dimension. The statement does not say that a least field exists; for a projectively unique polytope this is Proposition 11.3.
+- The conclusion for each dimension $d\ge4$ is not a Lean statement of its own. It follows from Theorem 1.4, this theorem and `lem_pyramid_pu`, used $d-4$ times.
+
 ### Section 1, after Theorem 1.5: the equation $x^2+y^2=0$
 
 Printed text:
@@ -1901,7 +2017,7 @@ Notes:
 
 Printed text:
 
-> So a polytope can be projectively unique although the normalized complex solutions near it have positive dimension. The linearized equations always have solutions that come from projective maps and from the factors of the vectors and forms. These solutions are called trivial. For such a polytope the linearized equations have other solutions too.
+> So a polytope can be projectively unique although the normalized complex solutions near it have positive dimension, and this limits how one can prove this property. The linearized equations always have solutions that come from projective maps and from the factors of the vectors and forms. These solutions are called trivial. If the normalized complex solutions near $P$ have positive dimension, then the linearized equations have other solutions too.
 
 Status: proved. Lean: `UniquePolytopes.Tangent.flex_of_positive_dimension` (file `Remarks/TangentFlex.lean`).
 
@@ -1927,11 +2043,11 @@ Notes:
 - "Positive dimension" is `1 ≤ LocDim` for the normalized system of Section 12. The theorem says nothing if there is no such tree; this happens for pyramids, which the paper excludes.
 - The theorem gives one solution that is not trivial. The bound in a later sentence of the text is Proposition 12.10.
 
-### Section 1, after Theorem 1.5: the real solutions near $P$
+### Section 1, after Theorem 1.1: the real solutions near $P$
 
 Printed text:
 
-> Let $P$ be a projectively unique $4$-polytope that is not a pyramid. Near $P$, each real solution of the incidence equations is an image of $P$ under a projective map.
+> If $P$ is a projectively unique $4$-polytope that is not a pyramid, then $P$ is an isolated real solution of its normalized equations (Proposition 12.8 (a)).
 
 Status: proved. Lean: `UniquePolytopes.Text.near_real_solutions` (file `Remarks/NearSolutions.lean`).
 
@@ -1946,7 +2062,8 @@ theorem near_real_solutions [Fintype ι] (hv : IsPolytope v) (hu : ProjectivelyU
 
 Notes:
 
-- Reader: STRONGER. Every dimension `d`, pyramids included; the factors of the vectors and of the forms are positive.
+- The sentence itself is Proposition 12.8 (a); its Lean theorem is `UniquePolytopes.prop_cxdim_real`. The theorem of this entry is the same fact before the normalization: near $P$, each real solution of the incidence equations is an image of $P$ under a projective map. An earlier version of the paper printed it in this form.
+- Reader, for that form: STRONGER. Every dimension `d`, pyramids included; the factors of the vectors and of the forms are positive.
 - `U` is the neighbourhood of `P`. The system is all incidence equations, without a normalization.
 
 ### Section 1, the idea: the facets of the free sum
@@ -1996,7 +2113,9 @@ Notes:
 
 Printed text:
 
-> The regular polygon and the parabola are two cases of one recurrence. In both cases the parallel chords give $e_{i-1}+e_{i+1}=\kappa e_i$ with one number $\kappa$. In the first case the $e_i$ are the edge vectors of the polar polygon, and in the second case they are the differences of the points for consecutive integers $x$. The regular polygon closes up after $n$ steps, and this forces $\kappa=2\cos(2\pi/n)$. On the parabola there is only an open chain of points, and further caps force $\kappa=2$.
+> The regular polygon and the parabola are two cases of one recurrence. In both cases there are vectors $e_i$, the steps from one point to the next, and the dominoes make the chord $e_{i-1}+e_i+e_{i+1}$ parallel to $e_i$. So $e_{i-1}+e_{i+1}$ is a multiple of $e_i$. The crosses show that the factor is the same for all $i$, so $e_{i-1}+e_{i+1}=\kappa e_i$ with one number $\kappa$.
+>
+> In the first case the $e_i$ are the edge vectors of the polar polygon, and in the second case they are the differences of the points for consecutive integers $x$. The regular polygon closes up after $n$ steps, and this forces $\kappa=2\cos(2\pi/n)$. On the parabola there is only an open chain of points, and further caps force $\kappa=2$.
 
 Status: proved. Lean: `UniquePolytopes.Recurrence.parallels_give_recurrence`, `UniquePolytopes.Recurrence.closed_recurrence`, `UniquePolytopes.Recurrence.chain_recurrence` (file `Remarks/RealizationRecurrence.lean`), `UniquePolytopes.Conics.recurrence_parabola_polygon` (file `Remarks/ConicRecurrence.lean`), `UniquePolytopes.KappaForced.closed_polygon`, `UniquePolytopes.KappaForced.caps_force_two` (file `Remarks/KappaForced.lean`), and `PT4.PapForm.prop_8_2_a` (file `Library/GridForms/Reduction.lean`).
 
@@ -2330,15 +2449,37 @@ Notes:
 - `P n h t` is the point `a_{ht}`. `star_parallel` has all conditions of Lemma 5.1, for `n ≥ 5` and `h` prime to `n`.
 - `star_not_convex`: for `2 ≤ h ≤ n-2` the vertices `a_1` and `a_{h+1}` are strictly on different sides of the line through `a_0` and `a_h`. A rotation gives the same for each other chord.
 
+### Section 7: the first count
+
+Printed text:
+
+> In this section we count the polytopes $P_{n,T}$. This gives Theorem 1.2 with the exponent $1$ in place of $4$: *Let $d\ge4$ and $\varepsilon>0$. For all sufficiently large $N$ there are at least $N^{(1-\varepsilon)N}$ projectively unique $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.*
+
+Status: proved. Lean: `UniquePolytopes.thm_count`.
+
+Formal text:
+
+```lean
+theorem thm_count (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+    ∃ (K : ℕ) (v : Fin K → Fin N → Fin d → ℝ), (N : ℝ) ^ ((1 - ε) * N) ≤ K ∧
+      (∀ t, IsPolytope (v t) ∧ ProjectivelyUnique (v t)) ∧ ∀ t t', t ≠ t' → ¬ CombEquiv (v t) (v t')
+```
+
+Differences and notes:
+
+- Statement reader: `thm_count_short` SAME, for this statement, which is also that of `thm_count`.
+- The proof of `thm_count` in `Library/` is not the printed one. It takes the polytopes of Remark 1.3 (b), whose exponent is larger.
+- Second proof: `ShortProofs.Count.thm_count_short` in `ShortProofs/Count.lean`, with the same statement. It follows the printed proof, with the polytopes `P_{n,T}` and their pyramids. An explicit threshold takes the place of the term `o(1)`.
+
 ### Section 7: the four steps of the proof of Proposition 7.1
 
 Printed text:
 
-> *Step 1. If $w\ne v$ is a vertex such that no proper face of $P$ contains $v$ and $w$, then $v$ satisfies (7.1).*
+> *Step 1. If $w\ne v$ is a vertex such that no proper face of $P$ contains $v$ and $w$, then $v$ satisfies (7.1).* [...]
 >
-> *Step 2. If $P$ is projectively unique and $v$ satisfies (7.1), then $P^v$ is projectively unique.* [...] The faces of $P^v$ that contain $(x_v,1)$ correspond to the faces of $P$
+> *Step 2. If $P$ is projectively unique and $v$ satisfies (7.1), then $P^v$ is projectively unique.* [...] The faces of $P^v$ that contain $(x_v,1)$ correspond to the faces of $P$ [...]
 >
-> *Step 3. If $P$ is not a pyramid and $v$ satisfies (7.1), then the vertex $(x_v,1)$ of $P^v$ satisfies (7.1) too.*
+> *Step 3. If $P$ is not a pyramid and $v$ satisfies (7.1), then the vertex $(x_v,1)$ of $P^v$ satisfies (7.1) too.* [...]
 >
 > *Step 4. No proper face of $P_{n,T}$ contains $v_0$ and $v_2$, and $P_{n,T}$ is not a pyramid.*
 
@@ -2795,7 +2936,7 @@ Printed text:
 
 > Completing squares puts all six centres inside the box, and the least value of a cap on the four boundary lines is $59/4$. [...] The least of the minima of the ten functions in (e) is $16539/2404$.
 >
-> Substitution on the $224$ enclosed integer cells gives the listed rims. Over their union with $\{(-3,1),(4,1)\}$ the respective minima are $(0,0,0,0,120,36)$. [...] Evaluating $(1,x,z,z^2)$ at each cap's first four listed zeros (rim cells for $R_i$, the first four points of its list in (c) for $W_i$) gives determinants
+> Substitution on the $224$ enclosed integer cells gives the listed rims. The least values of the six caps on the set of all listed rim cells and the two cells $(-3,1),(4,1)$ are $0,0,0,0,120,36$, in the order of the table. [...] Evaluating $(1,x,z,z^2)$ at each cap's first four listed zeros (rim cells for $R_i$, the first four points of its list in (c) for $W_i$) gives determinants
 >
 > $$102,\quad-38,\quad-42,\quad144,\quad108/5,\quad-168/5$$
 >
@@ -3043,7 +3184,7 @@ Printed text:
 
 > It is at least $5$ for each $4$-polytope, and there are exactly $31$ combinatorial types of $4$-polytopes for which it can be equal to $5$. In eleven of them each realization has the rank $5$, and these are the types in the list of Shephard [GPRT]. So all but finitely many types in Theorem 1.1 for $d=4$ have a rank larger than $5$.
 
-Status: proved. Lean: `UniquePolytopes.PsdRank.rank_of_unique`, `UniquePolytopes.PsdRank.rank_larger` (file `Remarks/PsdRank.lean`).
+Status: proved relative to a cited hypothesis. Lean: `UniquePolytopes.PsdRank.rank_of_unique`, `UniquePolytopes.PsdRank.rank_larger` (file `Remarks/PsdRank.lean`).
 
 Formal text:
 
@@ -3071,3 +3212,742 @@ Notes:
 - `GPRT` is a hypothesis: the rank is at least 5 for each 4-polytope, and there are exactly 31 types for which it can be 5 (Gouveia, Pashkovich, Robinson and Thomas, J. Combin. Theory Ser. A 145 (2017), Theorem 4.1 and Section 1; read in arXiv:1506.00187). The paper cites the same source.
 - `rank_of_unique` is the sentence on Theorem 1.1. `rank_larger` is the same for each family of 4-polytopes of pairwise different types.
 - Not stated: that for the eleven types in the list of Shephard each realization has the rank 5. This is a citation.
+
+### Sections 2 and 12: the definitions in their usual form
+
+Printed text:
+
+> A *projective map* of a polytope $P\subset\mathbb R^d$ is a map that is induced by a linear bijection of $\mathbb R^{d+1}$ and is defined at all points of $P$. [...] Two polytopes are *combinatorially equivalent*, or have the same *combinatorial type*, if their face lattices are isomorphic. [...]
+>
+> The slack ideal consists of all complex polynomials $h$ in the unknowns for which the product of $h$ and some monomial is in the ideal of the $6\times6$ minors of this matrix.
+
+Status: proved. Lean: `UniquePolytopes.UsualForms.projIso_iff`, `UniquePolytopes.UsualForms.combEquiv_iff`, `UniquePolytopes.UsualForms.slack_iff_pow`, `UniquePolytopes.UsualForms.slack_agree` (file `UsualForms.lean`).
+
+Formal text:
+
+```lean
+theorem projIso_iff {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) : IsProjIso v w σ ↔
+    ∃ g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ)), (∀ x ∈ convexHull ℝ (Set.range v), (g (1, x)).1 ≠ 0) ∧ pm g '' convexHull ℝ (Set.range v) = convexHull ℝ (Set.range w) ∧ ∀ i, pm g (v i) = w (σ i)
+theorem combEquiv_iff {ι κ : Type} [Fintype ι] [Fintype κ] {d : ℕ} {v : ι → Fin d → ℝ} {w : κ → Fin d → ℝ} (hv : IsPolytope v) (hw : IsPolytope w) :
+    CombEquiv v w ↔ Nonempty ({F : Set (Fin d → ℝ) // IsExposed ℝ (convexHull ℝ (Set.range v)) F} ≃o {F : Set (Fin d → ℝ) // IsExposed ℝ (convexHull ℝ (Set.range w)) F})
+theorem slack_iff_pow (K : Type*) [CommRing K] {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) (f : MvPolynomial (PT4.Slk.Pr v) K) :
+    f ∈ PT4.Slk.slackIdeal K v ↔ ∃ k : ℕ, (∏ᶠ p : PT4.Slk.Pr v, (X p : MvPolynomial (PT4.Slk.Pr v) K)) ^ k * f ∈ PT4.Slk.minorIdeal K v
+theorem slack_agree {V : Type} [Fintype V] {d : ℕ} {v : V → Fin d → ℝ} (hv : IsPolytope v) (f : MvPolynomial (PL.F2.NI v) ℂ) :
+    f ∈ PL.F2.slackIdeal v ↔ rename (pairs hv) f ∈ PT4.Slk.slackIdeal ℂ v
+```
+
+Differences and notes:
+
+- These theorems are not in the paper. They show that the Lean definitions, which are for lists of vertices, are the printed ones. A separate reader read the Lean statements, without comments and proofs, and compared them with the print: `projIso_iff`, `combEquiv_iff` and `slack_agree` SAME, `slack_iff_pow` STRONGER (each dimension and each commutative ring).
+- `projIso_iff`: `IsProjIso` has one condition for each vertex. It is the same as a projective map that is defined at all points of the convex hull, takes it onto the other convex hull, and induces the given bijection of the vertices.
+- `combEquiv_iff`: `CombEquiv` is the same as an isomorphism of the ordered sets of all exposed faces of the two convex hulls. The empty face and the whole polytope are in these sets.
+- `slack_iff_pow`: the slack ideal of Proposition 12.25 (`PT4.Slk.slackIdeal`) is the saturation of the ideal of the minors by the product of all unknowns. `slack_agree`: over $\mathbb C$ it is the slack ideal of Proposition 12.9 (`PL.F2.slackIdeal`), up to the names of the facets.
+
+## Statements that the second version of the paper adds
+
+The numbers are the printed ones; the label in the source of the paper stands in parentheses. The file `SecondVersion.lean` imports the modules. "Statement reader" has the same meaning as above. No published theorem is a hypothesis of a theorem in this part. "Second reading": a reader saw only the Lean statements and their definitions, without comments and without the paper, and another reader compared this reading with the final text of version 2 of the paper. The words SAME, STRONGER and WEAKER have the same meaning as above; DIFFERENT means that the Lean statement is another one, and the note says how.
+
+### Proposition 11.8 (`prop:degreeupper`): the degree of the least field, an upper bound
+
+Printed text:
+
+> Let $P$ be a projectively unique $d$-polytope with $N$ vertices. Then the degree over $\mathbb Q$ of the least field of realization of $P$ is at most $(2d+3)^{d(N-d-1)}$.
+>
+> For $d=4$ this is $11^{4(N-5)}$. So a projectively unique $4$-polytope with the least field $K$ has at least
+> \[
+> 5+\frac{\log\,[K:\mathbb Q]}{4\log 11}
+> \]
+> vertices.
+>
+> [...] If a system of polynomials of degree at most $D$ in $s$ unknowns has integer coefficients, then each coordinate of an isolated real solution is an algebraic number of degree at most $(2D+1)^s$ [HKLMT, Theorem 23]. The same bound holds for the degree of the field that all coordinates $c_1,\dots,c_s$ of the solution generate.
+
+Status: proved. Lean: `UniquePolytopes.Degree.least_field_degree_printed` (file `Remarks/LeastFieldDegree.lean`), `UniquePolytopes.Degree.least_field_degree` (file `Remarks/LeastFieldDegree.lean`), `UniquePolytopes.Degree.small_field` (file `Remarks/LeastFieldDegree.lean`), `UniquePolytopes.Degree.vertices_ge` (file `Remarks/LeastFieldDegree.lean`), `UniquePolytopes.Degree.isolated_degree` (file `Remarks/LeastFieldDegree.lean`).
+
+Formal text:
+
+```lean
+theorem least_field_degree_printed {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ) (hv : IsPolytope v) (hu : ProjectivelyUnique v) :
+    ∃ K : Subfield ℝ, FiniteDimensional ℚ K ∧ (∀ L : Subfield ℝ, HasRealizationOver v L ↔ K ≤ L) ∧ finrank ℚ K ≤ (2 * d + 3) ^ (d * (Fintype.card ι - d - 1))
+theorem least_field_degree {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ) (hv : IsPolytope v) (hu : ProjectivelyUnique v) :
+    ∃ K : Subfield ℝ, FiniteDimensional ℚ K ∧ (∀ L : Subfield ℝ, HasRealizationOver v L ↔ K ≤ L) ∧ finrank ℚ K ≤ (2 * d + 2) ^ (d * (Fintype.card ι - d - 1))
+theorem small_field {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ) (hv : IsPolytope v) (hu : ProjectivelyUnique v) :
+    ∃ L : IntermediateField ℚ ℝ, FiniteDimensional ℚ L ∧ finrank ℚ L ≤ (2 * d + 2) ^ (d * (Fintype.card ι - d - 1)) ∧ HasRealizationOver v L.toSubfield
+theorem vertices_ge {ι : Type} [Fintype ι] (v : ι → Fin 4 → ℝ) (hv : IsPolytope v) (hu : ProjectivelyUnique v) (K : Subfield ℝ) (hK : ∀ L : Subfield ℝ, HasRealizationOver v L ↔ K ≤ L) :
+    finrank ℚ K ≤ 11 ^ (4 * (Fintype.card ι - 5)) ∧ 5 + Real.log (finrank ℚ K) / (4 * Real.log 11) ≤ Fintype.card ι
+theorem isolated_degree (he : 1 ≤ e) (g : MvPolynomial σ ℚ) (hg : g.totalDegree ≤ e) (pos : ∀ x : σ → ℝ, 0 ≤ aeval x g) {a : σ → ℝ} (h0 : aeval a g = 0)
+    (hi : ∀ᶠ x : σ → ℝ in 𝓝 a, aeval x g = 0 → x = a) :
+    FiniteDimensional ℚ (IntermediateField.adjoin ℚ (Set.range a)) ∧ Module.finrank ℚ (IntermediateField.adjoin ℚ (Set.range a)) ≤ e ^ Fintype.card σ
+```
+
+Notes:
+
+- Statement reader: `least_field_degree_printed` SAME. `isolated_degree` STRONGER.
+- Second reading: `least_field_degree` STRONGER and `small_field` STRONGER: they have the base `2d+2` in place of `2d+3`. `small_field` gives some field with a realization and this degree, and does not name the least field. `least_field_degree_printed` follows from them.
+- The proof of Proposition 11.8 in Lean differs from the print in one step: the bound for isolated solutions is proved, and the paper cites it.
+- `vertices_ge`: the statement reader said WEAKER for this statement alone, because it does not say that the least field has finite degree over ℚ. `least_field_degree_printed` says it, and the two together are SAME.
+- `HasRealizationOver v L`: the polytope with the vertex list `v` has a realization with all coordinates in the subfield `L` of ℝ. The least field `K` is given by its definition.
+- `isolated_degree` is the bound for isolated real zeros for one polynomial `g ≥ 0` of degree at most `e`, with the bound `e^s`. For a system of polynomials of degree at most `D` take the sum of their squares and `e = 2D`; this step is not in the Lean statement. The paper cites a bound with the base `2D+1` for systems. It is proved here, so no published theorem is a hypothesis.
+
+### Proposition 11.7 (`prop:degreecount`): many types with a least field of exponential degree
+
+Printed text:
+
+> There is a number $c_0>0$ with the following property. Let $0<\varepsilon\le1$. For all sufficiently large $N$ and for each integer $k$ with $0\le k\le c_0\varepsilon N$ there are at least $N^{(4-\varepsilon)N}$ combinatorial types of projectively unique $4$-polytopes with exactly $N$ vertices and with the least field of realization $\mathbb Q(2^{1/2^k})$. This field has degree $2^k$ over $\mathbb Q$.
+>
+> Here the bound for $N$ depends only on $\varepsilon$, and not on $k$. For $k=\lfloor c_0\varepsilon N\rfloor$ the degree is more than $2^{c_0\varepsilon N-1}$. With $\varepsilon=1$ this gives, for every sufficiently large $N$, a projectively unique $4$-polytope with exactly $N$ vertices whose least field of realization has degree more than $2^{c_0N-1}$.
+
+Status: proved. Lean: `UniquePolytopes.Strength.degree_count` (file `Remarks/DegreeCount.lean`), `UniquePolytopes.Strength.finrank_two` (file `Remarks/DegreeCount.lean`), `UniquePolytopes.Strength.degree_count_large` (file `Remarks/DegreeCount.lean`), `UniquePolytopes.Strength.degree_large` (file `Remarks/DegreeCount.lean`), `UniquePolytopes.Strength.degree_count_field` (file `Remarks/DegreeCount.lean`).
+
+Formal text:
+
+```lean
+theorem degree_count : ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ ε : ℝ, 0 < ε → ε ≤ 1 → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → ∀ i : ℕ, (i : ℝ) ≤ c₀ * ε * N →
+    ∃ (k : ℕ) (V : Fin k → Type) (_ : ∀ t, Fintype (V t)) (v : ∀ t, V t → Fin 4 → ℝ), (N : ℝ) ^ ((4 - ε) * N) ≤ k ∧
+      (∀ t, Challenge.IsPolytope (v t) ∧ Challenge.ProjectivelyUnique (v t) ∧ Fintype.card (V t) = N ∧
+        ∀ L : Subfield ℝ, Challenge.HasRealizationOver (v t) L ↔ ℚ⟮(2 : ℝ) ^ (1 / 2 ^ i : ℝ)⟯.toSubfield ≤ L) ∧
+      ∀ t t', t ≠ t' → ¬ Challenge.CombEquiv (v t) (v t')
+theorem finrank_two (i : ℕ) : finrank ℚ (ℚ⟮(2 : ℝ) ^ (1 / 2 ^ i : ℝ)⟯.toSubfield) = 2 ^ i
+theorem degree_count_large : ∃ c₀ : ℝ, 0 < c₀ ∧
+    (∀ ε : ℝ, 0 < ε → ε ≤ 1 → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → ∀ i : ℕ, (i : ℝ) ≤ c₀ * ε * N →
+      ∃ (k : ℕ) (V : Fin k → Type) (_ : ∀ t, Fintype (V t)) (v : ∀ t, V t → Fin 4 → ℝ), (N : ℝ) ^ ((4 - ε) * N) ≤ k ∧
+        (∀ t, Challenge.IsPolytope (v t) ∧ Challenge.ProjectivelyUnique (v t) ∧ Fintype.card (V t) = N ∧
+          ∀ L : Subfield ℝ, Challenge.HasRealizationOver (v t) L ↔ ℚ⟮(2 : ℝ) ^ (1 / 2 ^ i : ℝ)⟯.toSubfield ≤ L) ∧
+        ∀ t t', t ≠ t' → ¬ Challenge.CombEquiv (v t) (v t')) ∧
+    ∀ ε : ℝ, 0 < ε → ε ≤ 1 → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → ∃ K : Subfield ℝ, FiniteDimensional ℚ K ∧ (2 : ℝ) ^ (c₀ * ε * N - 1) < finrank ℚ K ∧
+      ∃ (k : ℕ) (V : Fin k → Type) (_ : ∀ t, Fintype (V t)) (v : ∀ t, V t → Fin 4 → ℝ), (N : ℝ) ^ ((4 - ε) * N) ≤ k ∧
+        (∀ t, Challenge.IsPolytope (v t) ∧ Challenge.ProjectivelyUnique (v t) ∧ Fintype.card (V t) = N ∧
+          ∀ L : Subfield ℝ, Challenge.HasRealizationOver (v t) L ↔ K ≤ L) ∧
+        ∀ t t', t ≠ t' → ¬ Challenge.CombEquiv (v t) (v t')
+theorem degree_large : ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ) (K : Subfield ℝ), Challenge.IsPolytope v ∧ Challenge.ProjectivelyUnique v ∧ Fintype.card V = N ∧
+      FiniteDimensional ℚ K ∧ (∀ L : Subfield ℝ, Challenge.HasRealizationOver v L ↔ K ≤ L) ∧ (2 : ℝ) ^ (c₀ * N - 1) < finrank ℚ K
+theorem degree_count_field (ε : ℝ) (hε : 0 < ε) : ∃ c : ℝ, 0 < c ∧ ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → ∃ K : Subfield ℝ, FiniteDimensional ℚ K ∧ (2 : ℝ) ^ (c * N) ≤ finrank ℚ K ∧
+    ∃ (k : ℕ) (V : Fin k → Type) (_ : ∀ t, Fintype (V t)) (v : ∀ t, V t → Fin 4 → ℝ), (N : ℝ) ^ ((4 - ε) * N) ≤ k ∧
+      (∀ t, Challenge.IsPolytope (v t) ∧ Challenge.ProjectivelyUnique (v t) ∧ Fintype.card (V t) = N ∧
+        ∀ L : Subfield ℝ, Challenge.HasRealizationOver (v t) L ↔ K ≤ L) ∧
+      ∀ t t', t ≠ t' → ¬ Challenge.CombEquiv (v t) (v t')
+```
+
+Notes:
+
+- Statement reader: `degree_count` with `finrank_two` SAME. `degree_count_field` SAME, for an earlier wording; it also gives $N^{(4-\varepsilon)N}$ types for one field.
+- The two sentences after the proposition are `degree_count_large` (with $k=\lfloor c_0\varepsilon N\rfloor$; the number `c₀` is that of the proposition) and `degree_large` (with $\varepsilon=1$). `degree_count_large` is also the text of Section 1 on many types with one common least field of degree more than $2^{c_0\varepsilon N-1}$. A separate AI reader compared these two theorems with the print, with the comments removed and the proofs visible, so this was not a blind reading: SAME for both. `degree_count_field` has each $\varepsilon>0$ and a degree of at least `2 ^ (c * N)` with some number `c > 0`; its reader compared it with an earlier wording.
+- The bound `N0` depends only on `ε`. The printed `k` is `i` in Lean.
+- The declarations of `Remarks/DegreeCountSteps.lean` are also in `Remarks/DenseSystem.lean` and `Remarks/ManyTypesPerField.lean`. They are repeated under another name, so that these theorems can be imported together with the other modules of this folder.
+
+### Lemma 12.15 (`lem:normal`): normalized systems and classes of realizations over local rings
+
+Printed text:
+
+> Let $P$ be a $4$-polytope that is not a pyramid, with a choice of the five vertices and of the tree. The solutions over $A$ of the normalized system with the residue $p$ correspond bijectively and naturally to the classes of $A$-realizations of $P$. The class of a solution is the class of its vectors.
+
+Status: proved. Lean: `PT4.Ger.norm_iso` (file `Library/LocalStructure/NormalizedSystem.lean`), and `PT4.LocSys.class_of_vectors` (file `Library/LocalSystems/ClassOfVectors.lean`) for the last sentence.
+
+Formal text:
+
+```lean
+structure Loc (A : Type) [CommRing A] [Algebra ℝ A] where
+  π : A →ₐ[ℝ] ℝ
+  unt : ∀ a, π a ≠ 0 → IsUnit a
+structure Norm (v : V → Fin d → ℝ) (a : Fac v → Fin (d + 1) → ℝ) (b : Fin (d + 1) → V) (T : SimpleGraph (V ⊕ Fac v)) : Prop where
+  nn : ∀ Z i, 0 ≤ a Z ⬝ᵥ hz (v i)
+  inc : ∀ Z i, a Z ⬝ᵥ hz (v i) = 0 ↔ i ∈ Z.1
+  ind : (Matrix.of fun s => hz (v (b s))).det ≠ 0
+  sub : T ≤ graph v
+  tree : T.IsTree
+theorem norm_iso (hv : IsPolytope v) (N : Norm v a b T) : ∃ f : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Zl (nsys v a b T) (npt v a) L → Def L v,
+    (∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Function.Bijective (f A L)) ∧
+    ∀ (A B : Type) [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (LA : Loc A) (LB : Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ a, LB.π (φ a) = LA.π a) (x : Zl (nsys v a b T) (npt v a) LA),
+      dmap φ hφ v (f A LA x) = f B LB (zlMap (nsys v a b T) (npt v a) φ hφ x)
+```
+
+Notes:
+
+- Second reading: `norm_iso` STRONGER than the first printed sentence, `class_of_vectors` STRONGER than the whole lemma. The dimension is any `d`, and "not a pyramid" is replaced by the choice of the vertices and of the spanning tree.
+- The statement of `norm_iso` gives a natural bijection, but it does not say that the class of a solution is the class of its vectors. `class_of_vectors` says it. Both are STRONGER than the printed text in one point: the dimension is any `d`.
+
+```lean
+theorem class_of_vectors [Finite V] (hv : IsPolytope v) (N : Norm v a b T) :
+    ∃ h : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A) (x : Zl (nsys v a b T) (npt v a) L), AReal L v (vc x.1),
+      (∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Function.Bijective fun x : Zl (nsys v a b T) (npt v a) L => (Quotient.mk _ ⟨vc x.1, h A L x⟩ : Def L v)) ∧
+      ∀ (A B : Type) [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (LA : Loc A) (LB : Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ a, LB.π (φ a) = LA.π a) (x : Zl (nsys v a b T) (npt v a) LA),
+        dmap φ hφ v (Quotient.mk _ ⟨vc x.1, h A LA x⟩ : Def LA v) = (Quotient.mk _ ⟨vc (zlMap (nsys v a b T) (npt v a) φ hφ x).1, h B LB _⟩ : Def LB v)
+```
+
+- In the file `v : V → Fin d → ℝ` is the vertex list, `V` is finite, and `a`, `b`, `T` are the forms, the chosen vertices and the tree. `Loc A` is a commutative ℝ-algebra with a residue map to ℝ such that each element with a residue that is not 0 is a unit. `Def L v` is the set of the classes of `A`-realizations of `v`.
+
+### Lemma 12.16 (`lem:yoneda`): from local rings to local isomorphism
+
+Printed text:
+
+> Let $G$ at $p$ and $H$ at $q$ be as in the definition of locally isomorphic. Suppose that for all $A$ there are natural bijections $\Phi$ from the solutions of $G$ over $A$ with the residue $p$ to the solutions of $H$ over $A$ with the residue $q$. Then $G$ at $p$ and $H$ at $q$ are locally isomorphic.
+
+Status: proved. Lean: `PT4.Ger.locIso_of` (file `Library/LocalStructure/LocalIsomorphism.lean`).
+
+Formal text:
+
+```lean
+def Zl {σ κ : Type} (G : κ → MvPolynomial σ ℝ) (p : σ → ℝ) {A : Type} [CommRing A] [Algebra ℝ A] (L : Loc A) : Type :=
+  {x : σ → A // (∀ s, L.π (x s) = p s) ∧ ∀ k, aeval x (G k) = 0}
+def LocIso {σ κ τ l : Type} (G : κ → MvPolynomial σ ℝ) (p : σ → ℝ) (H : l → MvPolynomial τ ℝ) (q : τ → ℝ) : Prop :=
+  ∃ (D : MvPolynomial σ ℝ) (N : τ → MvPolynomial σ ℝ) (E : MvPolynomial τ ℝ) (M : σ → MvPolynomial τ ℝ),
+    aeval p D ≠ 0 ∧ aeval q E ≠ 0 ∧ (∀ j, aeval p (N j) = q j * aeval p D) ∧ (∀ i, aeval q (M i) = p i * aeval q E) ∧
+    (∀ (B : Type) [CommRing B] [Algebra ℝ B] (x : σ → B) (u : B), (∀ k, aeval x (G k) = 0) → aeval x D * u = 1 →
+      (∀ k, aeval (fun j => aeval x (N j) * u) (H k) = 0) ∧
+      ∃ w, aeval (fun j => aeval x (N j) * u) E * w = 1 ∧ ∀ i, aeval (fun j => aeval x (N j) * u) (M i) * w = x i) ∧
+    ∀ (B : Type) [CommRing B] [Algebra ℝ B] (y : τ → B) (w : B), (∀ k, aeval y (H k) = 0) → aeval y E * w = 1 →
+      (∀ k, aeval (fun i => aeval y (M i) * w) (G k) = 0) ∧
+      ∃ u, aeval (fun i => aeval y (M i) * w) D * u = 1 ∧ ∀ j, aeval (fun i => aeval y (M i) * w) (N j) * u = y j
+theorem locIso_of {σ κ τ l : Type} [Finite σ] [Finite κ] [Finite τ] [Finite l] {G : κ → MvPolynomial σ ℝ} {p : σ → ℝ} (hp : ∀ k, aeval p (G k) = 0)
+    {H : l → MvPolynomial τ ℝ} {q : τ → ℝ} (hq : ∀ k, aeval q (H k) = 0)
+    (f : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Zl G p L → Zl H q L)
+    (hf : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Function.Bijective (f A L))
+    (hn : ∀ (A B : Type) [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (LA : Loc A) (LB : Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ a, LB.π (φ a) = LA.π a) (x : Zl G p LA),
+      zlMap H q φ hφ (f A LA x) = f B LB (zlMap G p φ hφ x)) : LocIso G p H q
+```
+
+Notes:
+
+- Statement reader: SAME.
+- `Zl G p L` is the set of the solutions of `G` over `A` with the residue `p`. `LocIso` is the printed relation "locally isomorphic", for each commutative ℝ-algebra.
+
+### Theorem 12.13 (`thm:local`): local structure near a realization
+
+Printed text:
+
+> (a) Let $g_1,\dots,g_r$ be polynomials in $n$ unknowns with rational coefficients, and let $c\in\mathbb R^n$ be an isolated point of the set of their real common zeros. For each $N$ there is a projectively unique $4$-polytope with more than $N$ vertices, not a pyramid, such that for each choice of the five vertices and of the tree the normalized system at $p$ is locally isomorphic to the system $g_1=\dots=g_r=0$ at $c$.
+>
+> (b) Conversely, let $P$ be a projectively unique $4$-polytope that is not a pyramid. Each normalized system of $P$ at $p$ is locally isomorphic to a system of polynomials with rational coefficients at an isolated point of its set of real zeros.
+
+Status: proved. Lean: `PT4.Ger.germ_zero` (file `Remarks/LocalStructure.lean`), `PT4.Ger.germ_conv` (file `Remarks/LocalStructure.lean`).
+
+Formal text:
+
+```lean
+theorem germ_zero {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : IsoZ g c) (N : ℕ) : ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), N < Fintype.card V ∧ IsPolytope v ∧
+    ProjectivelyUnique v ∧ ¬ PT4FlagP.IsPyramid v ∧ (∀ a, Supp v a → ∃ b T, Norm v a b T) ∧
+    ∀ a b T, Norm v a b T → LocIso (nsys v a b T) (npt v a) (fun j => map (algebraMap ℚ ℝ) (g j)) c
+theorem germ_conv {V : Type} [Fintype V] {v : V → Fin 4 → ℝ} (hv : IsPolytope v) (hu : ProjectivelyUnique v) : ∃ (n r : ℕ) (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ), IsoZ g c ∧
+    ∀ a b T, Norm v a b T → LocIso (nsys v a b T) (npt v a) (fun j => map (algebraMap ℚ ℝ) (g j)) c
+```
+
+Notes:
+
+- Statement reader: (a) SAME. (b) STRONGER: one rational system serves all choices of the forms, of the five vertices and of the tree.
+- `Norm v a b T` is a choice of the forms, of the five vertices and of the tree. `germ_zero` says also that such a choice exists for each choice of the forms. In `germ_conv` "not a pyramid" is used only for this existence, so it is not a hypothesis.
+- The proof of `germ_zero` in Lean uses the systems and the polytopes that this repository uses for Theorem 1.4. The printed proof makes the systems in a different way, and each facet that is not the facet of an open cell has four vertices there. The steps of the printed proof have Lean proofs of their own: Lemmas 12.17, 12.18, 12.20, 12.21 and 12.22 and Propositions 12.19 and 12.23; see their entries below.
+
+### Corollary 12.14 (`cor:order`): flexes of exact order
+
+Printed text:
+
+> (a) For all $m\ge1$ and $N$ there is a projectively unique $4$-polytope with rational vertices and with more than $N$ vertices, not a pyramid, whose normalized systems at $p$ are locally isomorphic to the equation $y^m=0$ at $0$.
+>
+> (b) Let $k\ge1$. A polytope as in (a) with $m=k+1$ has a nontrivial first-order flex that extends up to order $k$, and none of its nontrivial first-order flexes extends up to order $k+1$.
+
+Status: proved. Lean: `PT4.Ger.germ_pow` (file `Remarks/LocalStructure.lean`), `PT4.Ger.flex_order_locIso` (file `Remarks/FlexOrder.lean`), `PT4.Ger.flex_order` (file `Remarks/FlexOrder.lean`).
+
+Formal text:
+
+```lean
+structure Fam {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (a : Fac v → Fin (d + 1) → ℝ) (k : ℕ) (x : V → Fin (d + 1) → ℝ[X]) (α : Fac v → Fin (d + 1) → ℝ[X]) : Prop where
+  x0 : ∀ i j, (x i j).coeff 0 = hz (v i) j
+  a0 : ∀ Z j, (α Z j).coeff 0 = a Z j
+  inc : ∀ Z i, i ∈ Z.1 → Polynomial.X ^ (k + 1) ∣ ∑ j, α Z j * x i j
+def Triv {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (a : Fac v → Fin (d + 1) → ℝ) (ξ : V → Fin (d + 1) → ℝ) (η : Fac v → Fin (d + 1) → ℝ) : Prop :=
+  ∃ (A : Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ) (s : V → ℝ) (t : Fac v → ℝ), (∀ i, ξ i = A *ᵥ hz (v i) + s i • hz (v i)) ∧ ∀ Z, η Z = -(a Z ᵥ* A) + t Z • a Z
+theorem germ_pow (m : ℕ) (hm : 1 ≤ m) (N : ℕ) : ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ ProjectivelyUnique v ∧ ¬ PT4FlagP.IsPyramid v ∧
+    (∀ i k, ∃ q : ℚ, v i k = q) ∧ PowRep v m ∧ (∀ a, Supp v a → ∃ b T, Norm v a b T) ∧
+    (∀ a b T, Norm v a b T → LocIso (nsys v a b T) (npt v a) (fun _ : Unit => (X () : MvPolynomial Unit ℝ) ^ m) fun _ => 0) ∧
+    ∀ k, 1 ≤ k → m = k + 1 → ∀ a, Supp v a → (∃ x α, Fam v a k x α ∧ ¬ Triv v a (fun i j => (x i j).coeff 1) fun Z j => (α Z j).coeff 1) ∧
+      ∀ x α, Fam v a (k + 1) x α → Triv v a (fun i j => (x i j).coeff 1) fun Z j => (α Z j).coeff 1
+theorem flex_order_locIso {V : Type} [Fintype V] {v : V → Fin 4 → ℝ} (hv : IsPolytope v) (hnp : ¬ PT4FlagP.IsPyramid v) {k : ℕ} (hk : 1 ≤ k) {a : Fac v → Fin 5 → ℝ} {b : Fin 5 → V} {T : SimpleGraph (V ⊕ Fac v)} (N : Norm v a b T)
+    (h : LocIso (nsys v a b T) (npt v a) (fun _ : Unit => (MvPolynomial.X () : MvPolynomial Unit ℝ) ^ (k + 1)) fun _ => 0) {a' : Fac v → Fin 5 → ℝ} (ha : Supp v a') :
+    (∃ x α, Fam v a' k x α ∧ ¬ Triv v a' (fun i j => (x i j).coeff 1) fun Z j => (α Z j).coeff 1) ∧
+    ∀ x α, Fam v a' (k + 1) x α → Triv v a' (fun i j => (x i j).coeff 1) fun Z j => (α Z j).coeff 1
+theorem flex_order {V : Type} [Fintype V] {v : V → Fin 4 → ℝ} (hv : IsPolytope v) (hnp : ¬ PT4FlagP.IsPyramid v) {k : ℕ} (hk : 1 ≤ k) (h : PowRep v (k + 1)) {a : Fac v → Fin 5 → ℝ} (ha : Supp v a) :
+    (∃ x α, Fam v a k x α ∧ ¬ Triv v a (fun i j => (x i j).coeff 1) fun Z j => (α Z j).coeff 1) ∧
+    ∀ x α, Fam v a (k + 1) x α → Triv v a (fun i j => (x i j).coeff 1) fun Z j => (α Z j).coeff 1
+```
+
+Notes:
+
+- Statement reader: (a) SAME for the final print: `germ_pow` has the rational vertices as the clause on `ℚ`. For (b), `flex_order` SAME, and `germ_pow` alone is WEAKER if (b) is read for each polytope as in (a). `flex_order` is the general form. Its hypothesis `PowRep v (k + 1)` says that the classes of realizations over all local rings are, naturally, the solutions of $y^{k+1}=0$.
+- `flex_order_locIso` is (b) with the printed hypothesis: a normalized system is locally isomorphic to $y^{k+1}=0$ at $0$. One normalized system is enough. The theorem follows from `flex_order`, because `powRep_of_locIso` gives `PowRep v (k + 1)` from this hypothesis. No separate reader compared `flex_order_locIso` with the print.
+- `Fam v a k x α`: a family of vectors and forms that solves the incidence equations modulo $t^{k+1}$. `Triv`: the trivial first-order flexes.
+
+### Lemma 12.17 (`lem:four`): facets with four vertices
+
+Printed text:
+
+> Let $\mathcal C$ satisfy (G1) and (G2), let all caps in $\mathcal C$ be rigid, and let no hole cell be in the first or the last column or row. Suppose also:
+>
+> (X) if the ends $s,s'$ of a grid edge are in the holes of two different caps $w,w'$, then $w'>0$ at the point of this edge where $w=0$.
+>
+> Then each facet of $P(\mathcal C)$ that is not the facet of an open cell has exactly four vertices.
+
+Status: proved. Lean: `PT4.LocSys.four_vertices` (folder `Library/LocalSystems/`).
+
+Formal text:
+
+```lean
+theorem four_vertices (hx : ∀ a b, a < b → b < n → x a < x b) (hz : ∀ a b, a < b → b < m → z a < z b) (caps : ∀ w ∈ C, IsCap w)
+    (h1 : G1 n m x z C) (h2 : G2 n m x z C) (hb : NoBorder n m x z C) (hX : CondX n m x z C) (hn : 0 < n) (hm : 0 < m)
+    {p : Name n m C → Fin 4 → ℝ} (hp : IsP n m x z C p) {Z : Set (Name n m C)} (hZ : IsFacet p Z) :
+    (∃ t < n, ∃ r < m, Opn x z C t r ∧ Z = {i | fun_ n m x z C i (x t) (z r) = 0}) ∨ Z.ncard = 4
+```
+
+Notes:
+
+- Second reading: STRONGER. The rigidity of the caps and $n,m\ge5$ are not assumed. The polytope is each `p` with `IsP`; this condition contains the facets of the open cells, which the print has from Lemma 8.1.
+- Two steps of the proof differ from the print; the comment in `Library/LocalSystems/FourVertices.lean` names them.
+- The hypotheses are the printed ones, with (X) for each pair of neighbouring cells of a row or of a column. The facets are the sets `Z` with `IsFacet p Z`.
+
+### Lemma 12.18 (`lem:foursys`): facets of an arithmetic system
+
+Printed text:
+
+> For an arithmetic system with (A5) each facet of $P(\mathcal C)$ that is not the facet of an open cell has exactly four vertices.
+
+Status: proved. Lean: `PT4.LocSys.four_vertices_system`, `PT4.LocSys.exists_union` (file `Library/LocalSystems/PrintedCaps.lean`).
+
+Formal text:
+
+```lean
+variable {N1 M1 : ℕ} {Y : Finset ℝ} {C₁ C : Finset Ell}
+theorem four_vertices_system (hs : System N1 M1 Y C₁) (h5 : A5 N1 M1 Y C₁) (hC : ∀ w, w ∈ C ↔ w ∈ PT4.PapForm.C0 N1 M1 Y ∨ w ∈ C₁) {p : Name (nn N1 Y) (mm M1) C → Fin 4 → ℝ}
+    (hp : IsP (nn N1 Y) (mm M1) (col N1 Y) row C p) {Z : Set (Name (nn N1 Y) (mm M1) C)} (hZ : IsFacet p Z) :
+    (∃ t < nn N1 Y, ∃ r < mm M1, Opn (col N1 Y) row C t r ∧ Z = {i | fun_ (nn N1 Y) (mm M1) (col N1 Y) row C i (col N1 Y t) (row r) = 0}) ∨ Z.ncard = 4
+theorem exists_union (hs : System N1 M1 Y C₁) : ∃ C : Finset Ell, ∀ w, w ∈ C ↔ w ∈ PT4.PapForm.C0 N1 M1 Y ∨ w ∈ C₁
+```
+
+Notes:
+
+- Second reading: SAME.
+- The set $\mathcal C_0$ is the printed one, `PT4.PapForm.C0`. The hypothesis `hC` says that `C` is its union with $\mathcal C_1$; `exists_union` shows that this finite set exists. There is no condition on $Y$.
+- `four_vertices_numbers` (file `Library/LocalSystems/FourVerticesSystem.lean`) is the same statement for the set `PT4.PapLay.C0`, in which the rows of the caps $D'_x$ depend on the number of the column $x$. The polytope of an isolated zero below uses that set.
+- `System` is the definition of an arithmetic system, and `A5` is (A5).
+
+### Proposition 12.19 (`prop:local`): classes of realizations and families of points
+
+Printed text:
+
+> Let an arithmetic system with (A5) be given, and let $P(\mathcal C)$ be the polytope of Theorem 10.2. The classes of $A$-realizations of $P(\mathcal C)$ correspond bijectively and naturally to the families $(\alpha_x)_{x\in Y}$ of points $\alpha_x\in A^2$ with the residues $(x,x^2)$ that satisfy the following condition, where $\alpha_k=(k,k^2)$ for the integer columns $k$:
+> \[\tag{12.14}
+> \text{for each $w\in\mathcal C_1$ there is a function $F_w=f+g\in\mathcal F_A$ with the residue $w$ and with $f(\alpha_x)+g(z)=0$ at all rim cells $(x,z)$ of $w$.}
+> \]
+
+Status: proved. Lean: `PT4.LocSys.local_correspondence`, `PT4.LocSys.exists_polytope` (file `Library/LocalSystems/SystemCorrespondence.lean`).
+
+Formal text:
+
+```lean
+variable {N1 M1 : ℕ} {Y : Finset ℝ} {C₁ C : Finset Ell}
+theorem local_correspondence (hs : System N1 M1 Y C₁) (h5 : A5 N1 M1 Y C₁) (hC : ∀ w, w ∈ C ↔ w ∈ PT4.PapForm.C0 N1 M1 Y ∨ w ∈ C₁) {p : Name (nn N1 Y) (mm M1) C → Fin 4 → ℝ} (hp : IsP (nn N1 Y) (mm M1) (col N1 Y) row C p) :
+    ∃ F : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Fam N1 M1 Y C₁ L → Def L p,
+      (∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Function.Bijective (F A L)) ∧
+      ∀ (A B : Type) [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (LA : Loc A) (LB : Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ a, LB.π (φ a) = LA.π a) (α : Fam N1 M1 Y C₁ LA),
+        F B LB (famMap φ hφ α) = dmap φ hφ p (F A LA α)
+theorem exists_polytope (hs : System N1 M1 Y C₁) (h5 : A5 N1 M1 Y C₁) (hC : ∀ w, w ∈ C ↔ w ∈ PT4.PapForm.C0 N1 M1 Y ∨ w ∈ C₁) : ∃ p : Name (nn N1 Y) (mm M1) C → Fin 4 → ℝ, IsP (nn N1 Y) (mm M1) (col N1 Y) row C p
+```
+
+Notes:
+
+- Second reading: SAME: the set $\mathcal C_0$, the families, the condition (12.14), the classes, "bijective" and "natural" agree.
+- The set $\mathcal C_0$ is the printed one, `PT4.PapForm.C0`. The hypothesis `hC` says that `C` is its union with $\mathcal C_1$; `exists_union` in `Library/LocalSystems/PrintedCaps.lean` shows that this finite set exists, and `exists_polytope` that the polytope $P(\mathcal C)$ exists. There is no condition on $Y$.
+- `local_correspondence_numbers` (file `Library/LocalSystems/LocalCorrespondence.lean`) is the same statement for the set `PT4.PapLay.C0`, in which the rows of the caps $D'_x$ depend on the number of the column $x$. The polytope of an isolated zero below uses that set.
+- One step of the proof differs from the print: that the points depend only on the class. Lean compares the values at four rows and at four pairs of neighbouring integer columns.
+- `Fam N1 M1 Y C₁ L` is the set of the families with (12.14), `Def L p` is the set of the classes of A-realizations. The bijection goes from the families to the classes.
+
+### Lemma 12.20 (`lem:nform`): linear equations and squares
+
+Printed text:
+
+> There are a system $G$ and a real zero $\zeta$ of it with the following properties. The unknowns are $p_1,\dots,p_m$ and $r_a$ for the elements $a$ of a set $S\subset\{1,\dots,m\}$. The equations are $r_a=\frac12p_a^2$ for $a\in S$ and finitely many linear equations with integer coefficients. The solutions of $G$ over $A$ with the residue $\zeta$ correspond bijectively and naturally to the solutions of $g_1=\dots=g_r=0$ over $A$ with the residue $c$, and $\zeta$ is an isolated real zero of $G$. At $\zeta$ we have $p_a>2$ for all $a$, no $p_a$ is an integer, and for $a\in S$ none of the numbers
+> \[\tag{12.16}
+> 2p_a,\quad r_a,\quad r_a\pm p_a,\quad r_a\pm2p_a
+> \]
+> is an integer.
+
+Status: proved. Lean: `PT4.LocSys.square_form` (folder `Library/LocalSystems/`).
+
+Formal text:
+
+```lean
+theorem square_form {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : IsoZ g c) :
+    ∃ (I K : Type) (_ : Fintype I) (_ : DecidableEq I) (_ : Fintype K) (G : NSys I K) (ζ : I → ℝ) (ρ : {a // a ∈ G.S} → ℝ), G.Sol ζ ρ ∧
+      (∃ ε : ℝ, 0 < ε ∧ ∀ (p : I → ℝ) (r : {a // a ∈ G.S} → ℝ), G.Sol p r → (∀ a, |p a - ζ a| < ε) → p = ζ ∧ r = ρ) ∧
+      (∀ a, 2 < ζ a ∧ NI (ζ a)) ∧
+      (∀ a : {a // a ∈ G.S}, NI (2 * ζ a) ∧ NI (ρ a) ∧ NI (ρ a + ζ a) ∧ NI (ρ a - ζ a) ∧ NI (ρ a + 2 * ζ a) ∧ NI (ρ a - 2 * ζ a)) ∧
+      (∀ L : Subfield ℝ, (∀ i, c i ∈ L) → ∀ a, ζ a ∈ L) ∧
+      ∃ F : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Zr g c L → G.Zs ζ ρ L,
+        (∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Function.Bijective (F A L)) ∧
+        ∀ (A B : Type) [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (LA : Loc A) (LB : Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ a, LB.π (φ a) = LA.π a) (x : Zr g c LA),
+          F B LB (zrMap g c φ hφ x) = G.zsMap ζ ρ φ hφ (F A LA x)
+```
+
+Notes:
+
+- Second reading: STRONGER, by the additional conclusion in the next note.
+- The system in the Lean proof is another one: its unknowns come from all monomials up to a degree, and the printed proof takes the results of a computation of the polynomials.
+- `IsoZ g c` says that c is an isolated real zero of g. The theorem has one more conclusion: each field that contains the coordinates of c contains the numbers ζ.
+
+### Lemma 12.21 (`lem:norim`): caps with only the named rim cells
+
+Printed text:
+
+> Let a finite set of columns be given.
+>
+> (a) For each choice of $x_1,\dots,x_4$ there is an integer $B\ge2$ for which the rim of (12.17) has only the eight named cells.
+>
+> (b) Suppose that each of the two numbers $h+r-p-1$ and $h+r+p-1$ is not a column or is one of the four named columns. Then there are integers $\mu,\nu$ with $\nu>0$ and $2\nu<\mu<3\nu$ for which the rim of the translate of (12.19) by $h$ has only the eight named cells.
+>
+
+Status: proved. Lean: `PT4.LocSys.chordB_rim`, `PT4.LocSys.squareB_rim` (folder `Library/LocalSystems/`).
+
+Formal text:
+
+```lean
+theorem chordB_rim (S : Finset ℝ) {x₁ x₂ x₃ x₄ : ℝ} (h13 : x₁ < x₃) (h34 : x₃ < x₄) (hs : x₁ + x₂ = x₃ + x₄) :
+    ∃ B : ℕ, 2 ≤ B ∧ ∀ d : ℤ, ∀ x ∈ S, ∀ z : ℤ, (chordB x₁ x₂ x₄ d B).F x z = 0 →
+      ((x = x₁ ∨ x = x₂) ∧ ((z : ℝ) = d + 1 ∨ (z : ℝ) = d - 1)) ∨ ((x = x₃ ∨ x = x₄) ∧ ((z : ℝ) = d + B ∨ (z : ℝ) = d - B))
+theorem squareB_rim (S : Finset ℝ) {p h : ℝ} (hp : 2 < p)
+    (c1 : h + p ^ 2 / 2 - p - 1 ∈ S → h + p ^ 2 / 2 - p - 1 ∈ ({h - 1, h + p ^ 2 / 2 + 1, h + p + 1, h + 1 - p} : Set ℝ))
+    (c2 : h + p ^ 2 / 2 + p - 1 ∈ S → h + p ^ 2 / 2 + p - 1 ∈ ({h - 1, h + p ^ 2 / 2 + 1, h + p + 1, h + 1 - p} : Set ℝ)) :
+    ∃ μ ν : ℤ, 0 < ν ∧ 2 * ν < μ ∧ μ < 3 * ν ∧ ∀ d : ℤ, ∀ x ∈ S, ∀ z : ℤ, (squareB p h d μ ν).F x z = 0 →
+      ((x = h - 1 ∨ x = h + p ^ 2 / 2 + 1) ∧ ((z : ℝ) = d + b2 μ ν ∨ (z : ℝ) = d - b2 μ ν)) ∨ (x = h + p + 1 ∧ ((z : ℝ) = d + b3 μ ν ∨ (z : ℝ) = d - b3 μ ν)) ∨
+        (x = h + 1 - p ∧ ((z : ℝ) = d + b1 μ ν ∨ (z : ℝ) = d - b1 μ ν))
+```
+
+Notes:
+
+- Second reading: `chordB_rim` SAME for (a): "only the eight named cells" is stated as an inclusion. `squareB_rim` STRONGER for (b): `h` is a real number. One choice of the numbers serves for all integer centres `d`.
+- The proof of (b) is the printed one: first $\nu=1$, where the number is between two neighbouring squares, and then a residue class of pairs. The proof of (a) differs in the step modulo a prime: it uses the sum of the squares, and the print counts the points of a conic.
+- The rows are all integers, and the numbers do not depend on the centre d.
+
+### Lemma 12.22 (`lem:arithA`): arithmetic over a local ring
+
+Printed text:
+
+> Let all caps have only their named rim cells.
+>
+> (a) The cap (12.17) can be lifted if and only if $\alpha_{x_2}-\alpha_{x_1}$ and $\alpha_{x_4}-\alpha_{x_3}$ are multiples of each other. If the four columns are good, this means $x_1'+x_2'=x_3'+x_4'$.
+>
+> (b) If $s$ is not an integer, and the caps for $\{j-1,s+1\},\{j,s\}$ can be lifted for three integers $j<s$, then there is $s'\in A$ such that $s$ and $s+1$ are good with the values $s'$ and $s'+1$.
+>
+> (c) Lemma 11.1 (c) holds for values in $A$.
+>
+> (d) Let $h+r+1$, $h+p+1$, $h+1-p$ be good with the values $h+r'+1$, $h+p'+1$, $h+1-p'$. The translate of (12.19) by $h$ can be lifted if and only if $r'=\frac12p'^2$.
+>
+
+Status: proved. Lean: `PT4.LocSys.chord_lift`, `PT4.LocSys.good_mult`, `PT4.LocSys.new_good`, `PT4.LocSys.new_mult`, `PT4.LocSys.sum_good`, `PT4.LocSys.sum_mult`, `PT4.LocSys.square_lift` (folder `Library/LocalSystems/`).
+
+Formal text:
+
+```lean
+theorem chord_lift (L : Loc A) {cols rows : Set ℝ} {α : ℝ → A × A} {x₁ x₂ x₃ x₄ d B : ℝ} (h13 : x₁ < x₃) (h34 : x₃ < x₄) (hs : x₁ + x₂ = x₃ + x₄) (hB : 1 < B)
+    (c₁ : x₁ ∈ cols) (c₂ : x₂ ∈ cols) (c₃ : x₃ ∈ cols) (c₄ : x₄ ∈ cols) (r₁ : d + 1 ∈ rows) (r₂ : d + B ∈ rows)
+    (e₁ : ResP L α x₁) (e₂ : ResP L α x₂) (e₃ : ResP L α x₃) (e₄ : ResP L α x₄)
+    (named : ∀ x ∈ cols, ∀ z ∈ rows, (chordB x₁ x₂ x₄ d B).F x z = 0 → ((x = x₁ ∨ x = x₂) ∧ (z = d + 1 ∨ z = d - 1)) ∨ ((x = x₃ ∨ x = x₄) ∧ (z = d + B ∨ z = d - B))) :
+    Lifts L cols rows α (chordB x₁ x₂ x₄ d B) ↔ Mult (α x₂ - α x₁) (α x₄ - α x₃)
+theorem good_mult (L : Loc A) {α : ℝ → A × A} {x₁ x₂ x₃ x₄ : ℝ} {y₁ y₂ y₃ y₄ : A} (h12 : x₁ ≠ x₂) (h34 : x₃ ≠ x₄)
+    (e₁ : ResP L α x₁) (e₂ : ResP L α x₂) (e₃ : ResP L α x₃) (e₄ : ResP L α x₄) (g₁ : Good α x₁ y₁) (g₂ : Good α x₂ y₂) (g₃ : Good α x₃ y₃) (g₄ : Good α x₄ y₄) :
+    Mult (α x₂ - α x₁) (α x₄ - α x₃) ↔ y₁ + y₂ = y₃ + y₄
+theorem new_good (L : Loc A) {cols rows : Set ℝ} {α : ℝ → A × A} {s : ℝ} (j : Fin 3 → ℤ) (hj : Function.Injective j) (hs : ∀ k, (j k : ℝ) < s) (w : Fin 3 → Ell)
+    (int : ∀ k, Good α (j k) (algebraMap ℝ A (j k)) ∧ Good α ((j k : ℝ) - 1) (algebraMap ℝ A (j k - 1))) (e : ResP L α s) (e' : ResP L α (s + 1))
+    (cp : ∀ k, CapOf cols rows (w k) ((j k : ℝ) - 1) (s + 1) (j k) s) (l : ∀ k, Lifts L cols rows α (w k)) : ∃ s' : A, Good α s s' ∧ Good α (s + 1) (s' + 1)
+theorem new_mult (L : Loc A) {α : ℝ → A × A} {s : ℝ} (j : Fin 3 → ℤ) (hj : Function.Injective j) (hs : ∀ k, (j k : ℝ) < s)
+    (int : ∀ k, Good α (j k) (algebraMap ℝ A (j k)) ∧ Good α ((j k : ℝ) - 1) (algebraMap ℝ A (j k - 1)))
+    (e : ResP L α s) (e' : ResP L α (s + 1)) (h : ∀ k, Mult (α (s + 1) - α ((j k : ℝ) - 1)) (α s - α (j k))) :
+    ∃ s' : A, Good α s s' ∧ Good α (s + 1) (s' + 1)
+theorem sum_good (L : Loc A) {cols rows : Set ℝ} {α : ℝ → A × A} {w w' : Ell} {x y y₁ y₂ z z₁ z₂ : ℝ} {y' y₁' y₂' z' z₁' z₂' : A} (hyz : y ≠ z) (hxy : x ≠ y) (hxz : x ≠ z) (hy : y₁ ≠ y₂) (hz : z₁ ≠ z₂)
+    (ex : ResP L α x) (ey : ResP L α y) (ey₁ : ResP L α y₁) (ey₂ : ResP L α y₂) (ez : ResP L α z) (ez₁ : ResP L α z₁) (ez₂ : ResP L α z₂)
+    (gy : Good α y y') (gy₁ : Good α y₁ y₁') (gy₂ : Good α y₂ y₂') (gz : Good α z z') (gz₁ : Good α z₁ z₁') (gz₂ : Good α z₂ z₂')
+    (cp : CapOf cols rows w y x y₁ y₂) (cp' : CapOf cols rows w' z x z₁ z₂) (l : Lifts L cols rows α w) (l' : Lifts L cols rows α w') (e : y₁' + y₂' - y' = z₁' + z₂' - z') : Good α x (y₁' + y₂' - y')
+theorem sum_mult (L : Loc A) {α : ℝ → A × A} {x y y₁ y₂ z z₁ z₂ : ℝ} {y' y₁' y₂' z' z₁' z₂' : A} (hyz : y ≠ z) (hxy : x ≠ y) (hxz : x ≠ z) (hy : y₁ ≠ y₂) (hz : z₁ ≠ z₂)
+    (ex : ResP L α x) (ey : ResP L α y) (ey₁ : ResP L α y₁) (ey₂ : ResP L α y₂) (ez : ResP L α z) (ez₁ : ResP L α z₁) (ez₂ : ResP L α z₂)
+    (gy : Good α y y') (gy₁ : Good α y₁ y₁') (gy₂ : Good α y₂ y₂') (gz : Good α z z') (gz₁ : Good α z₁ z₁') (gz₂ : Good α z₂ z₂')
+    (h : Mult (α x - α y) (α y₂ - α y₁)) (h' : Mult (α x - α z) (α z₂ - α z₁)) (e : y₁' + y₂' - y' = z₁' + z₂' - z') : Good α x (y₁' + y₂' - y')
+theorem square_lift (L : Loc A) {cols rows : Set ℝ} {α : ℝ → A × A} {p h d : ℝ} {μ ν : ℤ} {p' r' : A} (hp : 2 < p) (h0 : 0 < ν) (h1 : 2 * ν < μ) (h2 : μ < 3 * ν)
+    (c₁ : h - 1 ∈ cols) (c₂ : h + p ^ 2 / 2 + 1 ∈ cols) (c₃ : h + p + 1 ∈ cols) (c₄ : h + 1 - p ∈ cols)
+    (r₁ : d + b1 μ ν ∈ rows) (r₂ : d + b2 μ ν ∈ rows) (r₂' : d - b2 μ ν ∈ rows) (r₃ : d + b3 μ ν ∈ rows)
+    (πp : L.π p' = p) (πr : L.π r' = p ^ 2 / 2)
+    (g₁ : Good α (h - 1) (algebraMap ℝ A (h - 1))) (g₂ : Good α (h + p ^ 2 / 2 + 1) (algebraMap ℝ A h + r' + 1)) (g₃ : Good α (h + p + 1) (algebraMap ℝ A h + p' + 1)) (g₄ : Good α (h + 1 - p) (algebraMap ℝ A h + 1 - p'))
+    (named : ∀ x ∈ cols, ∀ z ∈ rows, (squareB p h d μ ν).F x z = 0 →
+      ((x = h - 1 ∨ x = h + p ^ 2 / 2 + 1) ∧ (z = d + b2 μ ν ∨ z = d - b2 μ ν)) ∨ (x = h + p + 1 ∧ (z = d + b3 μ ν ∨ z = d - b3 μ ν)) ∨
+      (x = h + 1 - p ∧ (z = d + b1 μ ν ∨ z = d - b1 μ ν))) :
+    Lifts L cols rows α (squareB p h d μ ν) ↔ r' = algebraMap ℝ A (1 / 2) * p' ^ 2
+```
+
+Notes:
+
+- Second reading: STRONGER for the seven theorems. The columns and rows are any sets that contain the named ones, and `B` is any real number larger than 1. `good_mult`, `new_mult` and `sum_mult` have the relation of part (a) as the hypothesis and not the caps; `chord_lift` gives this relation from the caps. In `new_mult` and `new_good` the number `s` can be an integer. In `square_lift` the number `h` is real, and it is a hypothesis that the column `h-1` is good; for an integer `h` this holds.
+- `new_good` and `sum_good` are (b) and (c) with the caps; `CapOf` says that a cap belongs to two pairs of columns and has only its named rim cells. In `new_mult` and `sum_mult` the caps enter by part (a).
+
+### Proposition 12.23 (`prop:sysA`): the arithmetic system of an isolated zero
+
+Printed text:
+
+> For $g_1,\dots,g_r$ and $c$ as in Theorem 12.13 (a) there are arithmetic systems with (A5) and with $N_1$ as large as we want, for which the families (12.14) correspond bijectively and naturally to the solutions of $g_1=\dots=g_r=0$ over $A$ with the residue $c$.
+
+Status: proved. Lean: `PT4.LocSys.arithmetic_system` (folder `Library/LocalSystems/`).
+
+Formal text:
+
+```lean
+theorem arithmetic_system {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : IsoZ g c) (N : ℕ) :
+    ∃ (N1 M1 : ℕ) (Y : Finset ℝ) (C₁ : Finset Ell), N ≤ N1 ∧ System N1 M1 Y C₁ ∧ A5 N1 M1 Y C₁ ∧ (∀ S : Subfield ℝ, (∀ i, c i ∈ S) → ∀ y ∈ Y, y ∈ S) ∧
+      ∃ F : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Zr g c L → Fam N1 M1 Y C₁ L,
+        (∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Function.Bijective (F A L)) ∧
+        ∀ (A B : Type) [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (LA : Loc A) (LB : Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ a, LB.π (φ a) = LA.π a) (x : Zr g c LA),
+          F B LB (zrMap g c φ hφ x) = famMap φ hφ (F A LA x)
+```
+
+Notes:
+
+- Second reading: STRONGER, by the additional conclusion in the last note.
+- The Lean construction has the printed names, columns and square caps. It takes a chord cap for all four columns whose equation holds at all solutions, in place of the printed list of chords, and the partial sums of a linear equation run to its end.
+- The theorem has one more conclusion: each field that contains the coordinates of c contains Y.
+
+### The polytope of an isolated zero (in the proofs of Theorem 12.13 (a) and Corollary 12.14)
+
+Printed text:
+
+> Let $P(\mathcal C)$ be the polytope of Theorem 10.2 for a system of Proposition 12.23 with $N_1>N$. It is projectively unique and has more than $N$ vertices. It is not a pyramid.
+>
+> Then $(X_i)\mapsto(g(X_i))$ is a natural bijection from the classes of $A$-realizations of $P(\mathcal C)$ to those of $P'$.
+
+Status: proved. Lean: `PT4.LocSys.polytope_of_zero`, `PT4.LocSys.classes_proj` (folder `Library/LocalSystems/`).
+
+Formal text:
+
+```lean
+theorem polytope_of_zero {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : IsoZ g c) (N : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), N < Fintype.card V ∧ PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v ∧ ¬ PT4FlagP.IsPyramid v ∧
+      (∀ S : Subfield ℝ, (∀ i, c i ∈ S) → ∀ i k, v i k ∈ S) ∧
+      ∃ F : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Zr g c L → Def L v,
+        (∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Function.Bijective (F A L)) ∧
+        ∀ (A B : Type) [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (LA : Loc A) (LB : Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ a, LB.π (φ a) = LA.π a) (x : Zr g c LA),
+          F B LB (zrMap g c φ hφ x) = dmap φ hφ v (F A LA x)
+theorem classes_proj {V W : Type} {d : ℕ} {v : V → Fin d → ℝ} {w : W → Fin d → ℝ} {σ : V ≃ W} (h : PU6.IsProjIso v w σ) :
+    ∃ F : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Def L w → Def L v,
+      (∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Function.Bijective (F A L)) ∧
+      ∀ (A B : Type) [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (LA : Loc A) (LB : Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ a, LB.π (φ a) = LA.π a) (x : Def LA w),
+        F B LB (dmap φ hφ w x) = dmap φ hφ v (F A LA x)
+```
+
+Notes:
+
+- The polytope in Lean is the one for the set `PT4.PapLay.C0`; the entry of Theorem 10.2 says how this set differs from the printed one.
+- The vertices of the polytope in Lean are in each field that contains the coordinates of c. For c = 0 they are rational, so for this polytope no projective image is needed.
+
+### Not a pyramid (in the proof of Theorem 12.13 (a))
+
+Printed text:
+
+> It is not a pyramid: a facet with all vertices but one would contain three consecutive $v_t$ and three consecutive $u_r$. These functions span $\mathcal F$, so the form of the facet would be $0$.
+
+Status: proved. Lean: `PT4.Ger.not_pyramid` (file `Library/LocalStructure/NoPyramid.lean`).
+
+Formal text:
+
+```lean
+theorem not_pyramid {V : Type} [Fintype V] {v : V → Fin 4 → ℝ} (hv : IsPolytope v) (hu : ProjectivelyUnique v) (hc : 12 < Fintype.card V) : ¬ PT4FlagP.IsPyramid v
+```
+
+Notes:
+
+- Statement reader: no printed statement of its own.
+- The printed argument is for the polytopes of the proof. The Lean theorem is for each projectively unique 4-polytope with more than 12 vertices. `PT4FlagP.IsPyramid v`: all vertices but one are the vertices of one facet.
+
+### Lemma 12.24 (`lem:slackA`): slack matrices over local rings
+
+Printed text:
+
+> Let $\sigma=(c_id_F\,a_F(x_i))$ with real numbers $c_i,d_F>0$.
+>
+> (a) Let $M$ be a matrix over $A$ with the residue $\sigma$. Let $M_{F,i}=0$ for $p_i\in F$, and let all $6\times6$ minors of $M$ be $0$. Then $M$ is a slack
+> matrix of an $A$-realization of $P$.
+>
+> (b) Let $M$ and $M'$ be slack matrices of two equivalent $A$-realizations of $P$. Then there are $r_F,s_i\in A$ with $M_{F,i}=r_Fs_iM'_{F,i}$ for all $F$ and $i$.
+
+Status: proved. Lean: `PT4.Slk.real_of_slack` (file `Remarks/SlackNotRadical.lean`), `PT4.Slk.scale_of_eqv` (file `Remarks/SlackNotRadical.lean`).
+
+Formal text:
+
+```lean
+theorem real_of_slack (hv : PU6.IsPolytope v) (a : Fct v → Fin (d + 1) → ℝ) (h0 : ∀ F i, 0 ≤ a F ⬝ᵥ hz (v i)) (h1 : ∀ F i, a F ⬝ᵥ hz (v i) = 0 ↔ i ∈ F.1)
+    (ρ : V → ℝ) (hρ : ∀ i, 0 < ρ i) (M : Matrix (Fct v) V A) (hM : ∀ F i, L.π (M F i) = a F ⬝ᵥ (ρ i • hz (v i))) (hz' : ∀ F i, i ∈ F.1 → M F i = 0)
+    (h6 : ∀ (f : Fin (d + 2) → Fct v) (g : Fin (d + 2) → V), (M.submatrix f g).det = 0) :
+    ∃ (α : Fct v → Fin (d + 1) → A) (Y : V → Fin (d + 1) → A), (∀ F i, M F i = α F ⬝ᵥ Y i) ∧ AReal L v Y
+theorem scale_of_eqv (hv : PU6.IsPolytope v) (T : V → Fin (d + 1) → A) (hT : ∀ i, ∃ ρ : ℝ, 0 < ρ ∧ L.pv (T i) = ρ • hz (v i)) (β : Fct v → Fin (d + 1) → A)
+    (b1 : ∀ F i, L.pv (β F) ⬝ᵥ hz (v i) = 0 ↔ i ∈ F.1) (b2 : ∀ F, ∀ i ∈ F.1, β F ⬝ᵥ T i = 0) (M : Matrix (Fct v) V A) (hz' : ∀ F i, i ∈ F.1 → M F i = 0)
+    (α : Fct v → Fin (d + 1) → A) (Y : V → Fin (d + 1) → A) (e : ∀ F i, M F i = α F ⬝ᵥ Y i) (q : Eqv L T Y) :
+    ∃ (r : Fct v → A) (c : V → A), ∀ F i, M F i = r F * c i * (β F ⬝ᵥ T i)
+```
+
+Notes:
+
+- Statement reader: (a) SAME, (b) STRONGER, because the hypotheses on the forms are weaker. The dimension is any `d`.
+- The factors $d_F>0$ of the printed residue are in the forms `a`, which are any supporting forms.
+
+### Proposition 12.25 (`prop:notradical`): slack ideals that are not radical
+
+Printed text:
+
+> For all integers $m\ge2$ and $N\ge1$ there are a projectively unique $4$-polytope $P$ with rational vertices and more than $N$ vertices, and a polynomial $h$ in the unknowns $X_{F,i}$, such that
+> $h^m$ is in the slack ideal of $P$ and $h^{m-1}$ is not. In particular, there are infinitely many types of projectively unique $4$-polytopes whose slack ideal is not radical.
+
+Status: proved. Lean: `PT4.Slk.slack_nilpotent` (file `Remarks/SlackNotRadical.lean`), `PT4.Slk.slack_not_radical` (file `Remarks/SlackNotRadical.lean`), `PT4.Slk.slack_of_param` (file `Remarks/SlackNotRadical.lean`), `UniquePolytopes.UsualForms.slack_infinitely_many` (file `UsualForms.lean`).
+
+Formal text:
+
+```lean
+noncomputable def slackMatrix (K : Type*) [CommRing K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Matrix (Fct v) V (MvPolynomial (Pr v) K) :=
+  fun F i => if h : i ∈ F.1 then 0 else X ⟨(F, i), h⟩
+noncomputable def minorIdeal (K : Type*) [CommRing K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Ideal (MvPolynomial (Pr v) K) :=
+  Ideal.span {g | ∃ (r : Fin (d + 2) → Fct v) (c : Fin (d + 2) → V), g = ((slackMatrix K v).submatrix r c).det}
+noncomputable def slackIdeal (K : Type*) [CommRing K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Ideal (MvPolynomial (Pr v) K) where
+  carrier := {h | ∃ s : Pr v →₀ ℕ, monomial s (1 : K) * h ∈ minorIdeal K v}
+def Param (m : ℕ) {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (F : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (_ : Loc A), {y : A // y ^ m = 0} → V → Fin (d + 1) → A) : Prop :=
+  (∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), (∀ y, AReal L v (F A L y)) ∧ (∀ y y', Eqv L (F A L y) (F A L y') → y = y') ∧ ∀ X, AReal L v X → ∃ y, Eqv L (F A L y) X) ∧
+  ∀ (A B : Type) [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (LA : Loc A) (LB : Loc B) (φ : A →ₐ[ℝ] B), (∀ a, LB.π (φ a) = LA.π a) →
+    ∀ (y : {y : A // y ^ m = 0}) (z : {z : B // z ^ m = 0}), z.1 = φ y.1 → Eqv LB (fun i k => φ (F A LA y i k)) (F B LB z)
+theorem slack_nilpotent (m : ℕ) (hm : 2 ≤ m) (N : ℕ) : ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), N < Fintype.card V ∧ PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v ∧
+    (∀ i k, ∃ q : ℚ, v i k = q) ∧ ∃ h : MvPolynomial (Pr v) ℝ, ∀ (K : Type*) [Field K] [Algebra ℝ K],
+      (MvPolynomial.map (algebraMap ℝ K) h) ^ m ∈ slackIdeal K v ∧ (MvPolynomial.map (algebraMap ℝ K) h) ^ (m - 1) ∉ slackIdeal K v
+theorem slack_not_radical (N : ℕ) : ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), N < Fintype.card V ∧ PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v ∧
+    (∀ i k, ∃ q : ℚ, v i k = q) ∧ ¬ (slackIdeal ℂ v).IsRadical ∧ ¬ (slackIdeal ℝ v).IsRadical
+theorem slack_infinitely_many (m : ℕ) (hm : 2 ≤ m) : InfinitelyManyTypes (d := 4) fun {ι} v => ProjectivelyUnique v ∧ (∀ i k, ∃ q : ℚ, v i k = q) ∧
+    (∃ h : MvPolynomial (PT4.Slk.Pr v) ℂ, h ^ m ∈ PT4.Slk.slackIdeal ℂ v ∧ h ^ (m - 1) ∉ PT4.Slk.slackIdeal ℂ v) ∧ ¬ (PT4.Slk.slackIdeal ℂ v).IsRadical
+theorem slack_of_param {V : Type} [Fintype V] {d : ℕ} {v : V → Fin d → ℝ} (hv : PU6.IsPolytope v) (m : ℕ) (hm : 2 ≤ m)
+    (F : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (_ : Loc A), {y : A // y ^ m = 0} → V → Fin (d + 1) → A) (hF : Param m v F) :
+    ∃ h : MvPolynomial (Pr v) ℝ, ∀ (K : Type*) [Field K] [Algebra ℝ K],
+      (MvPolynomial.map (algebraMap ℝ K) h) ^ m ∈ slackIdeal K v ∧ (MvPolynomial.map (algebraMap ℝ K) h) ^ (m - 1) ∉ slackIdeal K v
+```
+
+Notes:
+
+- Statement reader: STRONGER for the three theorems. The polynomial `h` has real coefficients, and the conclusion holds over ℝ and over each field that contains ℝ.
+- `slackIdeal K v` is the set of the polynomials whose product with some monomial is in the ideal of the 6-minors of the symbolic slack matrix (for `d = 4`).
+- "Infinitely many types" is "for each `N` more than `N` vertices" in `slack_nilpotent` and `slack_not_radical`. `slack_infinitely_many` has it as printed, over $\mathbb C$ and for each $m\ge2$. A separate reader compared this last theorem with the print: SAME as the statement in Section 1, and STRONGER than the last sentence of the proposition.
+
+### Proposition 11.9 (`prop:length`): the size of a polytope for a system with one solution
+
+Printed text:
+
+> There is a constant $C$ with the following property. Let a system consist of $B$ unknowns and conditions in all, where each condition has one of the forms
+> \[
+> x_a+x_b=x_c,\qquad x_ax_b=x_c,\qquad x_a=1,\qquad x_a>0,
+> \]
+> and let it have exactly one real solution $x$. Then there is a projectively unique $4$-polytope, not a pyramid, with at most $C(B+1)$ vertices and with the least field of realization $\mathbb Q(x)$, the field that the coordinates of $x$ generate.
+
+Status: proved. Lean: `PT4.Ger.one_solution` (file `Remarks/OneSolution.lean`).
+
+Formal text:
+
+```lean
+theorem one_solution (P : Prog) (x : Fin P.n → ℝ) (hx : x ∈ P.Sol) (h1 : ∀ y ∈ P.Sol, y = x) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), Fintype.card V ≤ 53785 * P.size + 111373 ∧ IsPolytope v ∧ ProjectivelyUnique v ∧ ¬ PT4FlagP.IsPyramid v ∧
+      ∀ L : Subfield ℝ, (∃ (κ : Type) (_ : Fintype κ) (w : κ → Fin 4 → ℝ) (σ : V ≃ κ), IsPolytope w ∧ IsCombIso v w σ ∧ ∀ i l, w i l ∈ L) ↔ Subfield.closure (Set.range x) ≤ L
+```
+
+Notes:
+
+- Statement reader: STRONGER. The constant is explicit: at most $53785B+111373$ vertices.
+- `P.size` counts the unknowns and the conditions of the system `P`, and `P.Sol` is the set of its real solutions.
+- The polytope in Lean is not the one of the printed proof: that proof makes the polytope from another list of caps. Both have the properties in the statement.
+
+### Proposition 12.26 (`prop:pabgerm`): all complex solutions near $P(a,b)$
+
+Printed text:
+
+> Let $P=P(a,b)$ with $a,b\ge1$, and let the five vertices and the tree be chosen in any way.
+>
+> (a) The normalized system of $P$ at $p$ is locally isomorphic to the system of the $ab$ equations
+> \[
+> (28-20\zeta_c)\xi_c^2-36\,\xi_c\zeta_c+(135-150\xi_c)\zeta_c^2=0\qquad(c=1,\dots,ab)
+> \]
+> in the $2ab$ unknowns $\xi_c,\zeta_c$ at $0$. So holomorphic maps that are inverse to each other identify the set $Z$ of the complex solutions near $p$ with the product of $ab$ plane curves with a node, near $0$. There are no other complex solutions near $p$.
+>
+> (b) The dimension of $Z$ at $p$ is $ab$.
+>
+> (c) The linearized equations of the normalized system at $p$ have exactly $2ab$ independent solutions, and the space of flexes of $P$ modulo trivial flexes has dimension exactly $2ab$.
+
+Status: proved. Lean: `UniquePolytopes.Germ.locIso_cubs` (file `Remarks/AllNodes.lean`), `UniquePolytopes.Germ.germ_nodes` (file `Remarks/AllNodes.lean`), `UniquePolytopes.Germ.dim_nsys` (file `Remarks/AllNodes.lean`), `UniquePolytopes.Germ.lin_nsys` (file `Remarks/AllNodes.lean`), `UniquePolytopes.Germ.flexes_exact` (file `Remarks/AllNodes.lean`), `UniquePolytopes.Germ.exists_norm_pab` (file `Remarks/AllNodes.lean`).
+
+Formal text:
+
+```lean
+theorem locIso_cubs {P : NmP a b → Fin 4 → ℝ} (hP : IsPab a b P) {α : Fac P → Fin 5 → ℝ} {B : Fin 5 → NmP a b} {T : SimpleGraph (NmP a b ⊕ Fac P)} (N : Norm P α B T) :
+    LocIso (nsys P α B T) (npt P α) (cubs a b) fun _ => 0
+theorem germ_nodes {P : NmP a b → Fin 4 → ℝ} (hP : IsPab a b P) {α : Fac P → Fin 5 → ℝ} {B : Fin 5 → NmP a b} {T : SimpleGraph (NmP a b ⊕ Fac P)} (N : Norm P α B T) [Fintype (Vr P)] :
+    ∃ (Λ : (Vr P → ℂ) → Fin a × Fin b → ℂ × ℂ) (Ψ : (Fin a × Fin b → ℂ × ℂ) → Vr P → ℂ),
+      AnalyticAt ℂ Λ (fun s => (npt P α s : ℂ)) ∧ AnalyticAt ℂ Ψ 0 ∧ Λ (fun s => (npt P α s : ℂ)) = 0 ∧ Ψ 0 = (fun s => (npt P α s : ℂ)) ∧
+      (∀ᶠ x in 𝓝 (fun s => (npt P α s : ℂ)), (∀ k, aeval x (nsys P α B T k) = 0) → (∀ c, Strength.cubic (Λ x c).1 (Λ x c).2 = 0) ∧ Ψ (Λ x) = x) ∧
+      ∀ᶠ t in 𝓝 0, (∀ c, Strength.cubic (t c).1 (t c).2 = 0) → (∀ k, aeval (Ψ t) (nsys P α B T k) = 0) ∧ Λ (Ψ t) = t
+theorem dim_nsys {a b : ℕ} {P : NmP a b → Fin 4 → ℝ} (hP : IsPab a b P) {α : Fac P → Fin 5 → ℝ} {B : Fin 5 → NmP a b} {T : SimpleGraph (NmP a b ⊕ Fac P)} (N : Norm P α B T) :
+    LocDim (Ideal.span (Set.range fun k => mp (nsys P α B T k))) (fun s => (npt P α s : ℂ)) = (a * b : ℕ)
+theorem lin_nsys (K : Type) [Field K] [Algebra ℝ K] {P : NmP a b → Fin 4 → ℝ} (hP : IsPab a b P) {α : Fac P → Fin 5 → ℝ} {B : Fin 5 → NmP a b} {T : SimpleGraph (NmP a b ⊕ Fac P)} (N : Norm P α B T) [Fintype (Vr P)] :
+    finrank K (lin K (nsys P α B T) (npt P α)) = 2 * (a * b)
+theorem flexes_exact (a b : ℕ) {P : NmP a b → Fin 4 → ℝ} (hP : IsPab a b P) {β : Facet P → ℝ} {α : Facet P → Fin 4 → ℝ} (hf : AreFacetForms P β α) :
+    finrank ℝ (flexes P β α ⧸ (trivialFlexes P β α).comap (flexes P β α).subtype) = 2 * (a * b)
+theorem exists_norm_pab (a b : ℕ) : (∃ P, IsPab a b P) ∧ ∀ P, IsPab a b P → ∀ α : Fac P → Fin 5 → ℝ, Supp P α → ∃ B T, Norm P α B T
+```
+
+Notes:
+
+- (a) Statement reader: `locIso_cubs` SAME for the first sentence, `germ_nodes` SAME for the two other sentences. `LocIso` is the printed relation "locally isomorphic", for each commutative ℝ-algebra. In `germ_nodes` the maps `Λ` and `Ψ` are analytic at `p` and at 0, and "near" is "for all points of a neighbourhood". `Strength.cubic` is the left side of (12.5).
+- (a) That each plane curve has a node at 0 is not a separate statement: it is read from the quadratic part $28\xi^2-36\xi\zeta+135\zeta^2$, which has a discriminant that is not 0.
+- (b) Statement reader: `dim_nsys` SAME. The dimension is the Krull dimension of the local ring at `p` of the complex solutions.
+- (c) Statement reader: `lin_nsys` SAME, for each field that contains ℝ. `flexes_exact` SAME.
+- `exists_norm_pab` says that a polytope P(a,b) exists, and that for each P(a,b) and each choice of the forms there are five vertices and a tree. Statement reader: SAME, compared with the text on the choice.
+- In all these theorems `a = 0` and `b = 0` are allowed. `IsPab a b P` says that `P` is the polytope P(a,b), as in Proposition 12.6.
+- Parts (d) and (e) of Proposition 12.8 and part (c) of Proposition 12.10 give the lower bounds. The theorems here show that near `p` there are no other solutions and that the bounds $ab$ and $2ab$ are exact.
+
+### Proposition 12.27 (`prop:linbound`): linear bounds for the flag numbers
+
+Printed text:
+
+> Let $d\ge2$, and let $P$ be a projectively unique $d$-polytope.
+>
+> (a) The inequality $f_0+d\,f_{d-1}\le f_{0,d-1}+d+1$ holds if and only if $f_0\ne d+2$ or $P$ is a pyramid.
+>
+> (b) The inequality $d\,f_0+f_{d-1}\le f_{0,d-1}+d+1$ holds if and only if $f_{d-1}\ne d+2$ or $P$ is a pyramid.
+>
+> (c) Let $d=4$. If $f_0\ge7$, then $\operatorname{NG}(P)\le3f_0+5$. If $f_3\ge7$, then $\operatorname{NG}(P)\le3f_3+5$.
+
+Status: proved. Lean: `PT4.LinB.T1` (file `Remarks/LinearFlagBound.lean`), `PT4.LinB.T2` (file `Remarks/LinearFlagBound.lean`), `PT4.LinB.vertices_iff` (file `Remarks/LinearFlagBound.lean`), `PT4.LinB.facets_iff` (file `Remarks/LinearFlagBound.lean`), `PT4.LinB.vertices_exception` (file `Remarks/LinearFlagBound.lean`), `PT4.LinB.facets_exception` (file `Remarks/LinearFlagBound.lean`), `PT4.LinB.simplicial` (file `Remarks/LinearFlagBound.lean`), `PT4.LinB.simple` (file `Remarks/LinearFlagBound.lean`), `PT4.LinB.T3_simplicial` (file `Remarks/LinearFlagBound.lean`).
+
+Formal text:
+
+```lean
+variable {ι : Type} [Fintype ι] {d : ℕ}
+theorem T1 (v : ι → Fin 4 → ℝ) (hv : IsPolytope v) (hU : ProjectivelyUnique v) (h7 : 7 ≤ Fintype.card ι) :
+    Fintype.card ι + 4 * {Z : Set ι | IsFacet v Z}.ncard ≤ {p : Set ι × ι | IsFacet v p.1 ∧ p.2 ∈ p.1}.ncard + 5
+theorem T2 (v : ι → Fin 4 → ℝ) (hv : IsPolytope v) (hU : ProjectivelyUnique v) (h7 : 7 ≤ {Z : Set ι | IsFacet v Z}.ncard) :
+    4 * Fintype.card ι + {Z : Set ι | IsFacet v Z}.ncard ≤ {p : Set ι × ι | IsFacet v p.1 ∧ p.2 ∈ p.1}.ncard + 5
+theorem vertices_iff (v : ι → Fin d → ℝ) (hv : IsPolytope v) (hU : ProjectivelyUnique v) (hd : 2 ≤ d) :
+    Fintype.card ι + d * Nat.card (Fct v) ≤ Nat.card {p : Fct v × ι // p.2 ∈ p.1.1} + (d + 1) ↔ (Fintype.card ι ≠ d + 2 ∨ IsPyramid v)
+theorem facets_iff (v : ι → Fin d → ℝ) (hv : IsPolytope v) (hU : ProjectivelyUnique v) (hd : 2 ≤ d) :
+    d * Fintype.card ι + Nat.card (Fct v) ≤ Nat.card {p : Fct v × ι // p.2 ∈ p.1.1} + (d + 1) ↔ (Nat.card (Fct v) ≠ d + 2 ∨ IsPyramid v)
+theorem vertices_exception (v : ι → Fin d → ℝ) (hc : Fintype.card ι = d + 2) (hv : IsPolytope v) (hp : ¬ IsPyramid v) :
+    Fintype.card ι + d * Nat.card (Fct v) = Nat.card {p : Fct v × ι // p.2 ∈ p.1.1} + (d + 2)
+theorem facets_exception (v : ι → Fin d → ℝ) (hc : Nat.card (Fct v) = d + 2) (hv : IsPolytope v) (hp : ¬ IsPyramid v) :
+    d * Fintype.card ι + Nat.card (Fct v) = Nat.card {p : Fct v × ι // p.2 ∈ p.1.1} + (d + 2)
+theorem simplicial (v : ι → Fin d → ℝ) (hv : IsPolytope v) (hU : ProjectivelyUnique v) (hd : 2 ≤ d) (hs : ∀ F : Fct v, F.1.ncard = d) :
+    Fintype.card ι ≤ d + 2
+theorem simple (v : ι → Fin d → ℝ) (hv : IsPolytope v) (hU : ProjectivelyUnique v) (hd : 2 ≤ d) (hs : ∀ i, {F : Fct v | i ∈ F.1}.ncard = d) :
+    Nat.card (Fct v) ≤ d + 2
+theorem T3_simplicial (v : ι → Fin 4 → ℝ) (hv : IsPolytope v) (hU : ProjectivelyUnique v) (hs : ∀ Z, IsFacet v Z → Z.ncard = 4) : Fintype.card ι ≤ 6
+```
+
+Notes:
+
+- Part (a) is `vertices_iff` and part (b) is `facets_iff`. Part (c) is `T1` and `T2`: `T1` is $f_0+4f_3\le f_{03}+5$. Add $3f_0$ to the two sides to get the printed form, with $\operatorname{NG}(P)=4(f_0+f_3)-f_{03}$; this step is not in the Lean statement.
+- `T2` is the same for at least 7 facets, with vertices and facets exchanged: $4f_0+f_3\le f_{03}+5$.
+- `vertices_iff` and `facets_iff` are for each dimension $d\ge2$: $f_0+d\,f_{d-1}\le f_{0,d-1}+d+1$ holds if and only if the polytope does not have exactly $d+2$ vertices or is a pyramid, and the same with vertices and facets exchanged.
+- Statement reader: `T1`, `T2`, `vertices_iff`, `facets_iff` SAME, for the inequalities in words. Second reading: `vertices_exception` and `facets_exception` STRONGER than the "only if" parts of (a) and (b): they do not assume projective uniqueness, and they give the exact equality with $d+2$. `simplicial`, `simple` and `T3_simplicial` have no printed statement; they follow from (a) and (b).
+- The proof of (b) in Lean does not use the polar polytope; the printed proof does.
+- `ProjectivelyUnique` is the labelled form for every realization. `Fct v` is the type of the facets as faces of dimension $d-1$, and `IsFacet` is "maximal proper face"; for a polytope the two are the same.
+- It is not claimed that the constant 5 is attained by a projectively unique 4-polytope with at least 7 vertices.
