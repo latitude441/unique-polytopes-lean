@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use these Lean proofs, please cite the paper and this release."
+type: software
+title: "Lean proofs for \"Projectively unique polytopes in every dimension at least four: their number and their fields of realization\""
+version: unique-polytopes-v1
+license: Apache-2.0
+repository-code: "https://github.com/latitude441/unique-polytopes-lean"
+authors:
+  - family-names: Cahill
+    given-names: "W. J."
+preferred-citation:
+  type: article
+  title: "Projectively unique polytopes in every dimension at least four: their number and their fields of realization"
+  status: preprint
+  year: 2026
+  month: 12
+  doi: 10.5281/zenodo.25703394
+  url: "https://doi.org/10.5281/zenodo.25703394"
+  authors:
+    - family-names: Cahill
+      given-names: "W. J."

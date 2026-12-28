@@ -1,0 +1,22 @@
+# The library of the paper and the shared proofs that it needs.
+# Toolchain: lean-toolchain. Mathlib: the revision below, also pinned in lake-manifest.json.
+name = "unique-polytopes-lean"
+defaultTargets = ["UniquePolytopes"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "957aaac3eedba59f06dde6e25469a7a0c556097c"
+
+[[lean_lib]]
+name = "Library"
+globs = ["Library.+"]
+
+[[lean_lib]]
+name = "UniquePolytopes"
+globs = ["UniquePolytopes.+"]

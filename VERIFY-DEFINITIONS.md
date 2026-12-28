@@ -1,0 +1,4243 @@
+# Verification guide, third part: the other definitions
+
+This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v1`.
+
+The definitions of the project that only the statements in `VERIFY-STATEMENTS.md` use, by file. The text is what Lean prints for the compiled definition. `SpecificationAudit.md` compares the main ones with the literature and gives examples on which you can test them.
+
+### File `Library/Caps/Defs.lean`
+
+<a id="def-pt4-cap-e5"></a>
+**`PT4.Cap.E5`** (line 37). The space `ℝ^5`, as the functions on five indices.
+
+```lean
+@[reducible] def PT4.Cap.E5 : Type :=
+Fin 5 → ℝ
+```
+
+<a id="def-pt4-cap-cl"></a>
+**`PT4.Cap.Cl`** (line 39). The cells: pairs of residues modulo `n`.
+
+```lean
+@[reducible] def PT4.Cap.Cl : ℕ → Type :=
+fun (n : ℕ) ↦ ZMod n × ZMod n
+```
+
+<a id="def-pt4-cap-th"></a>
+**`PT4.Cap.th`** (line 42). The angle `θ = 2π/n`.
+
+```lean
+def PT4.Cap.th : ℕ → ℝ :=
+fun (n : ℕ) ↦ 2 * Real.pi / ↑n
+```
+
+<a id="def-pt4-cap-ang"></a>
+**`PT4.Cap.ang`** (line 44). The angle of a residue.
+
+```lean
+def PT4.Cap.ang : {n : ℕ} → ZMod n → ℝ :=
+fun {n : ℕ} (t : ZMod n) ↦ ↑t.val * PT4.Cap.th n
+```
+
+Uses: [`PT4.Cap.th`](#def-pt4-cap-th).
+
+<a id="def-pt4-cap-t"></a>
+**`PT4.Cap.T`** (line 47). The linear form on `ℝ^5` that belongs to a cell.
+
+```lean
+def PT4.Cap.T : {n : ℕ} → PT4.Cap.Cl n → Module.Dual ℝ PT4.Cap.E5 :=
+fun {n : ℕ} (s : PT4.Cap.Cl n) ↦
+  LinearMap.proj 4 - Real.cos (PT4.Cap.ang s.1) • LinearMap.proj 0 - Real.sin (PT4.Cap.ang s.1) • LinearMap.proj 1 -
+      Real.cos (PT4.Cap.ang s.2) • LinearMap.proj 2 -
+    Real.sin (PT4.Cap.ang s.2) • LinearMap.proj 3
+```
+
+Uses: [`PT4.Cap.Cl`](#def-pt4-cap-cl), [`PT4.Cap.ang`](#def-pt4-cap-ang), [`PT4.Cap.E5`](#def-pt4-cap-e5).
+
+<a id="def-pt4-cap-ve"></a>
+**`PT4.Cap.VE`** (line 56). The vector of the vertex `v_i` in the first plane: `(v_i, 0, 1)` times `cos(θ/2)`, with the coordinate that makes it homogeneous in the last place.
+
+```lean
+def PT4.Cap.VE : {n : ℕ} → ZMod n → PT4.Cap.E5 :=
+fun {n : ℕ} (i : ZMod n) ↦
+  ![Real.cos (PT4.Cap.ang i + PT4.Cap.th n / 2), Real.sin (PT4.Cap.ang i + PT4.Cap.th n / 2), 0, 0,
+    Real.cos (PT4.Cap.th n / 2)]
+```
+
+Uses: [`PT4.Cap.th`](#def-pt4-cap-th), [`PT4.Cap.ang`](#def-pt4-cap-ang), [`PT4.Cap.E5`](#def-pt4-cap-e5).
+
+<a id="def-pt4-cap-vc"></a>
+**`PT4.Cap.VC`** (line 58). The vector `(a_i, 0, cos θ)`: the point `a_i` of the first plane divided by `cos θ`, in homogeneous form.
+
+```lean
+def PT4.Cap.VC : {n : ℕ} → ZMod n → PT4.Cap.E5 :=
+fun {n : ℕ} (i : ZMod n) ↦ ![Real.cos (PT4.Cap.ang i), Real.sin (PT4.Cap.ang i), 0, 0, Real.cos (PT4.Cap.th n)]
+```
+
+Uses: [`PT4.Cap.th`](#def-pt4-cap-th), [`PT4.Cap.ang`](#def-pt4-cap-ang), [`PT4.Cap.E5`](#def-pt4-cap-e5).
+
+<a id="def-pt4-cap-ue"></a>
+**`PT4.Cap.UE`** (line 60). The vector of the vertex `u_j` in the second plane: `(0, v_j, 1)` times `cos(θ/2)`, with the coordinate that makes it homogeneous in the last place.
+
+```lean
+def PT4.Cap.UE : {n : ℕ} → ZMod n → PT4.Cap.E5 :=
+fun {n : ℕ} (j : ZMod n) ↦
+  ![0, 0, Real.cos (PT4.Cap.ang j + PT4.Cap.th n / 2), Real.sin (PT4.Cap.ang j + PT4.Cap.th n / 2),
+    Real.cos (PT4.Cap.th n / 2)]
+```
+
+Uses: [`PT4.Cap.th`](#def-pt4-cap-th), [`PT4.Cap.ang`](#def-pt4-cap-ang), [`PT4.Cap.E5`](#def-pt4-cap-e5).
+
+<a id="def-pt4-cap-uc"></a>
+**`PT4.Cap.UC`** (line 62). The vector `(0, a_j, cos θ)`: the point `a_j` of the second plane divided by `cos θ`, in homogeneous form.
+
+```lean
+def PT4.Cap.UC : {n : ℕ} → ZMod n → PT4.Cap.E5 :=
+fun {n : ℕ} (j : ZMod n) ↦ ![0, 0, Real.cos (PT4.Cap.ang j), Real.sin (PT4.Cap.ang j), Real.cos (PT4.Cap.th n)]
+```
+
+Uses: [`PT4.Cap.th`](#def-pt4-cap-th), [`PT4.Cap.ang`](#def-pt4-cap-ang), [`PT4.Cap.E5`](#def-pt4-cap-e5).
+
+<a id="def-pt4-cap-ctr"></a>
+**`PT4.Cap.ctr`** (line 64). The common centre.
+
+```lean
+def PT4.Cap.ctr : PT4.Cap.E5 :=
+![0, 0, 0, 0, 1]
+```
+
+Uses: [`PT4.Cap.E5`](#def-pt4-cap-e5).
+
+<a id="def-pt4-cap-p"></a>
+**`PT4.Cap.p`** (line 73). The number `1 - cos θ`.
+
+```lean
+def PT4.Cap.p : ℕ → ℝ :=
+fun (n : ℕ) ↦ 1 - Real.cos (PT4.Cap.th n)
+```
+
+Uses: [`PT4.Cap.th`](#def-pt4-cap-th).
+
+<a id="def-pt4-cap-q"></a>
+**`PT4.Cap.q`** (line 75). The number `cos θ - cos 2θ`.
+
+```lean
+def PT4.Cap.q : ℕ → ℝ :=
+fun (n : ℕ) ↦ Real.cos (PT4.Cap.th n) - Real.cos (2 * PT4.Cap.th n)
+```
+
+Uses: [`PT4.Cap.th`](#def-pt4-cap-th).
+
+<a id="def-pt4-cap-q"></a>
+**`PT4.Cap.Q`** (line 77). The number `cos(θ/2) - cos(3θ/2)`.
+
+```lean
+def PT4.Cap.Q : ℕ → ℝ :=
+fun (n : ℕ) ↦ Real.cos (PT4.Cap.th n / 2) - Real.cos (3 * PT4.Cap.th n / 2)
+```
+
+Uses: [`PT4.Cap.th`](#def-pt4-cap-th).
+
+<a id="def-pt4-cap-kind"></a>
+**`PT4.Cap.Kind`** (line 80). The five kinds of caps of Section 3: `D`, `D'`, `X`, `X'` and `O`.
+
+```lean
+inductive PT4.Cap.Kind : Type
+number of parameters: 0
+constructors:
+PT4.Cap.Kind.D : PT4.Cap.Kind
+PT4.Cap.Kind.D' : PT4.Cap.Kind
+PT4.Cap.Kind.X : PT4.Cap.Kind
+PT4.Cap.Kind.X' : PT4.Cap.Kind
+PT4.Cap.Kind.O : PT4.Cap.Kind
+```
+
+<a id="def-pt4-cap-cap"></a>
+**`PT4.Cap.cap`** (line 105). The vertex of a cap.
+
+```lean
+def PT4.Cap.cap : {n : ℕ} → PT4.Cap.Kind → PT4.Cap.Cl n → PT4.Cap.E5 :=
+fun {n : ℕ} (x : PT4.Cap.Kind) (x_1 : PT4.Cap.Cl n) ↦
+  match x, x_1 with
+  | PT4.Cap.Kind.D, c => PT4.Cap.p n • PT4.Cap.VE c.1 + PT4.Cap.Q n • PT4.Cap.UC c.2
+  | PT4.Cap.Kind.D', c => PT4.Cap.Q n • PT4.Cap.VC c.1 + PT4.Cap.p n • PT4.Cap.UE c.2
+  | PT4.Cap.Kind.X, c => PT4.Cap.p n • PT4.Cap.VC c.1 + PT4.Cap.q n • PT4.Cap.UC c.2
+  | PT4.Cap.Kind.X', c => PT4.Cap.q n • PT4.Cap.VC c.1 + PT4.Cap.p n • PT4.Cap.UC c.2
+  | PT4.Cap.Kind.O, c => PT4.Cap.VC c.1 + PT4.Cap.UC c.2 + PT4.Cap.p n • PT4.Cap.ctr
+```
+
+Uses: [`PT4.Cap.VC`](#def-pt4-cap-vc), [`PT4.Cap.Cl`](#def-pt4-cap-cl), [`PT4.Cap.VE`](#def-pt4-cap-ve), [`PT4.Cap.UC`](#def-pt4-cap-uc), [`PT4.Cap.UE`](#def-pt4-cap-ue), [`PT4.Cap.q`](#def-pt4-cap-q), [`PT4.Cap.ctr`](#def-pt4-cap-ctr), [`PT4.Cap.p`](#def-pt4-cap-p), [`PT4.Cap.Kind`](#def-pt4-cap-kind), [`PT4.Cap.Q`](#def-pt4-cap-q), [`PT4.Cap.E5`](#def-pt4-cap-e5).
+
+### File `Library/ComplexSolutions/LocalDimension.lean`
+
+<a id="def-pl-f2-locdim"></a>
+**`PL.F2.LocDim`** (line 38). The local dimension at the point p of the complex solution set of the ideal I: the Krull dimension of the local ring O_p / I O_p.
+
+```lean
+def PL.F2.LocDim : {σ : Type} → Ideal (MvPolynomial σ ℂ) → (σ → ℂ) → WithBot ℕ∞ :=
+fun {σ : Type} (I : Ideal (MvPolynomial σ ℂ)) (p : σ → ℂ) ↦
+  ringKrullDim
+    (Localization.AtPrime (MvPolynomial.vanishingIdeal ℂ {p}) ⧸
+      Ideal.map (algebraMap (MvPolynomial σ ℂ) (Localization.AtPrime (MvPolynomial.vanishingIdeal ℂ {p}))) I)
+```
+
+### File `Library/ComplexSolutions/NearPoint.lean`
+
+<a id="def-pl-f2-lin"></a>
+**`PL.F2.lin`** (line 58). The form with the coefficients c.
+
+```lean
+def PL.F2.lin : {d : ℕ} → PT4Fin.Eh d → Module.Dual ℝ (PT4Fin.Eh d) :=
+fun {d : ℕ} (c : PT4Fin.Eh d) ↦
+  c.1 • LinearMap.fst ℝ ℝ (Fin d → ℝ) + ∑ k : Fin d, c.2 k • LinearMap.proj k ∘ₗ LinearMap.snd ℝ ℝ (Fin d → ℝ)
+```
+
+Uses: [`PT4Fin.Eh`](#def-pt4fin-eh).
+
+### File `Library/ComplexSolutions/NormalizedSystem.lean`
+
+<a id="def-pl-f2-vars"></a>
+**`PL.F2.Vars`** (line 81). The coordinates of the vectors of the vertices and of the forms of the facets.
+
+```lean
+@[reducible] def PL.F2.Vars : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Type :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦ (ι ⊕ PT4Fin.Fct v) × Fin (d + 1)
+```
+
+Uses: [`PT4Fin.Fct`](#def-pt4fin-fct).
+
+<a id="def-pl-f2-base"></a>
+**`PL.F2.base`** (line 84). The base point: the vectors (1, v i) and the forms (b F, a F).
+
+```lean
+def PL.F2.base : {ι : Type} →
+  {d : ℕ} → (v : ι → Fin d → ℝ) → (PT4Fin.Fct v → ℝ) → (PT4Fin.Fct v → Fin d → ℝ) → PL.F2.Vars v → ℝ :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (b : PT4Fin.Fct v → ℝ) (a : PT4Fin.Fct v → Fin d → ℝ) (s : PL.F2.Vars v) ↦
+  Sum.elim (fun (i : ι) ↦ Fin.cons 1 (v i)) (fun (F : PT4Fin.Fct v) ↦ Fin.cons (b F) (a F)) s.1 s.2
+```
+
+Uses: [`PT4Fin.Fct`](#def-pt4fin-fct), [`PL.F2.Vars`](#def-pl-f2-vars).
+
+<a id="def-pl-f2-toc"></a>
+**`PL.F2.toC`** (line 88). A real point as a complex point.
+
+```lean
+def PL.F2.toC : {σ : Type} → (σ → ℝ) → σ → ℂ :=
+fun {σ : Type} (z : σ → ℝ) (s : σ) ↦ ↑(z s)
+```
+
+<a id="def-pl-f2-eqs"></a>
+**`PL.F2.Eqs`** (line 91). The names of the equations: incident pairs, coordinates of the d+1 fixed vertices, edges of the tree.
+
+```lean
+@[reducible] def PL.F2.Eqs : {ι : Type} → {d : ℕ} → (v : ι → Fin d → ℝ) → SimpleGraph (ι ⊕ PT4Fin.Fct v) → Type :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (T : SimpleGraph (ι ⊕ PT4Fin.Fct v)) ↦
+  { p : PT4Fin.Fct v × ι // p.2 ∈ ↑p.1 } ⊕ Fin (d + 1) × Fin (d + 1) ⊕ ↑T.edgeSet
+```
+
+Uses: [`PT4Fin.hom`](#def-pt4fin-hom), [`PU6.IsFace`](#def-pu6-isface), [`PT4Fin.Fct`](#def-pt4fin-fct), [`PT4Fin.Eh`](#def-pt4fin-eh).
+
+<a id="def-pl-f2-sys"></a>
+**`PL.F2.sys`** (line 95). The normalized complex system.
+
+```lean
+def PL.F2.sys : {ι : Type} →
+  {d : ℕ} →
+    (v : ι → Fin d → ℝ) →
+      (PT4Fin.Fct v → ℝ) →
+        (PT4Fin.Fct v → Fin d → ℝ) →
+          (Fin (d + 1) → ι) → (T : SimpleGraph (ι ⊕ PT4Fin.Fct v)) → PL.F2.Eqs v T → MvPolynomial (PL.F2.Vars v) ℂ :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (b : PT4Fin.Fct v → ℝ) (a : PT4Fin.Fct v → Fin d → ℝ) (B : Fin (d + 1) → ι)
+    (T : SimpleGraph (ι ⊕ PT4Fin.Fct v)) ↦
+  Sum.elim (fun (p : { p : PT4Fin.Fct v × ι // p.2 ∈ ↑p.1 }) ↦ PT4FlagC.val (↑p).1 (↑p).2)
+    (Sum.elim
+      (fun (q : Fin (d + 1) × Fin (d + 1)) ↦
+        MvPolynomial.X (Sum.inl (B q.1), q.2) - MvPolynomial.C (PT4FlagP.cx v (B q.1) q.2))
+      fun (e : ↑T.edgeSet) ↦
+      PT4FlagC.edgePoly (PT4FlagP.cx v) (fun (F : PT4Fin.Fct v) ↦ PT4FlagP.cf (b F) (a F)) (Quot.out ↑e).1
+        (Quot.out ↑e).2)
+```
+
+Uses: [`PT4FlagC.edgePoly`](#def-pt4flagc-edgepoly), [`PT4FlagC.val`](#def-pt4flagc-val), [`PL.F2.Eqs`](#def-pl-f2-eqs), [`PT4Fin.hom`](#def-pt4fin-hom), [`PU6.IsFace`](#def-pu6-isface), [`PT4Fin.Fct`](#def-pt4fin-fct), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4FlagP.cx`](#def-pt4flagp-cx), [`PT4FlagP.cf`](#def-pt4flagp-cf), [`PL.F2.Vars`](#def-pl-f2-vars).
+
+<a id="def-pl-f2-isnorm"></a>
+**`PL.F2.IsNorm`** (line 101). A normalization: d+1 independent vertex vectors, and a spanning tree of the graph of the non-incident pairs.
+
+```lean
+structure PL.F2.IsNorm {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (B : Fin (d + 1) → ι)
+  (T : SimpleGraph (ι ⊕ PT4Fin.Fct v)) : Prop
+number of parameters: 5
+fields:
+  PL.F2.IsNorm.indep : LinearIndependent ℝ (PT4Fin.hom v ∘ B)
+  PL.F2.IsNorm.tree : T.IsTree
+  PL.F2.IsNorm.edge : ∀ (u w : ι ⊕ PT4Fin.Fct v),
+      T.Adj u w → ∃ (i : ι) (F : PT4Fin.Fct v), (u = Sum.inl i ∧ w = Sum.inr F ∨ w = Sum.inl i ∧ u = Sum.inr F) ∧ i ∉ ↑F
+constructor:
+  PL.F2.IsNorm.mk {ι : Type} {d : ℕ} {v : ι → Fin d → ℝ} {B : Fin (d + 1) → ι} {T : SimpleGraph (ι ⊕ PT4Fin.Fct v)}
+    (indep : LinearIndependent ℝ (PT4Fin.hom v ∘ B)) (tree : T.IsTree)
+    (edge :
+      ∀ (u w : ι ⊕ PT4Fin.Fct v),
+        T.Adj u w →
+          ∃ (i : ι) (F : PT4Fin.Fct v), (u = Sum.inl i ∧ w = Sum.inr F ∨ w = Sum.inl i ∧ u = Sum.inr F) ∧ i ∉ ↑F) :
+    PL.F2.IsNorm v B T
+```
+
+Uses: [`PT4Fin.hom`](#def-pt4fin-hom), [`PU6.IsFace`](#def-pu6-isface), [`PT4Fin.Fct`](#def-pt4fin-fct), [`PT4Fin.Eh`](#def-pt4fin-eh).
+
+<a id="def-pl-f2-vecs"></a>
+**`PL.F2.vecs`** (line 156). The vectors of a real point.
+
+```lean
+def PL.F2.vecs : {ι : Type} → {d : ℕ} → {v : ι → Fin d → ℝ} → (PL.F2.Vars v → ℝ) → ι → PT4Fin.Eh d :=
+fun {ι : Type} {d : ℕ} {v : ι → Fin d → ℝ} (z : PL.F2.Vars v → ℝ) (i : ι) ↦
+  (z (Sum.inl i, 0), fun (k : Fin d) ↦ z (Sum.inl i, k.succ))
+```
+
+Uses: [`PT4Fin.Fct`](#def-pt4fin-fct), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PL.F2.Vars`](#def-pl-f2-vars).
+
+<a id="def-pl-f2-forms"></a>
+**`PL.F2.forms`** (line 159). The forms of a real point.
+
+```lean
+def PL.F2.forms : {ι : Type} →
+  {d : ℕ} → {v : ι → Fin d → ℝ} → (PL.F2.Vars v → ℝ) → PT4Fin.Fct v → Module.Dual ℝ (PT4Fin.Eh d) :=
+fun {ι : Type} {d : ℕ} {v : ι → Fin d → ℝ} (z : PL.F2.Vars v → ℝ) (F : PT4Fin.Fct v) ↦
+  PL.F2.lin (z (Sum.inr F, 0), fun (k : Fin d) ↦ z (Sum.inr F, k.succ))
+```
+
+Uses: [`PT4Fin.Fct`](#def-pt4fin-fct), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PL.F2.lin`](#def-pl-f2-lin), [`PL.F2.Vars`](#def-pl-f2-vars).
+
+### File `Library/ComplexSolutions/SlackIdeal.lean`
+
+<a id="def-pl-f2-ni"></a>
+**`PL.F2.NI`** (line 62). The non-incident pairs (facet, vertex): the variables of the slack ideal.
+
+```lean
+@[reducible] def PL.F2.NI : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Type :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦ { p : PT4Fin.Fct v × ι // p.2 ∉ ↑p.1 }
+```
+
+Uses: [`PT4Fin.hom`](#def-pt4fin-hom), [`PU6.IsFace`](#def-pu6-isface), [`PT4Fin.Fct`](#def-pt4fin-fct), [`PT4Fin.Eh`](#def-pt4fin-eh).
+
+<a id="def-pl-f2-symslack"></a>
+**`PL.F2.symSlack`** (line 66). The symbolic slack matrix.
+
+```lean
+def PL.F2.symSlack : {ι : Type} →
+  {d : ℕ} → (v : ι → Fin d → ℝ) → Matrix (PT4Fin.Fct v) ι (MvPolynomial (PL.F2.NI v) ℂ) :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (F : PT4Fin.Fct v) (i : ι) ↦
+  if h : i ∉ ↑F then MvPolynomial.X ⟨(F, i), h⟩ else 0
+```
+
+Uses: [`PL.F2.NI`](#def-pl-f2-ni), [`PT4Fin.hom`](#def-pt4fin-hom), [`PU6.IsFace`](#def-pu6-isface), [`PT4Fin.Fct`](#def-pt4fin-fct), [`PT4Fin.Eh`](#def-pt4fin-eh).
+
+<a id="def-pl-f2-minorideal"></a>
+**`PL.F2.minorIdeal`** (line 69). The ideal of the (d+2)-minors of the symbolic slack matrix.
+
+```lean
+def PL.F2.minorIdeal : {ι : Type} → {d : ℕ} → (v : ι → Fin d → ℝ) → Ideal (MvPolynomial (PL.F2.NI v) ℂ) :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦
+  Ideal.span
+    {f : MvPolynomial (PL.F2.NI v) ℂ |
+      ∃ (r : Fin (d + 2) → PT4Fin.Fct v) (c : Fin (d + 2) → ι), f = ((PL.F2.symSlack v).submatrix r c).det}
+```
+
+Uses: [`PL.F2.NI`](#def-pl-f2-ni), [`PT4Fin.Fct`](#def-pt4fin-fct), [`PL.F2.symSlack`](#def-pl-f2-symslack).
+
+<a id="def-pl-f2-slackideal"></a>
+**`PL.F2.slackIdeal`** (line 73). **the slack ideal**: the saturation by the product of all variables.
+
+```lean
+def PL.F2.slackIdeal : {ι : Type} → {d : ℕ} → (v : ι → Fin d → ℝ) → Ideal (MvPolynomial (PL.F2.NI v) ℂ) :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦
+  {
+    carrier :=
+      {f : MvPolynomial (PL.F2.NI v) ℂ |
+        ∃ (k : ℕ), (∏ᶠ (p : PL.F2.NI v), MvPolynomial.X p) ^ k * f ∈ PL.F2.minorIdeal v},
+    add_mem' := @PL.F2.slackIdeal._proof_1 ι d v, zero_mem' := PL.F2.slackIdeal._proof_2 v,
+    smul_mem' := PL.F2.slackIdeal._proof_3 v }
+```
+
+Uses: [`PL.F2.NI`](#def-pl-f2-ni), [`PL.F2.minorIdeal`](#def-pl-f2-minorideal).
+
+<a id="def-pl-f2-istoric"></a>
+**`PL.F2.IsToric`** (line 97). A toric ideal: the kernel of a map x_j -> t^(A_j) into a Laurent polynomial ring.
+
+```lean
+def PL.F2.IsToric : {σ : Type} → Ideal (MvPolynomial σ ℂ) → Prop :=
+fun {σ : Type} (I : Ideal (MvPolynomial σ ℂ)) ↦
+  ∃ (n : ℕ) (A : σ → Fin n → ℤ), I = RingHom.ker (MvPolynomial.aeval fun (j : σ) ↦ AddMonoidAlgebra.single (A j) 1)
+```
+
+### File `Library/DimSix/Main.lean`
+
+<a id="def-pu6-ispolytope"></a>
+**`PU6.IsPolytope`** (line 54). `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
+
+```lean
+def PU6.IsPolytope : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦ affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+```
+
+<a id="def-pu6-isface"></a>
+**`PU6.IsFace`** (line 58). `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
+
+```lean
+def PU6.IsFace : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) ↦
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+```
+
+<a id="def-pu6-iscombiso"></a>
+**`PU6.IsCombIso`** (line 62). The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
+
+```lean
+def PU6.IsCombIso : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop :=
+fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) ↦
+  ∀ (Z : Set ι), PU6.IsFace v Z ↔ PU6.IsFace w (⇑σ '' Z)
+```
+
+Uses: [`PU6.IsFace`](#def-pu6-isface).
+
+<a id="def-pu6-combequiv"></a>
+**`PU6.CombEquiv`** (line 66). Combinatorial equivalence.
+
+```lean
+def PU6.CombEquiv : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → Prop :=
+fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) ↦ ∃ (σ : ι ≃ κ), PU6.IsCombIso v w σ
+```
+
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso).
+
+<a id="def-pu6-isprojiso"></a>
+**`PU6.IsProjIso`** (line 70). A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
+
+```lean
+def PU6.IsProjIso : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop :=
+fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) ↦
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : ι → ℝ), ∀ (i : ι), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+```
+
+<a id="def-pu6-projequiv"></a>
+**`PU6.ProjEquiv`** (line 76). Projective equivalence: some bijection of the vertices is induced by a projective map.
+
+```lean
+def PU6.ProjEquiv : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → Prop :=
+fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) ↦ ∃ (σ : ι ≃ κ), PU6.IsProjIso v w σ
+```
+
+Uses: [`PU6.IsProjIso`](#def-pu6-isprojiso).
+
+<a id="def-pu6-projectivelyunique"></a>
+**`PU6.ProjectivelyUnique`** (line 80). A polytope is projectively unique when the projective transformations act transitively on its realizations with labelled vertices: for each polytope `w` and each isomorphism `σ` of the face lattices, a projective transformation carries `v i` to `w (σ i)` for all `i`.
+
+```lean
+def PU6.ProjectivelyUnique : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
+    PU6.IsPolytope w → ∀ (σ : ι ≃ κ), PU6.IsCombIso v w σ → PU6.IsProjIso v w σ
+```
+
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+<a id="def-pu6-hpu"></a>
+**`PU6.HPU`** (line 96). Homogeneous projective uniqueness (strong form: only one direction of the face correspondence is used).
+
+```lean
+def PU6.HPU : {ι E : Type} → [inst : AddCommGroup E] → [_root_.Module ℝ E] → (ι → E) → Prop :=
+fun {ι E : Type} [AddCommGroup E] [_root_.Module ℝ E] (x : ι → E) ↦
+  ∀ (E' : Type) [inst_2 : AddCommGroup E'] [inst_3 : _root_.Module ℝ E'] [FiniteDimensional ℝ E'],
+    Module.finrank ℝ E' = Module.finrank ℝ E →
+      ∀ (x' : ι → E'),
+        (∀ (H : Module.Dual ℝ E),
+            (∀ (i : ι), 0 ≤ H (x i)) →
+              ∃ (H' : Module.Dual ℝ E'), ∀ (i : ι), 0 ≤ H' (x' i) ∧ (H' (x' i) = 0 ↔ H (x i) = 0)) →
+          ∃ (g : E ≃ₗ[ℝ] E') (k : ι → ℝ), ∀ (i : ι), 0 < k i ∧ x' i = k i • g (x i)
+```
+
+<a id="def-pu6-hpoly"></a>
+**`PU6.HPoly`** (line 103). Homogeneous polytopes: the vectors span, lie in an open half-space, and each of them is an exposed ray.
+
+```lean
+structure PU6.HPoly {ι E : Type} [AddCommGroup E] [_root_.Module ℝ E] (x : ι → E) : Prop
+number of parameters: 5
+fields:
+  PU6.HPoly.span : Submodule.span ℝ (Set.range x) = ⊤
+  PU6.HPoly.pos : ∃ (l : Module.Dual ℝ E), ∀ (i : ι), 0 < l (x i)
+  PU6.HPoly.vert : ∀ (i : ι), ∃ (H : Module.Dual ℝ E), H (x i) = 0 ∧ ∀ (j : ι), j ≠ i → 0 < H (x j)
+constructor:
+  PU6.HPoly.mk {ι E : Type} [AddCommGroup E] [_root_.Module ℝ E] {x : ι → E} (span : Submodule.span ℝ (Set.range x) = ⊤)
+    (pos : ∃ (l : Module.Dual ℝ E), ∀ (i : ι), 0 < l (x i))
+    (vert : ∀ (i : ι), ∃ (H : Module.Dual ℝ E), H (x i) = 0 ∧ ∀ (j : ι), j ≠ i → 0 < H (x j)) : PU6.HPoly x
+```
+
+### File `Library/FinitelyManyFacets/Main.lean`
+
+<a id="def-pt4fin-eh"></a>
+**`PT4Fin.Eh`** (line 85). The space `ℝ × ℝ^d`, in which the point `x` of `ℝ^d` is the vector `(1, x)`.
+
+```lean
+@[reducible] def PT4Fin.Eh : ℕ → Type :=
+fun (d : ℕ) ↦ ℝ × (Fin d → ℝ)
+```
+
+<a id="def-pt4fin-isfacet"></a>
+**`PT4Fin.IsFacet`** (line 409). `Z` is the vertex set of a facet: a maximal proper face.
+
+```lean
+def PT4Fin.IsFacet : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) ↦
+  PU6.IsFace v Z ∧ Z ≠ Set.univ ∧ ∀ (Z' : Set ι), PU6.IsFace v Z' → Z ⊆ Z' → Z' = Z ∨ Z' = Set.univ
+```
+
+Uses: [`PU6.IsFace`](#def-pu6-isface).
+
+<a id="def-pt4fin-hom"></a>
+**`PT4Fin.hom`** (line 414). The homogenized vertices.
+
+```lean
+@[reducible] def PT4Fin.hom : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → ι → PT4Fin.Eh d :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (i : ι) ↦ (1, v i)
+```
+
+Uses: [`PT4Fin.Eh`](#def-pt4fin-eh).
+
+<a id="def-pt4fin-fct"></a>
+**`PT4Fin.Fct`** (line 420). The faces of rank `d` (affine dimension `d - 1`).
+
+```lean
+@[reducible] def PT4Fin.Fct : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Type :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦
+  { Z : Set ι // PU6.IsFace v Z ∧ Module.finrank ℝ ↥(Submodule.span ℝ (PT4Fin.hom v '' Z)) = d }
+```
+
+Uses: [`PT4Fin.hom`](#def-pt4fin-hom), [`PU6.IsFace`](#def-pu6-isface), [`PT4Fin.Eh`](#def-pt4fin-eh).
+
+### File `Library/FlagCounterexample/End.lean`
+
+<a id="def-pt4-acn-co"></a>
+**`PT4.Acn.co`** (line 80). The coefficients of the six caps of the gadget.
+
+```lean
+def PT4.Acn.co : Fin 6 → Fin 5 → ℤ :=
+![![17, 78, 201, -612, 1444], ![19, 81, 39, -1047, 3212], ![7, 8, -41, 30, 52], ![18, 5, 84, 19, 66],
+  ![120, 289, -240, -1141, 12], ![40, 21, 0, -105, -4]]
+```
+
+<a id="def-pt4-acn-pz"></a>
+**`PT4.Acn.Pz`** (line 84). The value of the cap with the number `κ` of the gadget at a grid point with integer coordinates: the polynomial with the coefficients `co κ`.
+
+```lean
+def PT4.Acn.Pz : Fin 6 → ℤ → ℤ → ℤ :=
+fun (κ : Fin 6) (x z : ℤ) ↦
+  PT4.Acn.co κ 0 * x ^ 2 + PT4.Acn.co κ 1 * z ^ 2 + PT4.Acn.co κ 2 * x + PT4.Acn.co κ 3 * z + PT4.Acn.co κ 4
+```
+
+Uses: [`PT4.Acn.co`](#def-pt4-acn-co).
+
+<a id="def-pt4-acn-mk"></a>
+**`PT4.Acn.mk`** (line 90). The cap with the coefficients `co κ`, moved by (x0, z0).
+
+```lean
+def PT4.Acn.mk : Fin 6 → ℝ → ℝ → PT4.Arith.Ell :=
+fun (κ : Fin 6) (x0 z0 : ℝ) ↦
+  { la := ↑(PT4.Acn.co κ 0), mu := ↑(PT4.Acn.co κ 1),
+    rho :=
+      ↑(PT4.Acn.co κ 2) ^ 2 / (4 * ↑(PT4.Acn.co κ 0)) + ↑(PT4.Acn.co κ 3) ^ 2 / (4 * ↑(PT4.Acn.co κ 1)) -
+        ↑(PT4.Acn.co κ 4),
+    c := x0 - ↑(PT4.Acn.co κ 2) / (2 * ↑(PT4.Acn.co κ 0)), d := z0 - ↑(PT4.Acn.co κ 3) / (2 * ↑(PT4.Acn.co κ 1)) }
+```
+
+Uses: [`PT4.Acn.co`](#def-pt4-acn-co), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-acn-sk"></a>
+**`PT4.Acn.sk`** (line 167). The first grid coordinates of the seven points of the gadget, each plus 2, so that no number is negative (this file lists the points in another order than Table 12.1).
+
+```lean
+def PT4.Acn.sk : Fin 7 → ℕ :=
+![2, 0, 3, 0, 1, 3, 0]
+```
+
+<a id="def-pt4-acn-sr"></a>
+**`PT4.Acn.sr`** (line 169). The second grid coordinates of the seven points of the gadget (this file lists the points in another order than Table 12.1).
+
+```lean
+def PT4.Acn.sr : Fin 7 → ℕ :=
+![0, 3, 4, 4, 5, 0, 1]
+```
+
+<a id="def-pt4-acn-s1"></a>
+**`PT4.Acn.s1`** (line 171). The number of the first cap that has the value 0 at each of the seven points; the numbers 0 to 5 stand for the caps `R_1, R_2, R_3, R_4, W_1, W_2`.
+
+```lean
+def PT4.Acn.s1 : Fin 7 → Fin 6 :=
+![4, 4, 4, 0, 1, 2, 3]
+```
+
+<a id="def-pt4-acn-s2"></a>
+**`PT4.Acn.s2`** (line 173). The number of the second cap that has the value 0 at each of the seven points, with the same numbers for the caps.
+
+```lean
+def PT4.Acn.s2 : Fin 7 → Fin 6 :=
+![5, 5, 5, 5, 5, 4, 4]
+```
+
+<a id="def-pt4-acn-gi"></a>
+**`PT4.Acn.Gi`** (line 189). The names of the caps of `P(a,b)`: a copy `(i,j)` of the gadget and one of its six caps.
+
+```lean
+@[reducible] def PT4.Acn.Gi : ℕ → ℕ → Type :=
+fun (a b : ℕ) ↦ Fin a × Fin b × Fin 6
+```
+
+<a id="def-pt4-acn-gs"></a>
+**`PT4.Acn.Gs`** (line 191). The names of the special points of `P(a,b)`: a copy `(i,j)` of the gadget and one of its seven points.
+
+```lean
+@[reducible] def PT4.Acn.Gs : ℕ → ℕ → Type :=
+fun (a b : ℕ) ↦ Fin a × Fin b × Fin 7
+```
+
+<a id="def-pt4-acn-gad"></a>
+**`PT4.Acn.gad`** (line 193). The caps of the `a·b` copies of the gadget.
+
+```lean
+def PT4.Acn.gad : (a b : ℕ) → PT4.Acn.Gi a b → PT4.Arith.Ell :=
+fun (a b : ℕ) (g : PT4.Acn.Gi a b) ↦ PT4.Acn.mk g.2.2 (12 + 17 * ↑↑g.1) (6 + 14 * ↑↑g.2.1)
+```
+
+Uses: [`PT4.Acn.mk`](#def-pt4-acn-mk), [`PT4.Acn.Gi`](#def-pt4-acn-gi), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-acn-pk"></a>
+**`PT4.Acn.pk`** (line 335). The column of the special point: `10 + 17i` plus its column in the gadget (`sk`), for the copy `(i,j)`.
+
+```lean
+def PT4.Acn.pk : {a b : ℕ} → PT4.Acn.Gs a b → ℕ :=
+fun {a b : ℕ} (s : PT4.Acn.Gs a b) ↦ 10 + 17 * ↑s.1 + PT4.Acn.sk s.2.2
+```
+
+Uses: [`PT4.Acn.Gs`](#def-pt4-acn-gs), [`PT4.Acn.sk`](#def-pt4-acn-sk).
+
+<a id="def-pt4-acn-pr"></a>
+**`PT4.Acn.pr`** (line 337). The row of the special point: `6 + 14j` plus its row in the gadget (`sr`), for the copy `(i,j)`.
+
+```lean
+def PT4.Acn.pr : {a b : ℕ} → PT4.Acn.Gs a b → ℕ :=
+fun {a b : ℕ} (s : PT4.Acn.Gs a b) ↦ 6 + 14 * ↑s.2.1 + PT4.Acn.sr s.2.2
+```
+
+Uses: [`PT4.Acn.Gs`](#def-pt4-acn-gs), [`PT4.Acn.sr`](#def-pt4-acn-sr).
+
+<a id="def-pt4-acn-p1"></a>
+**`PT4.Acn.p1`** (line 339). The first of the two caps that have the value 0 at the special point, in the same copy of the gadget.
+
+```lean
+def PT4.Acn.p1 : {a b : ℕ} → PT4.Acn.Gs a b → PT4.Acn.Gi a b :=
+fun {a b : ℕ} (s : PT4.Acn.Gs a b) ↦ (s.1, s.2.1, PT4.Acn.s1 s.2.2)
+```
+
+Uses: [`PT4.Acn.s1`](#def-pt4-acn-s1), [`PT4.Acn.Gs`](#def-pt4-acn-gs), [`PT4.Acn.Gi`](#def-pt4-acn-gi).
+
+<a id="def-pt4-acn-p2"></a>
+**`PT4.Acn.p2`** (line 341). The second of the two caps that have the value 0 at the special point, in the same copy of the gadget.
+
+```lean
+def PT4.Acn.p2 : {a b : ℕ} → PT4.Acn.Gs a b → PT4.Acn.Gi a b :=
+fun {a b : ℕ} (s : PT4.Acn.Gs a b) ↦ (s.1, s.2.1, PT4.Acn.s2 s.2.2)
+```
+
+Uses: [`PT4.Acn.s2`](#def-pt4-acn-s2), [`PT4.Acn.Gs`](#def-pt4-acn-gs), [`PT4.Acn.Gi`](#def-pt4-acn-gi).
+
+<a id="def-pt4-acn-acn"></a>
+**`PT4.Acn.acn`** (line 628). THE POLYTOPE P(a,b): the host on the grid 0..17a+101, 0..14b+101 with a*b acnode gadgets.
+
+```lean
+def PT4.Acn.acn : (a b : ℕ) → PT4.Arith.Vtx (PT4.Acn.Gi a b) (17 * a + 1) (14 * b + 1) ∅ → Fin 4 → ℝ :=
+fun (a b : ℕ) ↦ PT4.Arith.pol (17 * a + 1) (14 * b + 1) ∅ (PT4.Acn.gad a b)
+```
+
+Uses: [`PT4.Acn.gad`](#def-pt4-acn-gad), [`PT4.Arith.Vtx`](#def-pt4-arith-vtx), [`PT4.Arith.pol`](#def-pt4-arith-pol), [`PT4.Acn.Gi`](#def-pt4-acn-gi).
+
+### File `Library/FlagCounterexample/Poly.lean`
+
+<a id="def-pt4-acn-si"></a>
+**`PT4.Acn.SI`** (line 388). The vertices on the facet of the special point s: the sides v_k, u_(r-1), u_r and two caps.
+
+```lean
+def PT4.Acn.SI : {ι : Type} →
+  {N1 M1 : ℕ} → {σ : Type} → (σ → ℕ) → (σ → ℕ) → (σ → ι) → (σ → ι) → σ → PT4.Arith.Vtx ι N1 M1 ∅ → Prop :=
+fun {ι : Type} {N1 M1 : ℕ} {σ : Type} (k r : σ → ℕ) (c₁ c₂ : σ → ι) (s : σ) (x : PT4.Arith.Vtx ι N1 M1 ∅) ↦
+  match x with
+  | Sum.inl i => i.val = k s
+  | Sum.inr (Sum.inl j) => j.val + 1 = r s ∨ j.val = r s
+  | Sum.inr (Sum.inr (Sum.inl i)) => i = c₁ s ∨ i = c₂ s
+  | Sum.inr (Sum.inr (Sum.inr val)) => False
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.Vtx`](#def-pt4-arith-vtx), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.nn`](#def-pt4-arith-nn).
+
+### File `Library/FlagInequality/Core.lean`
+
+<a id="def-pt4flagc-pt"></a>
+**`PT4FlagC.pt`** (line 136). The coordinates of all points and all forms.
+
+```lean
+def PT4FlagC.pt : {ι Φ : Type} → {r : ℕ} → (ι → Fin r → ℂ) → (Φ → Fin r → ℂ) → (ι ⊕ Φ) × Fin r → ℂ :=
+fun {ι Φ : Type} {r : ℕ} (x : ι → Fin r → ℂ) (a : Φ → Fin r → ℂ) (s : (ι ⊕ Φ) × Fin r) ↦ Sum.elim x a s.1 s.2
+```
+
+<a id="def-pt4flagc-equivalent"></a>
+**`PT4FlagC.Equivalent`** (line 139). Points and forms are equivalent: one linear isomorphism and one factor for each point and each form.
+
+```lean
+def PT4FlagC.Equivalent : {ι Φ : Type} →
+  {r : ℕ} → (ι → Fin r → ℂ) → (Φ → Fin r → ℂ) → (ι → Fin r → ℂ) → (Φ → Fin r → ℂ) → Prop :=
+fun {ι Φ : Type} {r : ℕ} (x : ι → Fin r → ℂ) (a : Φ → Fin r → ℂ) (x' : ι → Fin r → ℂ) (a' : Φ → Fin r → ℂ) ↦
+  ∃ (g : (Fin r → ℂ) ≃ₗ[ℂ] Fin r → ℂ) (c : ι → ℂ) (d : Φ → ℂ),
+    (∀ (i : ι), c i ≠ 0 ∧ x' i = c i • g (x i)) ∧ ∀ (F : Φ), d F ≠ 0 ∧ ∀ (y : Fin r → ℂ), a' F ⬝ᵥ g y = d F * a F ⬝ᵥ y
+```
+
+<a id="def-pt4flagc-val"></a>
+**`PT4FlagC.val`** (line 151). The value of a form at a point, as a polynomial.
+
+```lean
+def PT4FlagC.val : {ι Φ : Type} → {r : ℕ} → Φ → ι → MvPolynomial ((ι ⊕ Φ) × Fin r) ℂ :=
+fun {ι Φ : Type} {r : ℕ} (F : Φ) (i : ι) ↦ ∑ k : Fin r, MvPolynomial.X (Sum.inr F, k) * MvPolynomial.X (Sum.inl i, k)
+```
+
+<a id="def-pt4flagc-edgepoly"></a>
+**`PT4FlagC.edgePoly`** (line 158). The normalizing equation of an edge.
+
+```lean
+def PT4FlagC.edgePoly : {ι Φ : Type} →
+  {r : ℕ} → (ι → Fin r → ℂ) → (Φ → Fin r → ℂ) → ι ⊕ Φ → ι ⊕ Φ → MvPolynomial ((ι ⊕ Φ) × Fin r) ℂ :=
+fun {ι Φ : Type} {r : ℕ} (x : ι → Fin r → ℂ) (a : Φ → Fin r → ℂ) (x_1 x_2 : ι ⊕ Φ) ↦
+  match x_1, x_2 with
+  | Sum.inl i, Sum.inr F => PT4FlagC.val F i - MvPolynomial.C (a F ⬝ᵥ x i)
+  | Sum.inr F, Sum.inl i => PT4FlagC.val F i - MvPolynomial.C (a F ⬝ᵥ x i)
+  | x, x_3 => 0
+```
+
+Uses: [`PT4FlagC.val`](#def-pt4flagc-val).
+
+### File `Library/FlagInequality/Main.lean`
+
+<a id="def-pt4flagp-ispyramid"></a>
+**`PT4FlagP.IsPyramid`** (line 91). `v` is a pyramid: some facet contains all vertices but one.
+
+```lean
+def PT4FlagP.IsPyramid : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦ ∃ (i : ι), PT4Fin.IsFacet v {j : ι | j ≠ i}
+```
+
+Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet).
+
+<a id="def-pt4flagp-cx"></a>
+**`PT4FlagP.cx`** (line 211). The homogeneous coordinates `(1, v i)` of the vertices, as complex vectors.
+
+```lean
+def PT4FlagP.cx : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → ι → Fin (d + 1) → ℂ :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (i : ι) ↦ Fin.cons 1 fun (k : Fin d) ↦ ↑(v i k)
+```
+
+<a id="def-pt4flagp-cf"></a>
+**`PT4FlagP.cf`** (line 214). The coefficients `(b, a)` of the affine form `b + ∑ a_k y_k`, as a complex vector.
+
+```lean
+def PT4FlagP.cf : {d : ℕ} → ℝ → (Fin d → ℝ) → Fin (d + 1) → ℂ :=
+fun {d : ℕ} (b : ℝ) (a : Fin d → ℝ) ↦ Fin.cons ↑b fun (k : Fin d) ↦ ↑(a k)
+```
+
+<a id="def-pt4flagp-facetforms"></a>
+**`PT4FlagP.FacetForms`** (line 221). `b F + ∑ a_F y >= 0` are the inequalities of the facets of `v`.
+
+```lean
+def PT4FlagP.FacetForms : {ι : Type} →
+  {d : ℕ} → (v : ι → Fin d → ℝ) → (PT4Fin.Fct v → ℝ) → (PT4Fin.Fct v → Fin d → ℝ) → Prop :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (b : PT4Fin.Fct v → ℝ) (a : PT4Fin.Fct v → Fin d → ℝ) ↦
+  ∀ (F : PT4Fin.Fct v) (i : ι), 0 ≤ b F + ∑ k : Fin d, a F k * v i k ∧ (b F + ∑ k : Fin d, a F k * v i k = 0 ↔ i ∈ ↑F)
+```
+
+Uses: [`PT4Fin.hom`](#def-pt4fin-hom), [`PU6.IsFace`](#def-pu6-isface), [`PT4Fin.Fct`](#def-pt4fin-fct), [`PT4Fin.Eh`](#def-pt4fin-eh).
+
+<a id="def-pt4flagp-complexisolated"></a>
+**`PT4FlagP.ComplexIsolated`** (line 225). **Isolated over the complex numbers.** There is a polynomial `h` in the coordinates of the points and forms, not zero at the vertices and facet forms of `v`, such that all complex points `x'` and forms `a'` with the incidences of `v` and with `h ≠ 0` are equivalent to those of `v` (one linear isomorphism, one factor for each point and each form).
+
+```lean
+def PT4FlagP.ComplexIsolated : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦
+  ∃ (b : PT4Fin.Fct v → ℝ) (a : PT4Fin.Fct v → Fin d → ℝ),
+    PT4FlagP.FacetForms v b a ∧
+      ∃ (h : MvPolynomial ((ι ⊕ PT4Fin.Fct v) × Fin (d + 1)) ℂ),
+        (MvPolynomial.eval (PT4FlagC.pt (PT4FlagP.cx v) fun (F : PT4Fin.Fct v) ↦ PT4FlagP.cf (b F) (a F))) h ≠ 0 ∧
+          ∀ (x' : ι → Fin (d + 1) → ℂ) (a' : PT4Fin.Fct v → Fin (d + 1) → ℂ),
+            (∀ (F : PT4Fin.Fct v), ∀ i ∈ ↑F, a' F ⬝ᵥ x' i = 0) →
+              (MvPolynomial.eval (PT4FlagC.pt x' a')) h ≠ 0 →
+                PT4FlagC.Equivalent (PT4FlagP.cx v) (fun (F : PT4Fin.Fct v) ↦ PT4FlagP.cf (b F) (a F)) x' a'
+```
+
+Uses: [`PT4FlagC.Equivalent`](#def-pt4flagc-equivalent), [`PT4FlagP.FacetForms`](#def-pt4flagp-facetforms), [`PT4FlagC.pt`](#def-pt4flagc-pt), [`PT4Fin.hom`](#def-pt4fin-hom), [`PU6.IsFace`](#def-pu6-isface), [`PT4Fin.Fct`](#def-pt4fin-fct), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4FlagP.cx`](#def-pt4flagp-cx), [`PT4FlagP.cf`](#def-pt4flagp-cf).
+
+### File `Library/GridForms/EdgeFacets.lean`
+
+<a id="def-pt4-papform-ccab"></a>
+**`PT4.PapForm.CCab`** (line 40). The set C of caps of P(a,b).
+
+```lean
+def PT4.PapForm.CCab : ℕ → ℕ → Set PT4.Arith.Ell :=
+fun (a b : ℕ) ↦ PT4.PapForm.C0 (17 * a + 1) (14 * b + 1) ∅ ∪ Set.range (PT4.Acn.gad a b)
+```
+
+Uses: [`PT4.Acn.gad`](#def-pt4-acn-gad), [`PT4.Acn.Gi`](#def-pt4-acn-gi), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PapForm.C0`](#def-pt4-papform-c0).
+
+<a id="def-pt4-papform-cpy"></a>
+**`PT4.PapForm.cpy`** (line 92). A cap of the copy (i,j) as an element of C.
+
+```lean
+def PT4.PapForm.cpy : {a b : ℕ} → Fin a → Fin b → Fin 6 → ↑(PT4.PapForm.CCab a b) :=
+fun {a b : ℕ} (i : Fin a) (j : Fin b) (κ : Fin 6) ↦ ⟨PT4.Acn.gad a b (i, j, κ), PT4.PapForm.cpy._proof_1 i j κ⟩
+```
+
+Uses: [`PT4.Acn.gad`](#def-pt4-acn-gad), [`PT4.PapForm.CCab`](#def-pt4-papform-ccab), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+### File `Library/GridForms/Facets.lean`
+
+<a id="def-pt4-papform-isfacet"></a>
+**`PT4.PapForm.IsFacet`** (line 28). Z is the vertex set of a facet of the polytope with the vertices v: a face whose affine span has dimension d - 1.
+
+```lean
+def PT4.PapForm.IsFacet : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) ↦
+  PU6.IsFace v Z ∧ Module.finrank ℝ ↥(vectorSpan ℝ (v '' Z)) + 1 = d
+```
+
+Uses: [`PU6.IsFace`](#def-pu6-isface).
+
+### File `Library/GridForms/FiveVertices.lean`
+
+<a id="def-pt4-papform-edgeval"></a>
+**`PT4.PapForm.edgeVal`** (line 43). (12.4): the value F[e] at the point e = (k + tau, l) inside the grid edge of (k,l), (k+1,l).
+
+```lean
+def PT4.PapForm.edgeVal : ℝ → ℝ → ℝ → (ℝ → ℝ → ℝ) → ℝ :=
+fun (k τ l : ℝ) (F : ℝ → ℝ → ℝ) ↦ (1 - τ) * F k l + τ * F (k + 1) l
+```
+
+<a id="def-pt4-papform-kk"></a>
+**`PT4.PapForm.kk`** (line 46). The first grid coordinates `k` of the seven points `s_1, …, s_7` of Table 12.1; the point is `(k + τ, l)`.
+
+```lean
+def PT4.PapForm.kk : Fin 7 → ℤ :=
+![0, -2, 1, 1, -2, -2, -1]
+```
+
+<a id="def-pt4-papform-nt"></a>
+**`PT4.PapForm.nt`** (line 49). The positions of the seven points of Table 12.1 inside their grid edges, in twentieths.
+
+```lean
+def PT4.PapForm.nt : Fin 7 → ℤ :=
+![2, 5, 8, 18, 4, 12, 18]
+```
+
+<a id="def-pt4-papform-tt"></a>
+**`PT4.PapForm.tt`** (line 51). The positions `τ` of the seven points `s_1, …, s_7` of Table 12.1 inside their grid edges: the numbers `nt` divided by 20.
+
+```lean
+def PT4.PapForm.tt : Fin 7 → ℝ :=
+fun (ν : Fin 7) ↦ ↑(PT4.PapForm.nt ν) / 20
+```
+
+Uses: [`PT4.PapForm.nt`](#def-pt4-papform-nt).
+
+<a id="def-pt4-papform-ll"></a>
+**`PT4.PapForm.ll`** (line 53). The second grid coordinates `l` of the seven points of Table 12.1.
+
+```lean
+def PT4.PapForm.ll : Fin 7 → ℤ :=
+![0, 3, 4, 0, 1, 4, 5]
+```
+
+<a id="def-pt4-papform-z1"></a>
+**`PT4.PapForm.z1`** (line 55). The first of the two caps that have the value 0 at the point `s_ν`; the numbers 0 to 5 stand for the caps `R_1, R_2, R_3, R_4, W_1, W_2`.
+
+```lean
+def PT4.PapForm.z1 : Fin 7 → Fin 6 :=
+![4, 4, 4, 2, 3, 0, 1]
+```
+
+<a id="def-pt4-papform-z2"></a>
+**`PT4.PapForm.z2`** (line 58). The second of the two caps that have the value 0 at the point `s_ν`; the numbers 0 to 5 stand for the caps `R_1, R_2, R_3, R_4, W_1, W_2`.
+
+```lean
+def PT4.PapForm.z2 : Fin 7 → Fin 6 :=
+![5, 5, 5, 4, 4, 5, 5]
+```
+
+<a id="def-pt4-papform-kc"></a>
+**`PT4.PapForm.kC`** (line 71). The first grid coordinate of the point `s_ν` in the copy `(i,j)` of the gadget: `12 + 17i` plus its value in the gadget.
+
+```lean
+def PT4.PapForm.kC : {a : ℕ} → Fin a → Fin 7 → ℤ :=
+fun {a : ℕ} (i : Fin a) (ν : Fin 7) ↦ 12 + 17 * ↑↑i + PT4.PapForm.kk ν
+```
+
+Uses: [`PT4.PapForm.kk`](#def-pt4-papform-kk).
+
+<a id="def-pt4-papform-lc"></a>
+**`PT4.PapForm.lC`** (line 74). The second grid coordinate of the point `s_ν` in the copy `(i,j)` of the gadget: `6 + 14j` plus its value in the gadget.
+
+```lean
+def PT4.PapForm.lC : {b : ℕ} → Fin b → Fin 7 → ℤ :=
+fun {b : ℕ} (j : Fin b) (ν : Fin 7) ↦ 6 + 14 * ↑↑j + PT4.PapForm.ll ν
+```
+
+Uses: [`PT4.PapForm.ll`](#def-pt4-papform-ll).
+
+### File `Library/GridForms/Grid.lean`
+
+<a id="def-pt4-papform-fn"></a>
+**`PT4.PapForm.fn`** (line 37). The function f(x) + g(z) with the coefficients e of 1, x, x^2, z, z^2.
+
+```lean
+def PT4.PapForm.fn : (Fin 5 → ℝ) → ℝ → ℝ → ℝ :=
+fun (e : Fin 5 → ℝ) (x z : ℝ) ↦ e 0 + e 1 * x + e 2 * x ^ 2 + e 3 * z + e 4 * z ^ 2
+```
+
+<a id="def-pt4-papform-iscap"></a>
+**`PT4.PapForm.IsCap`** (line 44). A cap: the three factors are positive.
+
+```lean
+def PT4.PapForm.IsCap : PT4.Arith.Ell → Prop :=
+fun (w : PT4.Arith.Ell) ↦ 0 < w.la ∧ 0 < w.mu ∧ 0 < w.rho
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-papform-openc"></a>
+**`PT4.PapForm.OpenC`** (line 51). A cell is open if it lies in no hole of a cap of CC.
+
+```lean
+def PT4.PapForm.OpenC : (ℕ → ℝ) → (ℕ → ℝ) → Set PT4.Arith.Ell → ℕ → ℕ → Prop :=
+fun (x z : ℕ → ℝ) (CC : Set PT4.Arith.Ell) (t r : ℕ) ↦ ∀ w ∈ CC, ¬w.F (x t) (z r) < 0
+```
+
+Uses: [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-papform-g1"></a>
+**`PT4.PapForm.G1`** (line 54). Condition (G1): the hole of each cap is not empty, the holes of different caps are disjoint, and each rim cell is open.
+
+```lean
+def PT4.PapForm.G1 : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → Set PT4.Arith.Ell → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (CC : Set PT4.Arith.Ell) ↦
+  (∀ w ∈ CC, ∃ (t : ℕ) (r : ℕ), t < n ∧ r < m ∧ w.F (x t) (z r) < 0) ∧
+    (∀ w ∈ CC, ∀ w' ∈ CC, w ≠ w' → ∀ (t r : ℕ), t < n → r < m → ¬(w.F (x t) (z r) < 0 ∧ w'.F (x t) (z r) < 0)) ∧
+      ∀ w ∈ CC, ∀ (t r : ℕ), t < n → r < m → w.F (x t) (z r) = 0 → PT4.PapForm.OpenC x z CC t r
+```
+
+Uses: [`PT4.PapForm.OpenC`](#def-pt4-papform-openc), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-papform-g2"></a>
+**`PT4.PapForm.G2`** (line 59). Condition (G2): each row and each column has at least three open cells.
+
+```lean
+def PT4.PapForm.G2 : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → Set PT4.Arith.Ell → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (CC : Set PT4.Arith.Ell) ↦
+  (∀ r < m, 3 ≤ {t : ℕ | t < n ∧ PT4.PapForm.OpenC x z CC t r}.ncard) ∧
+    ∀ t < n, 3 ≤ {r : ℕ | r < m ∧ PT4.PapForm.OpenC x z CC t r}.ncard
+```
+
+Uses: [`PT4.PapForm.OpenC`](#def-pt4-papform-openc), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-papform-nb"></a>
+**`PT4.PapForm.Nb`** (line 62). i and i' are neighbours modulo n.
+
+```lean
+def PT4.PapForm.Nb : ℕ → ℕ → ℕ → Prop :=
+fun (n i i' : ℕ) ↦ i + 1 ≡ i' [MOD n] ∨ i' + 1 ≡ i [MOD n]
+```
+
+<a id="def-pt4-papform-g3r"></a>
+**`PT4.PapForm.G3r`** (line 65). Condition (G3) for the rows: for each row that is not the first or the last there are three pairs of neighbouring columns, no two of them equal or neighbours, and for each pair a cap whose rim contains its four cells in the row before and the row after, and these cells are open.
+
+```lean
+def PT4.PapForm.G3r : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → Set PT4.Arith.Ell → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (CC : Set PT4.Arith.Ell) ↦
+  ∀ (r : ℕ),
+    1 ≤ r →
+      r + 2 ≤ m →
+        ∃ (i : Fin 3 → ℕ),
+          (∀ (k : Fin 3), i k + 2 ≤ n) ∧
+            (∀ (k l : Fin 3), k ≠ l → i k ≠ i l ∧ ¬PT4.PapForm.Nb n (i k) (i l)) ∧
+              ∀ (k : Fin 3),
+                ∃ w ∈ CC,
+                  ∀ (a : ℕ),
+                    a = i k ∨ a = i k + 1 →
+                      ∀ (b : ℕ), b = r - 1 ∨ b = r + 1 → PT4.PapForm.OpenC x z CC a b ∧ w.F (x a) (z b) = 0
+```
+
+Uses: [`PT4.PapForm.Nb`](#def-pt4-papform-nb), [`PT4.PapForm.OpenC`](#def-pt4-papform-openc), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-papform-g3c"></a>
+**`PT4.PapForm.G3c`** (line 69). Condition (G3) for the columns: as for the rows, with rows and columns exchanged.
+
+```lean
+def PT4.PapForm.G3c : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → Set PT4.Arith.Ell → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (CC : Set PT4.Arith.Ell) ↦
+  ∀ (t : ℕ),
+    1 ≤ t →
+      t + 2 ≤ n →
+        ∃ (j : Fin 3 → ℕ),
+          (∀ (k : Fin 3), j k + 2 ≤ m) ∧
+            (∀ (k l : Fin 3), k ≠ l → j k ≠ j l ∧ ¬PT4.PapForm.Nb m (j k) (j l)) ∧
+              ∀ (k : Fin 3),
+                ∃ w ∈ CC,
+                  ∀ (a : ℕ),
+                    a = t - 1 ∨ a = t + 1 →
+                      ∀ (b : ℕ), b = j k ∨ b = j k + 1 → PT4.PapForm.OpenC x z CC a b ∧ w.F (x a) (z b) = 0
+```
+
+Uses: [`PT4.PapForm.Nb`](#def-pt4-papform-nb), [`PT4.PapForm.OpenC`](#def-pt4-papform-openc), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-papform-g3"></a>
+**`PT4.PapForm.G3`** (line 73). Condition (G3), for the rows and for the columns: for each row that is not the first or the last there are three pairs of neighbouring columns, no two of them equal or neighbours, and for each pair a cap whose rim contains its four cells in the row before and the row after, and these cells are open; the same holds with rows and columns exchanged.
+
+```lean
+def PT4.PapForm.G3 : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → Set PT4.Arith.Ell → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (CC : Set PT4.Arith.Ell) ↦ PT4.PapForm.G3r n m x z CC ∧ PT4.PapForm.G3c n m x z CC
+```
+
+Uses: [`PT4.PapForm.G3c`](#def-pt4-papform-g3c), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PapForm.G3r`](#def-pt4-papform-g3r).
+
+<a id="def-pt4-papform-join"></a>
+**`PT4.PapForm.Join`** (line 76). Two open cells are joined: one row or one column.
+
+```lean
+def PT4.PapForm.Join : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → Set PT4.Arith.Ell → ℕ × ℕ → ℕ × ℕ → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (CC : Set PT4.Arith.Ell) (p q : ℕ × ℕ) ↦
+  (p.1 < n ∧ p.2 < m ∧ PT4.PapForm.OpenC x z CC p.1 p.2) ∧
+    (q.1 < n ∧ q.2 < m ∧ PT4.PapForm.OpenC x z CC q.1 q.2) ∧ (p.1 = q.1 ∨ p.2 = q.2)
+```
+
+Uses: [`PT4.PapForm.OpenC`](#def-pt4-papform-openc), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-papform-g4"></a>
+**`PT4.PapForm.G4`** (line 79). (G4): the graph of the open cells is connected.
+
+```lean
+def PT4.PapForm.G4 : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → Set PT4.Arith.Ell → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (CC : Set PT4.Arith.Ell) ↦
+  ∀ (p q : ℕ × ℕ),
+    p.1 < n ∧ p.2 < m ∧ PT4.PapForm.OpenC x z CC p.1 p.2 →
+      q.1 < n ∧ q.2 < m ∧ PT4.PapForm.OpenC x z CC q.1 q.2 → Relation.ReflTransGen (PT4.PapForm.Join n m x z CC) p q
+```
+
+Uses: [`PT4.PapForm.OpenC`](#def-pt4-papform-openc), [`PT4.PapForm.Join`](#def-pt4-papform-join), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-papform-rigid"></a>
+**`PT4.PapForm.Rigid`** (line 82). w is rigid: each function of F that is 0 on the rim of w is a multiple of w.
+
+```lean
+def PT4.PapForm.Rigid : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → PT4.Arith.Ell → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (w : PT4.Arith.Ell) ↦
+  ∀ (e : Fin 5 → ℝ),
+    (∀ (t r : ℕ), t < n → r < m → w.F (x t) (z r) = 0 → PT4.PapForm.fn e (x t) (z r) = 0) → ∃ (k : ℝ), e = k • w.vec
+```
+
+Uses: [`PT4.Arith.Ell.vec`](#def-pt4-arith-ell-vec), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PapForm.fn`](#def-pt4-papform-fn).
+
+### File `Library/GridForms/Host.lean`
+
+<a id="def-pt4-papform-dat"></a>
+**`PT4.PapForm.Dat`** (line 56). The conditions of Definition 10.1 on N1, M1, Y and on the finite set C1 of caps, without (A1) to (A4).
+
+```lean
+structure PT4.PapForm.Dat (N1 M1 : ℕ) (Y : Finset ℝ) (C1 : Set PT4.Arith.Ell) : Prop
+number of parameters: 4
+fields:
+  PT4.PapForm.Dat.n1 : 1 ≤ N1
+  PT4.PapForm.Dat.m1 : 1 ≤ M1
+  PT4.PapForm.Dat.y : ∀ y ∈ Y, 0 < y ∧ y < ↑N1 ∧ ∀ (k : ℤ), y ≠ ↑k
+  PT4.PapForm.Dat.fin : C1.Finite
+  PT4.PapForm.Dat.cap : ∀ w ∈ C1, PT4.PapForm.IsCap w
+constructor:
+  PT4.PapForm.Dat.mk {N1 M1 : ℕ} {Y : Finset ℝ} {C1 : Set PT4.Arith.Ell} (n1 : 1 ≤ N1) (m1 : 1 ≤ M1)
+    (y : ∀ y ∈ Y, 0 < y ∧ y < ↑N1 ∧ ∀ (k : ℤ), y ≠ ↑k) (fin : C1.Finite) (cap : ∀ w ∈ C1, PT4.PapForm.IsCap w) :
+    PT4.PapForm.Dat N1 M1 Y C1
+```
+
+Uses: [`PT4.PapForm.IsCap`](#def-pt4-papform-iscap), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-papform-a1"></a>
+**`PT4.PapForm.A1`** (line 64). Condition (A1): each cap of `C1` is positive where `x ≥ N1` or `z ≥ M1`.
+
+```lean
+def PT4.PapForm.A1 : ℕ → ℕ → Set PT4.Arith.Ell → Prop :=
+fun (N1 M1 : ℕ) (C1 : Set PT4.Arith.Ell) ↦ ∀ w ∈ C1, ∀ (x z : ℝ), ↑N1 ≤ x ∨ ↑M1 ≤ z → 0 < w.F x z
+```
+
+Uses: [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-papform-a2"></a>
+**`PT4.PapForm.A2`** (line 67). Condition (A2), on the cells of the system: the hole of each cap in `C1` is not empty, the holes of different caps are disjoint, and no rim cell of a cap in `C1` lies in a hole of a cap in `C1`.
+
+```lean
+def PT4.PapForm.A2 : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → Set PT4.Arith.Ell → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (C1 : Set PT4.Arith.Ell) ↦
+  (∀ w ∈ C1, ∃ (t : ℕ) (r : ℕ), t < n ∧ r < m ∧ w.F (x t) (z r) < 0) ∧
+    (∀ w ∈ C1, ∀ w' ∈ C1, w ≠ w' → ∀ (t r : ℕ), t < n → r < m → ¬(w.F (x t) (z r) < 0 ∧ w'.F (x t) (z r) < 0)) ∧
+      ∀ w ∈ C1, ∀ w' ∈ C1, ∀ (t r : ℕ), t < n → r < m → ¬(w.F (x t) (z r) = 0 ∧ w'.F (x t) (z r) < 0)
+```
+
+Uses: [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-papform-row"></a>
+**`PT4.PapForm.row`** (line 72). The rows 0, 1, 2, ..
+
+```lean
+def PT4.PapForm.row : ℕ → ℝ :=
+fun (r : ℕ) ↦ ↑r
+```
+
+### File `Library/GridForms/HostCaps.lean`
+
+<a id="def-pt4-papform-pj"></a>
+**`PT4.PapForm.pj`** (line 55). The number of the first column of the block that serves the row `j`: `N1 + 60` for `M1 + 57 ≤ j ≤ M1 + 97`, and `N1` for all other rows.
+
+```lean
+def PT4.PapForm.pj : ℕ → ℕ → ℕ → ℕ :=
+fun (N1 M1 j : ℕ) ↦ if M1 + 57 ≤ j ∧ j ≤ M1 + 97 then N1 + 60 else N1
+```
+
+<a id="def-pt4-papform-qx"></a>
+**`PT4.PapForm.qx`** (line 59). The number of the first row of the block that serves the column `x`: `M1 + 60` for `N1 - 3 ≤ x ≤ N1 + 37`, and `M1` for all other columns.
+
+```lean
+def PT4.PapForm.qx : ℕ → ℕ → ℝ → ℕ :=
+fun (N1 M1 : ℕ) (x : ℝ) ↦ if ↑N1 - 3 ≤ x ∧ x ≤ ↑N1 + 37 then M1 + 60 else M1
+```
+
+<a id="def-pt4-papform-dcol"></a>
+**`PT4.PapForm.Dcol`** (line 62). The cap `D'_x(j)` of (10.1) for the column with the number `t`.
+
+```lean
+def PT4.PapForm.Dcol : ℕ → Finset ℝ → ℕ → ℕ → PT4.Arith.Ell :=
+fun (N1 : ℕ) (Y : Finset ℝ) (t j : ℕ) ↦
+  PT4.Arith.eC (PT4.Arith.col N1 Y (t - 1)) (PT4.Arith.col N1 Y t) (PT4.Arith.col N1 Y (t + 1)) ↑j
+```
+
+Uses: [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.eC`](#def-pt4-arith-ec), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-papform-c0"></a>
+**`PT4.PapForm.C0`** (line 71). The set C0: row services, column services, level caps.
+
+```lean
+def PT4.PapForm.C0 : ℕ → ℕ → Finset ℝ → Set PT4.Arith.Ell :=
+fun (N1 M1 : ℕ) (Y : Finset ℝ) ↦
+  {w : PT4.Arith.Ell |
+    (∃ (j : ℕ),
+        1 ≤ j ∧
+          j ≤ M1 + 100 - 1 ∧
+            ((∃ s < 3, w = PT4.Arith.eD ↑(PT4.PapForm.pj N1 M1 j + (1 + 4 * s + 2 * (j % 2))) ↑j) ∨
+              j ≤ M1 + 100 - 2 ∧ w = PT4.Arith.eD' ↑(PT4.PapForm.pj N1 M1 j + 15 + 3 * (j % 3)) ↑j ∨
+                2 ≤ j ∧ j ≤ M1 + 100 - 2 ∧ w = PT4.Arith.eX' ↑(PT4.PapForm.pj N1 M1 j + 24 + 3 * (j % 4)) ↑j)) ∨
+      (∃ (t : ℕ),
+          1 ≤ t ∧
+            t + 2 ≤ PT4.Arith.nn N1 Y ∧
+              ((∃ s < 3,
+                  w =
+                    PT4.PapForm.Dcol N1 Y t (PT4.PapForm.qx N1 M1 (PT4.Arith.col N1 Y t) + (1 + 4 * s + 2 * (t % 2)))) ∨
+                ∃ (i : ℕ),
+                  PT4.Arith.col N1 Y t = ↑i ∧
+                    (i ≤ N1 + 100 - 2 ∧ w = PT4.Arith.eD ↑i ↑(PT4.PapForm.qx N1 M1 ↑i + 15 + 3 * (i % 3)) ∨
+                      2 ≤ i ∧ i ≤ N1 + 100 - 2 ∧ w = PT4.Arith.eX ↑i ↑(PT4.PapForm.qx N1 M1 ↑i + 24 + 3 * (i % 4))))) ∨
+        w = { la := 15, mu := 1, rho := 64, c := ↑N1 + 40, d := ↑M1 + 45 } ∨
+          w = { la := 15, mu := 4, rho := 256, c := ↑N1 + 48, d := ↑M1 + 45 } ∨
+            w = { la := 1, mu := 15, rho := 64, c := ↑N1 + 47, d := ↑M1 + 56 }}
+```
+
+Uses: [`PT4.PapForm.qx`](#def-pt4-papform-qx), [`PT4.Arith.eD`](#def-pt4-arith-ed), [`PT4.PapForm.pj`](#def-pt4-papform-pj), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.eX`](#def-pt4-arith-ex), [`PT4.Arith.eX'`](#def-pt4-arith-ex-prime), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.eD'`](#def-pt4-arith-ed-prime), [`PT4.PapForm.Dcol`](#def-pt4-papform-dcol).
+
+### File `Library/GridForms/Model.lean`
+
+<a id="def-pt4-papform-nm"></a>
+**`PT4.PapForm.Nm`** (line 66). Names of the vertices: v_t, u_r, caps.
+
+```lean
+@[reducible] def PT4.PapForm.Nm : ℕ → ℕ → Set PT4.Arith.Ell → Type :=
+fun (n m : ℕ) (CC : Set PT4.Arith.Ell) ↦ ZMod n ⊕ ZMod m ⊕ ↑CC
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-papform-vec8"></a>
+**`PT4.PapForm.vec8`** (line 69). The functions `v_t`, `u_r` and the caps, as vectors of their coefficients.
+
+```lean
+def PT4.PapForm.vec8 : (n m : ℕ) → (ℕ → ℝ) → (ℕ → ℝ) → (CC : Set PT4.Arith.Ell) → PT4.PapForm.Nm n m CC → Fin 5 → ℝ :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (CC : Set PT4.Arith.Ell) (x_1 : PT4.PapForm.Nm n m CC) ↦
+  match (motive := PT4.PapForm.Nm n m CC → Fin 5 → ℝ) x_1 with
+  | Sum.inl t => ![PT4.Arith.side n x t.val 0, PT4.Arith.side n x t.val 1, PT4.Arith.side n x t.val 2, 0, 0]
+  | Sum.inr (Sum.inl r) => ![PT4.Arith.side m z r.val 0, 0, 0, PT4.Arith.side m z r.val 1, PT4.Arith.side m z r.val 2]
+  | Sum.inr (Sum.inr w) => (↑w).vec
+```
+
+Uses: [`PT4.Arith.side`](#def-pt4-arith-side), [`PT4.Arith.Ell.vec`](#def-pt4-arith-ell-vec), [`PT4.PapForm.Nm`](#def-pt4-papform-nm), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-papform-inc8"></a>
+**`PT4.PapForm.Inc8`** (line 75). The vertices named in Lemma 8.1(b) for the cell (t,r): v_(t-1), v_t, u_(r-1), u_r, the caps with the cell in the rim.
+
+```lean
+def PT4.PapForm.Inc8 : {n m : ℕ} →
+  (ℕ → ℝ) → (ℕ → ℝ) → (CC : Set PT4.Arith.Ell) → ZMod n → ZMod m → PT4.PapForm.Nm n m CC → Prop :=
+fun {n m : ℕ} (x z : ℕ → ℝ) (CC : Set PT4.Arith.Ell) (t : ZMod n) (r : ZMod m) (x_1 : PT4.PapForm.Nm n m CC) ↦
+  match x_1 with
+  | Sum.inl i => i = t - 1 ∨ i = t
+  | Sum.inr (Sum.inl j) => j = r - 1 ∨ j = r
+  | Sum.inr (Sum.inr w) => (↑w).F (x t.val) (z r.val) = 0
+```
+
+Uses: [`PT4.PapForm.Nm`](#def-pt4-papform-nm), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-papform-ismodel"></a>
+**`PT4.PapForm.IsModel`** (line 81). p is the family of the vertices of a polytope P as in Lemma 8.1.
+
+```lean
+def PT4.PapForm.IsModel : (n m : ℕ) →
+  (ℕ → ℝ) → (ℕ → ℝ) → (CC : Set PT4.Arith.Ell) → (PT4.PapForm.Nm n m CC → Fin 4 → ℝ) → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (CC : Set PT4.Arith.Ell) (p : PT4.PapForm.Nm n m CC → Fin 4 → ℝ) ↦
+  PU6.IsPolytope p ∧
+    (∃ (Θ : (Fin 5 → ℝ) ≃ₗ[ℝ] ℝ × (Fin 4 → ℝ)) (l : PT4.PapForm.Nm n m CC → ℝ),
+        ∀ (y : PT4.PapForm.Nm n m CC), 0 < l y ∧ Θ (PT4.PapForm.vec8 n m x z CC y) = l y • (1, p y)) ∧
+      ∀ (t : ZMod n) (r : ZMod m),
+        PT4.PapForm.OpenC x z CC t.val r.val →
+          (∀ (y : PT4.PapForm.Nm n m CC),
+              0 ≤ PT4.PapForm.fn (PT4.PapForm.vec8 n m x z CC y) (x t.val) (z r.val) ∧
+                (PT4.PapForm.fn (PT4.PapForm.vec8 n m x z CC y) (x t.val) (z r.val) = 0 ↔
+                  PT4.PapForm.Inc8 x z CC t r y)) ∧
+            PT4.PapForm.IsFacet p {y : PT4.PapForm.Nm n m CC | PT4.PapForm.Inc8 x z CC t r y}
+```
+
+Uses: [`PT4.PapForm.IsFacet`](#def-pt4-papform-isfacet), [`PT4.PapForm.vec8`](#def-pt4-papform-vec8), [`PT4.PapForm.Nm`](#def-pt4-papform-nm), [`PT4.PapForm.OpenC`](#def-pt4-papform-openc), [`PT4.PapForm.Inc8`](#def-pt4-papform-inc8), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PapForm.fn`](#def-pt4-papform-fn), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+### File `Library/GridForms/Parallel.lean`
+
+<a id="def-pt4-papform-r5"></a>
+**`PT4.PapForm.R5`** (line 196). R^5 as R x R^4; a point x of R^4 is the vector (1,x).
+
+```lean
+@[reducible] def PT4.PapForm.R5 : Type :=
+ℝ × (Fin 4 → ℝ)
+```
+
+<a id="def-pt4-papform-open"></a>
+**`PT4.PapForm.Open`** (line 202). The cell s is open: it is in no hole of a cap in C.
+
+```lean
+def PT4.PapForm.Open : {n : ℕ} → Finset (PT4.Cap.Cl n) → PT4.Cap.Cl n → Prop :=
+fun {n : ℕ} (S : Finset (PT4.Cap.Cl n)) (s : PT4.Cap.Cl n) ↦ ∀ w ∈ PT4.PapForm.CapSet S, ¬PT4.PapForm.phi s w < 0
+```
+
+Uses: [`PT4.PapForm.phi`](#def-pt4-papform-phi), [`PT4.Cap.Cl`](#def-pt4-cap-cl), [`PT4.PapForm.CapSet`](#def-pt4-papform-capset).
+
+<a id="def-pt4-papform-cellforms"></a>
+**`PT4.PapForm.CellForms`** (line 213). psi_s is, for each open cell s, the form of the facet of s of a polytope with the vertices x a (a = name of the vertex of P_{n,T}): it is 0 at v_(t-1), v_t, u_(r-1), u_r and at the caps with s in the rim, and positive at all other vertices.
+
+```lean
+def PT4.PapForm.CellForms : {n : ℕ} →
+  (S : Finset (PT4.Cap.Cl n)) →
+    (PT4.Lnk.Vx n ↥S → PT4.PapForm.R5) → (PT4.Cap.Cl n → Module.Dual ℝ PT4.PapForm.R5) → Prop :=
+fun {n : ℕ} (S : Finset (PT4.Cap.Cl n)) (x : PT4.Lnk.Vx n ↥S → PT4.PapForm.R5)
+    (ψ : PT4.Cap.Cl n → Module.Dual ℝ PT4.PapForm.R5) ↦
+  ∀ (t r : ZMod n),
+    PT4.PapForm.Open S (t, r) →
+      (∀ (i : ZMod n),
+          (t = i ∨ t = i + 1 → (ψ (t, r)) (x (Sum.inl (Sum.inl i))) = 0) ∧
+            (¬(t = i ∨ t = i + 1) → 0 < (ψ (t, r)) (x (Sum.inl (Sum.inl i))))) ∧
+        (∀ (j : ZMod n),
+            (r = j ∨ r = j + 1 → (ψ (t, r)) (x (Sum.inl (Sum.inr j))) = 0) ∧
+              (¬(r = j ∨ r = j + 1) → 0 < (ψ (t, r)) (x (Sum.inl (Sum.inr j))))) ∧
+          ∀ (c : PT4.Lnk.Cp n ↥S),
+            (PT4.PapForm.phi (t, r) (PT4.Lnk.P S (Sum.inr c)) = 0 → (ψ (t, r)) (x (Sum.inr c)) = 0) ∧
+              (PT4.PapForm.phi (t, r) (PT4.Lnk.P S (Sum.inr c)) ≠ 0 → 0 < (ψ (t, r)) (x (Sum.inr c)))
+```
+
+Uses: [`PT4.PapForm.phi`](#def-pt4-papform-phi), [`PT4.Cap.Cl`](#def-pt4-cap-cl), [`PT4.PapForm.Open`](#def-pt4-papform-open), [`PT4.Lnk.Cp`](#def-pt4-lnk-cp), [`PT4.Lnk.P`](#def-pt4-lnk-p), [`PT4.PapForm.R5`](#def-pt4-papform-r5), [`PT4.Lnk.Vx`](#def-pt4-lnk-vx).
+
+<a id="def-pt4-papform-vv"></a>
+**`PT4.PapForm.VV`** (line 220). The space `V`: the span of the vectors with the names `v_i`.
+
+```lean
+@[reducible] def PT4.PapForm.VV : {n : ℕ} →
+  {S : Finset (PT4.Cap.Cl n)} → (PT4.Lnk.Vx n ↥S → PT4.PapForm.R5) → Submodule ℝ PT4.PapForm.R5 :=
+fun {n : ℕ} {S : Finset (PT4.Cap.Cl n)} (x : PT4.Lnk.Vx n ↥S → PT4.PapForm.R5) ↦
+  Submodule.span ℝ (Set.range fun (i : ZMod n) ↦ x (Sum.inl (Sum.inl i)))
+```
+
+Uses: [`PT4.Cap.Cl`](#def-pt4-cap-cl), [`PT4.Lnk.Cp`](#def-pt4-lnk-cp), [`PT4.PapForm.R5`](#def-pt4-papform-r5), [`PT4.Lnk.Vx`](#def-pt4-lnk-vx).
+
+<a id="def-pt4-papform-uu"></a>
+**`PT4.PapForm.UU`** (line 222). The space `U`: the span of the vectors with the names `u_j`.
+
+```lean
+@[reducible] def PT4.PapForm.UU : {n : ℕ} →
+  {S : Finset (PT4.Cap.Cl n)} → (PT4.Lnk.Vx n ↥S → PT4.PapForm.R5) → Submodule ℝ PT4.PapForm.R5 :=
+fun {n : ℕ} {S : Finset (PT4.Cap.Cl n)} (x : PT4.Lnk.Vx n ↥S → PT4.PapForm.R5) ↦
+  Submodule.span ℝ (Set.range fun (j : ZMod n) ↦ x (Sum.inl (Sum.inr j)))
+```
+
+Uses: [`PT4.Cap.Cl`](#def-pt4-cap-cl), [`PT4.Lnk.Cp`](#def-pt4-lnk-cp), [`PT4.PapForm.R5`](#def-pt4-papform-r5), [`PT4.Lnk.Vx`](#def-pt4-lnk-vx).
+
+<a id="def-pt4-papform-centre42"></a>
+**`PT4.PapForm.Centre42`** (line 224). The choice of Lemma 4.2: a vector o of V and U and forms alpha_t on V, beta_r on U with alpha_t(o) = beta_r(o) = 1 that are the restrictions of the forms of the open cells.
+
+```lean
+structure PT4.PapForm.Centre42 {n : ℕ} (S : Finset (PT4.Cap.Cl n)) (x : PT4.Lnk.Vx n ↥S → PT4.PapForm.R5)
+  (ψ : PT4.Cap.Cl n → Module.Dual ℝ PT4.PapForm.R5) (o : PT4.PapForm.R5)
+  (α : ZMod n → Module.Dual ℝ ↥(PT4.PapForm.VV x)) (β : ZMod n → Module.Dual ℝ ↥(PT4.PapForm.UU x)) : Prop
+number of parameters: 7
+fields:
+  PT4.PapForm.Centre42.oV : o ∈ PT4.PapForm.VV x
+  PT4.PapForm.Centre42.oU : o ∈ PT4.PapForm.UU x
+  PT4.PapForm.Centre42.a1 : ∀ (t : ZMod n), (α t) ⟨o, ⋯⟩ = 1
+  PT4.PapForm.Centre42.b1 : ∀ (r : ZMod n), (β r) ⟨o, ⋯⟩ = 1
+  PT4.PapForm.Centre42.ra : ∀ (t r : ZMod n), PT4.PapForm.Open S (t, r) → ψ (t, r) ∘ₗ (PT4.PapForm.VV x).subtype = α t
+  PT4.PapForm.Centre42.rb : ∀ (t r : ZMod n), PT4.PapForm.Open S (t, r) → ψ (t, r) ∘ₗ (PT4.PapForm.UU x).subtype = β r
+constructor:
+  PT4.PapForm.Centre42.mk {n : ℕ} {S : Finset (PT4.Cap.Cl n)} {x : PT4.Lnk.Vx n ↥S → PT4.PapForm.R5}
+    {ψ : PT4.Cap.Cl n → Module.Dual ℝ PT4.PapForm.R5} {o : PT4.PapForm.R5}
+    {α : ZMod n → Module.Dual ℝ ↥(PT4.PapForm.VV x)} {β : ZMod n → Module.Dual ℝ ↥(PT4.PapForm.UU x)}
+    (oV : o ∈ PT4.PapForm.VV x) (oU : o ∈ PT4.PapForm.UU x) (a1 : ∀ (t : ZMod n), (α t) ⟨o, oV⟩ = 1)
+    (b1 : ∀ (r : ZMod n), (β r) ⟨o, oU⟩ = 1)
+    (ra : ∀ (t r : ZMod n), PT4.PapForm.Open S (t, r) → ψ (t, r) ∘ₗ (PT4.PapForm.VV x).subtype = α t)
+    (rb : ∀ (t r : ZMod n), PT4.PapForm.Open S (t, r) → ψ (t, r) ∘ₗ (PT4.PapForm.UU x).subtype = β r) :
+    PT4.PapForm.Centre42 S x ψ o α β
+```
+
+Uses: [`PT4.Cap.Cl`](#def-pt4-cap-cl), [`PT4.PapForm.Open`](#def-pt4-papform-open), [`PT4.PapForm.R5`](#def-pt4-papform-r5), [`PT4.PapForm.VV`](#def-pt4-papform-vv), [`PT4.Lnk.Vx`](#def-pt4-lnk-vx), [`PT4.PapForm.UU`](#def-pt4-papform-uu).
+
+### File `Library/GridForms/Reduction.lean`
+
+<a id="def-pt4-papform-e5"></a>
+**`PT4.PapForm.E5`** (line 52). R^5 as R x R^4.
+
+```lean
+@[reducible] def PT4.PapForm.E5 : Type :=
+ℝ × (Fin 4 → ℝ)
+```
+
+<a id="def-pt4-papform-v8"></a>
+**`PT4.PapForm.V8`** (line 58). The space `V` of the polytope `Q` in Section 8: the span of the vectors with the names `v_t`.
+
+```lean
+@[reducible] def PT4.PapForm.V8 : {n m : ℕ} →
+  {CC : Set PT4.Arith.Ell} → (PT4.PapForm.Nm n m CC → PT4.PapForm.E5) → Submodule ℝ PT4.PapForm.E5 :=
+fun {n m : ℕ} {CC : Set PT4.Arith.Ell} (X : PT4.PapForm.Nm n m CC → PT4.PapForm.E5) ↦
+  Submodule.span ℝ (Set.range fun (t : ZMod n) ↦ X (Sum.inl t))
+```
+
+Uses: [`PT4.PapForm.E5`](#def-pt4-papform-e5), [`PT4.PapForm.Nm`](#def-pt4-papform-nm), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-papform-u8"></a>
+**`PT4.PapForm.U8`** (line 60). The space `U` of the polytope `Q` in Section 8: the span of the vectors with the names `u_r`.
+
+```lean
+@[reducible] def PT4.PapForm.U8 : {n m : ℕ} →
+  {CC : Set PT4.Arith.Ell} → (PT4.PapForm.Nm n m CC → PT4.PapForm.E5) → Submodule ℝ PT4.PapForm.E5 :=
+fun {n m : ℕ} {CC : Set PT4.Arith.Ell} (X : PT4.PapForm.Nm n m CC → PT4.PapForm.E5) ↦
+  Submodule.span ℝ (Set.range fun (r : ZMod m) ↦ X (Sum.inr (Sum.inl r)))
+```
+
+Uses: [`PT4.PapForm.E5`](#def-pt4-papform-e5), [`PT4.PapForm.Nm`](#def-pt4-papform-nm), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-papform-cellforms8"></a>
+**`PT4.PapForm.CellForms8`** (line 62). For each open cell (t,r), psi t r is the form of the corresponding facet: 0 at the vertices v_(t-1), v_t, u_(r-1), u_r and the caps with the cell in the rim, positive at all other vertices.
+
+```lean
+def PT4.PapForm.CellForms8 : {n m : ℕ} →
+  {CC : Set PT4.Arith.Ell} →
+    (ℕ → ℝ) →
+      (ℕ → ℝ) → (PT4.PapForm.Nm n m CC → PT4.PapForm.E5) → (ZMod n → ZMod m → Module.Dual ℝ PT4.PapForm.E5) → Prop :=
+fun {n m : ℕ} {CC : Set PT4.Arith.Ell} (x z : ℕ → ℝ) (X : PT4.PapForm.Nm n m CC → PT4.PapForm.E5)
+    (ψ : ZMod n → ZMod m → Module.Dual ℝ PT4.PapForm.E5) ↦
+  ∀ (t : ZMod n) (r : ZMod m),
+    PT4.PapForm.OpenC x z CC t.val r.val →
+      ∀ (y : PT4.PapForm.Nm n m CC),
+        (PT4.PapForm.Inc8 x z CC t r y → (ψ t r) (X y) = 0) ∧ (¬PT4.PapForm.Inc8 x z CC t r y → 0 < (ψ t r) (X y))
+```
+
+Uses: [`PT4.PapForm.E5`](#def-pt4-papform-e5), [`PT4.PapForm.Nm`](#def-pt4-papform-nm), [`PT4.PapForm.OpenC`](#def-pt4-papform-openc), [`PT4.PapForm.Inc8`](#def-pt4-papform-inc8), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-papform-centre8"></a>
+**`PT4.PapForm.Centre8`** (line 66). The choice of the point `o` and of the points `α_t`, `β_r` with the equations (4.1), for the polytope `Q` of Section 8.
+
+```lean
+structure PT4.PapForm.Centre8 {n m : ℕ} {CC : Set PT4.Arith.Ell} (x z : ℕ → ℝ)
+  (X : PT4.PapForm.Nm n m CC → PT4.PapForm.E5) (ψ : ZMod n → ZMod m → Module.Dual ℝ PT4.PapForm.E5) (o : PT4.PapForm.E5)
+  (α : ZMod n → Module.Dual ℝ ↥(PT4.PapForm.V8 X)) (β : ZMod m → Module.Dual ℝ ↥(PT4.PapForm.U8 X)) : Prop
+number of parameters: 10
+fields:
+  PT4.PapForm.Centre8.oV : o ∈ PT4.PapForm.V8 X
+  PT4.PapForm.Centre8.oU : o ∈ PT4.PapForm.U8 X
+  PT4.PapForm.Centre8.a1 : ∀ (t : ZMod n), (α t) ⟨o, ⋯⟩ = 1
+  PT4.PapForm.Centre8.b1 : ∀ (r : ZMod m), (β r) ⟨o, ⋯⟩ = 1
+  PT4.PapForm.Centre8.ra : ∀ (t : ZMod n) (r : ZMod m),
+      PT4.PapForm.OpenC x z CC t.val r.val → ψ t r ∘ₗ (PT4.PapForm.V8 X).subtype = α t
+  PT4.PapForm.Centre8.rb : ∀ (t : ZMod n) (r : ZMod m),
+      PT4.PapForm.OpenC x z CC t.val r.val → ψ t r ∘ₗ (PT4.PapForm.U8 X).subtype = β r
+constructor:
+  PT4.PapForm.Centre8.mk {n m : ℕ} {CC : Set PT4.Arith.Ell} {x z : ℕ → ℝ} {X : PT4.PapForm.Nm n m CC → PT4.PapForm.E5}
+    {ψ : ZMod n → ZMod m → Module.Dual ℝ PT4.PapForm.E5} {o : PT4.PapForm.E5}
+    {α : ZMod n → Module.Dual ℝ ↥(PT4.PapForm.V8 X)} {β : ZMod m → Module.Dual ℝ ↥(PT4.PapForm.U8 X)}
+    (oV : o ∈ PT4.PapForm.V8 X) (oU : o ∈ PT4.PapForm.U8 X) (a1 : ∀ (t : ZMod n), (α t) ⟨o, oV⟩ = 1)
+    (b1 : ∀ (r : ZMod m), (β r) ⟨o, oU⟩ = 1)
+    (ra : ∀ (t : ZMod n) (r : ZMod m), PT4.PapForm.OpenC x z CC t.val r.val → ψ t r ∘ₗ (PT4.PapForm.V8 X).subtype = α t)
+    (rb :
+      ∀ (t : ZMod n) (r : ZMod m), PT4.PapForm.OpenC x z CC t.val r.val → ψ t r ∘ₗ (PT4.PapForm.U8 X).subtype = β r) :
+    PT4.PapForm.Centre8 x z X ψ o α β
+```
+
+Uses: [`PT4.PapForm.E5`](#def-pt4-papform-e5), [`PT4.PapForm.Nm`](#def-pt4-papform-nm), [`PT4.PapForm.OpenC`](#def-pt4-papform-openc), [`PT4.PapForm.U8`](#def-pt4-papform-u8), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PapForm.V8`](#def-pt4-papform-v8).
+
+<a id="def-pt4-papform-xq"></a>
+**`PT4.PapForm.Xq`** (line 75). The vertices of Q as vectors, with the names of the vertices of P.
+
+```lean
+def PT4.PapForm.Xq : {n m : ℕ} →
+  {CC : Set PT4.Arith.Ell} →
+    {κ : Type} → (κ → Fin 4 → ℝ) → PT4.PapForm.Nm n m CC ≃ κ → PT4.PapForm.Nm n m CC → PT4.PapForm.E5 :=
+fun {n m : ℕ} {CC : Set PT4.Arith.Ell} {κ : Type} (q : κ → Fin 4 → ℝ) (σ : PT4.PapForm.Nm n m CC ≃ κ)
+    (y : PT4.PapForm.Nm n m CC) ↦
+  (1, q (σ y))
+```
+
+Uses: [`PT4.PapForm.E5`](#def-pt4-papform-e5), [`PT4.PapForm.Nm`](#def-pt4-papform-nm), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+### File `Library/GridForms/SameCap.lean`
+
+<a id="def-pt4-papform-adj"></a>
+**`PT4.PapForm.Adj`** (line 42). Two cells are adjacent: they differ by +1 or -1 in exactly one coordinate.
+
+```lean
+def PT4.PapForm.Adj : {n : ℕ} → PT4.Cap.Cl n → PT4.Cap.Cl n → Prop :=
+fun {n : ℕ} (s s' : PT4.Cap.Cl n) ↦
+  s.2 = s'.2 ∧ (s'.1 = s.1 + 1 ∨ s'.1 = s.1 - 1) ∨ s.1 = s'.1 ∧ (s'.2 = s.2 + 1 ∨ s'.2 = s.2 - 1)
+```
+
+Uses: [`PT4.Cap.Cl`](#def-pt4-cap-cl).
+
+<a id="def-pt4-papform-phi"></a>
+**`PT4.PapForm.phi`** (line 46). (3.1): the affine function of the cell (t,r) at the point w = (y,z).
+
+```lean
+def PT4.PapForm.phi : {n : ℕ} → PT4.Cap.Cl n → (Fin 4 → ℝ) → ℝ :=
+fun {n : ℕ} (s : PT4.Cap.Cl n) (w : Fin 4 → ℝ) ↦ 1 - PT4.Lnk.a s.1 ⬝ᵥ ![w 0, w 1] - PT4.Lnk.a s.2 ⬝ᵥ ![w 2, w 3]
+```
+
+Uses: [`PT4.Cap.Cl`](#def-pt4-cap-cl), [`PT4.Lnk.a`](#def-pt4-lnk-a).
+
+<a id="def-pt4-papform-capset"></a>
+**`PT4.PapForm.CapSet`** (line 49). The set `𝒞` of caps of Table 3.2 for the set `S` of optional cells.
+
+```lean
+def PT4.PapForm.CapSet : {n : ℕ} → Finset (PT4.Cap.Cl n) → Set (Fin 4 → ℝ) :=
+fun {n : ℕ} (S : Finset (PT4.Cap.Cl n)) ↦
+  {w : Fin 4 → ℝ |
+    ∃ (i : ZMod n) (j : ZMod n),
+      i - 5 * j = 0 ∧ w = PT4.Lnk.capPt PT4.Cap.Kind.X (i, j) ∨
+        i - 5 * j = 8 ∧ w = PT4.Lnk.capPt PT4.Cap.Kind.X' (i, j) ∨
+          (i - 5 * j = 19 ∨ i - 5 * j = 22) ∧ w = PT4.Lnk.capPt PT4.Cap.Kind.D (i, j) ∨
+            (i - 5 * j = 16 ∨ i - 5 * j = 31) ∧ w = PT4.Lnk.capPt PT4.Cap.Kind.D' (i, j) ∨
+              (i, j) ∈ S ∧ w = PT4.Lnk.capPt PT4.Cap.Kind.O (i, j)}
+```
+
+Uses: [`PT4.Cap.Kind`](#def-pt4-cap-kind), [`PT4.Cap.Cl`](#def-pt4-cap-cl), [`PT4.Lnk.capPt`](#def-pt4-lnk-cappt).
+
+### File `Library/GridLayout/CapLemma.lean`
+
+<a id="def-pt4-paplay-setting"></a>
+**`PT4.PapLay.Setting`** (line 64). The points alpha_x and the caps of (A4), for the columns x 0 < .. < x (n-1) and the rows z 0, .., z (m-1).
+
+```lean
+structure PT4.PapLay.Setting (n m : ℕ) (x z : ℕ → ℝ) (C₁ : Finset PT4.Arith.Ell) (α : ℝ → ℝ × ℝ) : Prop
+number of parameters: 6
+fields:
+  PT4.PapLay.Setting.three : 3 ≤ n
+  PT4.PapLay.Setting.mono : ∀ (a b : ℕ), a < b → b < n → x a < x b
+  PT4.PapLay.Setting.polygon : PT4.PapLay.ConvexPolygon n fun (t : ℕ) ↦ α (x t)
+  PT4.PapLay.Setting.integer : ∀ t < n, ∀ (k : ℤ), x t = ↑k → α ↑k = (↑k, ↑k ^ 2)
+  PT4.PapLay.Setting.fits : ∀ w ∈ C₁, PT4.PapLay.Fits n m x z α w
+constructor:
+  PT4.PapLay.Setting.mk {n m : ℕ} {x z : ℕ → ℝ} {C₁ : Finset PT4.Arith.Ell} {α : ℝ → ℝ × ℝ} (three : 3 ≤ n)
+    (mono : ∀ (a b : ℕ), a < b → b < n → x a < x b) (polygon : PT4.PapLay.ConvexPolygon n fun (t : ℕ) ↦ α (x t))
+    (integer : ∀ t < n, ∀ (k : ℤ), x t = ↑k → α ↑k = (↑k, ↑k ^ 2)) (fits : ∀ w ∈ C₁, PT4.PapLay.Fits n m x z α w) :
+    PT4.PapLay.Setting n m x z C₁ α
+```
+
+Uses: [`PT4.PapLay.ConvexPolygon`](#def-pt4-paplay-convexpolygon), [`PT4.PapLay.Fits`](#def-pt4-paplay-fits), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-paplay-iscol"></a>
+**`PT4.PapLay.IsCol`** (line 72). `y` is one of the `n` columns `x 0, …, x (n-1)`; the same definition serves for the rows.
+
+```lean
+def PT4.PapLay.IsCol : ℕ → (ℕ → ℝ) → ℝ → Prop :=
+fun (n : ℕ) (x : ℕ → ℝ) (y : ℝ) ↦ ∃ t < n, x t = y
+```
+
+<a id="def-pt4-paplay-good"></a>
+**`PT4.PapLay.Good`** (line 75). `y` is a column, and its point is `(v, v²)`.
+
+```lean
+def PT4.PapLay.Good : ℕ → (ℕ → ℝ) → (ℝ → ℝ × ℝ) → ℝ → ℝ → Prop :=
+fun (n : ℕ) (x : ℕ → ℝ) (α : ℝ → ℝ × ℝ) (y v : ℝ) ↦ PT4.PapLay.IsCol n x y ∧ α y = (v, v ^ 2)
+```
+
+Uses: [`PT4.PapLay.IsCol`](#def-pt4-paplay-iscol).
+
+### File `Library/GridLayout/Definitions.lean`
+
+<a id="def-pt4-paplay-ev"></a>
+**`PT4.PapLay.ev`** (line 40). The function e0 + e1 x + e2 x^2 + e3 z + e4 z^2.
+
+```lean
+def PT4.PapLay.ev : (Fin 5 → ℝ) → ℝ → ℝ → ℝ :=
+fun (e : Fin 5 → ℝ) (x z : ℝ) ↦ e 0 + e 1 * x + e 2 * x ^ 2 + e 3 * z + e 4 * z ^ 2
+```
+
+<a id="def-pt4-paplay-iscap"></a>
+**`PT4.PapLay.IsCap`** (line 43). A cap: la (x-c)^2 + mu (z-d)^2 - rho with la, mu, rho > 0.
+
+```lean
+def PT4.PapLay.IsCap : PT4.Arith.Ell → Prop :=
+fun (w : PT4.Arith.Ell) ↦ 0 < w.la ∧ 0 < w.mu ∧ 0 < w.rho
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-paplay-vfun"></a>
+**`PT4.PapLay.vfun`** (line 46). (8.1): v_t = (y - x_t)(y - x_(t+1)) for t <= n-2, and v_(n-1) = (y - x_0)(x_(n-1) - y).
+
+```lean
+def PT4.PapLay.vfun : ℕ → (ℕ → ℝ) → ℕ → ℝ → ℝ :=
+fun (n : ℕ) (x : ℕ → ℝ) (t : ℕ) (y : ℝ) ↦ if t + 1 < n then (y - x t) * (y - x (t + 1)) else (y - x 0) * (x (n - 1) - y)
+```
+
+<a id="def-pt4-paplay-opn"></a>
+**`PT4.PapLay.Opn`** (line 52). The cell (t,r) is open: it lies in no hole.
+
+```lean
+def PT4.PapLay.Opn : (ℕ → ℝ) → (ℕ → ℝ) → Finset PT4.Arith.Ell → ℕ → ℕ → Prop :=
+fun (x z : ℕ → ℝ) (C : Finset PT4.Arith.Ell) (t r : ℕ) ↦ ∀ w ∈ C, 0 ≤ w.F (x t) (z r)
+```
+
+Uses: [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-paplay-rigid"></a>
+**`PT4.PapLay.Rigid`** (line 55). The cap w is rigid: each function of the space F that is 0 on the rim of w is a multiple of w.
+
+```lean
+def PT4.PapLay.Rigid : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → PT4.Arith.Ell → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (w : PT4.Arith.Ell) ↦
+  ∀ (e : Fin 5 → ℝ),
+    (∀ t < n, ∀ r < m, w.F (x t) (z r) = 0 → PT4.PapLay.ev e (x t) (z r) = 0) →
+      ∃ (k : ℝ), ∀ (y s : ℝ), PT4.PapLay.ev e y s = k * w.F y s
+```
+
+Uses: [`PT4.PapLay.ev`](#def-pt4-paplay-ev), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-paplay-g1"></a>
+**`PT4.PapLay.G1`** (line 59). Condition (G1): the hole of each cap is not empty, the holes of different caps are disjoint, and each rim cell is open.
+
+```lean
+def PT4.PapLay.G1 : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → Finset PT4.Arith.Ell → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (C : Finset PT4.Arith.Ell) ↦
+  (∀ w ∈ C, ∃ t < n, ∃ r < m, w.F (x t) (z r) < 0) ∧
+    (∀ w ∈ C, ∀ w' ∈ C, w ≠ w' → ∀ t < n, ∀ r < m, ¬(w.F (x t) (z r) < 0 ∧ w'.F (x t) (z r) < 0)) ∧
+      ∀ w ∈ C, ∀ t < n, ∀ r < m, w.F (x t) (z r) = 0 → PT4.PapLay.Opn x z C t r
+```
+
+Uses: [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PapLay.Opn`](#def-pt4-paplay-opn).
+
+<a id="def-pt4-paplay-g2"></a>
+**`PT4.PapLay.G2`** (line 65). Condition (G2): each row and each column has at least three open cells.
+
+```lean
+def PT4.PapLay.G2 : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → Finset PT4.Arith.Ell → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (C : Finset PT4.Arith.Ell) ↦
+  (∀ r < m,
+      ∃ (t₁ : ℕ) (t₂ : ℕ) (t₃ : ℕ),
+        t₁ < t₂ ∧
+          t₂ < t₃ ∧ t₃ < n ∧ PT4.PapLay.Opn x z C t₁ r ∧ PT4.PapLay.Opn x z C t₂ r ∧ PT4.PapLay.Opn x z C t₃ r) ∧
+    ∀ t < n,
+      ∃ (r₁ : ℕ) (r₂ : ℕ) (r₃ : ℕ),
+        r₁ < r₂ ∧ r₂ < r₃ ∧ r₃ < m ∧ PT4.PapLay.Opn x z C t r₁ ∧ PT4.PapLay.Opn x z C t r₂ ∧ PT4.PapLay.Opn x z C t r₃
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PapLay.Opn`](#def-pt4-paplay-opn).
+
+<a id="def-pt4-paplay-far"></a>
+**`PT4.PapLay.Far`** (line 70). The numbers i, j are not equal and not neighbours modulo n.
+
+```lean
+def PT4.PapLay.Far : ℕ → ℕ → ℕ → Prop :=
+fun (n i j : ℕ) ↦ i ≠ j ∧ (i + 1) % n ≠ j ∧ (j + 1) % n ≠ i
+```
+
+<a id="def-pt4-paplay-g3"></a>
+**`PT4.PapLay.G3`** (line 73). Condition (G3), for the rows and for the columns: for each row that is not the first or the last there are three pairs of neighbouring columns, no two of them equal or neighbours, and for each pair a cap whose rim contains its four cells in the row before and the row after, and these cells are open; the same holds with rows and columns exchanged.
+
+```lean
+def PT4.PapLay.G3 : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → Finset PT4.Arith.Ell → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (C : Finset PT4.Arith.Ell) ↦
+  (∀ (r : ℕ),
+      1 ≤ r →
+        r + 2 ≤ m →
+          ∃ (i : Fin 3 → ℕ),
+            (∀ (k : Fin 3), i k + 2 ≤ n) ∧
+              (∀ (k l : Fin 3), k ≠ l → PT4.PapLay.Far n (i k) (i l)) ∧
+                ∀ (k : Fin 3),
+                  ∃ w ∈ C,
+                    ∀ (t s : ℕ),
+                      t = i k ∨ t = i k + 1 → s = r - 1 ∨ s = r + 1 → PT4.PapLay.Opn x z C t s ∧ w.F (x t) (z s) = 0) ∧
+    ∀ (t : ℕ),
+      1 ≤ t →
+        t + 2 ≤ n →
+          ∃ (j : Fin 3 → ℕ),
+            (∀ (k : Fin 3), j k + 2 ≤ m) ∧
+              (∀ (k l : Fin 3), k ≠ l → PT4.PapLay.Far m (j k) (j l)) ∧
+                ∀ (k : Fin 3),
+                  ∃ w ∈ C,
+                    ∀ (s r : ℕ),
+                      s = t - 1 ∨ s = t + 1 → r = j k ∨ r = j k + 1 → PT4.PapLay.Opn x z C s r ∧ w.F (x s) (z r) = 0
+```
+
+Uses: [`PT4.PapLay.Far`](#def-pt4-paplay-far), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PapLay.Opn`](#def-pt4-paplay-opn).
+
+<a id="def-pt4-paplay-joined"></a>
+**`PT4.PapLay.Joined`** (line 80). Two open cells in one row or in one column.
+
+```lean
+def PT4.PapLay.Joined : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → Finset PT4.Arith.Ell → ℕ × ℕ → ℕ × ℕ → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (C : Finset PT4.Arith.Ell) (p q : ℕ × ℕ) ↦
+  (p.1 < n ∧ p.2 < m ∧ PT4.PapLay.Opn x z C p.1 p.2) ∧
+    (q.1 < n ∧ q.2 < m ∧ PT4.PapLay.Opn x z C q.1 q.2) ∧ (p.1 = q.1 ∨ p.2 = q.2)
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PapLay.Opn`](#def-pt4-paplay-opn).
+
+<a id="def-pt4-paplay-g4"></a>
+**`PT4.PapLay.G4`** (line 84). (G4): the graph of the open cells is connected.
+
+```lean
+def PT4.PapLay.G4 : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → Finset PT4.Arith.Ell → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (C : Finset PT4.Arith.Ell) ↦
+  ∀ (p q : ℕ × ℕ),
+    p.1 < n →
+      p.2 < m →
+        PT4.PapLay.Opn x z C p.1 p.2 →
+          q.1 < n → q.2 < m → PT4.PapLay.Opn x z C q.1 q.2 → Relation.ReflTransGen (PT4.PapLay.Joined n m x z C) p q
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PapLay.Opn`](#def-pt4-paplay-opn), [`PT4.PapLay.Joined`](#def-pt4-paplay-joined).
+
+<a id="def-pt4-paplay-name"></a>
+**`PT4.PapLay.Name`** (line 88). The names of the vertices of P(C): the columns, the rows, the caps.
+
+```lean
+@[reducible] def PT4.PapLay.Name : ℕ → ℕ → Finset PT4.Arith.Ell → Type :=
+fun (n m : ℕ) (C : Finset PT4.Arith.Ell) ↦ Fin n ⊕ Fin m ⊕ ↥C
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-paplay-fun"></a>
+**`PT4.PapLay.fun_`** (line 91). The function that belongs to a name: `v_t`, `u_r` or a cap.
+
+```lean
+def PT4.PapLay.fun_ : (n m : ℕ) → (ℕ → ℝ) → (ℕ → ℝ) → (C : Finset PT4.Arith.Ell) → PT4.PapLay.Name n m C → ℝ → ℝ → ℝ :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (C : Finset PT4.Arith.Ell) (x_1 : PT4.PapLay.Name n m C) ↦
+  match (motive := PT4.PapLay.Name n m C → ℝ → ℝ → ℝ) x_1 with
+  | Sum.inl t => fun (y x_2 : ℝ) ↦ PT4.PapLay.vfun n x (↑t) y
+  | Sum.inr (Sum.inl r) => fun (x s : ℝ) ↦ PT4.PapLay.vfun m z (↑r) s
+  | Sum.inr (Sum.inr w) => (↑w).F
+```
+
+Uses: [`PT4.PapLay.Name`](#def-pt4-paplay-name), [`PT4.PapLay.vfun`](#def-pt4-paplay-vfun), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-paplay-isfacet"></a>
+**`PT4.PapLay.IsFacet`** (line 97). Z is the set of the vertices of a facet: a proper face that is in no larger proper face.
+
+```lean
+def PT4.PapLay.IsFacet : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop :=
+fun {V : Type} {d : ℕ} (p : V → Fin d → ℝ) (Z : Set V) ↦
+  PU6.IsFace p Z ∧ Z ≠ Set.univ ∧ ∀ (Z' : Set V), PU6.IsFace p Z' → Z ⊆ Z' → Z' = Z ∨ Z' = Set.univ
+```
+
+Uses: [`PU6.IsFace`](#def-pu6-isface).
+
+<a id="def-pt4-paplay-isp"></a>
+**`PT4.PapLay.IsP`** (line 101). P is P(C), with named vertices: `poly` and `bij` are part (a) of Lemma 8.1, `facet` is part (b).
+
+```lean
+structure PT4.PapLay.IsP (n m : ℕ) (x z : ℕ → ℝ) (C : Finset PT4.Arith.Ell) (p : PT4.PapLay.Name n m C → Fin 4 → ℝ) :
+  Prop
+number of parameters: 6
+fields:
+  PT4.PapLay.IsP.poly : PU6.IsPolytope p
+  PT4.PapLay.IsP.bij : ∃ (Θ : (Fin 5 → ℝ) ≃ₗ[ℝ] ℝ × (Fin 4 → ℝ)),
+      ∀ (i : PT4.PapLay.Name n m C),
+        ∃ (e : Fin 5 → ℝ),
+          (∀ (y s : ℝ), PT4.PapLay.ev e y s = PT4.PapLay.fun_ n m x z C i y s) ∧ ∃ (k : ℝ), 0 < k ∧ Θ e = k • (1, p i)
+  PT4.PapLay.IsP.facet : ∀ t < n,
+      ∀ r < m,
+        PT4.PapLay.Opn x z C t r →
+          PT4.PapLay.IsFacet p {i : PT4.PapLay.Name n m C | PT4.PapLay.fun_ n m x z C i (x t) (z r) = 0}
+constructor:
+  PT4.PapLay.IsP.mk {n m : ℕ} {x z : ℕ → ℝ} {C : Finset PT4.Arith.Ell} {p : PT4.PapLay.Name n m C → Fin 4 → ℝ}
+    (poly : PU6.IsPolytope p)
+    (bij :
+      ∃ (Θ : (Fin 5 → ℝ) ≃ₗ[ℝ] ℝ × (Fin 4 → ℝ)),
+        ∀ (i : PT4.PapLay.Name n m C),
+          ∃ (e : Fin 5 → ℝ),
+            (∀ (y s : ℝ), PT4.PapLay.ev e y s = PT4.PapLay.fun_ n m x z C i y s) ∧
+              ∃ (k : ℝ), 0 < k ∧ Θ e = k • (1, p i))
+    (facet :
+      ∀ t < n,
+        ∀ r < m,
+          PT4.PapLay.Opn x z C t r →
+            PT4.PapLay.IsFacet p {i : PT4.PapLay.Name n m C | PT4.PapLay.fun_ n m x z C i (x t) (z r) = 0}) :
+    PT4.PapLay.IsP n m x z C p
+```
+
+Uses: [`PT4.PapLay.fun_`](#def-pt4-paplay-fun), [`PT4.PapLay.Name`](#def-pt4-paplay-name), [`PT4.PapLay.IsFacet`](#def-pt4-paplay-isfacet), [`PT4.PapLay.ev`](#def-pt4-paplay-ev), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PapLay.Opn`](#def-pt4-paplay-opn), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+<a id="def-pt4-paplay-convexpolygon"></a>
+**`PT4.PapLay.ConvexPolygon`** (line 113). p 0, .., p (n-1) are the vertices of a convex polygon in this cyclic order.
+
+```lean
+def PT4.PapLay.ConvexPolygon : ℕ → (ℕ → ℝ × ℝ) → Prop :=
+fun (n : ℕ) (p : ℕ → ℝ × ℝ) ↦
+  ∀ t < n,
+    ∃ (a : ℝ) (b : ℝ) (c : ℝ),
+      ∀ s < n, 0 ≤ a + b * (p s).1 + c * (p s).2 ∧ (a + b * (p s).1 + c * (p s).2 = 0 ↔ s = t ∨ s = (t + 1) % n)
+```
+
+<a id="def-pt4-paplay-fits"></a>
+**`PT4.PapLay.Fits`** (line 117). There are an affine function f and a polynomial g of degree at most 2 with f(alpha_x) + g(z) = 0 at all rim cells of w and not 0 at some cell.
+
+```lean
+def PT4.PapLay.Fits : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → (ℝ → ℝ × ℝ) → PT4.Arith.Ell → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (α : ℝ → ℝ × ℝ) (w : PT4.Arith.Ell) ↦
+  ∃ (f : Fin 3 → ℝ) (g : Fin 3 → ℝ),
+    (∀ t < n, ∀ r < m, w.F (x t) (z r) = 0 → PT4.Arith.aff f (α (x t)) + (g 0 + g 1 * z r + g 2 * z r ^ 2) = 0) ∧
+      ∃ t < n, ∃ r < m, PT4.Arith.aff f (α (x t)) + (g 0 + g 1 * z r + g 2 * z r ^ 2) ≠ 0
+```
+
+Uses: [`PT4.Arith.aff`](#def-pt4-arith-aff), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-paplay-row"></a>
+**`PT4.PapLay.row`** (line 122). The rows 0, 1, 2, ..
+
+```lean
+def PT4.PapLay.row : ℕ → ℝ :=
+fun (r : ℕ) ↦ ↑r
+```
+
+<a id="def-pt4-paplay-a4"></a>
+**`PT4.PapLay.A4`** (line 125). The PRINTED condition (A4); the columns are the integers 0, .., N1 + 100 and the numbers of Y, the rows are 0, .., M1 + 100.
+
+```lean
+def PT4.PapLay.A4 : ℕ → ℕ → Finset ℝ → Finset PT4.Arith.Ell → Prop :=
+fun (N1 M1 : ℕ) (Y : Finset ℝ) (C₁ : Finset PT4.Arith.Ell) ↦
+  ∀ (α : ℝ → ℝ × ℝ),
+    (PT4.PapLay.ConvexPolygon (PT4.Arith.nn N1 Y) fun (t : ℕ) ↦ α (PT4.Arith.col N1 Y t)) →
+      (∀ k ≤ N1 + 100, α ↑k = (↑k, ↑k ^ 2)) →
+        (∀ w ∈ C₁, PT4.PapLay.Fits (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row α w) →
+          ∀ y ∈ Y, α y = (y, y ^ 2)
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.PapLay.ConvexPolygon`](#def-pt4-paplay-convexpolygon), [`PT4.PapLay.Fits`](#def-pt4-paplay-fits), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PapLay.row`](#def-pt4-paplay-row).
+
+<a id="def-pt4-paplay-system"></a>
+**`PT4.PapLay.System`** (line 130). DEFINITION 10.1: arithmetic systems.
+
+```lean
+structure PT4.PapLay.System (N1 M1 : ℕ) (Y : Finset ℝ) (C₁ : Finset PT4.Arith.Ell) : Prop
+number of parameters: 4
+fields:
+  PT4.PapLay.System.hN : 1 ≤ N1
+  PT4.PapLay.System.hM : 1 ≤ M1
+  PT4.PapLay.System.hY : ∀ y ∈ Y, 0 < y ∧ y < ↑N1 ∧ ∀ (k : ℤ), y ≠ ↑k
+  PT4.PapLay.System.caps : ∀ w ∈ C₁, PT4.PapLay.IsCap w
+  PT4.PapLay.System.A1 : ∀ w ∈ C₁, ∀ (x z : ℝ), ↑N1 ≤ x ∨ ↑M1 ≤ z → 0 < w.F x z
+  PT4.PapLay.System.A2hole : ∀ w ∈ C₁,
+      ∃ t < PT4.Arith.nn N1 Y, ∃ r < PT4.Arith.mm M1, w.F (PT4.Arith.col N1 Y t) (PT4.PapLay.row r) < 0
+  PT4.PapLay.System.A2disj : ∀ w ∈ C₁,
+      ∀ w' ∈ C₁,
+        w ≠ w' →
+          ∀ t < PT4.Arith.nn N1 Y,
+            ∀ r < PT4.Arith.mm M1,
+              ¬(w.F (PT4.Arith.col N1 Y t) (PT4.PapLay.row r) < 0 ∧ w'.F (PT4.Arith.col N1 Y t) (PT4.PapLay.row r) < 0)
+  PT4.PapLay.System.A2rim : ∀ w ∈ C₁,
+      ∀ w' ∈ C₁,
+        ∀ t < PT4.Arith.nn N1 Y,
+          ∀ r < PT4.Arith.mm M1,
+            w.F (PT4.Arith.col N1 Y t) (PT4.PapLay.row r) = 0 → ¬w'.F (PT4.Arith.col N1 Y t) (PT4.PapLay.row r) < 0
+  PT4.PapLay.System.A3 : ∀ w ∈ C₁,
+      PT4.PapLay.Rigid (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row w
+  PT4.PapLay.System.A4 : PT4.PapLay.A4 N1 M1 Y C₁
+constructor:
+  PT4.PapLay.System.mk {N1 M1 : ℕ} {Y : Finset ℝ} {C₁ : Finset PT4.Arith.Ell} (hN : 1 ≤ N1) (hM : 1 ≤ M1)
+    (hY : ∀ y ∈ Y, 0 < y ∧ y < ↑N1 ∧ ∀ (k : ℤ), y ≠ ↑k) (caps : ∀ w ∈ C₁, PT4.PapLay.IsCap w)
+    (A1 : ∀ w ∈ C₁, ∀ (x z : ℝ), ↑N1 ≤ x ∨ ↑M1 ≤ z → 0 < w.F x z)
+    (A2hole :
+      ∀ w ∈ C₁, ∃ t < PT4.Arith.nn N1 Y, ∃ r < PT4.Arith.mm M1, w.F (PT4.Arith.col N1 Y t) (PT4.PapLay.row r) < 0)
+    (A2disj :
+      ∀ w ∈ C₁,
+        ∀ w' ∈ C₁,
+          w ≠ w' →
+            ∀ t < PT4.Arith.nn N1 Y,
+              ∀ r < PT4.Arith.mm M1,
+                ¬(w.F (PT4.Arith.col N1 Y t) (PT4.PapLay.row r) < 0 ∧
+                    w'.F (PT4.Arith.col N1 Y t) (PT4.PapLay.row r) < 0))
+    (A2rim :
+      ∀ w ∈ C₁,
+        ∀ w' ∈ C₁,
+          ∀ t < PT4.Arith.nn N1 Y,
+            ∀ r < PT4.Arith.mm M1,
+              w.F (PT4.Arith.col N1 Y t) (PT4.PapLay.row r) = 0 → ¬w'.F (PT4.Arith.col N1 Y t) (PT4.PapLay.row r) < 0)
+    (A3 : ∀ w ∈ C₁, PT4.PapLay.Rigid (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row w)
+    (A4 : PT4.PapLay.A4 N1 M1 Y C₁) : PT4.PapLay.System N1 M1 Y C₁
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.PapLay.A4`](#def-pt4-paplay-a4), [`PT4.PapLay.IsCap`](#def-pt4-paplay-iscap), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.PapLay.Rigid`](#def-pt4-paplay-rigid), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PapLay.row`](#def-pt4-paplay-row).
+
+<a id="def-pt4-paplay-chordcap"></a>
+**`PT4.PapLay.chordCap`** (line 145). (11.1): the chord cap for {x1, x2}, {x3, x4}, centre row d; c = (x1 + x2)/2.
+
+```lean
+def PT4.PapLay.chordCap : ℝ → ℝ → ℝ → ℝ → PT4.Arith.Ell :=
+fun (x₁ x₂ x₄ d : ℝ) ↦
+  { la := 1, mu := (x₂ - (x₁ + x₂) / 2) ^ 2 - (x₄ - (x₁ + x₂) / 2) ^ 2,
+    rho := (x₄ - (x₁ + x₂) / 2) ^ 2 + ((x₂ - (x₁ + x₂) / 2) ^ 2 - (x₄ - (x₁ + x₂) / 2) ^ 2), c := (x₁ + x₂) / 2,
+    d := d }
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-paplay-chordfor"></a>
+**`PT4.PapLay.ChordFor`** (line 153). w is the chord cap for the pairs {p, q} and {r, s} (the order of the two pairs is free), with the centre row d.
+
+```lean
+def PT4.PapLay.ChordFor : ℝ → ℝ → ℝ → ℝ → ℝ → PT4.Arith.Ell → Prop :=
+fun (p q r s d : ℝ) (w : PT4.Arith.Ell) ↦
+  ∃ (x₁ : ℝ) (x₂ : ℝ) (x₃ : ℝ) (x₄ : ℝ),
+    x₁ < x₃ ∧
+      x₃ < x₄ ∧
+        x₄ < x₂ ∧
+          x₁ + x₂ = x₃ + x₄ ∧
+            w = PT4.PapLay.chordCap x₁ x₂ x₄ d ∧
+              ({x₁, x₂} = {p, q} ∧ {x₃, x₄} = {r, s} ∨ {x₁, x₂} = {r, s} ∧ {x₃, x₄} = {p, q})
+```
+
+Uses: [`PT4.PapLay.chordCap`](#def-pt4-paplay-chordcap), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-paplay-squarecap"></a>
+**`PT4.PapLay.squareCap`** (line 158). (11.2): the square cap for p, with r = p^2/2, la = 48/(p(p^2-4)), rho = la (r/2 + 1)^2 + 25.
+
+```lean
+def PT4.PapLay.squareCap : ℝ → ℝ → PT4.Arith.Ell :=
+fun (p d : ℝ) ↦
+  { la := 48 / (p * (p ^ 2 - 4)), mu := 1, rho := 48 / (p * (p ^ 2 - 4)) * (p ^ 2 / 2 / 2 + 1) ^ 2 + 25,
+    c := p ^ 2 / 2 / 2, d := d }
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-paplay-par"></a>
+**`PT4.PapLay.Par`** (line 166). The line through a, b and the line through c, d are parallel (the points a, b are different, and c, d are different).
+
+```lean
+def PT4.PapLay.Par : ℝ × ℝ → ℝ × ℝ → ℝ × ℝ → ℝ × ℝ → Prop :=
+fun (a b c d : ℝ × ℝ) ↦ a ≠ b ∧ c ≠ d ∧ (b.1 - a.1) * (d.2 - c.2) = (b.2 - a.2) * (d.1 - c.1)
+```
+
+### File `Library/LinkedCaps/Defs.lean`
+
+<a id="def-pt4-lnk-fam"></a>
+**`PT4.Lnk.fam`** (line 33). The six forced families: kind and residue of the place.
+
+```lean
+def PT4.Lnk.fam : Fin 6 → PT4.Cap.Kind × ℕ :=
+![(PT4.Cap.Kind.D, 19), (PT4.Cap.Kind.D, 22), (PT4.Cap.Kind.D', 16), (PT4.Cap.Kind.D', 31), (PT4.Cap.Kind.X, 0),
+  (PT4.Cap.Kind.X', 8)]
+```
+
+Uses: [`PT4.Cap.Kind`](#def-pt4-cap-kind).
+
+<a id="def-pt4-lnk-cp"></a>
+**`PT4.Lnk.Cp`** (line 36). Forced caps (family, row) and optional caps.
+
+```lean
+@[reducible] def PT4.Lnk.Cp : ℕ → Type → Type :=
+fun (n : ℕ) (κ : Type) ↦ Fin 6 × ZMod n ⊕ κ
+```
+
+<a id="def-pt4-lnk-vx"></a>
+**`PT4.Lnk.Vx`** (line 38). vertices: the two polygons and the caps.
+
+```lean
+@[reducible] def PT4.Lnk.Vx : ℕ → Type → Type :=
+fun (n : ℕ) (κ : Type) ↦ (ZMod n ⊕ ZMod n) ⊕ PT4.Lnk.Cp n κ
+```
+
+Uses: [`PT4.Lnk.Cp`](#def-pt4-lnk-cp).
+
+<a id="def-pt4-lnk-kd"></a>
+**`PT4.Lnk.kd`** (line 41). The kind of a cap: the kind of its family for a forced cap, and `O` for an optional cap.
+
+```lean
+def PT4.Lnk.kd : {n : ℕ} → {κ : Type} → PT4.Lnk.Cp n κ → PT4.Cap.Kind :=
+fun {n : ℕ} {κ : Type} (x : PT4.Lnk.Cp n κ) ↦
+  match x with
+  | Sum.inl a => (PT4.Lnk.fam a.1).1
+  | Sum.inr val => PT4.Cap.Kind.O
+```
+
+Uses: [`PT4.Lnk.fam`](#def-pt4-lnk-fam), [`PT4.Lnk.Cp`](#def-pt4-lnk-cp), [`PT4.Cap.Kind`](#def-pt4-cap-kind).
+
+<a id="def-pt4-lnk-ce"></a>
+**`PT4.Lnk.ce`** (line 44). The place of a cap; `z` lists the places of the optional caps.
+
+```lean
+def PT4.Lnk.ce : {n : ℕ} → {κ : Type} → (κ → PT4.Cap.Cl n) → PT4.Lnk.Cp n κ → PT4.Cap.Cl n :=
+fun {n : ℕ} {κ : Type} (z : κ → PT4.Cap.Cl n) (x : PT4.Lnk.Cp n κ) ↦
+  match x with
+  | Sum.inl a => (5 * a.2 + ↑(PT4.Lnk.fam a.1).2, a.2)
+  | Sum.inr k => z k
+```
+
+Uses: [`PT4.Cap.Cl`](#def-pt4-cap-cl), [`PT4.Lnk.fam`](#def-pt4-lnk-fam), [`PT4.Lnk.Cp`](#def-pt4-lnk-cp), [`PT4.Cap.Kind`](#def-pt4-cap-kind).
+
+<a id="def-pt4-lnk-vx"></a>
+**`PT4.Lnk.vx`** (line 52). The vectors of the vertices.
+
+```lean
+def PT4.Lnk.vx : {n : ℕ} → {κ : Type} → (κ → PT4.Cap.Cl n) → PT4.Lnk.Vx n κ → PT4.Cap.E5 :=
+fun {n : ℕ} {κ : Type} (z : κ → PT4.Cap.Cl n) (x : PT4.Lnk.Vx n κ) ↦
+  match x with
+  | Sum.inl (Sum.inl i) => PT4.Cap.VE i
+  | Sum.inl (Sum.inr j) => PT4.Cap.UE j
+  | Sum.inr c => PT4.Cap.cap (PT4.Lnk.kd c) (PT4.Lnk.ce z c)
+```
+
+Uses: [`PT4.Lnk.ce`](#def-pt4-lnk-ce), [`PT4.Cap.Cl`](#def-pt4-cap-cl), [`PT4.Cap.VE`](#def-pt4-cap-ve), [`PT4.Lnk.kd`](#def-pt4-lnk-kd), [`PT4.Cap.UE`](#def-pt4-cap-ue), [`PT4.Cap.cap`](#def-pt4-cap-cap), [`PT4.Lnk.Cp`](#def-pt4-lnk-cp), [`PT4.Lnk.Vx`](#def-pt4-lnk-vx), [`PT4.Cap.E5`](#def-pt4-cap-e5).
+
+### File `Library/LinkedCaps/Main.lean`
+
+<a id="def-pt4-lnk-allowed"></a>
+**`PT4.Lnk.Allowed`** (line 125). The condition on the set T in the text: the residues t - 5 r of its cells are odd numbers from 37 to n - 11.
+
+```lean
+def PT4.Lnk.Allowed : {n : ℕ} → Finset (PT4.Cap.Cl n) → Prop :=
+fun {n : ℕ} (T : Finset (PT4.Cap.Cl n)) ↦ ∀ s ∈ T, ∃ (r : ℕ), Odd r ∧ 37 ≤ r ∧ r + 11 ≤ n ∧ s.1 - 5 * s.2 = ↑r
+```
+
+Uses: [`PT4.Cap.Cl`](#def-pt4-cap-cl).
+
+<a id="def-pt4-lnk-p"></a>
+**`PT4.Lnk.P`** (line 128). The vertices of the polytope P_(n,T) of the text.
+
+```lean
+def PT4.Lnk.P : {n : ℕ} → (T : Finset (PT4.Cap.Cl n)) → PT4.Lnk.Vx n ↥T → Fin 4 → ℝ :=
+fun {n : ℕ} (T : Finset (PT4.Cap.Cl n)) ↦ PT4.Lnk.pt fun (s : ↥T) ↦ ↑s
+```
+
+Uses: [`PT4.Cap.Cl`](#def-pt4-cap-cl), [`PT4.Lnk.pt`](#def-pt4-lnk-pt), [`PT4.Lnk.Vx`](#def-pt4-lnk-vx).
+
+### File `Library/LinkedCaps/Points.lean`
+
+<a id="def-pt4-lnk-a"></a>
+**`PT4.Lnk.a`** (line 65). The unit vector a_t = (cos t th, sin t th), th = 2 pi / n.
+
+```lean
+def PT4.Lnk.a : {n : ℕ} → ZMod n → Fin 2 → ℝ :=
+fun {n : ℕ} (t : ZMod n) ↦ ![Real.cos (PT4.Cap.ang t), Real.sin (PT4.Cap.ang t)]
+```
+
+Uses: [`PT4.Cap.ang`](#def-pt4-cap-ang).
+
+<a id="def-pt4-lnk-v"></a>
+**`PT4.Lnk.v`** (line 67). The vertex v_t of the regular n-gon {y : a_t . y <= 1 for all t}; see `v_spec`.
+
+```lean
+def PT4.Lnk.v : {n : ℕ} → ZMod n → Fin 2 → ℝ :=
+fun {n : ℕ} (t : ZMod n) ↦
+  ![Real.cos (PT4.Cap.ang t + PT4.Cap.th n / 2) / Real.cos (PT4.Cap.th n / 2),
+    Real.sin (PT4.Cap.ang t + PT4.Cap.th n / 2) / Real.cos (PT4.Cap.th n / 2)]
+```
+
+Uses: [`PT4.Cap.th`](#def-pt4-cap-th), [`PT4.Cap.ang`](#def-pt4-cap-ang).
+
+<a id="def-pt4-lnk-pr"></a>
+**`PT4.Lnk.pr`** (line 69). A point (y,z) of R^4 = R^2 x R^2.
+
+```lean
+def PT4.Lnk.pr : (Fin 2 → ℝ) → (Fin 2 → ℝ) → Fin 4 → ℝ :=
+fun (y z : Fin 2 → ℝ) ↦ ![y 0, y 1, z 0, z 1]
+```
+
+<a id="def-pt4-lnk-cappt"></a>
+**`PT4.Lnk.capPt`** (line 72). The caps `D, D', X, X', O` with the place `(i,j)`, as points of `ℝ^4`; the formulas are those of Section 3, with `c = cos θ`.
+
+```lean
+def PT4.Lnk.capPt : {n : ℕ} → PT4.Cap.Kind → PT4.Cap.Cl n → Fin 4 → ℝ :=
+fun {n : ℕ} (x : PT4.Cap.Kind) (x_1 : PT4.Cap.Cl n) ↦
+  match (motive := PT4.Cap.Kind → PT4.Cap.Cl n → Fin 4 → ℝ) x, x_1 with
+  | PT4.Cap.Kind.D, s => (1 / (1 + 2 * Real.cos (PT4.Cap.th n))) • PT4.Lnk.pr (PT4.Lnk.v s.1) (2 • PT4.Lnk.a s.2)
+  | PT4.Cap.Kind.D', s => (1 / (1 + 2 * Real.cos (PT4.Cap.th n))) • PT4.Lnk.pr (2 • PT4.Lnk.a s.1) (PT4.Lnk.v s.2)
+  | PT4.Cap.Kind.X, s =>
+    (1 / (2 * Real.cos (PT4.Cap.th n) * (1 + Real.cos (PT4.Cap.th n)))) •
+      PT4.Lnk.pr (PT4.Lnk.a s.1) ((1 + 2 * Real.cos (PT4.Cap.th n)) • PT4.Lnk.a s.2)
+  | PT4.Cap.Kind.X', s =>
+    (1 / (2 * Real.cos (PT4.Cap.th n) * (1 + Real.cos (PT4.Cap.th n)))) •
+      PT4.Lnk.pr ((1 + 2 * Real.cos (PT4.Cap.th n)) • PT4.Lnk.a s.1) (PT4.Lnk.a s.2)
+  | PT4.Cap.Kind.O, s => (1 / (1 + Real.cos (PT4.Cap.th n))) • PT4.Lnk.pr (PT4.Lnk.a s.1) (PT4.Lnk.a s.2)
+```
+
+Uses: [`PT4.Lnk.pr`](#def-pt4-lnk-pr), [`PT4.Cap.Cl`](#def-pt4-cap-cl), [`PT4.Lnk.a`](#def-pt4-lnk-a), [`PT4.Lnk.v`](#def-pt4-lnk-v), [`PT4.Cap.th`](#def-pt4-cap-th), [`PT4.Cap.Kind`](#def-pt4-cap-kind).
+
+<a id="def-pt4-lnk-pt"></a>
+**`PT4.Lnk.pt`** (line 80). The vertices: v_i = (v_i, 0), u_j = (0, v_j) and the caps.
+
+```lean
+def PT4.Lnk.pt : {n : ℕ} → {κ : Type} → (κ → PT4.Cap.Cl n) → PT4.Lnk.Vx n κ → Fin 4 → ℝ :=
+fun {n : ℕ} {κ : Type} (z : κ → PT4.Cap.Cl n) (x : PT4.Lnk.Vx n κ) ↦
+  match (motive := PT4.Lnk.Vx n κ → Fin 4 → ℝ) x with
+  | Sum.inl (Sum.inl i) => PT4.Lnk.pr (PT4.Lnk.v i) 0
+  | Sum.inl (Sum.inr j) => PT4.Lnk.pr 0 (PT4.Lnk.v j)
+  | Sum.inr c => PT4.Lnk.capPt (PT4.Lnk.kd c) (PT4.Lnk.ce z c)
+```
+
+Uses: [`PT4.Lnk.ce`](#def-pt4-lnk-ce), [`PT4.Lnk.pr`](#def-pt4-lnk-pr), [`PT4.Cap.Cl`](#def-pt4-cap-cl), [`PT4.Lnk.capPt`](#def-pt4-lnk-cappt), [`PT4.Lnk.kd`](#def-pt4-lnk-kd), [`PT4.Lnk.v`](#def-pt4-lnk-v), [`PT4.Lnk.Cp`](#def-pt4-lnk-cp), [`PT4.Lnk.Vx`](#def-pt4-lnk-vx).
+
+<a id="def-pt4-lnk-th"></a>
+**`PT4.Lnk.Th`** (line 106). (t, y) in R x R^4 as a vector of R^5, the height at the end.
+
+```lean
+def PT4.Lnk.Th : (ℝ × (Fin 4 → ℝ)) ≃ₗ[ℝ] PT4.Cap.E5 :=
+{ toFun := fun (p : ℝ × (Fin 4 → ℝ)) ↦ ![p.2 0, p.2 1, p.2 2, p.2 3, p.1], map_add' := PT4.Lnk.Th._proof_2,
+  map_smul' := PT4.Lnk.Th._proof_3, invFun := fun (x : PT4.Cap.E5) ↦ (x 4, ![x 0, x 1, x 2, x 3]),
+  left_inv := PT4.Lnk.Th._proof_5, right_inv := PT4.Lnk.Th._proof_6 }
+```
+
+Uses: [`PT4.Cap.E5`](#def-pt4-cap-e5).
+
+### File `Library/NumberFields/Columns.lean`
+
+<a id="def-pt4-arith-good"></a>
+**`PT4.Arith.Good`** (line 71). The condition on the set `X` of extra columns: each of its numbers is between 0 and `N1` and is not an integer.
+
+```lean
+def PT4.Arith.Good : ℕ → Finset ℝ → Prop :=
+fun (N1 : ℕ) (X : Finset ℝ) ↦ ∀ x ∈ X, 0 < x ∧ x < ↑N1 ∧ ∀ (k : ℤ), x ≠ ↑k
+```
+
+### File `Library/NumberFields/Defs.lean`
+
+<a id="def-pt4-arith-ix0-ctoridx"></a>
+**`PT4.Arith.Ix0.ctorIdx`** (line None). A technical function that Lean makes for the type `Ix0`: the number of the kind of a name.
+
+```lean
+protected def PT4.Arith.Ix0.ctorIdx : PT4.Arith.Ix0 → ℕ :=
+fun (x : PT4.Arith.Ix0) ↦
+  PT4.Arith.Ix0.casesOn x (fun (z : ℕ) (s : Fin 3) ↦ 0) (fun (j : ℕ) ↦ 1) (fun (j : ℕ) ↦ 2)
+    (fun (t : ℕ) (s : Fin 3) ↦ 3) (fun (i : ℕ) ↦ 4) (fun (i : ℕ) ↦ 5) 6 7 8
+```
+
+Uses: [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
+
+<a id="def-pt4-arith-pt"></a>
+**`PT4.Arith.pt`** (line 41). The point of the parabola with the parameter t.
+
+```lean
+def PT4.Arith.pt : ℝ → ℝ × ℝ :=
+fun (t : ℝ) ↦ (t, t ^ 2)
+```
+
+<a id="def-pt4-arith-ell"></a>
+**`PT4.Arith.Ell`** (line 44). An ellipse F(x,z) = la (x-c)^2 + mu (z-d)^2 - rho.
+
+```lean
+structure PT4.Arith.Ell : Type
+number of parameters: 0
+fields:
+  PT4.Arith.Ell.la : ℝ
+  PT4.Arith.Ell.mu : ℝ
+  PT4.Arith.Ell.rho : ℝ
+  PT4.Arith.Ell.c : ℝ
+  PT4.Arith.Ell.d : ℝ
+constructor:
+  PT4.Arith.Ell.mk (la mu rho c d : ℝ) : PT4.Arith.Ell
+```
+
+<a id="def-pt4-arith-ell-f"></a>
+**`PT4.Arith.Ell.F`** (line 48). The function `F(x,z) = λ(x-c)² + μ(z-d)² - ρ` of a cap.
+
+```lean
+def PT4.Arith.Ell.F : PT4.Arith.Ell → ℝ → ℝ → ℝ :=
+fun (w : PT4.Arith.Ell) (x z : ℝ) ↦ w.la * (x - w.c) ^ 2 + w.mu * (z - w.d) ^ 2 - w.rho
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-ell-vec"></a>
+**`PT4.Arith.Ell.vec`** (line 51). The vector of the coefficients of `1, x, x², z, z²` in the function of a cap.
+
+```lean
+def PT4.Arith.Ell.vec : PT4.Arith.Ell → Fin 5 → ℝ :=
+fun (w : PT4.Arith.Ell) ↦ ![w.la * w.c ^ 2 + w.mu * w.d ^ 2 - w.rho, -2 * w.la * w.c, w.la, -2 * w.mu * w.d, w.mu]
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-aff"></a>
+**`PT4.Arith.aff`** (line 54). An affine function on the plane.
+
+```lean
+def PT4.Arith.aff : (Fin 3 → ℝ) → ℝ × ℝ → ℝ :=
+fun (f : Fin 3 → ℝ) (p : ℝ × ℝ) ↦ f 0 + f 1 * p.1 + f 2 * p.2
+```
+
+<a id="def-pt4-arith-nn"></a>
+**`PT4.Arith.nn`** (line 75). The number of the columns of the system.
+
+```lean
+@[reducible] def PT4.Arith.nn : ℕ → Finset ℝ → ℕ :=
+fun (N1 : ℕ) (X : Finset ℝ) ↦ N1 + X.card + 100 + 1
+```
+
+<a id="def-pt4-arith-mm"></a>
+**`PT4.Arith.mm`** (line 78). The number of the rows of the system.
+
+```lean
+@[reducible] def PT4.Arith.mm : ℕ → ℕ :=
+fun (M1 : ℕ) ↦ M1 + 100 + 1
+```
+
+<a id="def-pt4-arith-colset"></a>
+**`PT4.Arith.colSet`** (line 81). The set of the columns: the integers `0, …, N1 + 100` and the numbers in `X`.
+
+```lean
+def PT4.Arith.colSet : ℕ → Finset ℝ → Finset ℝ :=
+fun (N1 : ℕ) (X : Finset ℝ) ↦ X ∪ Finset.image (fun (k : ℕ) ↦ ↑k) (Finset.range (N1 + 101))
+```
+
+<a id="def-pt4-arith-col"></a>
+**`PT4.Arith.col`** (line 84). Column number t, in the order of the real numbers.
+
+```lean
+def PT4.Arith.col : ℕ → Finset ℝ → ℕ → ℝ :=
+fun (N1 : ℕ) (X : Finset ℝ) (t : ℕ) ↦ ((PT4.Arith.colSet N1 X).sort fun (x1 x2 : ℝ) ↦ x1 ≤ x2).getD t 0
+```
+
+Uses: [`PT4.Arith.colSet`](#def-pt4-arith-colset).
+
+<a id="def-pt4-arith-ix0"></a>
+**`PT4.Arith.Ix0`** (line 88). Names of the caps C0: rdom z s = domino cap number s in row z; rD j, rX j = the caps D'(.,j), X'(.,j); cdom t s = domino cap number s in column t; cD i, cX i = the caps D(i,.), X(i,.); three level caps.
+
+```lean
+inductive PT4.Arith.Ix0 : Type
+number of parameters: 0
+constructors:
+PT4.Arith.Ix0.rdom : ℕ → Fin 3 → PT4.Arith.Ix0
+PT4.Arith.Ix0.rD : ℕ → PT4.Arith.Ix0
+PT4.Arith.Ix0.rX : ℕ → PT4.Arith.Ix0
+PT4.Arith.Ix0.cdom : ℕ → Fin 3 → PT4.Arith.Ix0
+PT4.Arith.Ix0.cD : ℕ → PT4.Arith.Ix0
+PT4.Arith.Ix0.cX : ℕ → PT4.Arith.Ix0
+PT4.Arith.Ix0.L1 : PT4.Arith.Ix0
+PT4.Arith.Ix0.L2 : PT4.Arith.Ix0
+PT4.Arith.Ix0.L3 : PT4.Arith.Ix0
+```
+
+<a id="def-pt4-arith-ix0-ok"></a>
+**`PT4.Arith.Ix0.Ok`** (line 100). The ranges of the numbers (k = number of further columns).
+
+```lean
+def PT4.Arith.Ix0.Ok : ℕ → ℕ → ℕ → PT4.Arith.Ix0 → Prop :=
+fun (N1 M1 k : ℕ) (x : PT4.Arith.Ix0) ↦
+  match x with
+  | PT4.Arith.Ix0.rdom z s => 1 ≤ z ∧ z ≤ M1 + 99
+  | PT4.Arith.Ix0.rD j => 1 ≤ j ∧ j ≤ M1 + 98
+  | PT4.Arith.Ix0.rX j => 2 ≤ j ∧ j ≤ M1 + 98
+  | PT4.Arith.Ix0.cdom t s => 1 ≤ t ∧ t ≤ N1 + k + 99
+  | PT4.Arith.Ix0.cD i => 1 ≤ i ∧ i ≤ N1 + 98
+  | PT4.Arith.Ix0.cX i => 2 ≤ i ∧ i ≤ N1 + 98
+  | x => True
+```
+
+Uses: [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
+
+<a id="def-pt4-arith-pr"></a>
+**`PT4.Arith.PR`** (line 110). First column of the block that serves row z.
+
+```lean
+def PT4.Arith.PR : ℕ → ℕ → ℕ → ℕ :=
+fun (N1 M1 z : ℕ) ↦ if M1 + 57 ≤ z ∧ z ≤ M1 + 97 then N1 + 60 else N1
+```
+
+<a id="def-pt4-arith-pc"></a>
+**`PT4.Arith.PC`** (line 113). First row of the block that serves a column with the number (or value) t; e = N1 + k for numbers, e = N1 for values.
+
+```lean
+def PT4.Arith.PC : ℕ → ℕ → ℕ → ℕ :=
+fun (e M1 t : ℕ) ↦ if e ≤ t + 3 ∧ t ≤ e + 37 then M1 + 60 else M1
+```
+
+<a id="def-pt4-arith-ed"></a>
+**`PT4.Arith.eD`** (line 116). D(i,j): (x-i)(x-i-1)/2 + (z-j)^2 - 1.
+
+```lean
+def PT4.Arith.eD : ℝ → ℝ → PT4.Arith.Ell :=
+fun (i j : ℝ) ↦ { la := 1 / 2, mu := 1, rho := 9 / 8, c := i + 1 / 2, d := j }
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-ed-prime"></a>
+**`PT4.Arith.eD'`** (line 119). D'(i,j): (x-i)^2 - 1 + (z-j)(z-j-1)/2.
+
+```lean
+def PT4.Arith.eD' : ℝ → ℝ → PT4.Arith.Ell :=
+fun (i j : ℝ) ↦ { la := 1, mu := 1 / 2, rho := 9 / 8, c := i, d := j + 1 / 2 }
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-ex"></a>
+**`PT4.Arith.eX`** (line 122). X(i,j): ((x-i)^2 - 1)/3 + (z-j)^2 - 1.
+
+```lean
+def PT4.Arith.eX : ℝ → ℝ → PT4.Arith.Ell :=
+fun (i j : ℝ) ↦ { la := 1 / 3, mu := 1, rho := 4 / 3, c := i, d := j }
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-ex-prime"></a>
+**`PT4.Arith.eX'`** (line 125). X'(i,j): (x-i)^2 - 1 + ((z-j)^2 - 1)/3.
+
+```lean
+def PT4.Arith.eX' : ℝ → ℝ → PT4.Arith.Ell :=
+fun (i j : ℝ) ↦ { la := 1, mu := 1 / 3, rho := 4 / 3, c := i, d := j }
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-ec"></a>
+**`PT4.Arith.eC`** (line 128). Domino cap in the column y with the neighbours x < y < x': (t-x)(t-x')/((y-x)(x'-y)) + (z-j)(z-j-1)/2.
+
+```lean
+def PT4.Arith.eC : ℝ → ℝ → ℝ → ℝ → PT4.Arith.Ell :=
+fun (x y x' j : ℝ) ↦
+  { la := 1 / ((y - x) * (x' - y)), mu := 1 / 2, rho := (x' - x) ^ 2 / (4 * ((y - x) * (x' - y))) + 1 / 8,
+    c := (x + x') / 2, d := j + 1 / 2 }
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-cap0"></a>
+**`PT4.Arith.cap0`** (line 132). The caps C0.
+
+```lean
+def PT4.Arith.cap0 : ℕ → ℕ → Finset ℝ → PT4.Arith.Ix0 → PT4.Arith.Ell :=
+fun (N1 M1 : ℕ) (X : Finset ℝ) (x : PT4.Arith.Ix0) ↦
+  match x with
+  | PT4.Arith.Ix0.rdom z s => PT4.Arith.eD ↑(PT4.Arith.PR N1 M1 z + 1 + 4 * ↑s + 2 * (z % 2)) ↑z
+  | PT4.Arith.Ix0.rD j => PT4.Arith.eD' ↑(PT4.Arith.PR N1 M1 j + 15 + 3 * (j % 3)) ↑j
+  | PT4.Arith.Ix0.rX j => PT4.Arith.eX' ↑(PT4.Arith.PR N1 M1 j + 24 + 3 * (j % 4)) ↑j
+  | PT4.Arith.Ix0.cdom t s =>
+    PT4.Arith.eC (PT4.Arith.col N1 X (t - 1)) (PT4.Arith.col N1 X t) (PT4.Arith.col N1 X (t + 1))
+      ↑(PT4.Arith.PC (N1 + X.card) M1 t + 1 + 4 * ↑s + 2 * (t % 2))
+  | PT4.Arith.Ix0.cD i => PT4.Arith.eD ↑i ↑(PT4.Arith.PC N1 M1 i + 15 + 3 * (i % 3))
+  | PT4.Arith.Ix0.cX i => PT4.Arith.eX ↑i ↑(PT4.Arith.PC N1 M1 i + 24 + 3 * (i % 4))
+  | PT4.Arith.Ix0.L1 => { la := 15, mu := 1, rho := 64, c := ↑N1 + 40, d := ↑M1 + 45 }
+  | PT4.Arith.Ix0.L2 => { la := 15, mu := 4, rho := 256, c := ↑N1 + 48, d := ↑M1 + 45 }
+  | PT4.Arith.Ix0.L3 => { la := 1, mu := 15, rho := 64, c := ↑N1 + 47, d := ↑M1 + 56 }
+```
+
+Uses: [`PT4.Arith.PR`](#def-pt4-arith-pr), [`PT4.Arith.eD`](#def-pt4-arith-ed), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.PC`](#def-pt4-arith-pc), [`PT4.Arith.eC`](#def-pt4-arith-ec), [`PT4.Arith.eX`](#def-pt4-arith-ex), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.eX'`](#def-pt4-arith-ex-prime), [`PT4.Arith.eD'`](#def-pt4-arith-ed-prime).
+
+<a id="def-pt4-arith-kap"></a>
+**`PT4.Arith.Kap`** (line 148). Names of all caps C0 + C1.
+
+```lean
+@[reducible] def PT4.Arith.Kap : Type → ℕ → ℕ → Finset ℝ → Type :=
+fun (ι : Type) (N1 M1 : ℕ) (X : Finset ℝ) ↦ ι ⊕ { c : PT4.Arith.Ix0 // PT4.Arith.Ix0.Ok N1 M1 X.card c }
+```
+
+Uses: [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
+
+<a id="def-pt4-arith-cap"></a>
+**`PT4.Arith.cap`** (line 151). All caps C1 + C0.
+
+```lean
+def PT4.Arith.cap : {ι : Type} →
+  (N1 M1 : ℕ) → (X : Finset ℝ) → (ι → PT4.Arith.Ell) → PT4.Arith.Kap ι N1 M1 X → PT4.Arith.Ell :=
+fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (x : PT4.Arith.Kap ι N1 M1 X) ↦
+  match x with
+  | Sum.inl i => C i
+  | Sum.inr c => PT4.Arith.cap0 N1 M1 X ↑c
+```
+
+Uses: [`PT4.Arith.Kap`](#def-pt4-arith-kap), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PT4.Arith.cap0`](#def-pt4-arith-cap0), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-val"></a>
+**`PT4.Arith.val`** (line 156). Value of the cap c at the cell (t,r).
+
+```lean
+def PT4.Arith.val : {ι : Type} →
+  (N1 M1 : ℕ) →
+    (X : Finset ℝ) →
+      (ι → PT4.Arith.Ell) → PT4.Arith.Kap ι N1 M1 X → ZMod (PT4.Arith.nn N1 X) → ZMod (PT4.Arith.mm M1) → ℝ :=
+fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (c : PT4.Arith.Kap ι N1 M1 X)
+    (t : ZMod (PT4.Arith.nn N1 X)) (r : ZMod (PT4.Arith.mm M1)) ↦
+  (PT4.Arith.cap N1 M1 X C c).F (PT4.Arith.col N1 X t.val) ↑r.val
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.Kap`](#def-pt4-arith-kap), [`PT4.Arith.cap`](#def-pt4-arith-cap), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-ok"></a>
+**`PT4.Arith.ok`** (line 159). The cell (t,r) is valid: in no hole.
+
+```lean
+def PT4.Arith.ok : {ι : Type} →
+  (N1 M1 : ℕ) → (X : Finset ℝ) → (ι → PT4.Arith.Ell) → ZMod (PT4.Arith.nn N1 X) → ZMod (PT4.Arith.mm M1) → Prop :=
+fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (t : ZMod (PT4.Arith.nn N1 X))
+    (r : ZMod (PT4.Arith.mm M1)) ↦
+  ∀ (c : PT4.Arith.Kap ι N1 M1 X), 0 ≤ PT4.Arith.val N1 M1 X C c t r
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.Kap`](#def-pt4-arith-kap), [`PT4.Arith.val`](#def-pt4-arith-val), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-rim"></a>
+**`PT4.Arith.rim`** (line 162). The cell (t,r) is in the rim of c.
+
+```lean
+def PT4.Arith.rim : {ι : Type} →
+  (N1 M1 : ℕ) →
+    (X : Finset ℝ) →
+      (ι → PT4.Arith.Ell) → PT4.Arith.Kap ι N1 M1 X → ZMod (PT4.Arith.nn N1 X) → ZMod (PT4.Arith.mm M1) → Prop :=
+fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (c : PT4.Arith.Kap ι N1 M1 X)
+    (t : ZMod (PT4.Arith.nn N1 X)) (r : ZMod (PT4.Arith.mm M1)) ↦
+  PT4.Arith.val N1 M1 X C c t r = 0
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.Kap`](#def-pt4-arith-kap), [`PT4.Arith.val`](#def-pt4-arith-val), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-tt"></a>
+**`PT4.Arith.TT`** (line 165). The form of the cell (t,r) on R^5.
+
+```lean
+def PT4.Arith.TT : (N1 M1 : ℕ) → (X : Finset ℝ) → ZMod (PT4.Arith.nn N1 X) → ZMod (PT4.Arith.mm M1) → (Fin 5 → ℝ) → ℝ :=
+fun (N1 M1 : ℕ) (X : Finset ℝ) (t : ZMod (PT4.Arith.nn N1 X)) (r : ZMod (PT4.Arith.mm M1)) (e : Fin 5 → ℝ) ↦
+  PT4.Red.T (PT4.Arith.pt (PT4.Arith.col N1 X t.val)) (PT4.Arith.pt ↑r.val) e
+```
+
+Uses: [`PT4.Red.T`](#def-pt4-red-t), [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.pt`](#def-pt4-arith-pt), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.nn`](#def-pt4-arith-nn).
+
+<a id="def-pt4-arith-vtx"></a>
+**`PT4.Arith.Vtx`** (line 168). Names of the vertices: the sides of A, the sides of B, the caps.
+
+```lean
+@[reducible] def PT4.Arith.Vtx : Type → ℕ → ℕ → Finset ℝ → Type :=
+fun (ι : Type) (N1 M1 : ℕ) (X : Finset ℝ) ↦ ZMod (PT4.Arith.nn N1 X) ⊕ ZMod (PT4.Arith.mm M1) ⊕ PT4.Arith.Kap ι N1 M1 X
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.Kap`](#def-pt4-arith-kap), [`PT4.Arith.nn`](#def-pt4-arith-nn).
+
+<a id="def-pt4-arith-side"></a>
+**`PT4.Arith.side`** (line 171). The side between the numbers f t and f (t+1) (cyclic, n numbers): coefficients of 1, x, x^2.
+
+```lean
+def PT4.Arith.side : ℕ → (ℕ → ℝ) → ℕ → Fin 3 → ℝ :=
+fun (n : ℕ) (f : ℕ → ℝ) (t : ℕ) ↦
+  if t + 1 < n then ![f t * f (t + 1), -(f t + f (t + 1)), 1] else ![-(f t * f 0), f t + f 0, -1]
+```
+
+<a id="def-pt4-arith-vec"></a>
+**`PT4.Arith.vec`** (line 175). The vertices as vectors of R^5.
+
+```lean
+def PT4.Arith.vec : {ι : Type} →
+  (N1 M1 : ℕ) → (X : Finset ℝ) → (ι → PT4.Arith.Ell) → PT4.Arith.Vtx ι N1 M1 X → Fin 5 → ℝ :=
+fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (x : PT4.Arith.Vtx ι N1 M1 X) ↦
+  match (motive := PT4.Arith.Vtx ι N1 M1 X → Fin 5 → ℝ) x with
+  | Sum.inl t =>
+    ![PT4.Arith.side (PT4.Arith.nn N1 X) (PT4.Arith.col N1 X) t.val 0,
+      PT4.Arith.side (PT4.Arith.nn N1 X) (PT4.Arith.col N1 X) t.val 1,
+      PT4.Arith.side (PT4.Arith.nn N1 X) (PT4.Arith.col N1 X) t.val 2, 0, 0]
+  | Sum.inr (Sum.inl r) =>
+    ![PT4.Arith.side (PT4.Arith.mm M1) (fun (k : ℕ) ↦ ↑k) r.val 0, 0, 0,
+      PT4.Arith.side (PT4.Arith.mm M1) (fun (k : ℕ) ↦ ↑k) r.val 1,
+      PT4.Arith.side (PT4.Arith.mm M1) (fun (k : ℕ) ↦ ↑k) r.val 2]
+  | Sum.inr (Sum.inr c) => (PT4.Arith.cap N1 M1 X C c).vec
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.side`](#def-pt4-arith-side), [`PT4.Arith.Kap`](#def-pt4-arith-kap), [`PT4.Arith.Ell.vec`](#def-pt4-arith-ell-vec), [`PT4.Arith.cap`](#def-pt4-arith-cap), [`PT4.Arith.Vtx`](#def-pt4-arith-vtx), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-hgt"></a>
+**`PT4.Arith.hgt`** (line 181). The sum of the forms of all valid cells.
+
+```lean
+def PT4.Arith.hgt : {ι : Type} → ℕ → ℕ → Finset ℝ → (ι → PT4.Arith.Ell) → (Fin 5 → ℝ) → ℝ :=
+fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (e : Fin 5 → ℝ) ↦
+  ∑ t : ZMod (PT4.Arith.nn N1 X),
+    ∑ r : ZMod (PT4.Arith.mm M1), if PT4.Arith.ok N1 M1 X C t r then PT4.Arith.TT N1 M1 X t r e else 0
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.TT`](#def-pt4-arith-tt), [`PT4.Arith.ok`](#def-pt4-arith-ok), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-pol"></a>
+**`PT4.Arith.pol`** (line 185). THE POLYTOPE: its vertices in R^4.
+
+```lean
+def PT4.Arith.pol : {ι : Type} →
+  (N1 M1 : ℕ) → (X : Finset ℝ) → (ι → PT4.Arith.Ell) → PT4.Arith.Vtx ι N1 M1 X → Fin 4 → ℝ :=
+fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (i : PT4.Arith.Vtx ι N1 M1 X) (j : Fin 4) ↦
+  PT4.Arith.vec N1 M1 X C i j.succ / PT4.Arith.hgt N1 M1 X C (PT4.Arith.vec N1 M1 X C i)
+```
+
+Uses: [`PT4.Arith.hgt`](#def-pt4-arith-hgt), [`PT4.Arith.Vtx`](#def-pt4-arith-vtx), [`PT4.Arith.vec`](#def-pt4-arith-vec), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-inc"></a>
+**`PT4.Arith.Inc`** (line 188). The vertices on the facet of the cell (t,r).
+
+```lean
+def PT4.Arith.Inc : {ι : Type} →
+  (N1 M1 : ℕ) →
+    (X : Finset ℝ) →
+      (ι → PT4.Arith.Ell) → ZMod (PT4.Arith.nn N1 X) → ZMod (PT4.Arith.mm M1) → PT4.Arith.Vtx ι N1 M1 X → Prop :=
+fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (t : ZMod (PT4.Arith.nn N1 X))
+    (r : ZMod (PT4.Arith.mm M1)) (x : PT4.Arith.Vtx ι N1 M1 X) ↦
+  match x with
+  | Sum.inl i => t = i ∨ t = i + 1
+  | Sum.inr (Sum.inl j) => r = j ∨ r = j + 1
+  | Sum.inr (Sum.inr c) => PT4.Arith.rim N1 M1 X C c t r
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.Kap`](#def-pt4-arith-kap), [`PT4.Arith.Vtx`](#def-pt4-arith-vtx), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.Arith.rim`](#def-pt4-arith-rim).
+
+### File `Library/NumberFields/Reduct.lean`
+
+<a id="def-pt4-red-t"></a>
+**`PT4.Red.T`** (line 561). The form of a cell in coordinates: x = [f,g], f = x0 + x1 p1 + x2 p2, g = x3 q1 + x4 q2.
+
+```lean
+def PT4.Red.T : ℝ × ℝ → ℝ × ℝ → (Fin 5 → ℝ) → ℝ :=
+fun (p q : ℝ × ℝ) (x : Fin 5 → ℝ) ↦ x 0 + p.1 * x 1 + p.2 * x 2 + q.1 * x 3 + q.2 * x 4
+```
+
+### File `Library/PaperForms/AcnodePrinted.lean`
+
+<a id="def-pl-u3-nmp"></a>
+**`PL.U3.NmP`** (line 139). The names of the vertices of P(a,b): v_t, u_r and the caps of C.
+
+```lean
+@[reducible] def PL.U3.NmP : ℕ → ℕ → Type :=
+fun (a b : ℕ) ↦ PT4.PapForm.Nm (PT4.Arith.nn (17 * a + 1) ∅) (PT4.Arith.mm (14 * b + 1)) (PT4.PapForm.CCab a b)
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.PapForm.Nm`](#def-pt4-papform-nm), [`PT4.PapForm.CCab`](#def-pt4-papform-ccab), [`PT4.Arith.nn`](#def-pt4-arith-nn).
+
+<a id="def-pl-u3-h"></a>
+**`PL.U3.H`** (line 201). The sum H of the forms in S: the values at the open cells and the values F[e] at the 7ab points e = s_nu of the copies.
+
+```lean
+def PL.U3.H : ℕ → ℕ → (Fin 5 → ℝ) → ℝ :=
+fun (a b : ℕ) (e : Fin 5 → ℝ) ↦
+  (∑ t : ZMod (PT4.Arith.nn (17 * a + 1) ∅),
+      ∑ r : ZMod (PT4.Arith.mm (14 * b + 1)),
+        if PT4.PapForm.OpenC (PT4.Arith.col (17 * a + 1) ∅) PT4.PapForm.row (PT4.PapForm.CCab a b) t.val r.val then
+          PT4.PapForm.fn e (PT4.Arith.col (17 * a + 1) ∅ t.val) (PT4.PapForm.row r.val)
+        else 0) +
+    ∑ i : Fin a,
+      ∑ j : Fin b,
+        ∑ ν : Fin 7,
+          PT4.PapForm.edgeVal (↑(PT4.PapForm.kC i ν)) (PT4.PapForm.tt ν) (↑(PT4.PapForm.lC j ν)) (PT4.PapForm.fn e)
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.PapForm.edgeVal`](#def-pt4-papform-edgeval), [`PT4.PapForm.tt`](#def-pt4-papform-tt), [`PT4.PapForm.row`](#def-pt4-papform-row), [`PT4.PapForm.kC`](#def-pt4-papform-kc), [`PT4.PapForm.OpenC`](#def-pt4-papform-openc), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.PapForm.lC`](#def-pt4-papform-lc), [`PT4.PapForm.CCab`](#def-pt4-papform-ccab), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.PapForm.fn`](#def-pt4-papform-fn).
+
+<a id="def-pl-u3-ispab"></a>
+**`PL.U3.IsPab`** (line 206). P is made as in the paper: a linear bijection Θ from the functions to R x R^4 has the first coordinate H, and each element y of L goes to H(y) times (1, P y).
+
+```lean
+def PL.U3.IsPab : (a b : ℕ) → (PL.U3.NmP a b → Fin 4 → ℝ) → Prop :=
+fun (a b : ℕ) (P : PL.U3.NmP a b → Fin 4 → ℝ) ↦
+  ∃ (Θ : (Fin 5 → ℝ) ≃ₗ[ℝ] ℝ × (Fin 4 → ℝ)),
+    (∀ (e : Fin 5 → ℝ), (Θ e).1 = PL.U3.H a b e) ∧
+      ∀ (y : PT4.PapForm.Nm (PT4.Arith.nn (17 * a + 1) ∅) (PT4.Arith.mm (14 * b + 1)) (PT4.PapForm.CCab a b)),
+        Θ
+            (PT4.PapForm.vec8 (PT4.Arith.nn (17 * a + 1) ∅) (PT4.Arith.mm (14 * b + 1)) (PT4.Arith.col (17 * a + 1) ∅)
+              PT4.PapForm.row (PT4.PapForm.CCab a b) y) =
+          PL.U3.H a b
+              (PT4.PapForm.vec8 (PT4.Arith.nn (17 * a + 1) ∅) (PT4.Arith.mm (14 * b + 1)) (PT4.Arith.col (17 * a + 1) ∅)
+                PT4.PapForm.row (PT4.PapForm.CCab a b) y) •
+            (1, P y)
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.PapForm.row`](#def-pt4-papform-row), [`PT4.PapForm.vec8`](#def-pt4-papform-vec8), [`PT4.PapForm.Nm`](#def-pt4-papform-nm), [`PL.U3.NmP`](#def-pl-u3-nmp), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.PapForm.CCab`](#def-pt4-papform-ccab), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PL.U3.H`](#def-pl-u3-h).
+
+### File `Library/PaperForms/CapTable.lean`
+
+<a id="def-pl-u1-points"></a>
+**`PL.U1.Points`** (line 112). The points v_t, u_r and the caps of P_{n,T}.
+
+```lean
+def PL.U1.Points : {n : ℕ} → Finset (PT4.Cap.Cl n) → Set (Fin 4 → ℝ) :=
+fun {n : ℕ} (S : Finset (PT4.Cap.Cl n)) ↦
+  {x : Fin 4 → ℝ |
+    (∃ (t : ZMod n), x = PT4.Lnk.pr (PT4.Lnk.v t) 0) ∨
+      (∃ (r : ZMod n), x = PT4.Lnk.pr 0 (PT4.Lnk.v r)) ∨ x ∈ PT4.PapForm.CapSet S}
+```
+
+Uses: [`PT4.Lnk.pr`](#def-pt4-lnk-pr), [`PT4.Cap.Cl`](#def-pt4-cap-cl), [`PT4.Lnk.v`](#def-pt4-lnk-v), [`PT4.PapForm.CapSet`](#def-pt4-papform-capset).
+
+<a id="def-pl-u1-phil"></a>
+**`PL.U1.phiL`** (line 145). The linear form phi_(t,r)(s, y, z) = s - a_t . y - a_r . z on R^5 = R x R^4.
+
+```lean
+def PL.U1.phiL : {n : ℕ} → PT4.Cap.Cl n → Module.Dual ℝ (ℝ × (Fin 4 → ℝ)) :=
+fun {n : ℕ} (s : PT4.Cap.Cl n) ↦ PT4.Cap.T s ∘ₗ ↑PT4.Lnk.Th
+```
+
+Uses: [`PT4.Lnk.Th`](#def-pt4-lnk-th), [`PT4.Cap.Cl`](#def-pt4-cap-cl), [`PT4.Cap.T`](#def-pt4-cap-t), [`PT4.Cap.E5`](#def-pt4-cap-e5).
+
+### File `Library/PaperForms/IntegerPoints.lean`
+
+<a id="def-paperu-fd"></a>
+**`PaperU.fD`** (line 92). The function of the cap `D` with the place `(i,j)` in Table 9.1.
+
+```lean
+def PaperU.fD : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun (i j x z : ℝ) ↦ 1 / 2 * (x - i) * (x - i - 1) + (z - j) ^ 2 - 1
+```
+
+<a id="def-paperu-fd-prime"></a>
+**`PaperU.fD'`** (line 93). The function of the cap `D'` with the place `(i,j)` in Table 9.1.
+
+```lean
+def PaperU.fD' : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun (i j x z : ℝ) ↦ (x - i) ^ 2 - 1 + 1 / 2 * (z - j) * (z - j - 1)
+```
+
+<a id="def-paperu-fx"></a>
+**`PaperU.fX`** (line 94). The function of the cap `X` with the place `(i,j)` in Table 9.1.
+
+```lean
+def PaperU.fX : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun (i j x z : ℝ) ↦ 1 / 3 * ((x - i) ^ 2 - 1) + (z - j) ^ 2 - 1
+```
+
+<a id="def-paperu-fx-prime"></a>
+**`PaperU.fX'`** (line 95). The function of the cap `X'` with the place `(i,j)` in Table 9.1.
+
+```lean
+def PaperU.fX' : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun (i j x z : ℝ) ↦ (x - i) ^ 2 - 1 + 1 / 3 * ((z - j) ^ 2 - 1)
+```
+
+<a id="def-paperu-fl1"></a>
+**`PaperU.fL1`** (line 96). The function of the cap `L_1` with the place `(i,j)` in Table 9.1.
+
+```lean
+def PaperU.fL1 : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun (i j x z : ℝ) ↦ 15 * (x - i) ^ 2 + (z - j) ^ 2 - 64
+```
+
+<a id="def-paperu-fl2"></a>
+**`PaperU.fL2`** (line 97). The function of the cap `L_2` with the place `(i,j)` in Table 9.1.
+
+```lean
+def PaperU.fL2 : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun (i j x z : ℝ) ↦ 15 * (x - i) ^ 2 + 4 * (z - j) ^ 2 - 256
+```
+
+<a id="def-paperu-fl3"></a>
+**`PaperU.fL3`** (line 98). The function of the cap `L_3` with the place `(i,j)` in Table 9.1.
+
+```lean
+def PaperU.fL3 : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun (i j x z : ℝ) ↦ (x - i) ^ 2 + 15 * (z - j) ^ 2 - 64
+```
+
+<a id="def-paperu-cd"></a>
+**`PaperU.cD`** (line 100). The points in the third column of Table 9.1 for the cap `D` with the place `(i,j)`.
+
+```lean
+def PaperU.cD : ℝ → ℝ → List (ℝ × ℝ) :=
+fun (i j : ℝ) ↦ [(i, j + 1), (i, j - 1), (i + 1, j + 1), (i + 1, j - 1), (i - 1, j), (i + 2, j)]
+```
+
+<a id="def-paperu-cd-prime"></a>
+**`PaperU.cD'`** (line 101). The points in the third column of Table 9.1 for the cap `D'` with the place `(i,j)`.
+
+```lean
+def PaperU.cD' : ℝ → ℝ → List (ℝ × ℝ) :=
+fun (i j : ℝ) ↦ [(i + 1, j), (i - 1, j), (i + 1, j + 1), (i - 1, j + 1), (i, j - 1), (i, j + 2)]
+```
+
+<a id="def-paperu-cx"></a>
+**`PaperU.cX`** (line 102). The points in the third column of Table 9.1 for the cap `X` with the place `(i,j)`.
+
+```lean
+def PaperU.cX : ℝ → ℝ → List (ℝ × ℝ) :=
+fun (i j : ℝ) ↦ [(i + 1, j + 1), (i + 1, j - 1), (i - 1, j + 1), (i - 1, j - 1), (i + 2, j), (i - 2, j)]
+```
+
+<a id="def-paperu-cx-prime"></a>
+**`PaperU.cX'`** (line 103). The points in the third column of Table 9.1 for the cap `X'` with the place `(i,j)`.
+
+```lean
+def PaperU.cX' : ℝ → ℝ → List (ℝ × ℝ) :=
+fun (i j : ℝ) ↦ [(i + 1, j + 1), (i + 1, j - 1), (i - 1, j + 1), (i - 1, j - 1), (i, j + 2), (i, j - 2)]
+```
+
+<a id="def-paperu-cl1"></a>
+**`PaperU.cL1`** (line 104). The points in the third column of Table 9.1 for the cap `L_1` with the place `(i,j)`.
+
+```lean
+def PaperU.cL1 : ℝ → ℝ → List (ℝ × ℝ) :=
+fun (i j : ℝ) ↦
+  [(i, j + 8), (i, j - 8), (i + 1, j + 7), (i + 1, j - 7), (i - 1, j + 7), (i - 1, j - 7), (i + 2, j + 2),
+    (i + 2, j - 2), (i - 2, j + 2), (i - 2, j - 2)]
+```
+
+<a id="def-paperu-cl2"></a>
+**`PaperU.cL2`** (line 105). The points in the third column of Table 9.1 for the cap `L_2` with the place `(i,j)`.
+
+```lean
+def PaperU.cL2 : ℝ → ℝ → List (ℝ × ℝ) :=
+fun (i j : ℝ) ↦
+  [(i, j + 8), (i, j - 8), (i + 2, j + 7), (i + 2, j - 7), (i - 2, j + 7), (i - 2, j - 7), (i + 4, j + 2),
+    (i + 4, j - 2), (i - 4, j + 2), (i - 4, j - 2)]
+```
+
+<a id="def-paperu-cl3"></a>
+**`PaperU.cL3`** (line 106). The points in the third column of Table 9.1 for the cap `L_3` with the place `(i,j)`.
+
+```lean
+def PaperU.cL3 : ℝ → ℝ → List (ℝ × ℝ) :=
+fun (i j : ℝ) ↦
+  [(i + 8, j), (i - 8, j), (i + 7, j + 1), (i + 7, j - 1), (i - 7, j + 1), (i - 7, j - 1), (i + 2, j + 2),
+    (i + 2, j - 2), (i - 2, j + 2), (i - 2, j - 2)]
+```
+
+<a id="def-paperu-hascap"></a>
+**`PaperU.HasCap`** (line 108). CC contains the cap with the function f, all points of the list R are cells, and these cells are open.
+
+```lean
+def PaperU.HasCap : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → Set PT4.Arith.Ell → (ℝ → ℝ → ℝ) → List (ℝ × ℝ) → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (CC : Set PT4.Arith.Ell) (f : ℝ → ℝ → ℝ) (R : List (ℝ × ℝ)) ↦
+  (∃ w ∈ CC, ∀ (a b : ℝ), w.F a b = f a b) ∧
+    ∀ p ∈ R, ∃ (t : ℕ) (r : ℕ), t < n ∧ r < m ∧ x t = p.1 ∧ z r = p.2 ∧ PT4.PapForm.OpenC x z CC t r
+```
+
+Uses: [`PT4.PapForm.OpenC`](#def-pt4-papform-openc), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+### File `Library/PaperForms/MainTheorems.lean`
+
+<a id="def-pl-u1-f0"></a>
+**`PL.U1.f0`** (line 122). f_0: the number of the vertices.
+
+```lean
+def PL.U1.f0 : {ι : Type} → (ι → Fin 4 → ℝ) → ℕ :=
+fun {ι : Type} (x : ι → Fin 4 → ℝ) ↦ Nat.card ι
+```
+
+<a id="def-pl-u1-f3"></a>
+**`PL.U1.f3`** (line 124). f_3: the number of the facets.
+
+```lean
+def PL.U1.f3 : {ι : Type} → (ι → Fin 4 → ℝ) → ℕ :=
+fun {ι : Type} (v : ι → Fin 4 → ℝ) ↦ Nat.card (PT4Fin.Fct v)
+```
+
+Uses: [`PT4Fin.Fct`](#def-pt4fin-fct).
+
+<a id="def-pl-u1-f03"></a>
+**`PL.U1.f03`** (line 126). f_03: the number of the pairs of a facet and a vertex on it.
+
+```lean
+def PL.U1.f03 : {ι : Type} → (ι → Fin 4 → ℝ) → ℕ :=
+fun {ι : Type} (v : ι → Fin 4 → ℝ) ↦ Nat.card { p : PT4Fin.Fct v × ι // p.2 ∈ ↑p.1 }
+```
+
+Uses: [`PT4Fin.hom`](#def-pt4fin-hom), [`PU6.IsFace`](#def-pu6-isface), [`PT4Fin.Fct`](#def-pt4fin-fct), [`PT4Fin.Eh`](#def-pt4fin-eh).
+
+### File `Library/PaperForms/Polygon.lean`
+
+<a id="def-paperu-convexgon"></a>
+**`PaperU.ConvexGon`** (line 179). The points `α_t` lie in the plane of the forms with the value 1 at `o`, and they are the vertices of a convex polygon in this cyclic order.
+
+```lean
+structure PaperU.ConvexGon {n : ℕ} {W : Type} [AddCommGroup W] [_root_.Module ℝ W] (o : W)
+  (α : ZMod n → Module.Dual ℝ W) : Prop
+number of parameters: 6
+fields:
+  PaperU.ConvexGon.plane : ∀ (t : ZMod n), (α t) o = 1
+  PaperU.ConvexGon.inj : Function.Injective α
+  PaperU.ConvexGon.vertices : Set.extremePoints ℝ ((convexHull ℝ) (Set.range α)) = Set.range α
+  PaperU.ConvexGon.sides : ∀ (s : ZMod n),
+      ∃ (h : Module.Dual ℝ W →ₗ[ℝ] ℝ), ∀ (t : ZMod n), 0 ≤ h (α t) ∧ (h (α t) = 0 ↔ t = s ∨ t = s + 1)
+  PaperU.ConvexGon.oneSide : ∀ (s t t' : ZMod n),
+      t ≠ s → t ≠ s + 1 → t' ≠ s → t' ≠ s + 1 → line[ℝ, α s, α (s + 1)].SSameSide (α t) (α t')
+constructor:
+  PaperU.ConvexGon.mk {n : ℕ} {W : Type} [AddCommGroup W] [_root_.Module ℝ W] {o : W} {α : ZMod n → Module.Dual ℝ W}
+    (plane : ∀ (t : ZMod n), (α t) o = 1) (inj : Function.Injective α)
+    (vertices : Set.extremePoints ℝ ((convexHull ℝ) (Set.range α)) = Set.range α)
+    (sides :
+      ∀ (s : ZMod n), ∃ (h : Module.Dual ℝ W →ₗ[ℝ] ℝ), ∀ (t : ZMod n), 0 ≤ h (α t) ∧ (h (α t) = 0 ↔ t = s ∨ t = s + 1))
+    (oneSide :
+      ∀ (s t t' : ZMod n), t ≠ s → t ≠ s + 1 → t' ≠ s → t' ≠ s + 1 → line[ℝ, α s, α (s + 1)].SSameSide (α t) (α t')) :
+    PaperU.ConvexGon o α
+```
+
+<a id="def-paperu-facetnames"></a>
+**`PaperU.FacetNames`** (line 283). The names of the vertices of the facet of the cell (t,r): v_(t-1), v_t, u_(r-1), u_r and the caps with (t,r) in the rim.
+
+```lean
+def PaperU.FacetNames : {n : ℕ} → (S : Finset (PT4.Cap.Cl n)) → ZMod n → ZMod n → Set (PT4.Lnk.Vx n ↥S) :=
+fun {n : ℕ} (S : Finset (PT4.Cap.Cl n)) (t r : ZMod n) ↦
+  {Sum.inl (Sum.inl (t - 1)), Sum.inl (Sum.inl t), Sum.inl (Sum.inr (r - 1)), Sum.inl (Sum.inr r)} ∪
+    {b : PT4.Lnk.Vx n ↥S |
+      ∃ (c : PT4.Lnk.Cp n ↥S), b = Sum.inr c ∧ PT4.PapForm.phi (t, r) (PT4.Lnk.P S (Sum.inr c)) = 0}
+```
+
+Uses: [`PT4.PapForm.phi`](#def-pt4-papform-phi), [`PT4.Cap.Cl`](#def-pt4-cap-cl), [`PT4.Lnk.Cp`](#def-pt4-lnk-cp), [`PT4.Lnk.P`](#def-pt4-lnk-p), [`PT4.Lnk.Vx`](#def-pt4-lnk-vx).
+
+### File `Library/PaperForms/Pyramids.lean`
+
+<a id="def-pl-u1-ispyramidover"></a>
+**`PL.U1.IsPyramidOver`** (line 45). `w` is a pyramid over `v`: an injective affine map A of R^d into R^(d+1) carries the vertices of the base to the vertices `some i`, and the apex `none` is not in the hyperplane A(R^d).
+
+```lean
+def PL.U1.IsPyramidOver : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → (Option V → Fin (d + 1) → ℝ) → Prop :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : Option V → Fin (d + 1) → ℝ) ↦
+  ∃ (A : (Fin d → ℝ) →ᵃ[ℝ] Fin (d + 1) → ℝ),
+    Function.Injective ⇑A ∧ (∀ (i : V), w (some i) = A (v i)) ∧ w none ∉ Set.range ⇑A
+```
+
+### File `Library/PaperForms/SixCaps.lean`
+
+<a id="def-pl-u3-ff"></a>
+**`PL.U3.FF`** (line 56). The space of functions F(x,z) = f(x) + g(z), f and g polynomials of degree at most 2.
+
+```lean
+def PL.U3.FF : (ℝ → ℝ → ℝ) → Prop :=
+fun (F : ℝ → ℝ → ℝ) ↦
+  ∃ (f : Polynomial ℝ) (g : Polynomial ℝ),
+    f.natDegree ≤ 2 ∧ g.natDegree ≤ 2 ∧ ∀ (x z : ℝ), F x z = Polynomial.eval x f + Polynomial.eval z g
+```
+
+<a id="def-pl-u3-cap"></a>
+**`PL.U3.Cap`** (line 60). The six caps `R_1, R_2, R_3, R_4, W_1, W_2` of the gadget (Lemma 12.2).
+
+```lean
+def PL.U3.Cap : Fin 6 → ℝ → ℝ → ℝ :=
+![fun (x z : ℝ) ↦ 17 * x ^ 2 + 78 * z ^ 2 + 201 * x - 612 * z + 1444, fun (x z : ℝ) ↦
+  19 * x ^ 2 + 81 * z ^ 2 + 39 * x - 1047 * z + 3212, fun (x z : ℝ) ↦ 7 * x ^ 2 + 8 * z ^ 2 - 41 * x + 30 * z + 52,
+  fun (x z : ℝ) ↦ 18 * x ^ 2 + 5 * z ^ 2 + 84 * x + 19 * z + 66, fun (x z : ℝ) ↦
+  120 * x ^ 2 + 289 * z ^ 2 - 240 * x - 1141 * z + 12, fun (x z : ℝ) ↦ 40 * x ^ 2 + 21 * z ^ 2 - 105 * z - 4]
+```
+
+<a id="def-pl-u3-rim"></a>
+**`PL.U3.Rim`** (line 69). The rim cells of the six caps in the table of the gadget (Lemma 12.2); the list is empty for `W_1` and `W_2`.
+
+```lean
+def PL.U3.Rim : Fin 6 → List (ℤ × ℤ) :=
+![[(-10, 3), (-5, 6), (-4, 2), (-2, 5)], [(-4, 7), (-2, 5), (-1, 8), (2, 6)], [(1, -3), (3, -4), (4, 0), (5, -1)],
+  [(-4, -2), (-3, 1), (-2, -5), (-1, 0)], [], []]
+```
+
+<a id="def-pl-u3-edgeh"></a>
+**`PL.U3.edgeH`** (line 73). Value at the point (k+t, l) inside the grid edge (k,l),(k+1,l).
+
+```lean
+def PL.U3.edgeH : (ℝ → ℝ → ℝ) → ℤ → ℤ → ℝ → ℝ :=
+fun (F : ℝ → ℝ → ℝ) (k l : ℤ) (t : ℝ) ↦ (1 - t) * F ↑k ↑l + t * F (↑k + 1) ↑l
+```
+
+<a id="def-pl-u3-edgev"></a>
+**`PL.U3.edgeV`** (line 76). Value at the point (k, l+t) inside the grid edge (k,l),(k,l+1).
+
+```lean
+def PL.U3.edgeV : (ℝ → ℝ → ℝ) → ℤ → ℤ → ℝ → ℝ :=
+fun (F : ℝ → ℝ → ℝ) (k l : ℤ) (t : ℝ) ↦ (1 - t) * F ↑k ↑l + t * F (↑k) (↑l + 1)
+```
+
+<a id="def-pl-u3-sk"></a>
+**`PL.U3.sK`** (line 79). The first grid coordinates of the seven points `s_1, …, s_7` of Table 12.1; the point is `(sK + sT, sL)`.
+
+```lean
+def PL.U3.sK : Fin 7 → ℤ :=
+![0, -2, 1, 1, -2, -2, -1]
+```
+
+<a id="def-pl-u3-sl"></a>
+**`PL.U3.sL`** (line 82). The second grid coordinates of the seven points `s_1, …, s_7` of Table 12.1.
+
+```lean
+def PL.U3.sL : Fin 7 → ℤ :=
+![0, 3, 4, 0, 1, 4, 5]
+```
+
+<a id="def-pl-u3-st"></a>
+**`PL.U3.sT`** (line 84). The positions of the seven points `s_1, …, s_7` of Table 12.1 inside their grid edges, as numbers between 0 and 1.
+
+```lean
+def PL.U3.sT : Fin 7 → ℝ :=
+![1 / 10, 1 / 4, 2 / 5, 9 / 10, 1 / 5, 3 / 5, 9 / 10]
+```
+
+<a id="def-pl-u3-val"></a>
+**`PL.U3.Val`** (line 86). The values of the six caps at the seven points (Table 12.1): one row for each cap, one column for each point.
+
+```lean
+def PL.U3.Val : Fin 6 → Fin 7 → ℝ :=
+![![7329 / 5, 27 / 2, 2814 / 5, 9444 / 5, 606, 0, 1578 / 5],
+  ![16089 / 5, 1587 / 2, 2082 / 5, 16782 / 5, 11202 / 5, 1536 / 5, 0],
+  ![243 / 5, 617 / 2, 258, 0, 938 / 5, 1864 / 5, 2034 / 5], ![381 / 5, 159 / 2, 1896 / 5, 1461 / 5, 0, 144, 1397 / 5],
+  ![0, 0, 0, 0, 0, 672, 1568], ![0, 0, 0, 144, 48, 0, 0]]
+```
+
+### File `UniquePolytopes/Remarks/AcnodeArc.lean`
+
+<a id="def-uniquepolytopes-text-cubic"></a>
+**`UniquePolytopes.Text.cubic`** (line 31). The left side of (12.5).
+
+```lean
+def UniquePolytopes.Text.cubic : ℝ → ℝ → ℝ :=
+fun (ξ ζ : ℝ) ↦ (28 - 20 * ζ) * ξ ^ 2 - 36 * ξ * ζ + (135 - 150 * ξ) * ζ ^ 2
+```
+
+<a id="def-uniquepolytopes-text-inframe"></a>
+**`UniquePolytopes.Text.InFrame`** (line 34). The frame of Figure 12.3.
+
+```lean
+def UniquePolytopes.Text.InFrame : ℝ × ℝ → Prop :=
+fun (p : ℝ × ℝ) ↦ -1 / 10 < p.1 ∧ p.1 < 9 / 10 ∧ -2 / 5 < p.2 ∧ p.2 < 3 / 5
+```
+
+<a id="def-uniquepolytopes-text-arc"></a>
+**`UniquePolytopes.Text.arc`** (line 37). The point of the cubic on the line `ζ = mξ` through `0`.
+
+```lean
+def UniquePolytopes.Text.arc : ℝ → ℝ × ℝ :=
+fun (m : ℝ) ↦ ((28 - 36 * m + 135 * m ^ 2) / (10 * m * (2 + 15 * m)), (28 - 36 * m + 135 * m ^ 2) / (10 * (2 + 15 * m)))
+```
+
+<a id="def-uniquepolytopes-text-mend"></a>
+**`UniquePolytopes.Text.mEnd`** (line 40). The upper end of the parameter interval.
+
+```lean
+def UniquePolytopes.Text.mEnd : ℝ :=
+(126 + √7236) / 270
+```
+
+### File `UniquePolytopes/Remarks/CapTables.lean`
+
+<a id="def-uniquepolytopes-text-residue"></a>
+**`UniquePolytopes.Text.residue`** (line 37). The residue of a cell.
+
+```lean
+def UniquePolytopes.Text.residue : {n : ℕ} → PT4.Cap.Cl n → ZMod n :=
+fun {n : ℕ} (s : PT4.Cap.Cl n) ↦ s.1 - 5 * s.2
+```
+
+Uses: [`PT4.Cap.Cl`](#def-pt4-cap-cl).
+
+<a id="def-uniquepolytopes-text-holeresidues"></a>
+**`UniquePolytopes.Text.holeResidues`** (line 40). The residues of the cells in the hole of the cap `w`.
+
+```lean
+def UniquePolytopes.Text.holeResidues : {n : ℕ} → (Fin 4 → ℝ) → Set (ZMod n) :=
+fun {n : ℕ} (w : Fin 4 → ℝ) ↦ UniquePolytopes.Text.residue '' {s : PT4.Cap.Cl n | PT4.PapForm.phi s w < 0}
+```
+
+Uses: [`PT4.PapForm.phi`](#def-pt4-papform-phi), [`UniquePolytopes.Text.residue`](#def-uniquepolytopes-text-residue), [`PT4.Cap.Cl`](#def-pt4-cap-cl).
+
+### File `UniquePolytopes/Remarks/ConicRecurrence.lean`
+
+<a id="def-uniquepolytopes-conics-isellipse"></a>
+**`UniquePolytopes.Conics.IsEllipse`** (line 32). An ellipse: an affine image of the unit circle.
+
+```lean
+def UniquePolytopes.Conics.IsEllipse : Set (ℝ × ℝ) → Prop :=
+fun (C : Set (ℝ × ℝ)) ↦ ∃ (γ : ℝ × ℝ ≃ᵃ[ℝ] ℝ × ℝ), C = ⇑γ '' {q : ℝ × ℝ | q.1 ^ 2 + q.2 ^ 2 = 1}
+```
+
+<a id="def-uniquepolytopes-conics-isparabola"></a>
+**`UniquePolytopes.Conics.IsParabola`** (line 35). A parabola: an affine image of `y = x ^ 2`.
+
+```lean
+def UniquePolytopes.Conics.IsParabola : Set (ℝ × ℝ) → Prop :=
+fun (C : Set (ℝ × ℝ)) ↦ ∃ (γ : ℝ × ℝ ≃ᵃ[ℝ] ℝ × ℝ), C = ⇑γ '' {q : ℝ × ℝ | q.2 = q.1 ^ 2}
+```
+
+<a id="def-uniquepolytopes-conics-ishyperbola"></a>
+**`UniquePolytopes.Conics.IsHyperbola`** (line 38). A hyperbola: an affine image of `x y = 1`.
+
+```lean
+def UniquePolytopes.Conics.IsHyperbola : Set (ℝ × ℝ) → Prop :=
+fun (C : Set (ℝ × ℝ)) ↦ ∃ (γ : ℝ × ℝ ≃ᵃ[ℝ] ℝ × ℝ), C = ⇑γ '' {q : ℝ × ℝ | q.1 * q.2 = 1}
+```
+
+<a id="def-uniquepolytopes-conics-recurrence"></a>
+**`UniquePolytopes.Conics.Recurrence`** (line 41). The recurrence `e_{i-1} + e_{i+1} = κ e_i` for the edges `e_i = α_{i+1} - α_i` of the chain `α_0, …, α_N`.
+
+```lean
+def UniquePolytopes.Conics.Recurrence : ℝ → ℕ → (ℕ → ℝ × ℝ) → Prop :=
+fun (κ : ℝ) (N : ℕ) (α : ℕ → ℝ × ℝ) ↦
+  ∀ (i : ℕ), i + 3 ≤ N → α (i + 1) - α i + (α (i + 3) - α (i + 2)) = κ • (α (i + 2) - α (i + 1))
+```
+
+### File `UniquePolytopes/Remarks/Constructions.lean`
+
+<a id="def-uniquepolytopes-remarkforms-simplexvertex"></a>
+**`UniquePolytopes.RemarkForms.simplexVertex`** (line 23). The vertices of the standard `d`-simplex: `0` and the unit vectors.
+
+```lean
+def UniquePolytopes.RemarkForms.simplexVertex : (d : ℕ) → Option (Fin d) → Fin d → ℝ :=
+fun (d : ℕ) (o : Option (Fin d)) ↦ o.elim 0 fun (k : Fin d) ↦ Pi.single k 1
+```
+
+<a id="def-uniquepolytopes-remarkforms-simplexproduct"></a>
+**`UniquePolytopes.RemarkForms.simplexProduct`** (line 26). The vertices of the Cartesian product of the standard `a`-simplex and the standard `b`-simplex in `ℝ^(a+b)`.
+
+```lean
+def UniquePolytopes.RemarkForms.simplexProduct : (a b : ℕ) → Option (Fin a) × Option (Fin b) → Fin (a + b) → ℝ :=
+fun (a b : ℕ) (p : Option (Fin a) × Option (Fin b)) ↦
+  Fin.append (UniquePolytopes.RemarkForms.simplexVertex a p.1) (UniquePolytopes.RemarkForms.simplexVertex b p.2)
+```
+
+Uses: [`UniquePolytopes.RemarkForms.simplexVertex`](#def-uniquepolytopes-remarkforms-simplexvertex).
+
+### File `UniquePolytopes/Remarks/Definitions.lean`
+
+<a id="def-uniquepolytopes-printeddefinitions-p"></a>
+**`UniquePolytopes.PrintedDefinitions.P`** (line 51). **Definition 3.3.** `P_{n,T}` is the convex hull of the points `v_t`, `u_r` and the caps in `𝒞`.
+
+```lean
+def UniquePolytopes.PrintedDefinitions.P : (n : ℕ) → Finset (ZMod n × ZMod n) → Set (Fin 4 → ℝ) :=
+fun (n : ℕ) (T : Finset (ZMod n × ZMod n)) ↦
+  (convexHull ℝ)
+    (((Set.range fun (t : ZMod n) ↦ UniquePolytopes.Challenge.pair (UniquePolytopes.Challenge.vertex t) 0) ∪
+        Set.range fun (r : ZMod n) ↦ UniquePolytopes.Challenge.pair 0 (UniquePolytopes.Challenge.vertex r)) ∪
+      UniquePolytopes.Challenge.caps T)
+```
+
+Uses: [`UniquePolytopes.Challenge.caps`](VERIFY.md#def-uniquepolytopes-challenge-caps), [`UniquePolytopes.Challenge.pair`](VERIFY.md#def-uniquepolytopes-challenge-pair), [`UniquePolytopes.Challenge.vertex`](VERIFY.md#def-uniquepolytopes-challenge-vertex).
+
+<a id="def-uniquepolytopes-printeddefinitions-iscap"></a>
+**`UniquePolytopes.PrintedDefinitions.IsCap`** (line 140). A cap is a function `λ (x - c)² + μ (z - c')² - ρ` with `λ, μ, ρ > 0`.
+
+```lean
+def UniquePolytopes.PrintedDefinitions.IsCap : (ℝ → ℝ → ℝ) → Prop :=
+fun (w : ℝ → ℝ → ℝ) ↦
+  ∃ (l : ℝ) (m : ℝ) (r : ℝ) (c : ℝ) (c' : ℝ),
+    0 < l ∧ 0 < m ∧ 0 < r ∧ ∀ (x z : ℝ), w x z = l * (x - c) ^ 2 + m * (z - c') ^ 2 - r
+```
+
+<a id="def-uniquepolytopes-printeddefinitions-inf"></a>
+**`UniquePolytopes.PrintedDefinitions.InF`** (line 144). The space `ℱ` of the functions `f(x) + g(z)`, where `f` and `g` are polynomials of degree at most `2`.
+
+```lean
+def UniquePolytopes.PrintedDefinitions.InF : (ℝ → ℝ → ℝ) → Prop :=
+fun (F : ℝ → ℝ → ℝ) ↦
+  ∃ (f : Polynomial ℝ) (g : Polynomial ℝ),
+    f.natDegree ≤ 2 ∧ g.natDegree ≤ 2 ∧ ∀ (x z : ℝ), F x z = Polynomial.eval x f + Polynomial.eval z g
+```
+
+<a id="def-uniquepolytopes-printeddefinitions-columns"></a>
+**`UniquePolytopes.PrintedDefinitions.columns`** (line 147). The columns: the numbers in `{0, 1, .., N₁ + 100} ∪ Y`.
+
+```lean
+def UniquePolytopes.PrintedDefinitions.columns : ℕ → Set ℝ → Set ℝ :=
+fun (N₁ : ℕ) (Y : Set ℝ) ↦ {x : ℝ | ∃ k ≤ N₁ + 100, x = ↑k} ∪ Y
+```
+
+<a id="def-uniquepolytopes-printeddefinitions-rows"></a>
+**`UniquePolytopes.PrintedDefinitions.rows`** (line 150). The rows: the numbers `0, 1, .., M₁ + 100`.
+
+```lean
+def UniquePolytopes.PrintedDefinitions.rows : ℕ → Set ℝ :=
+fun (M₁ : ℕ) ↦ {z : ℝ | ∃ k ≤ M₁ + 100, z = ↑k}
+```
+
+<a id="def-uniquepolytopes-printeddefinitions-hole"></a>
+**`UniquePolytopes.PrintedDefinitions.hole`** (line 153). The hole of `w`: the cells with `w < 0`.
+
+```lean
+def UniquePolytopes.PrintedDefinitions.hole : Set ℝ → Set ℝ → (ℝ → ℝ → ℝ) → Set (ℝ × ℝ) :=
+fun (S R : Set ℝ) (w : ℝ → ℝ → ℝ) ↦ {p : ℝ × ℝ | p.1 ∈ S ∧ p.2 ∈ R ∧ w p.1 p.2 < 0}
+```
+
+<a id="def-uniquepolytopes-printeddefinitions-rim"></a>
+**`UniquePolytopes.PrintedDefinitions.rim`** (line 156). The rim of `w`: the cells with `w = 0`.
+
+```lean
+def UniquePolytopes.PrintedDefinitions.rim : Set ℝ → Set ℝ → (ℝ → ℝ → ℝ) → Set (ℝ × ℝ) :=
+fun (S R : Set ℝ) (w : ℝ → ℝ → ℝ) ↦ {p : ℝ × ℝ | p.1 ∈ S ∧ p.2 ∈ R ∧ w p.1 p.2 = 0}
+```
+
+<a id="def-uniquepolytopes-printeddefinitions-next"></a>
+**`UniquePolytopes.PrintedDefinitions.Next`** (line 159). `x'` comes after `x` in the cyclic order of `S`: it is the next larger element, or `x` is the last element and `x'` is the first.
+
+```lean
+def UniquePolytopes.PrintedDefinitions.Next : (S : Set ℝ) → ↑S → ↑S → Prop :=
+fun (S : Set ℝ) (x x' : ↑S) ↦ (x < x' ∧ ∀ (y : ↑S), ¬(x < y ∧ y < x')) ∨ (∀ (y : ↑S), y ≤ x) ∧ ∀ (y : ↑S), x' ≤ y
+```
+
+<a id="def-uniquepolytopes-printeddefinitions-ispolygon"></a>
+**`UniquePolytopes.PrintedDefinitions.IsPolygon`** (line 162). The points `α_x` are the vertices of a convex polygon in the cyclic order of `S`: for neighbours `x, x'` some affine function is `≥ 0` at all points, and it is `0` exactly at `α_x` and `α_{x'}`.
+
+```lean
+def UniquePolytopes.PrintedDefinitions.IsPolygon : (S : Set ℝ) → (↑S → ℝ × ℝ) → Prop :=
+fun (S : Set ℝ) (α : ↑S → ℝ × ℝ) ↦
+  ∀ (x x' : ↑S),
+    UniquePolytopes.PrintedDefinitions.Next S x x' →
+      ∃ (f : ℝ × ℝ →ᵃ[ℝ] ℝ), ∀ (y : ↑S), 0 ≤ f (α y) ∧ (f (α y) = 0 ↔ y = x ∨ y = x')
+```
+
+Uses: [`UniquePolytopes.PrintedDefinitions.Next`](#def-uniquepolytopes-printeddefinitions-next).
+
+<a id="def-uniquepolytopes-printeddefinitions-arithmeticsystem"></a>
+**`UniquePolytopes.PrintedDefinitions.ArithmeticSystem`** (line 167). **Definition 10.1**, in the words of the paper: an arithmetic system.
+
+```lean
+structure UniquePolytopes.PrintedDefinitions.ArithmeticSystem (N₁ M₁ : ℕ) (Y : Set ℝ) (C₁ : Set (ℝ → ℝ → ℝ)) : Prop
+number of parameters: 4
+fields:
+  UniquePolytopes.PrintedDefinitions.ArithmeticSystem.one_le : 1 ≤ N₁ ∧ 1 ≤ M₁
+  UniquePolytopes.PrintedDefinitions.ArithmeticSystem.finite_Y : Y.Finite
+  UniquePolytopes.PrintedDefinitions.ArithmeticSystem.mem_Y : ∀ y ∈ Y, 0 < y ∧ y < ↑N₁ ∧ ∀ (k : ℤ), y ≠ ↑k
+  UniquePolytopes.PrintedDefinitions.ArithmeticSystem.finite_C : C₁.Finite
+  UniquePolytopes.PrintedDefinitions.ArithmeticSystem.cap : ∀ w ∈ C₁, UniquePolytopes.PrintedDefinitions.IsCap w
+  UniquePolytopes.PrintedDefinitions.ArithmeticSystem.A1 : ∀ w ∈ C₁, ∀ (x z : ℝ), ↑N₁ ≤ x ∨ ↑M₁ ≤ z → 0 < w x z
+  UniquePolytopes.PrintedDefinitions.ArithmeticSystem.A2 : (∀ w ∈ C₁,
+        (UniquePolytopes.PrintedDefinitions.hole (UniquePolytopes.PrintedDefinitions.columns N₁ Y)
+            (UniquePolytopes.PrintedDefinitions.rows M₁) w).Nonempty) ∧
+      (∀ w ∈ C₁,
+          ∀ w' ∈ C₁,
+            w ≠ w' →
+              Disjoint
+                (UniquePolytopes.PrintedDefinitions.hole (UniquePolytopes.PrintedDefinitions.columns N₁ Y)
+                  (UniquePolytopes.PrintedDefinitions.rows M₁) w)
+                (UniquePolytopes.PrintedDefinitions.hole (UniquePolytopes.PrintedDefinitions.columns N₁ Y)
+                  (UniquePolytopes.PrintedDefinitions.rows M₁) w')) ∧
+        ∀ w ∈ C₁,
+          ∀ w' ∈ C₁,
+            Disjoint
+              (UniquePolytopes.PrintedDefinitions.rim (UniquePolytopes.PrintedDefinitions.columns N₁ Y)
+                (UniquePolytopes.PrintedDefinitions.rows M₁) w)
+              (UniquePolytopes.PrintedDefinitions.hole (UniquePolytopes.PrintedDefinitions.columns N₁ Y)
+                (UniquePolytopes.PrintedDefinitions.rows M₁) w')
+  UniquePolytopes.PrintedDefinitions.ArithmeticSystem.A3 : ∀ w ∈ C₁,
+      ∀ (F : ℝ → ℝ → ℝ),
+        UniquePolytopes.PrintedDefinitions.InF F →
+          (∀
+              p ∈
+                UniquePolytopes.PrintedDefinitions.rim (UniquePolytopes.PrintedDefinitions.columns N₁ Y)
+                  (UniquePolytopes.PrintedDefinitions.rows M₁) w,
+              F p.1 p.2 = 0) →
+            ∃ (k : ℝ), ∀ (x z : ℝ), F x z = k * w x z
+  UniquePolytopes.PrintedDefinitions.ArithmeticSystem.A4 : ∀
+      (α : ↑(UniquePolytopes.PrintedDefinitions.columns N₁ Y) → ℝ × ℝ),
+      UniquePolytopes.PrintedDefinitions.IsPolygon (UniquePolytopes.PrintedDefinitions.columns N₁ Y) α →
+        (∀ (x : ↑(UniquePolytopes.PrintedDefinitions.columns N₁ Y)) (k : ℕ), ↑x = ↑k → α x = (↑k, ↑k ^ 2)) →
+          (∀ w ∈ C₁,
+              ∃ (f : ℝ × ℝ →ᵃ[ℝ] ℝ) (g : Polynomial ℝ),
+                g.natDegree ≤ 2 ∧
+                  (∀ (x : ↑(UniquePolytopes.PrintedDefinitions.columns N₁ Y)),
+                      ∀ z ∈ UniquePolytopes.PrintedDefinitions.rows M₁,
+                        w (↑x) z = 0 → f (α x) + Polynomial.eval z g = 0) ∧
+                    ∃ (x : ↑(UniquePolytopes.PrintedDefinitions.columns N₁ Y)),
+                      ∃ z ∈ UniquePolytopes.PrintedDefinitions.rows M₁, f (α x) + Polynomial.eval z g ≠ 0) →
+            ∀ (x : ↑(UniquePolytopes.PrintedDefinitions.columns N₁ Y)), ↑x ∈ Y → α x = (↑x, ↑x ^ 2)
+constructor:
+  UniquePolytopes.PrintedDefinitions.ArithmeticSystem.mk {N₁ M₁ : ℕ} {Y : Set ℝ} {C₁ : Set (ℝ → ℝ → ℝ)}
+    (one_le : 1 ≤ N₁ ∧ 1 ≤ M₁) (finite_Y : Y.Finite) (mem_Y : ∀ y ∈ Y, 0 < y ∧ y < ↑N₁ ∧ ∀ (k : ℤ), y ≠ ↑k)
+    (finite_C : C₁.Finite) (cap : ∀ w ∈ C₁, UniquePolytopes.PrintedDefinitions.IsCap w)
+    (A1 : ∀ w ∈ C₁, ∀ (x z : ℝ), ↑N₁ ≤ x ∨ ↑M₁ ≤ z → 0 < w x z)
+    (A2 :
+      (∀ w ∈ C₁,
+          (UniquePolytopes.PrintedDefinitions.hole (UniquePolytopes.PrintedDefinitions.columns N₁ Y)
+              (UniquePolytopes.PrintedDefinitions.rows M₁) w).Nonempty) ∧
+        (∀ w ∈ C₁,
+            ∀ w' ∈ C₁,
+              w ≠ w' →
+                Disjoint
+                  (UniquePolytopes.PrintedDefinitions.hole (UniquePolytopes.PrintedDefinitions.columns N₁ Y)
+                    (UniquePolytopes.PrintedDefinitions.rows M₁) w)
+                  (UniquePolytopes.PrintedDefinitions.hole (UniquePolytopes.PrintedDefinitions.columns N₁ Y)
+                    (UniquePolytopes.PrintedDefinitions.rows M₁) w')) ∧
+          ∀ w ∈ C₁,
+            ∀ w' ∈ C₁,
+              Disjoint
+                (UniquePolytopes.PrintedDefinitions.rim (UniquePolytopes.PrintedDefinitions.columns N₁ Y)
+                  (UniquePolytopes.PrintedDefinitions.rows M₁) w)
+                (UniquePolytopes.PrintedDefinitions.hole (UniquePolytopes.PrintedDefinitions.columns N₁ Y)
+                  (UniquePolytopes.PrintedDefinitions.rows M₁) w'))
+    (A3 :
+      ∀ w ∈ C₁,
+        ∀ (F : ℝ → ℝ → ℝ),
+          UniquePolytopes.PrintedDefinitions.InF F →
+            (∀
+                p ∈
+                  UniquePolytopes.PrintedDefinitions.rim (UniquePolytopes.PrintedDefinitions.columns N₁ Y)
+                    (UniquePolytopes.PrintedDefinitions.rows M₁) w,
+                F p.1 p.2 = 0) →
+              ∃ (k : ℝ), ∀ (x z : ℝ), F x z = k * w x z)
+    (A4 :
+      ∀ (α : ↑(UniquePolytopes.PrintedDefinitions.columns N₁ Y) → ℝ × ℝ),
+        UniquePolytopes.PrintedDefinitions.IsPolygon (UniquePolytopes.PrintedDefinitions.columns N₁ Y) α →
+          (∀ (x : ↑(UniquePolytopes.PrintedDefinitions.columns N₁ Y)) (k : ℕ), ↑x = ↑k → α x = (↑k, ↑k ^ 2)) →
+            (∀ w ∈ C₁,
+                ∃ (f : ℝ × ℝ →ᵃ[ℝ] ℝ) (g : Polynomial ℝ),
+                  g.natDegree ≤ 2 ∧
+                    (∀ (x : ↑(UniquePolytopes.PrintedDefinitions.columns N₁ Y)),
+                        ∀ z ∈ UniquePolytopes.PrintedDefinitions.rows M₁,
+                          w (↑x) z = 0 → f (α x) + Polynomial.eval z g = 0) ∧
+                      ∃ (x : ↑(UniquePolytopes.PrintedDefinitions.columns N₁ Y)),
+                        ∃ z ∈ UniquePolytopes.PrintedDefinitions.rows M₁, f (α x) + Polynomial.eval z g ≠ 0) →
+              ∀ (x : ↑(UniquePolytopes.PrintedDefinitions.columns N₁ Y)), ↑x ∈ Y → α x = (↑x, ↑x ^ 2)) :
+    UniquePolytopes.PrintedDefinitions.ArithmeticSystem N₁ M₁ Y C₁
+```
+
+Uses: [`UniquePolytopes.PrintedDefinitions.IsCap`](#def-uniquepolytopes-printeddefinitions-iscap), [`UniquePolytopes.PrintedDefinitions.rim`](#def-uniquepolytopes-printeddefinitions-rim), [`UniquePolytopes.PrintedDefinitions.hole`](#def-uniquepolytopes-printeddefinitions-hole), [`UniquePolytopes.PrintedDefinitions.rows`](#def-uniquepolytopes-printeddefinitions-rows), [`UniquePolytopes.PrintedDefinitions.columns`](#def-uniquepolytopes-printeddefinitions-columns), [`UniquePolytopes.PrintedDefinitions.IsPolygon`](#def-uniquepolytopes-printeddefinitions-ispolygon), [`UniquePolytopes.PrintedDefinitions.InF`](#def-uniquepolytopes-printeddefinitions-inf).
+
+<a id="def-uniquepolytopes-printeddefinitions-isolatedwith"></a>
+**`UniquePolytopes.PrintedDefinitions.IsolatedWith`** (line 417). Isolated over `ℂ`, for given facet forms: the condition that Definition 12.1 prints.
+
+```lean
+def UniquePolytopes.PrintedDefinitions.IsolatedWith : {ι : Type} →
+  {d : ℕ} →
+    (v : ι → Fin d → ℝ) →
+      (UniquePolytopes.Challenge.Facet v → ℝ) → (UniquePolytopes.Challenge.Facet v → Fin d → ℝ) → Prop :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (b : UniquePolytopes.Challenge.Facet v → ℝ)
+    (a : UniquePolytopes.Challenge.Facet v → Fin d → ℝ) ↦
+  ∃ (h : MvPolynomial ((ι ⊕ UniquePolytopes.Challenge.Facet v) × Fin (d + 1)) ℂ),
+    (MvPolynomial.eval
+            (UniquePolytopes.Challenge.coordinates (UniquePolytopes.Challenge.vertexVector v)
+              fun (F : UniquePolytopes.Challenge.Facet v) ↦ UniquePolytopes.Challenge.formVector (b F) (a F)))
+          h ≠
+        0 ∧
+      ∀ (x' : ι → Fin (d + 1) → ℂ) (a' : UniquePolytopes.Challenge.Facet v → Fin (d + 1) → ℂ),
+        (∀ (F : UniquePolytopes.Challenge.Facet v), ∀ i ∈ ↑F, a' F ⬝ᵥ x' i = 0) →
+          (MvPolynomial.eval (UniquePolytopes.Challenge.coordinates x' a')) h ≠ 0 →
+            UniquePolytopes.Challenge.SystemEquiv (UniquePolytopes.Challenge.vertexVector v)
+              (fun (F : UniquePolytopes.Challenge.Facet v) ↦ UniquePolytopes.Challenge.formVector (b F) (a F)) x' a'
+```
+
+Uses: [`UniquePolytopes.Challenge.vertexVector`](VERIFY.md#def-uniquepolytopes-challenge-vertexvector), [`UniquePolytopes.Challenge.coordinates`](VERIFY.md#def-uniquepolytopes-challenge-coordinates), [`UniquePolytopes.Challenge.Facet`](VERIFY.md#def-uniquepolytopes-challenge-facet), [`UniquePolytopes.Challenge.SystemEquiv`](VERIFY.md#def-uniquepolytopes-challenge-systemequiv), [`UniquePolytopes.Challenge.IsFace`](VERIFY.md#def-uniquepolytopes-challenge-isface), [`UniquePolytopes.Challenge.formVector`](VERIFY.md#def-uniquepolytopes-challenge-formvector).
+
+### File `UniquePolytopes/Remarks/DisjointHoles.lean`
+
+<a id="def-uniquepolytopes-text-holeof"></a>
+**`UniquePolytopes.Text.holeOf`** (line 23). The hole of a cap: the cells with a negative value.
+
+```lean
+def UniquePolytopes.Text.holeOf : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → PT4.Arith.Ell → Set (ℕ × ℕ) :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (w : PT4.Arith.Ell) ↦ {c : ℕ × ℕ | c.1 < n ∧ c.2 < m ∧ w.F (x c.1) (z c.2) < 0}
+```
+
+Uses: [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+### File `UniquePolytopes/Remarks/FacetPoints.lean`
+
+<a id="def-uniquepolytopes-text-isvert"></a>
+**`UniquePolytopes.Text.IsVert`** (line 31). The vertices `(k,k²)` of the polygon `𝒜`.
+
+```lean
+def UniquePolytopes.Text.IsVert : ℕ → ℝ × ℝ → Prop :=
+fun (N : ℕ) (y : ℝ × ℝ) ↦ ∃ k ≤ N, y = (↑k, ↑k ^ 2)
+```
+
+<a id="def-uniquepolytopes-text-insideside"></a>
+**`UniquePolytopes.Text.InsideSide`** (line 34). `y` is inside the side of `𝒜` between two consecutive vertices.
+
+```lean
+def UniquePolytopes.Text.InsideSide : ℕ → ℝ × ℝ → Prop :=
+fun (N : ℕ) (y : ℝ × ℝ) ↦
+  (∃ k < N, y ∈ openSegment ℝ (↑k, ↑k ^ 2) (↑(k + 1), ↑(k + 1) ^ 2)) ∨ y ∈ openSegment ℝ (0, 0) (↑N, ↑N ^ 2)
+```
+
+<a id="def-uniquepolytopes-text-vvec"></a>
+**`UniquePolytopes.Text.vVec`** (line 171). The function `v_t` as the vector of its coefficients of `1, x, x², z, z²`.
+
+```lean
+def UniquePolytopes.Text.vVec : ℕ → ℕ → Fin 5 → ℝ :=
+fun (N t : ℕ) ↦ if t < N then ![↑t * (↑t + 1), -(2 * ↑t + 1), 1, 0, 0] else ![0, ↑N, -1, 0, 0]
+```
+
+<a id="def-uniquepolytopes-text-uvec"></a>
+**`UniquePolytopes.Text.uVec`** (line 173). The function `u_r` as the vector of its coefficients of `1, x, x², z, z²`.
+
+```lean
+def UniquePolytopes.Text.uVec : ℕ → ℕ → Fin 5 → ℝ :=
+fun (M r : ℕ) ↦ if r < M then ![↑r * (↑r + 1), 0, 0, -(2 * ↑r + 1), 1] else ![0, 0, 0, ↑M, -1]
+```
+
+<a id="def-uniquepolytopes-text-tilde"></a>
+**`UniquePolytopes.Text.tilde`** (line 175). The affine function of the two points `(y, y')` that has the five coefficients `e`.
+
+```lean
+def UniquePolytopes.Text.tilde : (Fin 5 → ℝ) → (ℝ × ℝ) × ℝ × ℝ → ℝ :=
+fun (e : Fin 5 → ℝ) (q : (ℝ × ℝ) × ℝ × ℝ) ↦ e 0 + e 1 * q.1.1 + e 2 * q.1.2 + e 3 * q.2.1 + e 4 * q.2.2
+```
+
+### File `UniquePolytopes/Remarks/FacetVertices.lean`
+
+<a id="def-uniquepolytopes-text-fnp"></a>
+**`UniquePolytopes.Text.fnP`** (line 29). The function of the vertex `y` of `P(a,b)`, as the vector of its coefficients of `1, x, x², z, z²`.
+
+```lean
+@[reducible] def UniquePolytopes.Text.fnP : (a b : ℕ) → PL.U3.NmP a b → Fin 5 → ℝ :=
+fun (a b : ℕ) (y : PL.U3.NmP a b) ↦
+  PT4.PapForm.vec8 (PT4.Arith.nn (17 * a + 1) ∅) (PT4.Arith.mm (14 * b + 1)) (PT4.Arith.col (17 * a + 1) ∅)
+    PT4.PapForm.row (PT4.PapForm.CCab a b) y
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.PapForm.row`](#def-pt4-papform-row), [`PT4.PapForm.vec8`](#def-pt4-papform-vec8), [`PL.U3.NmP`](#def-pl-u3-nmp), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.PapForm.CCab`](#def-pt4-papform-ccab), [`PT4.Arith.nn`](#def-pt4-arith-nn).
+
+<a id="def-uniquepolytopes-text-belongsto"></a>
+**`UniquePolytopes.Text.BelongsTo`** (line 32). The set `Z` of vertices of `P(a,b)` belongs to the point `q = (y,y')`: `F̃(q) ≥ 0` for the function `F` of each vertex, and `F̃(q) = 0` exactly for the vertices in `Z`.
+
+```lean
+def UniquePolytopes.Text.BelongsTo : (a b : ℕ) → Set (PL.U3.NmP a b) → (ℝ × ℝ) × ℝ × ℝ → Prop :=
+fun (a b : ℕ) (Z : Set (PL.U3.NmP a b)) (q : (ℝ × ℝ) × ℝ × ℝ) ↦
+  ∀ (y : PL.U3.NmP a b),
+    0 ≤ UniquePolytopes.Text.tilde (UniquePolytopes.Text.fnP a b y) q ∧
+      (UniquePolytopes.Text.tilde (UniquePolytopes.Text.fnP a b y) q = 0 ↔ y ∈ Z)
+```
+
+Uses: [`UniquePolytopes.Text.fnP`](#def-uniquepolytopes-text-fnp), [`PL.U3.NmP`](#def-pl-u3-nmp), [`UniquePolytopes.Text.tilde`](#def-uniquepolytopes-text-tilde).
+
+### File `UniquePolytopes/Remarks/FirstOrderFlexes.lean`
+
+<a id="def-uniquepolytopes-strength-xv"></a>
+**`UniquePolytopes.Strength.xv`** (line 38). The vector `x_i = (1, p_i)` in `ℝ^5`.
+
+```lean
+def UniquePolytopes.Strength.xv : {ι : Type} → (ι → Fin 4 → ℝ) → ι → Fin 5 → ℝ :=
+fun {ι : Type} (v : ι → Fin 4 → ℝ) (i : ι) ↦ Fin.cons 1 (v i)
+```
+
+<a id="def-uniquepolytopes-strength-av"></a>
+**`UniquePolytopes.Strength.av`** (line 41). The coefficients of the form of the facet `F`.
+
+```lean
+def UniquePolytopes.Strength.av : {ι : Type} →
+  (v : ι → Fin 4 → ℝ) →
+    (UniquePolytopes.Challenge.Facet v → ℝ) →
+      (UniquePolytopes.Challenge.Facet v → Fin 4 → ℝ) → UniquePolytopes.Challenge.Facet v → Fin 5 → ℝ :=
+fun {ι : Type} (v : ι → Fin 4 → ℝ) (b : UniquePolytopes.Challenge.Facet v → ℝ)
+    (a : UniquePolytopes.Challenge.Facet v → Fin 4 → ℝ) (F : UniquePolytopes.Challenge.Facet v) ↦
+  Fin.cons (b F) (a F)
+```
+
+Uses: [`UniquePolytopes.Challenge.Facet`](VERIFY.md#def-uniquepolytopes-challenge-facet).
+
+<a id="def-uniquepolytopes-strength-flexes"></a>
+**`UniquePolytopes.Strength.flexes`** (line 44). The first-order flexes: families of vectors `X_i` and forms `A_F` with `A_F(x_i) + a_F(X_i) = 0` if `p_i` is on `F`.
+
+```lean
+def UniquePolytopes.Strength.flexes : {ι : Type} →
+  (v : ι → Fin 4 → ℝ) →
+    (UniquePolytopes.Challenge.Facet v → ℝ) →
+      (UniquePolytopes.Challenge.Facet v → Fin 4 → ℝ) →
+        Submodule ℝ ((ι → Fin 5 → ℝ) × (UniquePolytopes.Challenge.Facet v → Fin 5 → ℝ)) :=
+fun {ι : Type} (v : ι → Fin 4 → ℝ) (b : UniquePolytopes.Challenge.Facet v → ℝ)
+    (a : UniquePolytopes.Challenge.Facet v → Fin 4 → ℝ) ↦
+  {
+    carrier :=
+      {p : (ι → Fin 5 → ℝ) × (UniquePolytopes.Challenge.Facet v → Fin 5 → ℝ) |
+        ∀ (F : UniquePolytopes.Challenge.Facet v),
+          ∀ i ∈ ↑F, p.2 F ⬝ᵥ UniquePolytopes.Strength.xv v i + UniquePolytopes.Strength.av v b a F ⬝ᵥ p.1 i = 0},
+    add_mem' := @UniquePolytopes.Strength.flexes._proof_1 ι v b a,
+    zero_mem' := UniquePolytopes.Strength.flexes._proof_2 v b a,
+    smul_mem' := UniquePolytopes.Strength.flexes._proof_3 v b a }
+```
+
+Uses: [`UniquePolytopes.Strength.xv`](#def-uniquepolytopes-strength-xv), [`UniquePolytopes.Strength.av`](#def-uniquepolytopes-strength-av), [`UniquePolytopes.Challenge.Facet`](VERIFY.md#def-uniquepolytopes-challenge-facet), [`UniquePolytopes.Challenge.IsFace`](VERIFY.md#def-uniquepolytopes-challenge-isface).
+
+<a id="def-uniquepolytopes-strength-trivialmap"></a>
+**`UniquePolytopes.Strength.trivialMap`** (line 57). The first-order change of all `x_i, a_F` under a linear map `1 + g` and factors `1 + c_i`, `1 + d_F`.
+
+```lean
+def UniquePolytopes.Strength.trivialMap : {ι : Type} →
+  (v : ι → Fin 4 → ℝ) →
+    (UniquePolytopes.Challenge.Facet v → ℝ) →
+      (UniquePolytopes.Challenge.Facet v → Fin 4 → ℝ) →
+        Matrix (Fin 5) (Fin 5) ℝ × (ι → ℝ) × (UniquePolytopes.Challenge.Facet v → ℝ) →ₗ[ℝ]
+          (ι → Fin 5 → ℝ) × (UniquePolytopes.Challenge.Facet v → Fin 5 → ℝ) :=
+fun {ι : Type} (v : ι → Fin 4 → ℝ) (b : UniquePolytopes.Challenge.Facet v → ℝ)
+    (a : UniquePolytopes.Challenge.Facet v → Fin 4 → ℝ) ↦
+  {
+    toFun := fun (q : Matrix (Fin 5) (Fin 5) ℝ × (ι → ℝ) × (UniquePolytopes.Challenge.Facet v → ℝ)) ↦
+      (fun (i : ι) ↦ q.1.mulVec (UniquePolytopes.Strength.xv v i) + q.2.1 i • UniquePolytopes.Strength.xv v i,
+        fun (F : UniquePolytopes.Challenge.Facet v) ↦
+        q.2.2 F • UniquePolytopes.Strength.av v b a F - Matrix.vecMul (UniquePolytopes.Strength.av v b a F) q.1),
+    map_add' := UniquePolytopes.Strength.trivialMap._proof_1 v b a,
+    map_smul' := UniquePolytopes.Strength.trivialMap._proof_2 v b a }
+```
+
+Uses: [`UniquePolytopes.Strength.xv`](#def-uniquepolytopes-strength-xv), [`UniquePolytopes.Strength.av`](#def-uniquepolytopes-strength-av), [`UniquePolytopes.Challenge.Facet`](VERIFY.md#def-uniquepolytopes-challenge-facet).
+
+<a id="def-uniquepolytopes-strength-trivialflexes"></a>
+**`UniquePolytopes.Strength.trivialFlexes`** (line 73). The trivial first-order flexes.
+
+```lean
+def UniquePolytopes.Strength.trivialFlexes : {ι : Type} →
+  (v : ι → Fin 4 → ℝ) →
+    (UniquePolytopes.Challenge.Facet v → ℝ) →
+      (UniquePolytopes.Challenge.Facet v → Fin 4 → ℝ) →
+        Submodule ℝ ((ι → Fin 5 → ℝ) × (UniquePolytopes.Challenge.Facet v → Fin 5 → ℝ)) :=
+fun {ι : Type} (v : ι → Fin 4 → ℝ) (b : UniquePolytopes.Challenge.Facet v → ℝ)
+    (a : UniquePolytopes.Challenge.Facet v → Fin 4 → ℝ) ↦
+  (UniquePolytopes.Strength.trivialMap v b a).range
+```
+
+Uses: [`UniquePolytopes.Challenge.Facet`](VERIFY.md#def-uniquepolytopes-challenge-facet), [`UniquePolytopes.Strength.trivialMap`](#def-uniquepolytopes-strength-trivialmap).
+
+### File `UniquePolytopes/Remarks/FreeSum.lean`
+
+<a id="def-uniquepolytopes-text-isgon"></a>
+**`UniquePolytopes.Text.IsGon`** (line 34). The points `A_t`, in cyclic order, are the vertices of a convex `n`-gon in a plane of `ℝ^d`; its sides are the segments `[A_{t-1}, A_t]`.
+
+```lean
+structure UniquePolytopes.Text.IsGon {d n : ℕ} (A : ZMod n → Fin d → ℝ) : Prop
+number of parameters: 3
+fields:
+  UniquePolytopes.Text.IsGon.three : 3 ≤ n
+  UniquePolytopes.Text.IsGon.plane : Module.finrank ℝ ↥(vectorSpan ℝ (Set.range A)) = 2
+  UniquePolytopes.Text.IsGon.side : ∀ (t : ZMod n),
+      ∃ (f : (Fin d → ℝ) →ᵃ[ℝ] ℝ), ∀ (i : ZMod n), 0 ≤ f (A i) ∧ (f (A i) = 0 ↔ i = t - 1 ∨ i = t)
+constructor:
+  UniquePolytopes.Text.IsGon.mk {d n : ℕ} {A : ZMod n → Fin d → ℝ} (three : 3 ≤ n)
+    (plane : Module.finrank ℝ ↥(vectorSpan ℝ (Set.range A)) = 2)
+    (side :
+      ∀ (t : ZMod n), ∃ (f : (Fin d → ℝ) →ᵃ[ℝ] ℝ), ∀ (i : ZMod n), 0 ≤ f (A i) ∧ (f (A i) = 0 ↔ i = t - 1 ∨ i = t)) :
+    UniquePolytopes.Text.IsGon A
+```
+
+<a id="def-uniquepolytopes-text-cellof"></a>
+**`UniquePolytopes.Text.cellOf`** (line 40). The vertices of the tetrahedron `conv(e ∪ f)` for the side `e = [A_{t-1}, A_t]` and the side `f = [B_{r-1}, B_r]`.
+
+```lean
+def UniquePolytopes.Text.cellOf : {n m : ℕ} → ZMod n → ZMod m → Set (ZMod n ⊕ ZMod m) :=
+fun {n m : ℕ} (t : ZMod n) (r : ZMod m) ↦ {Sum.inl (t - 1), Sum.inl t, Sum.inr (r - 1), Sum.inr r}
+```
+
+### File `UniquePolytopes/Remarks/GadgetNumbers.lean`
+
+<a id="def-uniquepolytopes-text-capcentre"></a>
+**`UniquePolytopes.Text.capCentre`** (line 58). The centres of the six caps.
+
+```lean
+def UniquePolytopes.Text.capCentre : Fin 6 → ℝ × ℝ :=
+![(-201 / 34, 51 / 13), (-39 / 38, 349 / 54), (41 / 14, -15 / 8), (-7 / 3, -19 / 10), (1, 1141 / 578), (0, 5 / 2)]
+```
+
+<a id="def-uniquepolytopes-text-ten"></a>
+**`UniquePolytopes.Text.ten`** (line 80). The ten functions of Lemma 12.2 (e).
+
+```lean
+def UniquePolytopes.Text.ten : ℝ → ℝ → Fin 10 → ℝ :=
+fun (x z : ℝ) ↦
+  ![PL.U3.Cap 0 x z + PL.U3.Cap 2 x z, PL.U3.Cap 0 x z + 3 * PL.U3.Cap 3 x z, 4 * PL.U3.Cap 0 x z + PL.U3.Cap 4 x z,
+    PL.U3.Cap 1 x z + PL.U3.Cap 2 x z, PL.U3.Cap 1 x z + PL.U3.Cap 3 x z, 2 * PL.U3.Cap 1 x z + PL.U3.Cap 4 x z,
+    PL.U3.Cap 2 x z + PL.U3.Cap 3 x z, 2 * PL.U3.Cap 2 x z + PL.U3.Cap 5 x z, 3 * PL.U3.Cap 3 x z + PL.U3.Cap 5 x z,
+    PL.U3.Cap 0 x z + PL.U3.Cap 1 x z + PL.U3.Cap 5 x z]
+```
+
+Uses: [`PL.U3.Cap`](#def-pl-u3-cap).
+
+<a id="def-uniquepolytopes-text-tencentre"></a>
+**`UniquePolytopes.Text.tenCentre`** (line 85). The points at which the ten functions have their least values.
+
+```lean
+def UniquePolytopes.Text.tenCentre : Fin 10 → ℝ × ℝ :=
+![(-10 / 3, 291 / 86), (-453 / 142, 185 / 62), (-3 / 2, 3589 / 1202), (1 / 26, 1017 / 178), (-123 / 74, 257 / 43),
+  (81 / 158, 3235 / 902), (-43 / 50, -49 / 26), (41 / 54, 45 / 74), (-63 / 47, 2 / 3), (-30 / 19, 49 / 10)]
+```
+
+<a id="def-uniquepolytopes-text-boxcells"></a>
+**`UniquePolytopes.Text.boxCells`** (line 101). The integer cells in the open box.
+
+```lean
+def UniquePolytopes.Text.boxCells : Finset (ℤ × ℤ) :=
+Finset.Icc (-10) 5 ×ˢ Finset.Icc (-5) 8
+```
+
+<a id="def-uniquepolytopes-text-hedges"></a>
+**`UniquePolytopes.Text.hEdges`** (line 104). The horizontal grid edges (k,l),(k+1,l) with an end in the box, given by (k,l).
+
+```lean
+def UniquePolytopes.Text.hEdges : Finset (ℤ × ℤ) :=
+Finset.Icc (-11) 5 ×ˢ Finset.Icc (-5) 8
+```
+
+<a id="def-uniquepolytopes-text-vedges"></a>
+**`UniquePolytopes.Text.vEdges`** (line 107). The vertical grid edges (k,l),(k,l+1) with an end in the box, given by (k,l).
+
+```lean
+def UniquePolytopes.Text.vEdges : Finset (ℤ × ℤ) :=
+Finset.Icc (-10) 5 ×ˢ Finset.Icc (-6) 8
+```
+
+<a id="def-uniquepolytopes-text-rimcells"></a>
+**`UniquePolytopes.Text.rimCells`** (line 133). The union of the six rims and the two cells (-3,1), (4,1).
+
+```lean
+def UniquePolytopes.Text.rimCells : Finset (ℤ × ℤ) :=
+(Finset.univ.biUnion fun (i : Fin 6) ↦ (PL.U3.Rim i).toFinset) ∪ {(-3, 1), (4, 1)}
+```
+
+Uses: [`PL.U3.Rim`](#def-pl-u3-rim).
+
+<a id="def-uniquepolytopes-text-fourfunctions"></a>
+**`UniquePolytopes.Text.fourFunctions`** (line 149). The four functions 1, x, z, z².
+
+```lean
+def UniquePolytopes.Text.fourFunctions : Fin 4 → ℝ → ℝ → ℝ :=
+![fun (x x_1 : ℝ) ↦ 1, fun (x x_1 : ℝ) ↦ x, fun (x z : ℝ) ↦ z, fun (x z : ℝ) ↦ z ^ 2]
+```
+
+<a id="def-uniquepolytopes-text-firstrim"></a>
+**`UniquePolytopes.Text.firstRim`** (line 152). The first four listed rim cells of R_1, …, R_4.
+
+```lean
+def UniquePolytopes.Text.firstRim : Fin 4 → Fin 4 → ℤ × ℤ :=
+fun (i k : Fin 4) ↦ (PL.U3.Rim (Fin.castLE UniquePolytopes.Text.firstRim._proof_1 i)).getD ↑k (0, 0)
+```
+
+Uses: [`PL.U3.Rim`](#def-pl-u3-rim).
+
+<a id="def-uniquepolytopes-text-firstpoint"></a>
+**`UniquePolytopes.Text.firstPoint`** (line 155). The first four listed zeros of W_1 are s_1, s_2, s_3, s_4 and those of W_2 are s_1, s_2, s_3, s_6.
+
+```lean
+def UniquePolytopes.Text.firstPoint : Fin 2 → Fin 4 → Fin 7 :=
+![![0, 1, 2, 3], ![0, 1, 2, 5]]
+```
+
+<a id="def-uniquepolytopes-text-pairs"></a>
+**`UniquePolytopes.Text.pairs`** (line 170). The six pairs R_1R_2, R_1W_2, R_2W_2, R_3W_1, R_4W_1, W_1W_2.
+
+```lean
+def UniquePolytopes.Text.pairs : Fin 6 → Fin 6 × Fin 6 :=
+![(0, 1), (0, 5), (1, 5), (2, 4), (3, 4), (4, 5)]
+```
+
+<a id="def-uniquepolytopes-text-coincide"></a>
+**`UniquePolytopes.Text.coincide`** (line 180). The coincidences: none, s_6, s_7, s_4, s_5, and s_1, s_2, s_3.
+
+```lean
+def UniquePolytopes.Text.coincide : Fin 6 → Finset (Fin 7) :=
+![∅, {5}, {6}, {3}, {4}, {0, 1, 2}]
+```
+
+### File `UniquePolytopes/Remarks/GridPolytope.lean`
+
+<a id="def-uniquepolytopes-text-valueat"></a>
+**`UniquePolytopes.Text.valueAt`** (line 32). The value at the point `(a,b)`, as a linear form on the functions `f(x) + g(z)`.
+
+```lean
+def UniquePolytopes.Text.valueAt : ℝ → ℝ → Module.Dual ℝ (Fin 5 → ℝ) :=
+fun (a b : ℝ) ↦
+  { toFun := fun (e : Fin 5 → ℝ) ↦ PT4.PapForm.fn e a b, map_add' := UniquePolytopes.Text.valueAt._proof_1 a b,
+    map_smul' := UniquePolytopes.Text.valueAt._proof_2 a b }
+```
+
+Uses: [`PT4.PapForm.fn`](#def-pt4-papform-fn).
+
+### File `UniquePolytopes/Remarks/HostTable.lean`
+
+<a id="def-uniquepolytopes-text-rowservice"></a>
+**`UniquePolytopes.Text.rowService`** (line 32). The caps of the row service of the row `j`.
+
+```lean
+def UniquePolytopes.Text.rowService : ℕ → ℕ → ℕ → Set PT4.Arith.Ell :=
+fun (N1 M1 j : ℕ) ↦
+  {w : PT4.Arith.Ell |
+    (∃ s < 3, w = PT4.Arith.eD ↑(PT4.PapForm.pj N1 M1 j + (1 + 4 * s + 2 * (j % 2))) ↑j) ∨
+      j ≤ M1 + 100 - 2 ∧ w = PT4.Arith.eD' ↑(PT4.PapForm.pj N1 M1 j + 15 + 3 * (j % 3)) ↑j ∨
+        2 ≤ j ∧ j ≤ M1 + 100 - 2 ∧ w = PT4.Arith.eX' ↑(PT4.PapForm.pj N1 M1 j + 24 + 3 * (j % 4)) ↑j}
+```
+
+Uses: [`PT4.Arith.eD`](#def-pt4-arith-ed), [`PT4.PapForm.pj`](#def-pt4-papform-pj), [`PT4.Arith.eX'`](#def-pt4-arith-ex-prime), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.Arith.eD'`](#def-pt4-arith-ed-prime).
+
+<a id="def-uniquepolytopes-text-columnservice"></a>
+**`UniquePolytopes.Text.columnService`** (line 38). The caps of the column service of the column with the number `t`.
+
+```lean
+def UniquePolytopes.Text.columnService : ℕ → ℕ → Finset ℝ → ℕ → Set PT4.Arith.Ell :=
+fun (N1 M1 : ℕ) (Y : Finset ℝ) (t : ℕ) ↦
+  {w : PT4.Arith.Ell |
+    (∃ s < 3, w = PT4.PapForm.Dcol N1 Y t (PT4.PapForm.qx N1 M1 (PT4.Arith.col N1 Y t) + (1 + 4 * s + 2 * (t % 2)))) ∨
+      ∃ (i : ℕ),
+        PT4.Arith.col N1 Y t = ↑i ∧
+          (i ≤ N1 + 100 - 2 ∧ w = PT4.Arith.eD ↑i ↑(PT4.PapForm.qx N1 M1 ↑i + 15 + 3 * (i % 3)) ∨
+            2 ≤ i ∧ i ≤ N1 + 100 - 2 ∧ w = PT4.Arith.eX ↑i ↑(PT4.PapForm.qx N1 M1 ↑i + 24 + 3 * (i % 4)))}
+```
+
+Uses: [`PT4.PapForm.qx`](#def-pt4-papform-qx), [`PT4.Arith.eD`](#def-pt4-arith-ed), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.eX`](#def-pt4-arith-ex), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PapForm.Dcol`](#def-pt4-papform-dcol).
+
+### File `UniquePolytopes/Remarks/KappaForced.lean`
+
+<a id="def-uniquepolytopes-kappaforced-crs"></a>
+**`UniquePolytopes.KappaForced.crs`** (line 35). The determinant of `u, v`.
+
+```lean
+def UniquePolytopes.KappaForced.crs : ℝ × ℝ → ℝ × ℝ → ℝ :=
+fun (u v : ℝ × ℝ) ↦ u.1 * v.2 - u.2 * v.1
+```
+
+<a id="def-uniquepolytopes-kappaforced-side"></a>
+**`UniquePolytopes.KappaForced.side`** (line 38). The side of the point `r` of the line through `p` and `q`: positive on the left, negative on the right, 0 on the line.
+
+```lean
+def UniquePolytopes.KappaForced.side : ℝ × ℝ → ℝ × ℝ → ℝ × ℝ → ℝ :=
+fun (p q r : ℝ × ℝ) ↦ UniquePolytopes.KappaForced.crs (q - p) (r - p)
+```
+
+Uses: [`UniquePolytopes.KappaForced.crs`](#def-uniquepolytopes-kappaforced-crs).
+
+### File `UniquePolytopes/Remarks/LargeDimension.lean`
+
+<a id="def-uniquepolytopes-text-adiprasitoziegler-theorem-ii"></a>
+**`UniquePolytopes.Text.AdiprasitoZiegler_Theorem_II`** (line 76). Adiprasito and Ziegler, Invent.
+
+```lean
+def UniquePolytopes.Text.AdiprasitoZiegler_Theorem_II : Prop :=
+∀ (d : ℕ),
+  69 ≤ d →
+    ∀ (n : ℕ), 1 ≤ n → ∃ (v : Fin (12 * (n + 1) + 60 + d) → Fin d → ℝ), PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v
+```
+
+Uses: [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+<a id="def-uniquepolytopes-text-isvertexsum"></a>
+**`UniquePolytopes.Text.IsVertexSum`** (line 80). `u` is a vertex sum of `v` at the vertex `a` and `w` at the vertex `b`: `u` lists the vertices of copies of `v` and `w` whose affine spans meet exactly in the point that is the vertex `a` of the first copy and the vertex `b` of the second copy.
+
+```lean
+def UniquePolytopes.Text.IsVertexSum : {ι κ : Type} →
+  {d e : ℕ} → (ι → Fin d → ℝ) → ι → (κ → Fin e → ℝ) → (b : κ) → (ι ⊕ { j : κ // j ≠ b } → Fin (d + e) → ℝ) → Prop :=
+fun {ι κ : Type} {d e : ℕ} (v : ι → Fin d → ℝ) (a : ι) (w : κ → Fin e → ℝ) (b : κ)
+    (u : ι ⊕ { j : κ // j ≠ b } → Fin (d + e) → ℝ) ↦
+  ∃ (A : (Fin d → ℝ) →ᵃ[ℝ] Fin (d + e) → ℝ) (B : (Fin e → ℝ) →ᵃ[ℝ] Fin (d + e) → ℝ),
+    Function.Injective ⇑A ∧
+      Function.Injective ⇑B ∧
+        A (v a) = B (w b) ∧
+          Set.range ⇑A ∩ Set.range ⇑B = {A (v a)} ∧
+            (∀ (i : ι), u (Sum.inl i) = A (v i)) ∧ ∀ (j : { j : κ // j ≠ b }), u (Sum.inr j) = B (w ↑j)
+```
+
+<a id="def-uniquepolytopes-text-mcmullen-theorem-5-2"></a>
+**`UniquePolytopes.Text.McMullen_Theorem_5_2`** (line 85). McMullen, Discrete Math. 14 (1976), Theorem 5.2: a vertex sum of projectively unique polytopes is a projectively unique polytope, and its dimension is the sum of the two dimensions.
+
+```lean
+def UniquePolytopes.Text.McMullen_Theorem_5_2 : Prop :=
+∀ (ι κ : Type) [Fintype ι] [Fintype κ] (d e : ℕ),
+  1 ≤ d →
+    1 ≤ e →
+      ∀ (v : ι → Fin d → ℝ) (w : κ → Fin e → ℝ),
+        PU6.IsPolytope v →
+          PU6.ProjectivelyUnique v →
+            PU6.IsPolytope w →
+              PU6.ProjectivelyUnique w →
+                ∀ (a : ι) (b : κ) (u : ι ⊕ { j : κ // j ≠ b } → Fin (d + e) → ℝ),
+                  UniquePolytopes.Text.IsVertexSum v a w b u → PU6.IsPolytope u ∧ PU6.ProjectivelyUnique u
+```
+
+Uses: [`UniquePolytopes.Text.IsVertexSum`](#def-uniquepolytopes-text-isvertexsum), [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+<a id="def-uniquepolytopes-text-mcmullen-section-6"></a>
+**`UniquePolytopes.Text.McMullen_Section_6`** (line 91). McMullen, Discrete Math. 14 (1976), Section 6: for `a, b ≥ 2` a projectively unique polytope of dimension `a + b` with `a + b + a b` vertices.
+
+```lean
+def UniquePolytopes.Text.McMullen_Section_6 : Prop :=
+∀ (a b : ℕ), 2 ≤ a → 2 ≤ b → ∃ (v : Fin (a + b + a * b) → Fin (a + b) → ℝ), PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v
+```
+
+Uses: [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+<a id="def-uniquepolytopes-text-occurs"></a>
+**`UniquePolytopes.Text.Occurs`** (line 97). There is a projectively unique `d`-polytope with `d + 1 + e` vertices.
+
+```lean
+def UniquePolytopes.Text.Occurs : ℕ → ℕ → Prop :=
+fun (d e : ℕ) ↦ ∃ (v : Fin (d + 1 + e) → Fin d → ℝ), PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v
+```
+
+Uses: [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+### File `UniquePolytopes/Remarks/NonPyramidCount.lean`
+
+<a id="def-uniquepolytopes-strength-split-hface"></a>
+**`UniquePolytopes.Strength.Split.HFace`** (line 42). The faces, by linear forms.
+
+```lean
+def UniquePolytopes.Strength.Split.HFace : {ι E : Type} →
+  [inst : AddCommGroup E] → [_root_.Module ℝ E] → (ι → E) → Set ι → Prop :=
+fun {ι E : Type} [AddCommGroup E] [_root_.Module ℝ E] (x : ι → E) (Z : Set ι) ↦
+  ∃ (H : Module.Dual ℝ E), (∀ (i : ι), 0 ≤ H (x i)) ∧ Z = {i : ι | H (x i) = 0}
+```
+
+<a id="def-uniquepolytopes-strength-split-nm"></a>
+**`UniquePolytopes.Strength.Split.nm`** (line 81). The names after the splitting, without `some v`.
+
+```lean
+def UniquePolytopes.Strength.Split.nm : {ι : Type} → [DecidableEq ι] → ι → ι → Option ι :=
+fun {ι : Type} [DecidableEq ι] (v u : ι) ↦ if u = v then none else some u
+```
+
+### File `UniquePolytopes/Remarks/NonPyramids.lean`
+
+<a id="def-uniquepolytopes-strength-split-spl"></a>
+**`UniquePolytopes.Strength.Split.spl`** (line 58). The vertex `v` is replaced by two vertices `(x v, 1)` and `(x v, -1)`; all other vertices stay in the hyperplane `t = 0`.
+
+```lean
+def UniquePolytopes.Strength.Split.spl : {ι E : Type} → [DecidableEq ι] → (ι → E) → ι → Option ι → E × ℝ :=
+fun {ι E : Type} [DecidableEq ι] (x : ι → E) (v : ι) (x_1 : Option ι) ↦
+  match x_1 with
+  | none => (x v, -1)
+  | some i => (x i, if i = v then 1 else 0)
+```
+
+<a id="def-uniquepolytopes-strength-split-rig"></a>
+**`UniquePolytopes.Strength.Split.Rig`** (line 63). `v` is rigid in `x`: a linear map that is, modulo `x v`, a multiplication on each of the other vectors, is one multiplication.
+
+```lean
+def UniquePolytopes.Strength.Split.Rig : {ι E : Type} →
+  [inst : AddCommGroup E] → [_root_.Module ℝ E] → (ι → E) → ι → Prop :=
+fun {ι E : Type} [AddCommGroup E] [_root_.Module ℝ E] (x : ι → E) (v : ι) ↦
+  ∀ (φ : E →ₗ[ℝ] E) (r : ι → ℝ),
+    (∃ (c : ℝ), φ (x v) = c • x v) →
+      (∀ (u : ι), u ≠ v → ∃ (c : ℝ), φ (x u) = r u • x u + c • x v) → ∀ (u u' : ι), u ≠ v → u' ≠ v → r u = r u'
+```
+
+<a id="def-uniquepolytopes-strength-split-np"></a>
+**`UniquePolytopes.Strength.Split.Np`** (line 68). `x` is not a pyramid: the vectors without any one of them span.
+
+```lean
+def UniquePolytopes.Strength.Split.Np : {ι E : Type} → [inst : AddCommGroup E] → [_root_.Module ℝ E] → (ι → E) → Prop :=
+fun {ι E : Type} [AddCommGroup E] [_root_.Module ℝ E] (x : ι → E) ↦
+  ∀ (i : ι), Submodule.span ℝ (x '' {j : ι | j ≠ i}) = ⊤
+```
+
+### File `UniquePolytopes/Remarks/PentagonSpace.lean`
+
+<a id="def-uniquepolytopes-pentagon-proj"></a>
+**`UniquePolytopes.Pentagon.proj`** (line 38). The projection that deletes the last `d` coordinates.
+
+```lean
+def UniquePolytopes.Pentagon.proj : {n d : ℕ} → (Fin (n + d) → ℝ) → Fin n → ℝ :=
+fun {n d : ℕ} (z : Fin (n + d) → ℝ) (i : Fin n) ↦ z (Fin.castAdd d i)
+```
+
+<a id="def-uniquepolytopes-pentagon-isstableprojection"></a>
+**`UniquePolytopes.Pentagon.IsStableProjection`** (line 41). `V` is a stable projection of `W`: the fibres of `W` over `V` are given by finitely many strict inequalities and equations that are linear in the last `d` coordinates and have coefficients that are integer polynomials on `V`.
+
+```lean
+def UniquePolytopes.Pentagon.IsStableProjection : {n d : ℕ} → Set (Fin n → ℝ) → Set (Fin (n + d) → ℝ) → Prop :=
+fun {n d : ℕ} (V : Set (Fin n → ℝ)) (W : Set (Fin (n + d) → ℝ)) ↦
+  UniquePolytopes.Pentagon.proj '' W = V ∧
+    ∃ (a : ℕ) (b : ℕ) (φ : Fin a → Fin d → MvPolynomial (Fin n) ℤ) (ψ : Fin b → Fin d → MvPolynomial (Fin n) ℤ),
+      W =
+        {z : Fin (n + d) → ℝ |
+          UniquePolytopes.Pentagon.proj z ∈ V ∧
+            (∀ (i : Fin a),
+                0 < ∑ k : Fin d, (MvPolynomial.aeval (UniquePolytopes.Pentagon.proj z)) (φ i k) * z (Fin.natAdd n k)) ∧
+              ∀ (j : Fin b),
+                ∑ k : Fin d, (MvPolynomial.aeval (UniquePolytopes.Pentagon.proj z)) (ψ j k) * z (Fin.natAdd n k) = 0}
+```
+
+Uses: [`UniquePolytopes.Pentagon.proj`](#def-uniquepolytopes-pentagon-proj).
+
+<a id="def-uniquepolytopes-pentagon-isrational"></a>
+**`UniquePolytopes.Pentagon.IsRational`** (line 47). The map is given by rational functions without poles on `V`.
+
+```lean
+def UniquePolytopes.Pentagon.IsRational : {n m : ℕ} →
+  {V : Set (Fin n → ℝ)} → {W : Set (Fin m → ℝ)} → (↑V → ↑W) → Prop :=
+fun {n m : ℕ} {V : Set (Fin n → ℝ)} {W : Set (Fin m → ℝ)} (f : ↑V → ↑W) ↦
+  ∃ (num : Fin m → MvPolynomial (Fin n) ℤ) (den : Fin m → MvPolynomial (Fin n) ℤ),
+    ∀ (v : ↑V) (i : Fin m),
+      (MvPolynomial.aeval ↑v) (den i) ≠ 0 ∧ ↑(f v) i = (MvPolynomial.aeval ↑v) (num i) / (MvPolynomial.aeval ↑v) (den i)
+```
+
+<a id="def-uniquepolytopes-pentagon-rationallyequivalent"></a>
+**`UniquePolytopes.Pentagon.RationallyEquivalent`** (line 51). Rational equivalence: a homeomorphism that is rational in both directions.
+
+```lean
+def UniquePolytopes.Pentagon.RationallyEquivalent : {n m : ℕ} → Set (Fin n → ℝ) → Set (Fin m → ℝ) → Prop :=
+fun {n m : ℕ} (V : Set (Fin n → ℝ)) (W : Set (Fin m → ℝ)) ↦
+  ∃ (f : ↑V ≃ₜ ↑W), UniquePolytopes.Pentagon.IsRational ⇑f ∧ UniquePolytopes.Pentagon.IsRational ⇑f.symm
+```
+
+Uses: [`UniquePolytopes.Pentagon.IsRational`](#def-uniquepolytopes-pentagon-isrational).
+
+<a id="def-uniquepolytopes-pentagon-step"></a>
+**`UniquePolytopes.Pentagon.Step`** (line 54). One step between two sets, each with the dimension of its space.
+
+```lean
+inductive UniquePolytopes.Pentagon.Step : (n : ℕ) × Set (Fin n → ℝ) → (n : ℕ) × Set (Fin n → ℝ) → Prop
+number of parameters: 0
+constructors:
+UniquePolytopes.Pentagon.Step.projection : ∀ {n d : ℕ} {V : Set (Fin n → ℝ)} {W : Set (Fin (n + d) → ℝ)},
+  UniquePolytopes.Pentagon.IsStableProjection V W → UniquePolytopes.Pentagon.Step ⟨n, V⟩ ⟨n + d, W⟩
+UniquePolytopes.Pentagon.Step.rational : ∀ {n m : ℕ} {V : Set (Fin n → ℝ)} {W : Set (Fin m → ℝ)},
+  UniquePolytopes.Pentagon.RationallyEquivalent V W → UniquePolytopes.Pentagon.Step ⟨n, V⟩ ⟨m, W⟩
+```
+
+Uses: [`UniquePolytopes.Pentagon.RationallyEquivalent`](#def-uniquepolytopes-pentagon-rationallyequivalent), [`UniquePolytopes.Pentagon.IsStableProjection`](#def-uniquepolytopes-pentagon-isstableprojection).
+
+<a id="def-uniquepolytopes-pentagon-stablyequivalent"></a>
+**`UniquePolytopes.Pentagon.StablyEquivalent`** (line 59). Stable equivalence: the equivalence relation that the steps generate.
+
+```lean
+def UniquePolytopes.Pentagon.StablyEquivalent : {n m : ℕ} → Set (Fin n → ℝ) → Set (Fin m → ℝ) → Prop :=
+fun {n m : ℕ} (V : Set (Fin n → ℝ)) (W : Set (Fin m → ℝ)) ↦ Relation.EqvGen UniquePolytopes.Pentagon.Step ⟨n, V⟩ ⟨m, W⟩
+```
+
+Uses: [`UniquePolytopes.Pentagon.Step`](#def-uniquepolytopes-pentagon-step).
+
+<a id="def-uniquepolytopes-pentagon-params"></a>
+**`UniquePolytopes.Pentagon.params`** (line 64). The parameters.
+
+```lean
+def UniquePolytopes.Pentagon.params : Set (Fin 2 → ℝ) :=
+{s : Fin 2 → ℝ | s 0 < 0 ∧ 0 < s 1 ∧ s 1 < 1}
+```
+
+<a id="def-uniquepolytopes-pentagon-penta"></a>
+**`UniquePolytopes.Pentagon.penta`** (line 67). The pentagon with the vertices (0,0), (1,0), (1,1), (0,1), s.
+
+```lean
+def UniquePolytopes.Pentagon.penta : (Fin 2 → ℝ) → Fin 5 → Fin 2 → ℝ :=
+fun (s : Fin 2 → ℝ) ↦ ![![0, 0], ![1, 0], ![1, 1], ![0, 1], s]
+```
+
+### File `UniquePolytopes/Remarks/ProductOfNodes.lean`
+
+<a id="def-uniquepolytopes-strength-cubic"></a>
+**`UniquePolytopes.Strength.cubic`** (line 146). The plane curve with a node at 0.
+
+```lean
+def UniquePolytopes.Strength.cubic : ℂ → ℂ → ℂ :=
+fun (x y : ℂ) ↦ (28 - 20 * y) * x ^ 2 - 36 * x * y + (135 - 150 * x) * y ^ 2
+```
+
+### File `UniquePolytopes/Remarks/PsdRank.lean`
+
+<a id="def-uniquepolytopes-psdrank-slack"></a>
+**`UniquePolytopes.PsdRank.slack`** (line 35). The slack matrix: the value of the form of the facet `F` at the vertex `i`.
+
+```lean
+def UniquePolytopes.PsdRank.slack : {ι : Type} →
+  {d : ℕ} → (v : ι → Fin d → ℝ) → (PT4Fin.Fct v → ℝ) → (PT4Fin.Fct v → Fin d → ℝ) → PT4Fin.Fct v → ι → ℝ :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (b : PT4Fin.Fct v → ℝ) (a : PT4Fin.Fct v → Fin d → ℝ) (F : PT4Fin.Fct v)
+    (i : ι) ↦
+  b F + ∑ k : Fin d, a F k * v i k
+```
+
+Uses: [`PT4Fin.Fct`](#def-pt4fin-fct).
+
+<a id="def-uniquepolytopes-psdrank-psdfactorization"></a>
+**`UniquePolytopes.PsdRank.PsdFactorization`** (line 38). A factorization of a matrix through the cone of the positive semidefinite `k × k` matrices.
+
+```lean
+def UniquePolytopes.PsdRank.PsdFactorization : {ι Φ : Type} → (Φ → ι → ℝ) → ℕ → Prop :=
+fun {ι Φ : Type} (S : Φ → ι → ℝ) (k : ℕ) ↦
+  ∃ (W : Φ → Matrix (Fin k) (Fin k) ℝ) (U : ι → Matrix (Fin k) (Fin k) ℝ),
+    (∀ (F : Φ), (W F).PosSemidef) ∧ (∀ (i : ι), (U i).PosSemidef) ∧ ∀ (F : Φ) (i : ι), S F i = (W F * U i).trace
+```
+
+<a id="def-uniquepolytopes-psdrank-psdrank"></a>
+**`UniquePolytopes.PsdRank.psdRank`** (line 42). The positive semidefinite rank of a polytope.
+
+```lean
+def UniquePolytopes.PsdRank.psdRank : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → ℕ :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦
+  sInf
+    {k : ℕ |
+      ∃ (b : PT4Fin.Fct v → ℝ) (a : PT4Fin.Fct v → Fin d → ℝ),
+        PT4FlagP.FacetForms v b a ∧ UniquePolytopes.PsdRank.PsdFactorization (UniquePolytopes.PsdRank.slack v b a) k}
+```
+
+Uses: [`UniquePolytopes.PsdRank.PsdFactorization`](#def-uniquepolytopes-psdrank-psdfactorization), [`PT4FlagP.FacetForms`](#def-pt4flagp-facetforms), [`PT4Fin.Fct`](#def-pt4fin-fct), [`UniquePolytopes.PsdRank.slack`](#def-uniquepolytopes-psdrank-slack).
+
+<a id="def-uniquepolytopes-psdrank-gprt"></a>
+**`UniquePolytopes.PsdRank.GPRT`** (line 61). The published theorem: the rank of a 4-polytope is at least 5, and there are exactly 31 combinatorial types of 4-polytopes for which it can be equal to 5.
+
+```lean
+structure UniquePolytopes.PsdRank.GPRT : Prop
+number of parameters: 0
+fields:
+  UniquePolytopes.PsdRank.GPRT.lower : ∀ (ι : Type) [Fintype ι] (v : ι → Fin 4 → ℝ),
+      PU6.IsPolytope v → 5 ≤ UniquePolytopes.PsdRank.psdRank v
+  UniquePolytopes.PsdRank.GPRT.classes : ∃ (V : Fin 31 → Type) (x : (t : Fin 31) → Fintype (V t)) (v :
+      (t : Fin 31) → V t → Fin 4 → ℝ),
+      (∀ (t : Fin 31), PU6.IsPolytope (v t) ∧ UniquePolytopes.PsdRank.psdRank (v t) = 5) ∧
+        (∀ (s t : Fin 31), s ≠ t → ¬PU6.CombEquiv (v s) (v t)) ∧
+          ∀ (κ : Type) [Fintype κ] (w : κ → Fin 4 → ℝ),
+            PU6.IsPolytope w → UniquePolytopes.PsdRank.psdRank w = 5 → ∃ (t : Fin 31), PU6.CombEquiv (v t) w
+constructor:
+  UniquePolytopes.PsdRank.GPRT.mk
+    (lower : ∀ (ι : Type) [Fintype ι] (v : ι → Fin 4 → ℝ), PU6.IsPolytope v → 5 ≤ UniquePolytopes.PsdRank.psdRank v)
+    (classes :
+      ∃ (V : Fin 31 → Type) (x : (t : Fin 31) → Fintype (V t)) (v : (t : Fin 31) → V t → Fin 4 → ℝ),
+        (∀ (t : Fin 31), PU6.IsPolytope (v t) ∧ UniquePolytopes.PsdRank.psdRank (v t) = 5) ∧
+          (∀ (s t : Fin 31), s ≠ t → ¬PU6.CombEquiv (v s) (v t)) ∧
+            ∀ (κ : Type) [Fintype κ] (w : κ → Fin 4 → ℝ),
+              PU6.IsPolytope w → UniquePolytopes.PsdRank.psdRank w = 5 → ∃ (t : Fin 31), PU6.CombEquiv (v t) w) :
+    UniquePolytopes.PsdRank.GPRT
+```
+
+Uses: [`PU6.CombEquiv`](#def-pu6-combequiv), [`UniquePolytopes.PsdRank.psdRank`](#def-uniquepolytopes-psdrank-psdrank), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+### File `UniquePolytopes/Remarks/RealizationDimension.lean`
+
+<a id="def-uniquepolytopes-text-e5"></a>
+**`UniquePolytopes.Text.E5`** (line 48). The space `ℝ⁵ = ℝ × ℝ⁴`, in which the point `y` has the vector `(1, y)`.
+
+```lean
+@[reducible] def UniquePolytopes.Text.E5 : Type :=
+PT4Fin.Eh 4
+```
+
+Uses: [`PT4Fin.Eh`](#def-pt4fin-eh).
+
+<a id="def-uniquepolytopes-text-h5"></a>
+**`UniquePolytopes.Text.H5`** (line 50). The linear maps of `ℝ⁵`.
+
+```lean
+@[reducible] def UniquePolytopes.Text.H5 : Type :=
+UniquePolytopes.Text.E5 →L[ℝ] UniquePolytopes.Text.E5
+```
+
+Uses: [`UniquePolytopes.Text.E5`](#def-uniquepolytopes-text-e5).
+
+<a id="def-uniquepolytopes-text-instfintypefct-uniquepolytopes"></a>
+**`UniquePolytopes.Text.instFintypeFct_uniquePolytopes`** (line 55). The set of the facets of a polytope with finitely many vertices is finite (a technical instance; it chooses a listing, and the statements do not depend on it).
+
+```lean
+@[instance_reducible] def UniquePolytopes.Text.instFintypeFct_uniquePolytopes : {ι : Type} →
+  [Fintype ι] → (p : ι → Fin 4 → ℝ) → Fintype (PT4Fin.Fct p) :=
+fun {ι : Type} [Fintype ι] (p : ι → Fin 4 → ℝ) ↦ Fintype.ofFinite (PT4Fin.Fct p)
+```
+
+Uses: [`PT4Fin.Fct`](#def-pt4fin-fct).
+
+<a id="def-uniquepolytopes-text-realizationspace"></a>
+**`UniquePolytopes.Text.realizationSpace`** (line 57). The realization space of the polytope with the vertices `p_i`: four variables for each vertex and four for each facet, `a_F · q_i = 1` if the vertex `i` is on the facet `F`, and `a_F · q_i < 1` if not, where the points `q_i` are the vertices of a polytope with the same face lattice.
+
+```lean
+def UniquePolytopes.Text.realizationSpace : {ι : Type} →
+  (p : ι → Fin 4 → ℝ) → Set ((ι → Fin 4 → ℝ) × (PT4Fin.Fct p → Fin 4 → ℝ)) :=
+fun {ι : Type} (p : ι → Fin 4 → ℝ) ↦
+  {s : (ι → Fin 4 → ℝ) × (PT4Fin.Fct p → Fin 4 → ℝ) |
+    PU6.IsPolytope s.1 ∧
+      PU6.IsCombIso p s.1 (Equiv.refl ι) ∧
+        ∀ (F : PT4Fin.Fct p) (i : ι),
+          ∑ k : Fin 4, s.2 F k * s.1 i k ≤ 1 ∧ (∑ k : Fin 4, s.2 F k * s.1 i k = 1 ↔ i ∈ ↑F)}
+```
+
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4Fin.hom`](#def-pt4fin-hom), [`PU6.IsFace`](#def-pu6-isface), [`PT4Fin.Fct`](#def-pt4fin-fct), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+<a id="def-uniquepolytopes-text-imageby"></a>
+**`UniquePolytopes.Text.imageBy`** (line 62). The images of the points `p_i` under the projective map of the linear map `M`.
+
+```lean
+def UniquePolytopes.Text.imageBy : {ι : Type} → (ι → Fin 4 → ℝ) → UniquePolytopes.Text.H5 → ι → Fin 4 → ℝ :=
+fun {ι : Type} (p : ι → Fin 4 → ℝ) (M : UniquePolytopes.Text.H5) (i : ι) ↦ (M (1, p i)).1⁻¹ • (M (1, p i)).2
+```
+
+Uses: [`UniquePolytopes.Text.H5`](#def-uniquepolytopes-text-h5), [`UniquePolytopes.Text.E5`](#def-uniquepolytopes-text-e5).
+
+### File `UniquePolytopes/Remarks/RegularPolygon.lean`
+
+<a id="def-uniquepolytopes-text-polygon"></a>
+**`UniquePolytopes.Text.polygon`** (line 40). The polygon `{y : a_t · y ≤ 1 for all t}`.
+
+```lean
+def UniquePolytopes.Text.polygon : ℕ → Set (Fin 2 → ℝ) :=
+fun (n : ℕ) ↦ {y : Fin 2 → ℝ | ∀ (t : ZMod n), PT4.Lnk.a t ⬝ᵥ y ≤ 1}
+```
+
+Uses: [`PT4.Lnk.a`](#def-pt4-lnk-a).
+
+<a id="def-uniquepolytopes-text-freesum"></a>
+**`UniquePolytopes.Text.freeSum`** (line 242). The vertices of the free sum of two regular `n`-gons in complementary planes of `ℝ⁴`.
+
+```lean
+def UniquePolytopes.Text.freeSum : (n : ℕ) → ZMod n ⊕ ZMod n → Fin 4 → ℝ :=
+fun (n : ℕ) (x : ZMod n ⊕ ZMod n) ↦
+  match (motive := ZMod n ⊕ ZMod n → Fin 4 → ℝ) x with
+  | Sum.inl i => PT4.Lnk.pr (PT4.Lnk.v i) 0
+  | Sum.inr j => PT4.Lnk.pr 0 (PT4.Lnk.v j)
+```
+
+Uses: [`PT4.Lnk.pr`](#def-pt4-lnk-pr), [`PT4.Lnk.v`](#def-pt4-lnk-v).
+
+<a id="def-uniquepolytopes-text-tet"></a>
+**`UniquePolytopes.Text.tet`** (line 247). The vertices of the tetrahedron `conv(e ∪ f)` for the side `e = [v_{t-1}, v_t]` and the side `f` with the number `r`.
+
+```lean
+def UniquePolytopes.Text.tet : {n : ℕ} → ZMod n → ZMod n → Set (ZMod n ⊕ ZMod n) :=
+fun {n : ℕ} (t r : ZMod n) ↦ {Sum.inl (t - 1), Sum.inl t, Sum.inr (r - 1), Sum.inr r}
+```
+
+### File `UniquePolytopes/Remarks/S12_4.lean`
+
+<a id="def-uniquepolytopes-remark124-cubic"></a>
+**`UniquePolytopes.Remark124.cubic`** (line 38). The left side of equation (12.5): `(28 - 20 ζ) ξ² - 36 ξ ζ + (135 - 150 ξ) ζ²`.
+
+```lean
+def UniquePolytopes.Remark124.cubic.{u_1} : {K : Type u_1} → [Field K] → K → K → K :=
+fun {K : Type u_1} [Field K] (ξ ζ : K) ↦ (28 - 20 * ζ) * ξ ^ 2 - 36 * ξ * ζ + (135 - 150 * ξ) * ζ ^ 2
+```
+
+<a id="def-uniquepolytopes-remark124-first"></a>
+**`UniquePolytopes.Remark124.First`** (line 41). Equation (12.3): `3 (ξ + 30 η + 3 ζ) = 10 ξ (4 η + ζ)`.
+
+```lean
+def UniquePolytopes.Remark124.First.{u_1} : {K : Type u_1} → [Field K] → K → K → K → Prop :=
+fun {K : Type u_1} [Field K] (ξ η ζ : K) ↦ 3 * (ξ + 30 * η + 3 * ζ) = 10 * ξ * (4 * η + ζ)
+```
+
+<a id="def-uniquepolytopes-remark124-second"></a>
+**`UniquePolytopes.Remark124.Second`** (line 44). Equation (12.4): `7 (ξ + 30 η + 3 ζ) = 5 ζ (ξ - 30 η)`.
+
+```lean
+def UniquePolytopes.Remark124.Second.{u_1} : {K : Type u_1} → [Field K] → K → K → K → Prop :=
+fun {K : Type u_1} [Field K] (ξ η ζ : K) ↦ 7 * (ξ + 30 * η + 3 * ζ) = 5 * ζ * (ξ - 30 * η)
+```
+
+<a id="def-uniquepolytopes-remark124-cubicpoly"></a>
+**`UniquePolytopes.Remark124.cubicPoly`** (line 47). The polynomial of (12.5) in the two variables `X 0 = ξ` and `X 1 = ζ`.
+
+```lean
+def UniquePolytopes.Remark124.cubicPoly : MvPolynomial (Fin 2) ℂ :=
+(28 - 20 * MvPolynomial.X 1) * MvPolynomial.X 0 ^ 2 - 36 * MvPolynomial.X 0 * MvPolynomial.X 1 +
+  (135 - 150 * MvPolynomial.X 0) * MvPolynomial.X 1 ^ 2
+```
+
+### File `UniquePolytopes/Remarks/S1_3.lean`
+
+<a id="def-uniquepolytopes-remark13-pol"></a>
+**`UniquePolytopes.Remark13.Pol`** (line 38). The labelled `d`-polytopes with `N` vertices: the vertices are named by `0, .., N - 1`.
+
+```lean
+@[reducible] def UniquePolytopes.Remark13.Pol : ℕ → ℕ → Type :=
+fun (N d : ℕ) ↦ { p : Fin N → Fin d → ℝ // PU6.IsPolytope p }
+```
+
+Uses: [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+<a id="def-uniquepolytopes-remark13-labelled"></a>
+**`UniquePolytopes.Remark13.Labelled`** (line 41). The labelled types: a labelled type is the family of the vertex sets of the faces.
+
+```lean
+def UniquePolytopes.Remark13.Labelled : (N : ℕ) → ℕ → Set (Set (Set (Fin N))) :=
+fun (N d : ℕ) ↦
+  {T : Set (Set (Fin N)) | ∃ (p : UniquePolytopes.Remark13.Pol N d), T = {Z : Set (Fin N) | PU6.IsFace (↑p) Z}}
+```
+
+Uses: [`PU6.IsFace`](#def-pu6-isface), [`UniquePolytopes.Remark13.Pol`](#def-uniquepolytopes-remark13-pol), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+<a id="def-uniquepolytopes-remark13-typesetoid"></a>
+**`UniquePolytopes.Remark13.typeSetoid`** (line 54). Two polytopes have the same type if their face lattices are isomorphic.
+
+```lean
+@[instance_reducible] def UniquePolytopes.Remark13.typeSetoid : (N d : ℕ) → Setoid (UniquePolytopes.Remark13.Pol N d) :=
+fun (N d : ℕ) ↦
+  { r := fun (p q : UniquePolytopes.Remark13.Pol N d) ↦ PU6.CombEquiv ↑p ↑q,
+    iseqv := UniquePolytopes.Remark13.typeSetoid._proof_1 N d }
+```
+
+Uses: [`PU6.CombEquiv`](#def-pu6-combequiv), [`UniquePolytopes.Remark13.Pol`](#def-uniquepolytopes-remark13-pol), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+<a id="def-uniquepolytopes-remark13-types"></a>
+**`UniquePolytopes.Remark13.Types`** (line 57). The types without labels of the `d`-polytopes with `N` vertices.
+
+```lean
+@[reducible] def UniquePolytopes.Remark13.Types : ℕ → ℕ → Type :=
+fun (N d : ℕ) ↦ Quotient (UniquePolytopes.Remark13.typeSetoid N d)
+```
+
+Uses: [`UniquePolytopes.Remark13.Pol`](#def-uniquepolytopes-remark13-pol), [`UniquePolytopes.Remark13.typeSetoid`](#def-uniquepolytopes-remark13-typesetoid).
+
+<a id="def-uniquepolytopes-remark13-labellednumber"></a>
+**`UniquePolytopes.Remark13.labelledNumber`** (line 60). The number of the labelled types.
+
+```lean
+def UniquePolytopes.Remark13.labelledNumber : ℕ → ℕ → ℕ :=
+fun (N d : ℕ) ↦ (UniquePolytopes.Remark13.Labelled N d).ncard
+```
+
+Uses: [`UniquePolytopes.Remark13.Labelled`](#def-uniquepolytopes-remark13-labelled).
+
+<a id="def-uniquepolytopes-remark13-typenumber"></a>
+**`UniquePolytopes.Remark13.typeNumber`** (line 62). The number of the types without labels.
+
+```lean
+def UniquePolytopes.Remark13.typeNumber : ℕ → ℕ → ℕ :=
+fun (N d : ℕ) ↦ Nat.card (UniquePolytopes.Remark13.Types N d)
+```
+
+Uses: [`UniquePolytopes.Remark13.Types`](#def-uniquepolytopes-remark13-types).
+
+<a id="def-uniquepolytopes-remark13-uniquenumber"></a>
+**`UniquePolytopes.Remark13.uniqueNumber`** (line 64). The number of the types without labels of the projectively unique polytopes.
+
+```lean
+def UniquePolytopes.Remark13.uniqueNumber : ℕ → ℕ → ℕ :=
+fun (N d : ℕ) ↦
+  {t : UniquePolytopes.Remark13.Types N d |
+      ∃ (p : UniquePolytopes.Remark13.Pol N d), PU6.ProjectivelyUnique ↑p ∧ t = ⟦p⟧}.ncard
+```
+
+Uses: [`UniquePolytopes.Remark13.Types`](#def-uniquepolytopes-remark13-types), [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`UniquePolytopes.Remark13.Pol`](#def-uniquepolytopes-remark13-pol), [`UniquePolytopes.Remark13.typeSetoid`](#def-uniquepolytopes-remark13-typesetoid), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+<a id="def-uniquepolytopes-remark13-padrolphilippesantos-theorem-1-1"></a>
+**`UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1`** (line 117). The statement of a published theorem, Padrol, Philippe and Santos 2024, Theorem 1.1: a lower bound for the number of the labelled types. It is assumed where it is used, and it is not proved here.
+
+```lean
+def UniquePolytopes.Remark13.PadrolPhilippeSantos_Theorem_1_1 : Prop :=
+∀ (d : ℕ),
+  3 < d →
+    ∀ (δ : ℝ),
+      0 < δ →
+        ∃ (N0 : ℕ), ∀ (N : ℕ), N0 ≤ N → ↑N.factorial ^ (↑d - 2 - δ) ≤ ↑(UniquePolytopes.Remark13.labelledNumber N d)
+```
+
+Uses: [`UniquePolytopes.Remark13.labelledNumber`](#def-uniquepolytopes-remark13-labellednumber).
+
+### File `UniquePolytopes/Remarks/S1_3b.lean`
+
+<a id="def-uniquepolytopes-remark13-labellings"></a>
+**`UniquePolytopes.Remark13.labellings`** (line 36). The labellings of the type `t`: the labelled types of the polytopes of the type `t`.
+
+```lean
+def UniquePolytopes.Remark13.labellings : {N d : ℕ} → UniquePolytopes.Remark13.Types N d → Set (Set (Set (Fin N))) :=
+fun {N d : ℕ} (t : UniquePolytopes.Remark13.Types N d) ↦
+  {L : Set (Set (Fin N)) |
+    ∃ (p : UniquePolytopes.Remark13.Pol N d), ⟦p⟧ = t ∧ L = {Z : Set (Fin N) | PU6.IsFace (↑p) Z}}
+```
+
+Uses: [`UniquePolytopes.Remark13.Types`](#def-uniquepolytopes-remark13-types), [`PU6.IsFace`](#def-pu6-isface), [`UniquePolytopes.Remark13.Pol`](#def-uniquepolytopes-remark13-pol), [`UniquePolytopes.Remark13.typeSetoid`](#def-uniquepolytopes-remark13-typesetoid), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+### File `UniquePolytopes/Remarks/SixVertices.lean`
+
+<a id="def-uniquepolytopes-remarks-simplicial"></a>
+**`UniquePolytopes.Remarks.Simplicial`** (line 53). simplicial: each facet (a maximal proper face) has exactly four vertices.
+
+```lean
+def UniquePolytopes.Remarks.Simplicial : {ι : Type} → (ι → Fin 4 → ℝ) → Prop :=
+fun {ι : Type} (v : ι → Fin 4 → ℝ) ↦ ∀ (Z : Set ι), PT4Fin.IsFacet v Z → Z.ncard = 4
+```
+
+Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet).
+
+<a id="def-uniquepolytopes-remarks-sumtetrahedronsegment"></a>
+**`UniquePolytopes.Remarks.sumTetrahedronSegment`** (line 181). The free sum of a tetrahedron and a segment.
+
+```lean
+def UniquePolytopes.Remarks.sumTetrahedronSegment : Fin 6 → Fin 4 → ℝ :=
+![![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0], ![-1, -1, -1, 0], ![0, 0, 0, 1], ![0, 0, 0, -1]]
+```
+
+<a id="def-uniquepolytopes-remarks-sumtriangles"></a>
+**`UniquePolytopes.Remarks.sumTriangles`** (line 184). The free sum of two triangles.
+
+```lean
+def UniquePolytopes.Remarks.sumTriangles : Fin 6 → Fin 4 → ℝ :=
+![![1, 0, 0, 0], ![0, 1, 0, 0], ![-1, -1, 0, 0], ![0, 0, 1, 0], ![0, 0, 0, 1], ![0, 0, -1, -1]]
+```
+
+### File `UniquePolytopes/Remarks/SlackRank.lean`
+
+<a id="def-uniquepolytopes-text-matrix01"></a>
+**`UniquePolytopes.Text.matrix01`** (line 42). The matrix with the entry 0 for each incidence of a facet and a vertex and the entry 1 for all other pairs.
+
+```lean
+def UniquePolytopes.Text.matrix01 : {ι : Type} → {d : ℕ} → (v : ι → Fin d → ℝ) → Matrix (PT4Fin.Fct v) ι ℝ :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (F : PT4Fin.Fct v) (i : ι) ↦ if i ∈ ↑F then 0 else 1
+```
+
+Uses: [`PT4Fin.hom`](#def-pt4fin-hom), [`PU6.IsFace`](#def-pu6-isface), [`PT4Fin.Fct`](#def-pt4fin-fct), [`PT4Fin.Eh`](#def-pt4fin-eh).
+
+### File `UniquePolytopes/Remarks/SmallestDimension.lean`
+
+<a id="def-uniquepolytopes-text-edgenumber"></a>
+**`UniquePolytopes.Text.edgeNumber`** (line 50). The number of the edges: the faces of dimension 1.
+
+```lean
+def UniquePolytopes.Text.edgeNumber : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → ℕ :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦
+  Nat.card { Z : Set ι // PU6.IsFace v Z ∧ Module.finrank ℝ ↥(Submodule.span ℝ ((fun (i : ι) ↦ (1, v i)) '' Z)) = 2 }
+```
+
+Uses: [`PU6.IsFace`](#def-pu6-isface).
+
+<a id="def-uniquepolytopes-text-adiprasitoziegler-section-1"></a>
+**`UniquePolytopes.Text.AdiprasitoZiegler_Section_1`** (line 54). Adiprasito and Ziegler, Invent.
+
+```lean
+def UniquePolytopes.Text.AdiprasitoZiegler_Section_1 : Prop :=
+(∀ (N : ℕ) (v : Fin N → Fin 2 → ℝ), PU6.IsPolytope v → (PU6.ProjectivelyUnique v ↔ N = 3 ∨ N = 4)) ∧
+  ∀ (N : ℕ) (v : Fin N → Fin 3 → ℝ),
+    PU6.IsPolytope v → (PU6.ProjectivelyUnique v ↔ UniquePolytopes.Text.edgeNumber v ≤ 9)
+```
+
+Uses: [`UniquePolytopes.Text.edgeNumber`](#def-uniquepolytopes-text-edgenumber), [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+<a id="def-uniquepolytopes-text-infinitelymanyunique"></a>
+**`UniquePolytopes.Text.InfinitelyManyUnique`** (line 59). There are infinitely many types of projectively unique `d`-polytopes, as in Theorem 1.1.
+
+```lean
+def UniquePolytopes.Text.InfinitelyManyUnique : ℕ → Prop :=
+fun (d : ℕ) ↦
+  ∃ (V : ℕ → Type) (x : (t : ℕ) → Fintype (V t)) (v : (t : ℕ) → V t → Fin d → ℝ),
+    (∀ (t : ℕ), PU6.IsPolytope (v t) ∧ PU6.ProjectivelyUnique (v t)) ∧ ∀ (s t : ℕ), s ≠ t → ¬PU6.CombEquiv (v s) (v t)
+```
+
+Uses: [`PU6.CombEquiv`](#def-pu6-combequiv), [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+### File `UniquePolytopes/Remarks/StarPolygon.lean`
+
+<a id="def-uniquepolytopes-star-p"></a>
+**`UniquePolytopes.Star.P`** (line 32). The point `a_{ht} = (cos (2π h t / n), sin (2π h t / n))`.
+
+```lean
+def UniquePolytopes.Star.P : ℕ → ℤ → ℤ → ℝ × ℝ :=
+fun (n : ℕ) (h t : ℤ) ↦ (Real.cos (2 * Real.pi * (↑h * ↑t) / ↑n), Real.sin (2 * Real.pi * (↑h * ↑t) / ↑n))
+```
+
+<a id="def-uniquepolytopes-star-side"></a>
+**`UniquePolytopes.Star.side`** (line 86). The side of the point `r` of the line through `p` and `q`.
+
+```lean
+def UniquePolytopes.Star.side : ℝ × ℝ → ℝ × ℝ → ℝ × ℝ → ℝ :=
+fun (p q r : ℝ × ℝ) ↦ (q.1 - p.1) * (r.2 - p.2) - (q.2 - p.2) * (r.1 - p.1)
+```
+
+### File `UniquePolytopes/Remarks/TangentFlex.lean`
+
+<a id="def-uniquepolytopes-tangent-xv"></a>
+**`UniquePolytopes.Tangent.xv`** (line 185). The vector `x_i = (1, p_i)`.
+
+```lean
+def UniquePolytopes.Tangent.xv : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → ι → Fin (d + 1) → ℝ :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (i : ι) ↦ Fin.cons 1 (v i)
+```
+
+<a id="def-uniquepolytopes-tangent-av"></a>
+**`UniquePolytopes.Tangent.av`** (line 188). The coefficients of the form `a_F`.
+
+```lean
+def UniquePolytopes.Tangent.av : {ι : Type} →
+  {d : ℕ} → {v : ι → Fin d → ℝ} → (PT4Fin.Fct v → ℝ) → (PT4Fin.Fct v → Fin d → ℝ) → PT4Fin.Fct v → Fin (d + 1) → ℝ :=
+fun {ι : Type} {d : ℕ} {v : ι → Fin d → ℝ} (b : PT4Fin.Fct v → ℝ) (a : PT4Fin.Fct v → Fin d → ℝ) (F : PT4Fin.Fct v) ↦
+  Fin.cons (b F) (a F)
+```
+
+Uses: [`PT4Fin.Fct`](#def-pt4fin-fct).
+
+<a id="def-uniquepolytopes-tangent-isflex"></a>
+**`UniquePolytopes.Tangent.IsFlex`** (line 191). A first-order flex: `η_F(x_i) + a_F(ξ_i) = 0` if the vertex `i` is on the facet `F`.
+
+```lean
+def UniquePolytopes.Tangent.IsFlex : {ι : Type} →
+  {d : ℕ} →
+    (v : ι → Fin d → ℝ) →
+      (PT4Fin.Fct v → ℝ) →
+        (PT4Fin.Fct v → Fin d → ℝ) → (ι → Fin (d + 1) → ℝ) → (PT4Fin.Fct v → Fin (d + 1) → ℝ) → Prop :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (b : PT4Fin.Fct v → ℝ) (a : PT4Fin.Fct v → Fin d → ℝ)
+    (ξ : ι → Fin (d + 1) → ℝ) (η : PT4Fin.Fct v → Fin (d + 1) → ℝ) ↦
+  ∀ (F : PT4Fin.Fct v), ∀ i ∈ ↑F, η F ⬝ᵥ UniquePolytopes.Tangent.xv v i + UniquePolytopes.Tangent.av b a F ⬝ᵥ ξ i = 0
+```
+
+Uses: [`PT4Fin.hom`](#def-pt4fin-hom), [`PU6.IsFace`](#def-pu6-isface), [`PT4Fin.Fct`](#def-pt4fin-fct), [`PT4Fin.Eh`](#def-pt4fin-eh), [`UniquePolytopes.Tangent.xv`](#def-uniquepolytopes-tangent-xv), [`UniquePolytopes.Tangent.av`](#def-uniquepolytopes-tangent-av).
+
+<a id="def-uniquepolytopes-tangent-istrivialflex"></a>
+**`UniquePolytopes.Tangent.IsTrivialFlex`** (line 195). A trivial flex: `ξ_i = A x_i + s_i x_i` and `η_F = - a_F ∘ A + t_F a_F` for a linear map `A` and factors `s_i`, `t_F`.
+
+```lean
+def UniquePolytopes.Tangent.IsTrivialFlex : {ι : Type} →
+  {d : ℕ} →
+    (v : ι → Fin d → ℝ) →
+      (PT4Fin.Fct v → ℝ) →
+        (PT4Fin.Fct v → Fin d → ℝ) → (ι → Fin (d + 1) → ℝ) → (PT4Fin.Fct v → Fin (d + 1) → ℝ) → Prop :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (b : PT4Fin.Fct v → ℝ) (a : PT4Fin.Fct v → Fin d → ℝ)
+    (ξ : ι → Fin (d + 1) → ℝ) (η : PT4Fin.Fct v → Fin (d + 1) → ℝ) ↦
+  ∃ (A : Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ) (s : ι → ℝ) (t : PT4Fin.Fct v → ℝ),
+    (∀ (i : ι), ξ i = A.mulVec (UniquePolytopes.Tangent.xv v i) + s i • UniquePolytopes.Tangent.xv v i) ∧
+      ∀ (F : PT4Fin.Fct v),
+        η F = -Matrix.vecMul (UniquePolytopes.Tangent.av b a F) A + t F • UniquePolytopes.Tangent.av b a F
+```
+
+Uses: [`PT4Fin.Fct`](#def-pt4fin-fct), [`UniquePolytopes.Tangent.xv`](#def-uniquepolytopes-tangent-xv), [`UniquePolytopes.Tangent.av`](#def-uniquepolytopes-tangent-av).
+
+### File `UniquePolytopes/Remarks/ThreeFacts.lean`
+
+<a id="def-uniquepolytopes-text-isformof"></a>
+**`UniquePolytopes.Text.IsFormOf`** (line 30). `ψ` is the form of the facet `F`: it is `0` on the facet and positive at all other vertices.
+
+```lean
+def UniquePolytopes.Text.IsFormOf : {ι : Type} →
+  {d : ℕ} → (v : ι → Fin d → ℝ) → PT4Fin.Fct v → Module.Dual ℝ (PT4Fin.Eh d) → Prop :=
+fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (F : PT4Fin.Fct v) (ψ : Module.Dual ℝ (PT4Fin.Eh d)) ↦
+  ∀ (i : ι), (i ∈ ↑F → ψ (1, v i) = 0) ∧ (i ∉ ↑F → 0 < ψ (1, v i))
+```
+
+Uses: [`PT4Fin.hom`](#def-pt4fin-hom), [`PU6.IsFace`](#def-pu6-isface), [`PT4Fin.Fct`](#def-pt4fin-fct), [`PT4Fin.Eh`](#def-pt4fin-eh).
+
+### File `UniquePolytopes/Remarks/Translation.lean`
+
+<a id="def-uniquepolytopes-text-shiftcap"></a>
+**`UniquePolytopes.Text.shiftCap`** (line 28). The cap `w` translated by `a` in the direction of the columns.
+
+```lean
+def UniquePolytopes.Text.shiftCap : ℝ → PT4.Arith.Ell → PT4.Arith.Ell :=
+fun (a : ℝ) (w : PT4.Arith.Ell) ↦ { la := w.la, mu := w.mu, rho := w.rho, c := w.c + a, d := w.d }
+```
+
+Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-uniquepolytopes-text-tau"></a>
+**`UniquePolytopes.Text.tau`** (line 34). The affine map `(x,y) ↦ (x + a, y + 2ax + a²)`.
+
+```lean
+def UniquePolytopes.Text.tau : ℝ → ℝ × ℝ → ℝ × ℝ :=
+fun (a : ℝ) (p : ℝ × ℝ) ↦ (p.1 + a, p.2 + 2 * a * p.1 + a ^ 2)
+```
+
+<a id="def-uniquepolytopes-text-fixescolumns"></a>
+**`UniquePolytopes.Text.FixesColumns`** (line 37). Condition (A4) for columns `x 0 < … < x (n-1)` of which the integers can start anywhere: the integer columns fix the other columns.
+
+```lean
+def UniquePolytopes.Text.FixesColumns : ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → Set PT4.Arith.Ell → Prop :=
+fun (n m : ℕ) (x z : ℕ → ℝ) (C : Set PT4.Arith.Ell) ↦
+  ∀ (α : ℝ → ℝ × ℝ),
+    (PT4.PapLay.ConvexPolygon n fun (t : ℕ) ↦ α (x t)) →
+      (∀ t < n, ∀ (k : ℤ), x t = ↑k → α (x t) = (x t, x t ^ 2)) →
+        (∀ w ∈ C, PT4.PapLay.Fits n m x z α w) → ∀ t < n, α (x t) = (x t, x t ^ 2)
+```
+
+Uses: [`PT4.PapLay.ConvexPolygon`](#def-pt4-paplay-convexpolygon), [`PT4.PapLay.Fits`](#def-pt4-paplay-fits), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
