@@ -1,8 +1,14 @@
 # Lean proofs for "Projectively unique polytopes in every dimension at least four: their number and their fields of realization"
 
-Lean 4 proofs of the theorems of the paper *Projectively unique polytopes in every dimension at least four: their number and their fields of realization* by W. J. Cahill. The statements are in `UniquePolytopes/`. The proofs use `Library/`, which holds only the 266 files that this paper needs.
+Lean 4 proofs of the theorems of the paper *Projectively unique polytopes in every dimension at least four: their number and their fields of realization* by W. J. Cahill. The statements are in `UniquePolytopes/`. The proofs use `Library/`, which holds only the 326 files that this paper and the results on 19 and 20 vertices need.
 
-**Paper.** W. J. Cahill, *Projectively unique polytopes in every dimension at least four: their number and their fields of realization*, December 2026. [10.5281/zenodo.25703393](https://doi.org/10.5281/zenodo.25703393) is the DOI of all versions; it leads to the newest one. It is the first of three papers on prescribed realizations of polytopes. **Release:** `unique-polytopes-v2`, for version 2 of the paper. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**Paper.** W. J. Cahill, *Projectively unique polytopes in every dimension at least four: their number and their fields of realization*, December 2026. [10.5281/zenodo.25703393](https://doi.org/10.5281/zenodo.25703393) is the DOI of all versions; it leads to the newest one that is published. It is the first of three papers on prescribed realizations of polytopes. **Release:** `unique-polytopes-v2.1`, for version 2 of the paper. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+
+**New in `unique-polytopes-v2.1`:**
+
+- the text of the paper that had only a close form in Lean: Proposition 12.27 (c), the theorem on local structure as Section 1 states it, with the example after it (`Remarks/PrintedLocalStructure.lean`), and the text after Proposition 11.7 (`Remarks/DegreeCountFloor.lean`);
+- projectively unique 4-polytopes with 19 and with 20 vertices, and a projectively unique `d`-polytope with `N` vertices for each `d ≥ 4` and `N ≥ d + 15` (`VertexNumbers.lean`). The paper mentions these results in Section 13 and prints no proof;
+- reader verdicts that were missing in `CORRESPONDENCE.md`, and the measured cost of the check. No statement of `unique-polytopes-v2` changed.
 
 **What is proved.** Every theorem, proposition, corollary and lemma of the paper has a Lean proof with no published theorem as a hypothesis. Remark 1.3 (a) and (b) are proved here too, with no hypothesis (`UniquePolytopes.thm_strong_hub` and `UniquePolytopes.thm_strong_dim` in `Statements.lean`; `Remark_1_3_a` and `Remark_1_3_b` in `Challenge.lean`). The paper does not print a proof of them, except of (b) for `d = 4`, which is a case of Theorem 1.2. Theorem 12.13 on local equations (`PT4.Ger.germ_zero` and `PT4.Ger.germ_conv`) and Proposition 12.25 on slack ideals (`PT4.Slk.slack_nilpotent` and three more) are not in `Challenge.lean`; their statements are in `VERIFY-ADDED.md`, and the definitions for them are in `VERIFY-DEFINITIONS.md`. Also covered, with the limits that `CLAIMS.tsv` and `CORRESPONDENCE.md` state: remarks, tables, captions and claims in the text without a number.
 
@@ -21,14 +27,18 @@ The Lean statements and proofs were written by AI systems under the direction of
 
 ## Check
 
-You need `git`, `curl`, `bash` and [elan](https://github.com/leanprover/elan). elan installs the Lean version that `lean-toolchain` names.
+You need Linux, `git`, `curl` and `bash`. The first two lines install [elan](https://github.com/leanprover/elan), which installs the Lean version that `lean-toolchain` names.
 
 ```bash
+curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y   # only if you have no elan
+. "$HOME/.elan/env"                                                # puts lake on the PATH of this shell
 git clone https://github.com/latitude441/unique-polytopes-lean
 cd unique-polytopes-lean
-git checkout unique-polytopes-v2    # the tag of this release
-lake exe cache get    # compiled Mathlib, for the commit in lake-manifest.json
-bash check.sh UniquePolytopes
+git checkout unique-polytopes-v2.1    # the tag of this release
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library UniquePolytopes; do echo "$(git rev-parse "unique-polytopes-v2.1:$f")  $f"; done
+                                      # these lines must be those of Section 4 of VERIFY.md
+lake exe cache get                    # compiled Mathlib, for the commit in lake-manifest.json
+LEAN_NUM_THREADS=8 bash check.sh UniquePolytopes    # for 64 GB of memory; with 32 GB put 2 in place of 8
 ```
 
 `check.sh` stops at the first failure and ends with the line `CHECK PASS: UniquePolytopes`. It does three things:
@@ -37,18 +47,26 @@ bash check.sh UniquePolytopes
 2. It asks Lean for the axioms of each theorem in `CLAIMS.tsv` and `Solution.lean`. Only the three standard axioms `propext`, `Classical.choice` and `Quot.sound` are allowed. A `sorry` or any other axiom in one of these theorems is a failure.
 3. It compares the result with the committed file `AXIOMS.txt`.
 
-First compare the hashes in Section 4 of `VERIFY.md`: `check.sh` checks proofs, and it cannot see that a statement was changed together with its proof.
+The `for` line prints hashes of the files. Compare them with Section 4 of `VERIFY.md` before you build: `check.sh` checks proofs, and it cannot see that a statement was changed together with its proof.
 
-The list of step 2 does not contain the examples of `DefinitionsAgree.lean`. To see that no file has a `sorry`, run this command after `check.sh`; it must print `0`:
+The list of step 2 does not contain the examples of `DefinitionsAgree.lean`. To see that no file has a `sorry`, run this command after `check.sh`; it must print `0` (the exit code of `grep` is then 1, and this is correct):
 
 ```bash
 grep -c 'declaration uses' .lake/build-UniquePolytopes.log
 ```
 
-After the line `step 1` the script prints nothing until the build is complete, which can take a quarter of an hour. The log `.lake/build-UniquePolytopes.log` shows the progress. It has about 800 warnings (style, deprecated names, the module system); they are not errors.
+After the line `step 1` the script prints nothing until the build is complete. To see the progress, run `tail -f .lake/build-UniquePolytopes.log` in a second terminal. The count in the log starts near 18,200 of 19,020, because it includes the files of Mathlib; so it is near the end from the start and then moves slowly. The log has about 1,000 warnings (style, deprecated names, the module system); they are not errors.
 
-The build compiles 367 Lean files. With a compiled Mathlib, `check.sh` took 14 minutes with ten threads on a shared and busy machine for an earlier state, with 360 Lean files; the build folder had 3 GB. After that only the modules that changed or import a changed file were compiled again, on top of that build: 81 modules, then 41, and then 194 for the last changes, most of them because a comment changed in a file that they import.
-Mathlib and its dependencies need about 7.4 GB of disk. The Lean toolchain and the download cache of Mathlib come on top of this.
+The build compiles 430 Lean files.
+
+**What it costs.** We measured one run from an empty build folder with this command, 8 threads, on a shared and busy machine: 1,231 seconds (21 minutes) for `check.sh`, after about one minute for `lake exe cache get`.
+- **Memory: have 64 GB for 8 threads, and not less than 32 GB for 2.** The largest single process reached 18.3 GB; with 8 threads all processes of the build together reached 52 GB (file `Library/TwentyOne/RunC.lean` for the largest one). Two other checks of ours ran on the machine at the same time. The release `unique-polytopes-v2`, with 63 fewer files, took 460 seconds there with 8 threads, with 50 GB for all processes.
+- **Threads.** `LEAN_NUM_THREADS` limits the number of files that are compiled at the same time. Without it Lean uses all cores. With 32 GB use `LEAN_NUM_THREADS=2`; we tested only 8 threads.
+- **Disk: have 16 GB free.** The Lean toolchain has 3.1 GB, Mathlib and its packages 7.3 GB, the download cache of Mathlib 0.5 GB, and the build folder 3.9 GB.
+
+Stronger checks are in Section 5 of `VERIFY.md`: the kernel of Lean runs again on the compiled files, and a program compares `Solution.lean` with `Challenge.lean`.
+
+The index quotes a second paper of the author, [CU], *Projective uniqueness and the number of convex polytopes*. Its DOI, 10.5281/zenodo.25704680, answers "not found" until that paper is published. The DOI of this paper leads to version 1 until version 2 is published.
 
 ## Files
 
@@ -71,6 +89,7 @@ In `UniquePolytopes/`:
 | `AXIOMS.txt` | the axioms of each theorem, written by `check.sh` |
 | `Remarks.lean`, `Remarks/` | the remarks of the paper and claims in the text without a number, with their proofs |
 | `ShortProofs/` | second proofs of some statements, most of them written along the proof that the paper prints; the first comment has the proof in words |
+| `VertexNumbers.lean` | 19 vertices, 20 vertices and each larger number; the proofs are in `Library/Nineteen/` and `Library/Twenty/` |
 | `LocalSystems.lean`, `SecondVersion.lean` | further statements of the paper with their proofs; `CLAIMS.tsv` and `CORRESPONDENCE.md` name the file of each |
 
 Most files of `Library/` are extracts of larger files. A comment in such a file says so. The hand proof in an extract can name a step or a theorem of the larger file that this repository does not need and does not have.
@@ -85,7 +104,7 @@ Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `defini
 
 - Lean: `lean-toolchain`
 - Mathlib and its dependencies: `lake-manifest.json` (exact commits)
-- This repository: the tag `unique-polytopes-v2`. `git rev-parse unique-polytopes-v2^{commit}` prints its commit.
+- This repository: the tag `unique-polytopes-v2.1`. `git rev-parse unique-polytopes-v2.1^{commit}` prints its commit.
 
 ## Citation
 

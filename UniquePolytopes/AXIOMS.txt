@@ -195,6 +195,7 @@ UniquePolytopes.Degree.vertices_ge: Classical.choice, Quot.sound, propext
 UniquePolytopes.Degree.isolated_degree: Classical.choice, Quot.sound, propext
 UniquePolytopes.Strength.degree_count: Classical.choice, Quot.sound, propext
 UniquePolytopes.Strength.finrank_two: Classical.choice, Quot.sound, propext
+UniquePolytopes.PrintedForms.degree_count_floor: Classical.choice, Quot.sound, propext
 UniquePolytopes.Strength.degree_count_large: Classical.choice, Quot.sound, propext
 UniquePolytopes.Strength.degree_large: Classical.choice, Quot.sound, propext
 UniquePolytopes.Strength.degree_count_field: Classical.choice, Quot.sound, propext
@@ -203,6 +204,8 @@ PT4.LocSys.class_of_vectors: Classical.choice, Quot.sound, propext
 PT4.Ger.locIso_of: Classical.choice, Quot.sound, propext
 PT4.Ger.germ_zero: Classical.choice, Quot.sound, propext
 PT4.Ger.germ_conv: Classical.choice, Quot.sound, propext
+UniquePolytopes.PrintedForms.local_structure: Classical.choice, Quot.sound, propext
+UniquePolytopes.PrintedForms.double_point: Classical.choice, Quot.sound, propext
 PT4.Ger.germ_pow: Classical.choice, Quot.sound, propext
 PT4.Ger.flex_order_locIso: Classical.choice, Quot.sound, propext
 PT4.Ger.flex_order: Classical.choice, Quot.sound, propext
@@ -242,11 +245,16 @@ PT4.LinB.T1: Classical.choice, Quot.sound, propext
 PT4.LinB.T2: Classical.choice, Quot.sound, propext
 PT4.LinB.vertices_iff: Classical.choice, Quot.sound, propext
 PT4.LinB.facets_iff: Classical.choice, Quot.sound, propext
+UniquePolytopes.PrintedForms.natural_guess: Classical.choice, Quot.sound, propext
 PT4.LinB.vertices_exception: Classical.choice, Quot.sound, propext
 PT4.LinB.facets_exception: Classical.choice, Quot.sound, propext
 PT4.LinB.simplicial: Classical.choice, Quot.sound, propext
 PT4.LinB.simple: Classical.choice, Quot.sound, propext
 PT4.LinB.T3_simplicial: Classical.choice, Quot.sound, propext
+UniquePolytopes.VertexNumbers.nineteen: Classical.choice, Quot.sound, propext
+UniquePolytopes.VertexNumbers.nineteen_facets: Classical.choice, Quot.sound, propext
+UniquePolytopes.VertexNumbers.twenty: Classical.choice, Quot.sound, propext
+UniquePolytopes.VertexNumbers.every_number: Classical.choice, Quot.sound, propext
 UniquePolytopes.Solution.isPyramid_iff: Classical.choice, Quot.sound, propext
 UniquePolytopes.Solution.vertex_spec: Classical.choice, Quot.sound, propext
 UniquePolytopes.Solution.theorem_1_1: Classical.choice, Quot.sound, propext

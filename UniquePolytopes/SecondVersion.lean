@@ -9,6 +9,8 @@ import UniquePolytopes.Remarks.OneSolution
 import UniquePolytopes.Remarks.SlackNotRadical
 import UniquePolytopes.Remarks.AllNodes
 import UniquePolytopes.Remarks.LinearFlagBound
+import UniquePolytopes.Remarks.PrintedLocalStructure
+import UniquePolytopes.Remarks.DegreeCountFloor
 
 /-! # The statements that the second version of the paper adds
 
@@ -19,5 +21,7 @@ import UniquePolytopes.Remarks.LinearFlagBound
 * `Remarks/SlackNotRadical.lean`: slack ideals that are not radical.
 * `Remarks/AllNodes.lean`: near `P(a,b)` the complex solutions are exactly a product of `ab` plane curves with a node.
 * `Remarks/LinearFlagBound.lean`: linear inequalities for the flag numbers of each projectively unique polytope.
+* `Remarks/PrintedLocalStructure.lean`: Proposition 12.27 (c) and the theorem on local structure of Section 1 in their printed form.
+* `Remarks/DegreeCountFloor.lean`: the text after Proposition 11.7 with one number `c₀` and the named field.
 
 The table `CLAIMS.tsv` lists the theorems. -/

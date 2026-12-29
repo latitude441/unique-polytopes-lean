@@ -1,6 +1,6 @@
 # Specification: the definitions and the main theorems
 
-Paper: "Projectively unique polytopes in every dimension at least four: their number and their fields of realization". Release: `unique-polytopes-v2`, for version 2 of the paper.
+Paper: "Projectively unique polytopes in every dimension at least four: their number and their fields of realization". Release: `unique-polytopes-v2.1`, for version 2 of the paper.
 
 Section 1 has the 14 notions that the main theorems use, Section 2 has the statements, and Section 3 has the axioms. If these definitions and statements are right, then the proofs need no reading: Lean checks them. Each Lean block is copied from the named file by a script; comments and section headers are left out. `v : ι → Fin d → ℝ` is a list of points of `ℝ^d` with the names `ι`. Items 1 to 10 are in the namespace `UniquePolytopes.Challenge`, and their file imports Mathlib only. The library uses the same definitions under other names; `UniquePolytopes/DefinitionsAgree.lean` proves this by `rfl` for items 1 to 5, 10 and the flag numbers, and `isPyramid_iff` in `UniquePolytopes/Solution.lean` proves it for the pyramid of a polytope. `UniquePolytopes/UsualForms.lean` proves that items 3, 4 and 12 are the usual notions for convex hulls and ideals.
 
@@ -205,7 +205,7 @@ theorem slack_not_radical (N : ℕ) : ∃ (V : Type) (_ : Fintype V) (v : V → 
     (∀ i k, ∃ q : ℚ, v i k = q) ∧ ¬ (slackIdeal ℂ v).IsRadical ∧ ¬ (slackIdeal ℝ v).IsRadical
 ```
 
-The printed "infinitely many types" in the last two items is "for each `N` more than `N` vertices" in Lean. Polytopes of one type have the same number of vertices, so this gives infinitely many types. `slack_infinitely_many` in `UniquePolytopes/UsualForms.lean` states it for the slack ideals in the printed form.
+The printed "infinitely many types" in the last two items is "for each `N` more than `N` vertices" in Lean. Polytopes of one type have the same number of vertices, so this gives infinitely many types. `slack_infinitely_many` in `UniquePolytopes/UsualForms.lean` states it for the slack ideals in the printed form, and `local_structure` in `UniquePolytopes/Remarks/PrintedLocalStructure.lean` states it for the local structure.
 
 ## 3. The axioms
 

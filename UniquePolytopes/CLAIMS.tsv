@@ -99,10 +99,11 @@ printed	label	kind	lean	challenge	status	assumptions	second_proof
 -	-	text after Proposition 11.8: the bound for d = 4	UniquePolytopes.Degree.vertices_ge UniquePolytopes.Degree.least_field_degree_printed	-	proved	none	-
 -	-	text before the proof of Proposition 11.8: the degree of the field of an isolated real zero	UniquePolytopes.Degree.isolated_degree	-	proved	none	-
 11.7	prop:degreecount	proposition	UniquePolytopes.Strength.degree_count UniquePolytopes.Strength.finrank_two	-	proved	none	-
--	-	text after Proposition 11.7: a degree that is exponential in N	UniquePolytopes.Strength.degree_count_large UniquePolytopes.Strength.degree_large UniquePolytopes.Strength.degree_count_field	-	proved	none	-
+-	-	text after Proposition 11.7: a degree that is exponential in N	UniquePolytopes.PrintedForms.degree_count_floor UniquePolytopes.Strength.degree_count_large UniquePolytopes.Strength.degree_large UniquePolytopes.Strength.degree_count_field	-	proved	none	-
 12.15	lem:normal	lemma	PT4.Ger.norm_iso PT4.LocSys.class_of_vectors	-	proved	none	-
 12.16	lem:yoneda	lemma	PT4.Ger.locIso_of	-	proved	none	-
 12.13	thm:local	theorem	PT4.Ger.germ_zero PT4.Ger.germ_conv	-	proved	none	-
+-	-	text of Section 1: the theorem on local structure as stated there, and the example after it	UniquePolytopes.PrintedForms.local_structure UniquePolytopes.PrintedForms.double_point	-	proved	none	-
 12.14	cor:order	corollary	PT4.Ger.germ_pow PT4.Ger.flex_order_locIso PT4.Ger.flex_order	-	proved	none	-
 -	-	text of the proof of Theorem 12.13 (a): a projectively unique 4-polytope with many vertices is not a pyramid	PT4.Ger.not_pyramid	-	proved	none	-
 12.17	lem:four	lemma	PT4.LocSys.four_vertices	-	proved	none	-
@@ -119,5 +120,6 @@ printed	label	kind	lean	challenge	status	assumptions	second_proof
 11.9	prop:length	proposition	PT4.Ger.one_solution	-	proved	none	-
 12.26	prop:pabgerm	proposition	UniquePolytopes.Germ.locIso_cubs UniquePolytopes.Germ.germ_nodes UniquePolytopes.Germ.dim_nsys UniquePolytopes.Germ.lin_nsys UniquePolytopes.Germ.flexes_exact	-	proved	none	-
 -	-	text on the choice of the five vertices and of the tree for P(a,b)	UniquePolytopes.Germ.exists_norm_pab	-	proved	none	-
-12.27	prop:linbound	proposition	PT4.LinB.T1 PT4.LinB.T2 PT4.LinB.vertices_iff PT4.LinB.facets_iff	-	proved	none	-
+12.27	prop:linbound	proposition	PT4.LinB.T1 PT4.LinB.T2 PT4.LinB.vertices_iff PT4.LinB.facets_iff UniquePolytopes.PrintedForms.natural_guess	-	proved	none	-
 -	-	the exceptions to the linear bound, and polytopes with all facets simplices or all vertices simple	PT4.LinB.vertices_exception PT4.LinB.facets_exception PT4.LinB.simplicial PT4.LinB.simple PT4.LinB.T3_simplicial	-	proved	none	-
+-	-	question (1) of Section 13: 19 vertices, 20 vertices and each larger number; the paper prints no proof	UniquePolytopes.VertexNumbers.nineteen UniquePolytopes.VertexNumbers.nineteen_facets UniquePolytopes.VertexNumbers.twenty UniquePolytopes.VertexNumbers.every_number	-	proved	none	-

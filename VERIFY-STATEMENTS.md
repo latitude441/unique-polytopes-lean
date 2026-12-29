@@ -1,6 +1,6 @@
 # Verification guide, second part: the other statements
 
-This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2`. "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
+This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.1`. "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
 
 One entry for each row of `CLAIMS.tsv` that Section 1 does not cover, in the order of that table. The printed text is quoted from `CORRESPONDENCE.md`. In a quotation the keys [CU], [AZ] and [McM] stand for references of the paper; the first part of `CORRESPONDENCE.md` says which, and it explains the words of the readers (SAME, STRONGER, WEAKER). Commit and toolchain: Section 4. Reproduction: Section 5.
 
@@ -269,6 +269,7 @@ theorem UniquePolytopes.lem_holes {n : ℕ} (hn : 42 ≤ n) (_h5 : n.Coprime 5) 
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
+- Reader: SAME for `lem_holes`. A separate AI reader read the Lean statement and its definitions without the paper and without the proof; a comparison of that reading with the print found no difference in content. This was before version 2 of the paper; the Lean statement did not change after it.
 - Table 3.1 is written out: for each of the five kinds of caps, the set of the cells where the form is negative (the hole) and the set where it is `0` (the rim).
 - The assumptions of Section 3 on `n` are hypotheses: `n ≥ 42`, `n` prime to `5`.
 
@@ -501,6 +502,7 @@ theorem UniquePolytopes.lem_facets {n : ℕ} {S : Finset (PT4.Cap.Cl n)} (hn : 4
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
+- Reader: SAME for `lem_facets`. A separate AI reader read the Lean statement and its definitions without the paper and without the proof; a comparison of that reading with the print found no difference in content. This was before version 2 of the paper; the Lean statement did not change after it.
 - (a) The Lean statement has three parts: the form is `≥ 0` at all vertices; its zeros are the vertices named in the print; they are the vertices of a facet.
 - (b) The points are different, they are the extreme points of their convex hull, and there are `8n + |T|` of them.
 
@@ -537,6 +539,7 @@ theorem UniquePolytopes.lem_planes {n : ℕ} {S : Finset (PT4.Cap.Cl n)} (hn : 4
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
+- Reader: SAME for `lem_planes`. A separate AI reader read the Lean statement and its definitions without the paper and without the proof; a comparison of that reading with the print found no difference in content. This was before version 2 of the paper; the Lean statement did not change after it.
 - The setting of Section 4 is written out: `σ` is an isomorphism from the face lattice of `P_{n,T}` to that of `q`. The Lean statement asks nothing else of the family `q`; the paper has a polytope.
 
 ### 4.2, lemma
@@ -588,6 +591,7 @@ theorem UniquePolytopes.lem_centre {n : ℕ} {S : Finset (PT4.Cap.Cl n)} (hn : 4
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
+- Reader: SAME for `lem_centre`. A separate AI reader read the Lean statement and its definitions without the paper and without the proof; a comparison of that reading with the print found no difference in content. This was before version 2 of the paper; the Lean statement did not change after it.
 - `CellForms` says that `ψ_{t,r}` is a form of the facet of the open cell `(t,r)`. The factors are the numbers `c s > 0`. `Centre42` holds the equations `α_t(o) = β_r(o) = 1` and (4.1).
 
 ### 5.1, lemma
@@ -686,6 +690,7 @@ theorem UniquePolytopes.lem_regular {n : ℕ} {S : Finset (PT4.Cap.Cl n)} (hn : 
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
+- Reader: SAME for `lem_regular`. A separate AI reader read the Lean statement and its definitions without the paper and without the proof; a comparison of that reading with the print found no difference in content. This was before version 2 of the paper; the Lean statement did not change after it.
 - An affine bijection from the plane to `E_V` is an injective affine map to the dual of `V` with the image `E_V`.
 - The Lean proof is not the printed one: it uses a theorem on the caps as level sets, and not the rotation of the polygon.
 
@@ -2288,6 +2293,7 @@ theorem UniquePolytopes.lem_acnode (t₁ t₂ t₃ : ℝ) (h1 : 0 < t₁ ∧ t�
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
+- Reader: SAME for `lem_acnode`. A separate AI reader read the Lean statement and its definitions without the paper and without the proof; a comparison of that reading with the print found no difference in content. This was before version 2 of the paper; the Lean statement did not change after it.
 - The point `s_ν^*` inside the grid edge is given by its place `t_ν` with `0 < t_ν < 1`.
 
 ### 12.4, remark
@@ -2582,7 +2588,7 @@ theorem ShortProofs.FlagCount.prop_acncount_short (a b : ℕ) {P : PL.U3.NmP a b
 
 Printed text after the proof of Theorem 1.5 (a):
 
-> For example, $P(173,212)$ violates (1.1). It has $256711$ vertices, and its natural guess is $32$. This is the smallest example that our proof gives; see Corollary 12.12. By Theorem 1.5 (b) this polytope is not isolated over $\mathbb C$, although it is projectively unique.
+> For example, $P(173,212)$ violates (1.1). It has $256711$ vertices, and its natural guess is $32$. This is the smallest example among the polytopes $P(a,b)$; see Corollary 12.12. By Theorem 1.5 (b) this polytope is not isolated over $\mathbb C$, although it is projectively unique.
 
 **Status:** proved.
 
@@ -4115,7 +4121,7 @@ theorem UniquePolytopes.PyramidField.pyramid_leastField {V : Type} [Finite V] {d
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - Reader: STRONGER than "a polytope and the pyramid over it have the same least field": every polytope with finitely many vertices, projectively unique or not, in every dimension. The statement does not say that a least field exists; for a projectively unique polytope this is Proposition 11.3.
-- The conclusion for each dimension $d\ge4$ is not a Lean statement of its own. It follows from Theorem 1.4, this theorem and `lem_pyramid_pu`, used $d-4$ times.
+- The conclusion for each dimension $d\ge4$ is not a Lean statement of its own. It follows from Theorem 1.4, this theorem and `lem_pyramid_pu`, used $d-4$ times. The repository of the paper [CU], https://github.com/latitude441/counting-polytopes-lean, has this conclusion as a theorem: `CountingPolytopes.FieldTypes.types_with_field` says for each $d\ge4$ and each real number field $K$ that for all large $N$ at least $N^{(4-\varepsilon)N}$ types of projectively unique $d$-polytopes with $N$ vertices have the least field $K$. With `least_field` of this repository the least fields in each dimension $d\ge4$ are exactly the real number fields.
 
 ### text of Section 1, after Theorem 1.4: a space that is stably equivalent to a point and has positive dimension modulo projective maps
 

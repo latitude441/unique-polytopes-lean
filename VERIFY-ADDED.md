@@ -1,6 +1,6 @@
 # Verification guide, continued: the statements that version 2 of the paper adds
 
-This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2`. It has the last rows of `CLAIMS.tsv`, in the same form as [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md). "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
+This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.1`. It has the last rows of `CLAIMS.tsv`, in the same form as [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md). "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
 
 ### 11.8, proposition
 
@@ -265,7 +265,9 @@ theorem UniquePolytopes.Strength.finrank_two (i : ℕ) : Module.finrank ℚ ↥�
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - Statement reader: `degree_count` with `finrank_two` SAME. `degree_count_field` SAME, for an earlier wording; it also gives $N^{(4-\varepsilon)N}$ types for one field.
-- The two sentences after the proposition are `degree_count_large` (with $k=\lfloor c_0\varepsilon N\rfloor$; the number `c₀` is that of the proposition) and `degree_large` (with $\varepsilon=1$). `degree_count_large` is also the text of Section 1 on many types with one common least field of degree more than $2^{c_0\varepsilon N-1}$. A separate AI reader compared these two theorems with the print, with the comments removed and the proofs visible, so this was not a blind reading: SAME for both. `degree_count_field` has each $\varepsilon>0$ and a degree of at least `2 ^ (c * N)` with some number `c > 0`; its reader compared it with an earlier wording.
+- The two sentences after the proposition are `degree_count_large` (with $k=\lfloor c_0\varepsilon N\rfloor$; the number `c₀` is that of the proposition) and `degree_large` (with $\varepsilon=1$). `degree_count_large` is also the text of Section 1 on many types with one common least field of degree more than $2^{c_0\varepsilon N-1}$. A separate AI reader compared these two theorems with the print, without the proofs. `degree_large`: FAITHFUL. `degree_count_large`: FAITHFUL for the first printed sentence and for the sentence of Section 1, and only on a smaller scope for the second printed sentence, because it does not name the field $\mathbb Q(2^{1/2^k})$ with $k=\lfloor c_0\varepsilon N\rfloor$ and its degree. `degree_count_floor` has the full text.
+- `degree_count_floor` (file `Remarks/DegreeCountFloor.lean`) has the proposition and the three sentences after it with one number `c₀`: for $k=\lfloor c_0\varepsilon N\rfloor$ the field is `rootField k`, that is $\mathbb Q(2^{1/2^k})$, its degree is $2^k$, and this is more than $2^{c_0\varepsilon N-1}$. `ManyTypes ε N K` says that at least $N^{(4-\varepsilon)N}$ types have the least field `K`. A separate AI reader compared it with the print, without the proof: FAITHFUL, with no difference that weakens the printed text.
+- `degree_count_field` has each $\varepsilon>0$ and a degree of at least `2 ^ (c * N)` with some number `c > 0`; its reader compared it with an earlier wording.
 - The bound `N0` depends only on `ε`. The printed `k` is `i` in Lean.
 - The declarations of `Remarks/DegreeCountSteps.lean` are also in `Remarks/DenseSystem.lean` and `Remarks/ManyTypesPerField.lean`. They are repeated under another name, so that these theorems can be imported together with the other modules of this folder.
 
@@ -387,12 +389,59 @@ theorem UniquePolytopes.Strength.degree_count_field (ε : ℝ) (hε : 0 < ε) :
 - Conditions of the statement itself:
   - `0 < ε` (named `hε`)
 
-**Definitions of the project:** [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.ProjectivelyUnique`](VERIFY.md#def-uniquepolytopes-challenge-projectivelyunique), [`UniquePolytopes.Challenge.HasRealizationOver`](VERIFY.md#def-uniquepolytopes-challenge-hasrealizationover), [`UniquePolytopes.Challenge.CombEquiv`](VERIFY.md#def-uniquepolytopes-challenge-combequiv).
+**Lean theorem** `UniquePolytopes.PrintedForms.degree_count_floor` (file `UniquePolytopes/Remarks/DegreeCountFloor.lean`):
+
+```lean
+theorem UniquePolytopes.PrintedForms.degree_count_floor :
+  ∃ (c₀ : ℝ),
+    0 < c₀ ∧
+      (∀ (ε : ℝ),
+          0 < ε →
+            ε ≤ 1 →
+              ∃ (N0 : ℕ),
+                ∀ (N : ℕ),
+                  N0 ≤ N →
+                    (∀ (k : ℕ),
+                        ↑k ≤ c₀ * ε * ↑N →
+                          UniquePolytopes.PrintedForms.ManyTypes ε N (UniquePolytopes.PrintedForms.rootField k) ∧
+                            Module.finrank ℚ ↥(UniquePolytopes.PrintedForms.rootField k) = 2 ^ k) ∧
+                      ∀ (k : ℕ),
+                        k = ⌊c₀ * ε * ↑N⌋₊ →
+                          UniquePolytopes.PrintedForms.ManyTypes ε N (UniquePolytopes.PrintedForms.rootField k) ∧
+                            Module.finrank ℚ ↥(UniquePolytopes.PrintedForms.rootField k) = 2 ^ k ∧
+                              2 ^ (c₀ * ε * ↑N - 1) <
+                                ↑(Module.finrank ℚ ↥(UniquePolytopes.PrintedForms.rootField k))) ∧
+        ∃ (N0 : ℕ),
+          ∀ (N : ℕ),
+            N0 ≤ N →
+              ∀ (k : ℕ),
+                k = ⌊c₀ * ↑N⌋₊ →
+                  ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ),
+                    UniquePolytopes.Challenge.IsPolytope v ∧
+                      UniquePolytopes.Challenge.ProjectivelyUnique v ∧
+                        Fintype.card V = N ∧
+                          (∀ (L : Subfield ℝ),
+                              UniquePolytopes.Challenge.HasRealizationOver v L ↔
+                                UniquePolytopes.PrintedForms.rootField k ≤ L) ∧
+                            Module.finrank ℚ ↥(UniquePolytopes.PrintedForms.rootField k) = 2 ^ k ∧
+                              2 ^ (c₀ * ↑N - 1) < ↑(Module.finrank ℚ ↥(UniquePolytopes.PrintedForms.rootField k))
+```
+
+```text
+'UniquePolytopes.PrintedForms.degree_count_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Definitions of the project:** [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.ProjectivelyUnique`](VERIFY.md#def-uniquepolytopes-challenge-projectivelyunique), [`UniquePolytopes.Challenge.HasRealizationOver`](VERIFY.md#def-uniquepolytopes-challenge-hasrealizationover), [`UniquePolytopes.Challenge.CombEquiv`](VERIFY.md#def-uniquepolytopes-challenge-combequiv), [`UniquePolytopes.PrintedForms.ManyTypes`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-printedforms-manytypes), [`UniquePolytopes.PrintedForms.rootField`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-printedforms-rootfield), [`UniquePolytopes.Challenge.IsCombIso`](VERIFY.md#def-uniquepolytopes-challenge-iscombiso), [`UniquePolytopes.Challenge.IsFace`](VERIFY.md#def-uniquepolytopes-challenge-isface), [`UniquePolytopes.Challenge.IsProjIso`](VERIFY.md#def-uniquepolytopes-challenge-isprojiso).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - Statement reader: `degree_count` with `finrank_two` SAME. `degree_count_field` SAME, for an earlier wording; it also gives $N^{(4-\varepsilon)N}$ types for one field.
-- The two sentences after the proposition are `degree_count_large` (with $k=\lfloor c_0\varepsilon N\rfloor$; the number `c₀` is that of the proposition) and `degree_large` (with $\varepsilon=1$). `degree_count_large` is also the text of Section 1 on many types with one common least field of degree more than $2^{c_0\varepsilon N-1}$. A separate AI reader compared these two theorems with the print, with the comments removed and the proofs visible, so this was not a blind reading: SAME for both. `degree_count_field` has each $\varepsilon>0$ and a degree of at least `2 ^ (c * N)` with some number `c > 0`; its reader compared it with an earlier wording.
+- The two sentences after the proposition are `degree_count_large` (with $k=\lfloor c_0\varepsilon N\rfloor$; the number `c₀` is that of the proposition) and `degree_large` (with $\varepsilon=1$). `degree_count_large` is also the text of Section 1 on many types with one common least field of degree more than $2^{c_0\varepsilon N-1}$. A separate AI reader compared these two theorems with the print, without the proofs. `degree_large`: FAITHFUL. `degree_count_large`: FAITHFUL for the first printed sentence and for the sentence of Section 1, and only on a smaller scope for the second printed sentence, because it does not name the field $\mathbb Q(2^{1/2^k})$ with $k=\lfloor c_0\varepsilon N\rfloor$ and its degree. `degree_count_floor` has the full text.
+- `degree_count_floor` (file `Remarks/DegreeCountFloor.lean`) has the proposition and the three sentences after it with one number `c₀`: for $k=\lfloor c_0\varepsilon N\rfloor$ the field is `rootField k`, that is $\mathbb Q(2^{1/2^k})$, its degree is $2^k$, and this is more than $2^{c_0\varepsilon N-1}$. `ManyTypes ε N K` says that at least $N^{(4-\varepsilon)N}$ types have the least field `K`. A separate AI reader compared it with the print, without the proof: FAITHFUL, with no difference that weakens the printed text.
+- `degree_count_field` has each $\varepsilon>0$ and a degree of at least `2 ^ (c * N)` with some number `c > 0`; its reader compared it with an earlier wording.
 - The bound `N0` depends only on `ε`. The printed `k` is `i` in Lean.
 - The declarations of `Remarks/DegreeCountSteps.lean` are also in `Remarks/DenseSystem.lean` and `Remarks/ManyTypesPerField.lean`. They are repeated under another name, so that these theorems can be imported together with the other modules of this folder.
 
@@ -590,6 +639,88 @@ theorem PT4.Ger.germ_conv {V : Type} [Fintype V] {v : V → Fin 4 → ℝ} (hv :
 - `Norm v a b T` is a choice of the forms, of the five vertices and of the tree. `germ_zero` says also that such a choice exists for each choice of the forms. In `germ_conv` "not a pyramid" is used only for this existence, so it is not a hypothesis.
 - The proof of `germ_zero` in Lean uses the systems and the polytopes that this repository uses for Theorem 1.4. The printed proof makes the systems in a different way, and each facet that is not the facet of an open cell has four vertices there. The steps of the printed proof have Lean proofs of their own: Lemmas 12.17, 12.18, 12.20, 12.21 and 12.22 and Propositions 12.19 and 12.23; see their entries below.
 
+### text of Section 1: the theorem on local structure as stated there, and the example after it
+
+**Informal statement** (printed text):
+
+> Let $c$ be an isolated point of the set of real zeros of a system of polynomials with rational coefficients. Then there are infinitely many types of projectively unique $4$-polytopes, not pyramids, whose normalized equations at $P$ are locally isomorphic to this system at $c$. Conversely, the normalized equations of each projectively unique $4$-polytope that is not a pyramid are locally isomorphic to such a system.
+>
+> For example, the equation $y^2=0$ has one real solution, and this solution is double. By the theorem there are infinitely many types of projectively unique $4$-polytopes whose normalized equations are locally isomorphic to this equation at $0$.
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.PrintedForms.local_structure` (file `UniquePolytopes/Remarks/PrintedLocalStructure.lean`):
+
+```lean
+theorem UniquePolytopes.PrintedForms.local_structure :
+  (∀ {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ),
+      PT4.LocSco.IsoZ g c →
+        UniquePolytopes.Challenge.InfinitelyManyTypes fun {ι : Type} (v : ι → Fin 4 → ℝ) ↦
+          UniquePolytopes.Challenge.ProjectivelyUnique v ∧
+            ¬UniquePolytopes.Challenge.IsPyramid v ∧
+              (∀ (a : PT4.GConv.Fac v → Fin (4 + 1) → ℝ),
+                  PT4.Ger.Supp v a →
+                    ∃ (b : Fin (4 + 1) → ι) (T : SimpleGraph (ι ⊕ PT4.GConv.Fac v)), PT4.Ger.Norm v a b T) ∧
+                ∀ (a : PT4.GConv.Fac v → Fin (4 + 1) → ℝ) (b : Fin (4 + 1) → ι)
+                  (T : SimpleGraph (ι ⊕ PT4.GConv.Fac v)),
+                  PT4.Ger.Norm v a b T →
+                    PT4.Ger.LocIso (PT4.Ger.nsys v a b T) (PT4.Ger.npt v a)
+                      (fun (j : Fin r) ↦ (MvPolynomial.map (algebraMap ℚ ℝ)) (g j)) c) ∧
+    ∀ {V : Type} [Fintype V] (v : V → Fin 4 → ℝ),
+      UniquePolytopes.Challenge.IsPolytope v →
+        UniquePolytopes.Challenge.ProjectivelyUnique v →
+          ¬UniquePolytopes.Challenge.IsPyramid v →
+            (∀ (a : PT4.GConv.Fac v → Fin (4 + 1) → ℝ),
+                PT4.Ger.Supp v a →
+                  ∃ (b : Fin (4 + 1) → V) (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)), PT4.Ger.Norm v a b T) ∧
+              ∃ (n : ℕ) (r : ℕ) (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ),
+                PT4.LocSco.IsoZ g c ∧
+                  ∀ (a : PT4.GConv.Fac v → Fin (4 + 1) → ℝ) (b : Fin (4 + 1) → V)
+                    (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)),
+                    PT4.Ger.Norm v a b T →
+                      PT4.Ger.LocIso (PT4.Ger.nsys v a b T) (PT4.Ger.npt v a)
+                        (fun (j : Fin r) ↦ (MvPolynomial.map (algebraMap ℚ ℝ)) (g j)) c
+```
+
+```text
+'UniquePolytopes.PrintedForms.local_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.PrintedForms.double_point` (file `UniquePolytopes/Remarks/PrintedLocalStructure.lean`):
+
+```lean
+theorem UniquePolytopes.PrintedForms.double_point :
+  UniquePolytopes.Challenge.InfinitelyManyTypes fun {ι : Type} (v : ι → Fin 4 → ℝ) ↦
+    UniquePolytopes.Challenge.ProjectivelyUnique v ∧
+      ¬UniquePolytopes.Challenge.IsPyramid v ∧
+        (∀ (a : PT4.GConv.Fac v → Fin (4 + 1) → ℝ),
+            PT4.Ger.Supp v a →
+              ∃ (b : Fin (4 + 1) → ι) (T : SimpleGraph (ι ⊕ PT4.GConv.Fac v)), PT4.Ger.Norm v a b T) ∧
+          ∀ (a : PT4.GConv.Fac v → Fin (4 + 1) → ℝ) (b : Fin (4 + 1) → ι) (T : SimpleGraph (ι ⊕ PT4.GConv.Fac v)),
+            PT4.Ger.Norm v a b T →
+              PT4.Ger.LocIso (PT4.Ger.nsys v a b T) (PT4.Ger.npt v a) (fun (x : Fin 1) ↦ MvPolynomial.X 0 ^ 2)
+                fun (x : Fin 1) ↦ 0
+```
+
+```text
+'UniquePolytopes.PrintedForms.double_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Definitions of the project:** [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`PT4.LocSco.IsoZ`](VERIFY-DEFINITIONS.md#def-pt4-locsco-isoz), [`PT4.GConv.Fac`](VERIFY-DEFINITIONS.md#def-pt4-gconv-fac), [`UniquePolytopes.Challenge.InfinitelyManyTypes`](VERIFY.md#def-uniquepolytopes-challenge-infinitelymanytypes), [`PT4.Ger.nsys`](VERIFY-DEFINITIONS.md#def-pt4-ger-nsys), [`PT4.Ger.Supp`](VERIFY-DEFINITIONS.md#def-pt4-ger-supp), [`PT4.Ger.LocIso`](VERIFY-DEFINITIONS.md#def-pt4-ger-lociso), [`UniquePolytopes.Challenge.ProjectivelyUnique`](VERIFY.md#def-uniquepolytopes-challenge-projectivelyunique), [`PT4.Ger.Norm`](VERIFY-DEFINITIONS.md#def-pt4-ger-norm), [`PT4.Ger.Eq`](VERIFY-DEFINITIONS.md#def-pt4-ger-eq), [`PT4.Ger.Vr`](VERIFY-DEFINITIONS.md#def-pt4-ger-vr), [`PT4.Ger.npt`](VERIFY-DEFINITIONS.md#def-pt4-ger-npt), [`UniquePolytopes.Challenge.IsPyramid`](VERIFY.md#def-uniquepolytopes-challenge-ispyramid), [`PT4.LocShp.pev`](VERIFY-DEFINITIONS.md#def-pt4-locshp-pev), [`PT4Fin.IsFacet`](VERIFY-DEFINITIONS.md#def-pt4fin-isfacet), [`PU6.IsFace`](VERIFY-DEFINITIONS.md#def-pu6-isface), [`UniquePolytopes.Challenge.CombEquiv`](VERIFY.md#def-uniquepolytopes-challenge-combequiv), [`UniquePolytopes.Challenge.IsCombIso`](VERIFY.md#def-uniquepolytopes-challenge-iscombiso), [`UniquePolytopes.Challenge.IsFace`](VERIFY.md#def-uniquepolytopes-challenge-isface), [`PT4.Ger.val`](VERIFY-DEFINITIONS.md#def-pt4-ger-val), [`PT4.LocSch.hz`](VERIFY-DEFINITIONS.md#def-pt4-locsch-hz), [`UniquePolytopes.Challenge.IsProjIso`](VERIFY.md#def-uniquepolytopes-challenge-isprojiso), [`PT4.GConv.graph`](VERIFY-DEFINITIONS.md#def-pt4-gconv-graph), [`UniquePolytopes.Challenge.Facet`](VERIFY.md#def-uniquepolytopes-challenge-facet).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- A separate AI reader compared the two theorems with the print, without the proofs. `local_structure`: FAITHFUL. `double_point`: FAITHFUL, with the scope that "this equation" is $y^2=0$ in one unknown at $0$; the reader had only the last sentence of the print, without the sentence with the equation. The theorem says also "not pyramids".
+- "Infinitely many types" is a sequence of such polytopes, no two of them combinatorially equivalent (`InfinitelyManyTypes` of `Challenge.lean`). `Supp v a`: `a` is a choice of the forms of the facets. `Norm v a b T`: `b` is a choice of the five vertices and `T` of the tree. `nsys v a b T` is the normalized system, `npt v a` is the point of the polytope, `IsoZ g c` says that `c` is an isolated real zero of the system `g`, and `LocIso` is "locally isomorphic".
+- The isomorphism is there for each choice of the forms, of the five vertices and of the tree, and such a choice exists. In the converse one system serves for all choices.
+- The theorems follow from `germ_zero` and `germ_conv` of the entry before.
+
 ### 12.14, corollary
 
 **Informal statement** (printed text):
@@ -709,7 +840,7 @@ theorem PT4.Ger.flex_order {V : Type} [Fintype V] {v : V → Fin 4 → ℝ} (hv 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - Statement reader: (a) SAME for the final print: `germ_pow` has the rational vertices as the clause on `ℚ`. For (b), `flex_order` SAME, and `germ_pow` alone is WEAKER if (b) is read for each polytope as in (a). `flex_order` is the general form. Its hypothesis `PowRep v (k + 1)` says that the classes of realizations over all local rings are, naturally, the solutions of $y^{k+1}=0$.
-- `flex_order_locIso` is (b) with the printed hypothesis: a normalized system is locally isomorphic to $y^{k+1}=0$ at $0$. One normalized system is enough. The theorem follows from `flex_order`, because `powRep_of_locIso` gives `PowRep v (k + 1)` from this hypothesis. No separate reader compared `flex_order_locIso` with the print.
+- `flex_order_locIso` is (b) with the printed hypothesis: a normalized system is locally isomorphic to $y^{k+1}=0$ at $0$. One normalized system is enough. The theorem follows from `flex_order`, because `powRep_of_locIso` gives `PowRep v (k + 1)` from this hypothesis. A separate AI reader compared `flex_order_locIso` with the print, without the proof: FAITHFUL. The theorem is more general than the print: it asks nothing about rational vertices, projective uniqueness or the number of vertices. That such polytopes exist is part (a) and is not in this theorem.
 - `Fam v a k x α`: a family of vectors and forms that solves the incidence equations modulo $t^{k+1}$. `Triv`: the trivial first-order flexes.
 
 ### text of the proof of Theorem 12.13 (a): a projectively unique 4-polytope with many vertices is not a pyramid
@@ -1070,7 +1201,7 @@ theorem PT4.LocSys.squareB_rim (S : Finset ℝ) {p h : ℝ} (hp : 2 < p)
 >
 > (b) If $s$ is not an integer, and the caps for $\{j-1,s+1\},\{j,s\}$ can be lifted for three integers $j<s$, then there is $s'\in A$ such that $s$ and $s+1$ are good with the values $s'$ and $s'+1$.
 >
-> (c) Lemma 11.1 (c) holds for values in $A$.
+> (c) Let $x$ be a column, and let $y,y_1,y_2$ and $\bar y,\bar y_1,\bar y_2$ be good columns with $y\ne\bar y$, $x+y=y_1+y_2$ and $x+\bar y=\bar y_1+\bar y_2$. If the caps for $\{x,y\},\{y_1,y_2\}$ and for $\{x,\bar y\},\{\bar y_1,\bar y_2\}$ can be lifted and $y_1'+y_2'-y'=\bar y_1'+\bar y_2'-\bar y'$, then $x$ is good with this value.
 >
 > (d) Let $h+r+1$, $h+p+1$, $h+1-p$ be good with the values $h+r'+1$, $h+p'+1$, $h+1-p'$. The translate of (12.19) by $h$ can be lifted if and only if $r'=\frac12p'^2$.
 >
@@ -1338,6 +1469,7 @@ theorem PT4.LocSys.square_lift {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - Second reading: STRONGER for the seven theorems. The columns and rows are any sets that contain the named ones, and `B` is any real number larger than 1. `good_mult`, `new_mult` and `sum_mult` have the relation of part (a) as the hypothesis and not the caps; `chord_lift` gives this relation from the caps. In `new_mult` and `new_good` the number `s` can be an integer. In `square_lift` the number `h` is real, and it is a hypothesis that the column `h-1` is good; for an integer `h` this holds.
+- Part (c) was printed in a shorter form when the readers saw it ("Lemma 11.1 (c) holds for values in $A$"). The present text has the condition that the caps can be lifted, as `sum_good` has it (`l`, `l'`); the Lean theorem did not change. No separate reader compared `sum_good` with the new text.
 - `new_good` and `sum_good` are (b) and (c) with the caps; `CapOf` says that a cap belongs to two pairs of columns and has only its named rim cells. In `new_mult` and `sum_mult` the caps enter by part (a).
 
 ### 12.23, proposition
@@ -2007,11 +2139,31 @@ theorem PT4.LinB.facets_iff {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d
   - `PU6.ProjectivelyUnique v` (named `hU`)
   - `2 ≤ d` (named `hd`)
 
-**Definitions of the project:** [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PT4Fin.IsFacet`](VERIFY-DEFINITIONS.md#def-pt4fin-isfacet), [`PT4Fin.Fct`](VERIFY-DEFINITIONS.md#def-pt4fin-fct), [`PU6.IsFace`](VERIFY-DEFINITIONS.md#def-pu6-isface), [`PT4Fin.Eh`](VERIFY-DEFINITIONS.md#def-pt4fin-eh), [`PT4Fin.hom`](VERIFY-DEFINITIONS.md#def-pt4fin-hom), [`PT4FlagP.IsPyramid`](VERIFY-DEFINITIONS.md#def-pt4flagp-ispyramid).
+**Lean theorem** `UniquePolytopes.PrintedForms.natural_guess` (file `UniquePolytopes/Remarks/PrintedLocalStructure.lean`):
+
+```lean
+theorem UniquePolytopes.PrintedForms.natural_guess {ι : Type} [Fintype ι] (v : ι → Fin 4 → ℝ)
+  (hv : UniquePolytopes.Challenge.IsPolytope v) (hU : UniquePolytopes.Challenge.ProjectivelyUnique v) :
+  (7 ≤ UniquePolytopes.Challenge.f0 v →
+      UniquePolytopes.PrintedForms.NG v ≤ 3 * ↑(UniquePolytopes.Challenge.f0 v) + 5) ∧
+    (7 ≤ UniquePolytopes.Challenge.f3 v →
+      UniquePolytopes.PrintedForms.NG v ≤ 3 * ↑(UniquePolytopes.Challenge.f3 v) + 5)
+```
+
+```text
+'UniquePolytopes.PrintedForms.natural_guess' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `UniquePolytopes.Challenge.IsPolytope v` (named `hv`)
+  - `UniquePolytopes.Challenge.ProjectivelyUnique v` (named `hU`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PT4Fin.IsFacet`](VERIFY-DEFINITIONS.md#def-pt4fin-isfacet), [`PT4Fin.Fct`](VERIFY-DEFINITIONS.md#def-pt4fin-fct), [`PU6.IsFace`](VERIFY-DEFINITIONS.md#def-pu6-isface), [`PT4Fin.Eh`](VERIFY-DEFINITIONS.md#def-pt4fin-eh), [`PT4Fin.hom`](VERIFY-DEFINITIONS.md#def-pt4fin-hom), [`PT4FlagP.IsPyramid`](VERIFY-DEFINITIONS.md#def-pt4flagp-ispyramid), [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.f3`](VERIFY.md#def-uniquepolytopes-challenge-f3), [`UniquePolytopes.Challenge.f0`](VERIFY.md#def-uniquepolytopes-challenge-f0), [`UniquePolytopes.Challenge.ProjectivelyUnique`](VERIFY.md#def-uniquepolytopes-challenge-projectivelyunique), [`UniquePolytopes.PrintedForms.NG`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-printedforms-ng), [`UniquePolytopes.Challenge.Facet`](VERIFY.md#def-uniquepolytopes-challenge-facet), [`UniquePolytopes.Challenge.IsFace`](VERIFY.md#def-uniquepolytopes-challenge-isface), [`UniquePolytopes.Challenge.IsCombIso`](VERIFY.md#def-uniquepolytopes-challenge-iscombiso), [`UniquePolytopes.Challenge.IsProjIso`](VERIFY.md#def-uniquepolytopes-challenge-isprojiso), [`UniquePolytopes.Challenge.f03`](VERIFY.md#def-uniquepolytopes-challenge-f03).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Part (a) is `vertices_iff` and part (b) is `facets_iff`. Part (c) is `T1` and `T2`: `T1` is $f_0+4f_3\le f_{03}+5$. Add $3f_0$ to the two sides to get the printed form, with $\operatorname{NG}(P)=4(f_0+f_3)-f_{03}$; this step is not in the Lean statement.
+- Part (a) is `vertices_iff` and part (b) is `facets_iff`. Part (c) is `T1` and `T2`: `T1` is $f_0+4f_3\le f_{03}+5$. Add $3f_0$ to the two sides to get the printed form, with $\operatorname{NG}(P)=4(f_0+f_3)-f_{03}$. `natural_guess` (file `Remarks/PrintedLocalStructure.lean`) is part (c) as printed, for the flag numbers of `Challenge.lean`; the number `NG v` is an integer. A separate AI reader compared `natural_guess` with the print, without the proof: FAITHFUL, with the scope that the polytope is projectively unique, as in the first sentence of the proposition.
 - `T2` is the same for at least 7 facets, with vertices and facets exchanged: $4f_0+f_3\le f_{03}+5$.
 - `vertices_iff` and `facets_iff` are for each dimension $d\ge2$: $f_0+d\,f_{d-1}\le f_{0,d-1}+d+1$ holds if and only if the polytope does not have exactly $d+2$ vertices or is a pyramid, and the same with vertices and facets exchanged.
 - Statement reader: `T1`, `T2`, `vertices_iff`, `facets_iff` SAME, for the inequalities in words. Second reading: `vertices_exception` and `facets_exception` STRONGER than the "only if" parts of (a) and (b): they do not assume projective uniqueness, and they give the exact equality with $d+2$. `simplicial`, `simple` and `T3_simplicial` have no printed statement; they follow from (a) and (b).
@@ -2127,10 +2279,92 @@ theorem PT4.LinB.T3_simplicial {ι : Type} [Fintype ι] (v : ι → Fin 4 → �
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Part (a) is `vertices_iff` and part (b) is `facets_iff`. Part (c) is `T1` and `T2`: `T1` is $f_0+4f_3\le f_{03}+5$. Add $3f_0$ to the two sides to get the printed form, with $\operatorname{NG}(P)=4(f_0+f_3)-f_{03}$; this step is not in the Lean statement.
+- Part (a) is `vertices_iff` and part (b) is `facets_iff`. Part (c) is `T1` and `T2`: `T1` is $f_0+4f_3\le f_{03}+5$. Add $3f_0$ to the two sides to get the printed form, with $\operatorname{NG}(P)=4(f_0+f_3)-f_{03}$. `natural_guess` (file `Remarks/PrintedLocalStructure.lean`) is part (c) as printed, for the flag numbers of `Challenge.lean`; the number `NG v` is an integer. A separate AI reader compared `natural_guess` with the print, without the proof: FAITHFUL, with the scope that the polytope is projectively unique, as in the first sentence of the proposition.
 - `T2` is the same for at least 7 facets, with vertices and facets exchanged: $4f_0+f_3\le f_{03}+5$.
 - `vertices_iff` and `facets_iff` are for each dimension $d\ge2$: $f_0+d\,f_{d-1}\le f_{0,d-1}+d+1$ holds if and only if the polytope does not have exactly $d+2$ vertices or is a pyramid, and the same with vertices and facets exchanged.
 - Statement reader: `T1`, `T2`, `vertices_iff`, `facets_iff` SAME, for the inequalities in words. Second reading: `vertices_exception` and `facets_exception` STRONGER than the "only if" parts of (a) and (b): they do not assume projective uniqueness, and they give the exact equality with $d+2$. `simplicial`, `simple` and `T3_simplicial` have no printed statement; they follow from (a) and (b).
 - The proof of (b) in Lean does not use the polar polytope; the printed proof does.
 - `ProjectivelyUnique` is the labelled form for every realization. `Fct v` is the type of the facets as faces of dimension $d-1$, and `IsFacet` is "maximal proper face"; for a polytope the two are the same.
 - It is not claimed that the constant 5 is attained by a projectively unique 4-polytope with at least 7 vertices.
+
+### question (1) of Section 13: 19 vertices, 20 vertices and each larger number; the paper prints no proof
+
+**Informal statement** (printed text):
+
+> For which $N$ with $10\le N\le18$ is there a projectively unique $4$-polytope with $N$ vertices? The types in the list of Shephard have at most nine vertices [Adiprasito and Ziegler, Table A.1], and there is an example for each $N\ge19$. For $N\ge21$ this is Remark 1.3 (a), which is proved in [CU, Theorem 1.1]. For $N=19$ and $N=20$ there are formal proofs in Lean, and we do not print a proof; [...]. With pyramids one gets a projectively unique $d$-polytope with $N$ vertices for all $d\ge4$ and $N\ge d+15$.
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.VertexNumbers.nineteen` (file `UniquePolytopes/VertexNumbers.lean`):
+
+```lean
+theorem UniquePolytopes.VertexNumbers.nineteen :
+  ∃ (v : Fin 19 → Fin 4 → ℝ), UniquePolytopes.Challenge.IsPolytope v ∧ UniquePolytopes.Challenge.ProjectivelyUnique v
+```
+
+```text
+'UniquePolytopes.VertexNumbers.nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.VertexNumbers.nineteen_facets` (file `UniquePolytopes/VertexNumbers.lean`):
+
+```lean
+theorem UniquePolytopes.VertexNumbers.nineteen_facets :
+  ∃ (v : Fin 19 → Fin 4 → ℝ),
+    UniquePolytopes.Challenge.IsPolytope v ∧
+      UniquePolytopes.Challenge.ProjectivelyUnique v ∧
+        ∀ (Z : Set (Fin 19)),
+          UniquePolytopes.Challenge.IsFace v Z ∧ Module.finrank ℝ ↥(vectorSpan ℝ (v '' Z)) = 3 ↔
+            ∃ f < 26, ∀ (i : Fin 19), i ∈ Z ↔ ↑i ∈ PT4.R19.Tab19.getD f []
+```
+
+```text
+'UniquePolytopes.VertexNumbers.nineteen_facets' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.VertexNumbers.twenty` (file `UniquePolytopes/VertexNumbers.lean`):
+
+```lean
+theorem UniquePolytopes.VertexNumbers.twenty :
+  ∃ (v : Fin 20 → Fin 4 → ℝ), UniquePolytopes.Challenge.IsPolytope v ∧ UniquePolytopes.Challenge.ProjectivelyUnique v
+```
+
+```text
+'UniquePolytopes.VertexNumbers.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.VertexNumbers.every_number` (file `UniquePolytopes/VertexNumbers.lean`):
+
+```lean
+theorem UniquePolytopes.VertexNumbers.every_number (d : ℕ) (hd : 4 ≤ d) (N : ℕ) (hN : d + 15 ≤ N) :
+  ∃ (v : Fin N → Fin d → ℝ), UniquePolytopes.Challenge.IsPolytope v ∧ UniquePolytopes.Challenge.ProjectivelyUnique v
+```
+
+```text
+'UniquePolytopes.VertexNumbers.every_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `d + 15 ≤ N` (named `hN`)
+
+**Definitions of the project:** [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.ProjectivelyUnique`](VERIFY.md#def-uniquepolytopes-challenge-projectivelyunique), [`UniquePolytopes.Challenge.IsCombIso`](VERIFY.md#def-uniquepolytopes-challenge-iscombiso), [`UniquePolytopes.Challenge.IsProjIso`](VERIFY.md#def-uniquepolytopes-challenge-isprojiso), [`UniquePolytopes.Challenge.IsFace`](VERIFY.md#def-uniquepolytopes-challenge-isface), [`PT4.R19.Tab19`](VERIFY-DEFINITIONS.md#def-pt4-r19-tab19).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- **The paper prints no proof of this.** The proofs in words are in the comments of the Lean files. The numbers of formulas and the names of sections in the lines "SOURCE" of `Library/Nineteen/` and `Library/Twenty/` are those of longer proofs in words that this repository does not have.
+- Two separate AI readers, one for 19 and one for 20 vertices, read the library theorems (`PT4.R19.r19`, `PT4.R19.projectively_unique_19`, `PT4.R19.projectively_unique_all_dim`, `PT4.R20.projectively_unique_20`, `PT4.R20.projectively_unique_all_dim`, `PT4.R20.every_vertex_number`, `PT4.R20.every_vertex_number_all_dim`) without the proofs. They found that each one says what its words say: there is such a polytope with 19 vertices and exactly the 26 listed facets; with 20 vertices; with each number $N\ge d+16$.
+- `nineteen`, `nineteen_facets` and `twenty` are these theorems for the definitions of `Challenge.lean`. `every_number` joins the cases $N=d+15$ and $N\ge d+16$. No separate reader compared these four theorems or the printed question with them.
+- The proof for 19 vertices uses large computations: a table of integers that the kernel of Lean checks. The table was found by a program that is not in this repository and that the proof does not trust.
+- Not stated: the numbers $N\le18$, the face numbers of the polytopes, and a list of the facets of the polytope with 20 vertices.
+- The facts of the cited table (the types in the list of Shephard have at most nine vertices) have no Lean statement.

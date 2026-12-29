@@ -1,6 +1,6 @@
 # Verification guide, third part: the other definitions
 
-This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2`.
+This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.1`.
 
 The definitions of the project that only the statements in `VERIFY-STATEMENTS.md` and `VERIFY-ADDED.md` use, by file. The text is what Lean prints for the compiled definition. `SpecificationAudit.md` compares the main ones with the literature and gives examples on which you can test them.
 
@@ -2860,6 +2860,21 @@ def PT4.LocSys.NI : ℝ → Prop :=
 fun (x : ℝ) ↦ ∀ (k : ℤ), x ≠ ↑k
 ```
 
+### File `Library/Nineteen/Table.lean`
+
+<a id="def-pt4-r19-tab19"></a>
+**`PT4.R19.Tab19`** (line 20). the facets of R19
+
+```lean
+def PT4.R19.Tab19 : List (List ℕ) :=
+[[0, 2, 3, 4, 5], [0, 3, 4, 7, 8], [1, 2, 3, 8, 11], [0, 2, 3, 10, 11], [0, 4, 5, 10, 11], [1, 3, 6, 8, 12],
+  [3, 4, 6, 8, 12, 14], [1, 2, 3, 4, 5, 9, 15], [1, 2, 6, 7, 10, 12, 15], [0, 2, 5, 9, 14, 15], [0, 2, 10, 14, 15],
+  [1, 3, 4, 9, 12, 14, 15], [1, 2, 6, 7, 8, 10, 16], [0, 3, 7, 8, 11, 16], [2, 8, 10, 11, 16], [0, 4, 7, 11, 13, 16],
+  [7, 10, 12, 13, 15, 16], [4, 6, 8, 9, 14, 17], [0, 5, 9, 10, 14, 17], [6, 7, 12, 13, 14, 17], [4, 5, 7, 8, 9, 13, 18],
+  [4, 5, 11, 13, 16, 18], [5, 9, 10, 11, 17, 18], [6, 7, 8, 9, 13, 17, 18], [10, 11, 14, 15, 16, 17, 18],
+  [12, 13, 14, 15, 16, 17, 18]]
+```
+
 ### File `Library/NumberFields/Columns.lean`
 
 <a id="def-pt4-arith-good"></a>
@@ -4042,6 +4057,34 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (b : UniquePolytopes.Challe
 
 Uses: [`UniquePolytopes.Challenge.vertexVector`](VERIFY.md#def-uniquepolytopes-challenge-vertexvector), [`UniquePolytopes.Challenge.coordinates`](VERIFY.md#def-uniquepolytopes-challenge-coordinates), [`UniquePolytopes.Challenge.Facet`](VERIFY.md#def-uniquepolytopes-challenge-facet), [`UniquePolytopes.Challenge.SystemEquiv`](VERIFY.md#def-uniquepolytopes-challenge-systemequiv), [`UniquePolytopes.Challenge.IsFace`](VERIFY.md#def-uniquepolytopes-challenge-isface), [`UniquePolytopes.Challenge.formVector`](VERIFY.md#def-uniquepolytopes-challenge-formvector).
 
+### File `UniquePolytopes/Remarks/DegreeCountFloor.lean`
+
+<a id="def-uniquepolytopes-printedforms-rootfield"></a>
+**`UniquePolytopes.PrintedForms.rootField`** (line 33). The real field `ℚ(2^(1/2^k))`.
+
+```lean
+def UniquePolytopes.PrintedForms.rootField : ℕ → Subfield ℝ :=
+fun (k : ℕ) ↦ ℚ⟮2 ^ (1 / 2 ^ k)⟯.toSubfield
+```
+
+<a id="def-uniquepolytopes-printedforms-manytypes"></a>
+**`UniquePolytopes.PrintedForms.ManyTypes`** (line 36). There are at least `N^((4-ε)N)` combinatorial types of projectively unique `4`-polytopes with exactly `N` vertices and with the least field of realization `K`.
+
+```lean
+def UniquePolytopes.PrintedForms.ManyTypes : ℝ → ℕ → Subfield ℝ → Prop :=
+fun (ε : ℝ) (N : ℕ) (K : Subfield ℝ) ↦
+  ∃ (n : ℕ) (V : Fin n → Type) (x : (t : Fin n) → Fintype (V t)) (v : (t : Fin n) → V t → Fin 4 → ℝ),
+    ↑N ^ ((4 - ε) * ↑N) ≤ ↑n ∧
+      (∀ (t : Fin n),
+          UniquePolytopes.Challenge.IsPolytope (v t) ∧
+            UniquePolytopes.Challenge.ProjectivelyUnique (v t) ∧
+              Fintype.card (V t) = N ∧
+                ∀ (L : Subfield ℝ), UniquePolytopes.Challenge.HasRealizationOver (v t) L ↔ K ≤ L) ∧
+        ∀ (t t' : Fin n), t ≠ t' → ¬UniquePolytopes.Challenge.CombEquiv (v t) (v t')
+```
+
+Uses: [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.CombEquiv`](VERIFY.md#def-uniquepolytopes-challenge-combequiv), [`UniquePolytopes.Challenge.HasRealizationOver`](VERIFY.md#def-uniquepolytopes-challenge-hasrealizationover), [`UniquePolytopes.Challenge.ProjectivelyUnique`](VERIFY.md#def-uniquepolytopes-challenge-projectivelyunique).
+
 ### File `UniquePolytopes/Remarks/DisjointHoles.lean`
 
 <a id="def-uniquepolytopes-text-holeof"></a>
@@ -4689,6 +4732,19 @@ def UniquePolytopes.Pentagon.params : Set (Fin 2 → ℝ) :=
 def UniquePolytopes.Pentagon.penta : (Fin 2 → ℝ) → Fin 5 → Fin 2 → ℝ :=
 fun (s : Fin 2 → ℝ) ↦ ![![0, 0], ![1, 0], ![1, 1], ![0, 1], s]
 ```
+
+### File `UniquePolytopes/Remarks/PrintedLocalStructure.lean`
+
+<a id="def-uniquepolytopes-printedforms-ng"></a>
+**`UniquePolytopes.PrintedForms.NG`** (line 31). The natural guess NG(P) = 4 (f0 + f3) - f03, an integer.
+
+```lean
+def UniquePolytopes.PrintedForms.NG : {ι : Type} → (ι → Fin 4 → ℝ) → ℤ :=
+fun {ι : Type} (v : ι → Fin 4 → ℝ) ↦
+  4 * (↑(UniquePolytopes.Challenge.f0 v) + ↑(UniquePolytopes.Challenge.f3 v)) - ↑(UniquePolytopes.Challenge.f03 v)
+```
+
+Uses: [`UniquePolytopes.Challenge.f03`](VERIFY.md#def-uniquepolytopes-challenge-f03), [`UniquePolytopes.Challenge.f3`](VERIFY.md#def-uniquepolytopes-challenge-f3), [`UniquePolytopes.Challenge.f0`](VERIFY.md#def-uniquepolytopes-challenge-f0).
 
 ### File `UniquePolytopes/Remarks/ProductOfNodes.lean`
 

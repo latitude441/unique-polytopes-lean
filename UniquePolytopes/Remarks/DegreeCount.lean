@@ -28,7 +28,7 @@ STATEMENTS.
 * `finrank_two` : this field has degree `2^i`.
 * `degree_count_field` : for each `ε > 0` there is `c > 0` such that for all large `N` one field of degree at least `2^(cN)` is the least field of `N^((4-ε)N)` types with exactly `N` vertices.
 * `degree_count_large` : the first sentence of the text, and the count of Section 1 for one common least field of large degree. The number `c₀` is that of the proposition: the theorem repeats the proposition for it.
-* `degree_large` : the second sentence of the text. A separate AI reader compared these last two theorems with the print, with the comments removed and the proofs visible, so this was not a blind reading: SAME for both.
+* `degree_large` : the second sentence of the text. A separate AI reader compared these last two theorems with the print, without the proofs: FAITHFUL for `degree_large`; `degree_count_large` does not name the field for `k = floor(c_0 ε N)`, and `degree_count_floor` in `DegreeCountFloor.lean` does.
 
 FIDELITY. `degree_count` with `finrank_two` has the content of the printed proposition; no difference in strength is known. "Least field of realization `K`" is: for each subfield `L` of `ℝ` there is a realization over `L` if and only if `K ≤ L`, as in the paper.
 -/

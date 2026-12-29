@@ -365,7 +365,7 @@ theorem powRep_of_locIso {V : Type} [Fintype V] {d : ℕ} {v : V → Fin d → �
 Printed words: "Let k ≥ 1. A polytope as in (a) with m = k + 1 has a nontrivial first-order flex that extends up to order k, and none of its nontrivial first-order flexes extends up to order k + 1."
 HAND PROOF. `powRep_of_locIso` gives the hypothesis of `flex_order` for m = k + 1.
 FIDELITY. "A polytope as in (a)" is a 4-polytope, not a pyramid, with a normalized system that is locally isomorphic to y^(k+1) = 0 at 0. One normalized system is enough here; in print all of them have this property. The theorem does not need that the polytope is projectively
-unique or that its vertices are rational. The conclusion is that of `flex_order`, for any supporting forms a'. No separate reader compared this theorem with the print. -/
+unique or that its vertices are rational. The conclusion is that of `flex_order`, for any supporting forms a'. A separate AI reader compared this theorem with the print, without the proof: FAITHFUL. -/
 theorem flex_order_locIso {V : Type} [Fintype V] {v : V → Fin 4 → ℝ} (hv : IsPolytope v) (hnp : ¬ PT4FlagP.IsPyramid v) {k : ℕ} (hk : 1 ≤ k) {a : Fac v → Fin 5 → ℝ} {b : Fin 5 → V} {T : SimpleGraph (V ⊕ Fac v)} (N : Norm v a b T)
     (h : LocIso (nsys v a b T) (npt v a) (fun _ : Unit => (MvPolynomial.X () : MvPolynomial Unit ℝ) ^ (k + 1)) fun _ => 0) {a' : Fac v → Fin 5 → ℝ} (ha : Supp v a') :
     (∃ x α, Fam v a' k x α ∧ ¬ Triv v a' (fun i j => (x i j).coeff 1) fun Z j => (α Z j).coeff 1) ∧
