@@ -3,7 +3,7 @@
 Paper: *Projectively unique polytopes in every dimension at least four: their number and their fields of realization*. The numbers are the printed ones.
 
 For each numbered statement: the printed text, the Lean statement, and every difference between them. The full files are `Statements.lean`
-(the numbered statements), the folder `Remarks/` (Propositions 7.1, 11.3 to 11.6 and 12.10, Corollaries 12.11 and 12.12, parts of Propositions 12.7 and 12.8, the remarks, the printed form of the definitions, and claims in the text), `Separate.lean` (Theorem 1.2 and Proposition 11.6), `PrintedCompletion.lean` (Theorem 10.2 for the printed set of caps), `UsualForms.lean` (the definitions in their usual form) and `Challenge.lean` (the main theorems, stated from Mathlib definitions only).
+(the numbered statements), the folder `Remarks/` (Propositions 7.1, 11.3 to 11.6 and 12.10, Corollaries 12.11 and 12.12, parts of Propositions 12.7 and 12.8, the remarks, the printed form of the definitions, and claims in the text), `Separate.lean` (Theorem 1.2 and Proposition 11.6), `PrintedCompletion.lean` (Theorem 10.2 for the printed set of caps), `UsualForms.lean` (the definitions in their usual form), `RationalVertexNumbers.lean` (Theorem 1.1), `AsPrinted.lean` (Theorem 1.1 and Section 14 in the words of the paper) and `Challenge.lean` (the main theorems, stated from Mathlib definitions only).
 `CLAIMS.tsv` is the same list as a table. "Proved" means that the theorem compiles without `sorry` and uses the axioms `propext`, `Classical.choice` and
 `Quot.sound` only; see `AXIOMS.txt`. These statements have published theorems as hypotheses, and no other statement of the folder uses them:
 
@@ -40,15 +40,63 @@ In the comments of the Lean files "Reader verdict: FAITHFUL" means that the read
 
 Printed text:
 
-> Let $d\ge4$. For each $N\ge384+(d-4)$ there is a projectively unique $d$-polytope with exactly $N$ vertices.
+> Let $d\ge4$. For each $N\ge105+(d-4)$ there is a projectively unique $d$-polytope with exactly $N$ vertices, and all its vertices have rational coordinates.
 > Hence there are infinitely many combinatorial types of projectively unique $d$-polytopes.
 
-Status: proved. Lean: `UniquePolytopes.thm_main`; in `Challenge.lean`: `Theorem_1_1`.
+Status: proved. Lean: `UniquePolytopes.RationalVertexNumbers.theorem_1_1`, `UniquePolytopes.RationalVertexNumbers.rational_every_number`, `UniquePolytopes.RationalVertexNumbers.rational_every_number_four` (file `RationalVertexNumbers.lean`; the proof is in `Library/Rational/`), `UniquePolytopes.AsPrinted.first_sentence`, `UniquePolytopes.AsPrinted.second_sentence` (file `AsPrinted.lean`); in `Challenge.lean`: `Theorem_1_1`.
 
 In `Challenge.lean`:
 
 ```lean
 def Theorem_1_1 : Prop :=
+  ∀ d : ℕ, 4 ≤ d →
+    (∀ N : ℕ, 105 + (d - 4) ≤ N → ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v ∧ ∀ i k, ∃ q : ℚ, v i k = q) ∧
+      InfinitelyManyTypes (d := d) fun v => ProjectivelyUnique v
+```
+
+In `RationalVertexNumbers.lean` and in `AsPrinted.lean`:
+
+```lean
+theorem theorem_1_1 (d : ℕ) (hd : 4 ≤ d) :
+    (∀ N : ℕ, 105 + (d - 4) ≤ N → ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v ∧ ∀ i k, ∃ q : ℚ, v i k = q) ∧
+      InfinitelyManyTypes (d := d) fun v => ProjectivelyUnique v ∧ ∀ i k, ∃ q : ℚ, v i k = q
+theorem rational_every_number (d : ℕ) (hd : 4 ≤ d) (N : ℕ) (hN : 105 + (d - 4) ≤ N) :
+    ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v ∧ ∀ i k, ∃ q : ℚ, v i k = q
+theorem rational_every_number_four (N : ℕ) (hN : 105 ≤ N) :
+    ∃ v : Fin N → Fin 4 → ℝ, IsPolytope v ∧ ProjectivelyUnique v ∧ ∀ i k, ∃ q : ℚ, v i k = q
+def FirstSentence : Prop :=
+  ∀ d N : ℕ, 4 ≤ d → 105 + (d - 4) ≤ N →
+    ∃ P : Set (Fin d → ℝ), IsPolytope P ∧ ProjectivelyUnique P ∧ (Vertices P).ncard = N ∧
+      ∀ v ∈ Vertices P, ∀ i, ∃ q : ℚ, v i = (q : ℝ)
+def SecondSentence : Prop :=
+  ∀ d : ℕ, 4 ≤ d →
+    ∃ P : ℕ → Set (Fin d → ℝ), (∀ k, IsPolytope (P k) ∧ ProjectivelyUnique (P k)) ∧
+      ∀ j k, j ≠ k → IsEmpty (FaceLattice (P j) ≃o FaceLattice (P k))
+```
+
+Differences and notes:
+
+- "Rational coordinates" is: each coordinate of each vertex is the image of a rational number. Projective uniqueness is among all real polytopes.
+- `Theorem_1_1` of `Challenge.lean` is the printed theorem, and `UniquePolytopes.Solution.theorem_1_1` proves it. `RationalVertexNumbers.theorem_1_1` says a little more than the print: the infinitely many types have rational vertices too.
+- `AsPrinted.lean` has the theorem once more, with sets in place of lists of vertices: `first_sentence` and `second_sentence`. There a polytope is the convex hull of a finite set, a vertex is an extreme point, and the face lattice is the set of all faces ordered by inclusion. An AI system wrote this text from the printed theorem before it had read the Lean statements of `Library/Rational/`, and Lean proved it from `RatPU.rational_every_vertex_number_all_dim`. No separate reader has compared this text or `Theorem_1_1` with the print.
+- A separate AI reader read the two library theorems `RatPU.rational_every_vertex_number` and `RatPU.rational_every_vertex_number_all_dim` and their definitions without the paper and without the proofs, and compared them with the first sentence in words: FAITHFUL for both. `rational_every_number_four` and `rational_every_number` are these theorems for the definitions of `Challenge.lean`.
+- `Theorem_1_1_version_1` of `Challenge.lean` is the theorem of version 1 of the paper, with $N\ge384+(d-4)$ and no statement on the coordinates. `first_version` shows that the present theorem implies it. The next entry has it.
+- Credit: the integer grid, the functions with a centre, the five special functions and the main steps of the reconstruction are due to A. S. Ziegler, *Infinitely many projectively unique polytopes in every dimension at least four*, preprint, version 1, 27 December 2026, doi:10.5281/zenodo.25697872, Sections 2 and 3. Here the roles of vertices and facets are exchanged, as in Section 14 of the paper.
+- "Infinitely many combinatorial types" is a sequence of such polytopes, no two of them combinatorially equivalent.
+- The paper uses labelled polytopes: `ProjectivelyUnique v` says that every isomorphism from the face lattice of `v` to the face lattice of a polytope is induced by a projective map.
+
+## Section 1, after Theorem 1.1: the first proof, from two regular polygons (Theorem 1.1 of version 1)
+
+Printed text:
+
+> The first one starts from two regular polygons (Sections 3 to 6). For $d=4$ it gives every number of vertices from $384$ on, [...]
+
+Status: proved. Lean: `UniquePolytopes.thm_main`; in `Challenge.lean`: `Theorem_1_1_version_1`. That Theorem 1.1 of the present version implies it: `UniquePolytopes.RationalVertexNumbers.first_version`.
+
+In `Challenge.lean`:
+
+```lean
+def Theorem_1_1_version_1 : Prop :=
   ∀ d : ℕ, 4 ≤ d →
     (∀ N : ℕ, 384 + (d - 4) ≤ N → ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v) ∧
       InfinitelyManyTypes (d := d) fun v => ProjectivelyUnique v
@@ -56,7 +104,9 @@ def Theorem_1_1 : Prop :=
 
 Differences and notes:
 
-- Reader: SAME for `thm_main`. A separate AI reader read the Lean statement and its definitions without the paper and without the proof; a comparison of that reading with the print found no difference in content. This was before version 2 of the paper; the Lean statement did not change after it.
+- Version 1 of the paper printed this as its Theorem 1.1: "Let $d\ge4$. For each $N\ge384+(d-4)$ there is a projectively unique $d$-polytope with exactly $N$ vertices. Hence there are infinitely many combinatorial types of projectively unique $d$-polytopes." The Lean theorem is this one, for each $d\ge4$.
+- The words after "[...]", that the polytopes $P_{n,T}$ have no realization with rational coordinates, are not a part of this theorem.
+- Reader: SAME for `thm_main`. A separate AI reader read the Lean statement and its definitions without the paper and without the proof; a comparison of that reading with the print found no difference in content. This was for version 1 of the paper; the Lean statement did not change after it.
 - "Infinitely many combinatorial types" is a sequence of such polytopes, no two of them combinatorially equivalent.
 - The paper uses labelled polytopes: `ProjectivelyUnique v` says that every isomorphism from the face lattice of `v` to the face lattice of a polytope is induced by a projective map.
 
@@ -90,7 +140,7 @@ Differences and notes:
 
 Printed text:
 
-> The following bounds are [CU, Theorems 1.1 and 1.2], and the proofs there do not use the present paper. Here we prove only the case $d=4$ of part (b), which is the case $d=4$ of Theorem 1.2, and none of our proofs uses any other case of the two bounds. Let $d\ge4$.
+> The following bounds are [CU, Theorems 1.2 and 1.1], in this order, and the proofs there do not use the present paper. Here we prove only the case $d=4$ of part (b), which is the case $d=4$ of Theorem 1.2, and none of our proofs uses any other case of the two bounds. Let $d\ge4$.
 >
 > **(a)** For each $N\ge d+17$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge21$.
 >
@@ -1793,7 +1843,7 @@ Printed text:
 >
 > To fill the gaps in the progression, we first need small polytopes with all excesses below its difference. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$.
 >
-> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge379$. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
+> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge100$. This argument does not give rational coordinates. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
 
 Status: proved, for each sentence on polytopes that is not a citation, from published theorems as hypotheses where the notes say so. Lean, for the two conclusions on the numbers of vertices: `UniquePolytopes.Text.large_dimension`, `UniquePolytopes.Text.every_number_of_published` (file `Remarks/LargeDimension.lean`). Lean, for the steps: `UniquePolytopes.RemarkForms.product_two_simplices`, `UniquePolytopes.RemarkForms.pyramid_excess`, `UniquePolytopes.RemarkForms.vertex_sum_excess`, `UniquePolytopes.RemarkForms.excess_69`, `UniquePolytopes.RemarkForms.gaps_filled_unique`, `UniquePolytopes.RemarkForms.every_excess` (file `Remarks/Constructions.lean`); with the numbers only: `UniquePolytopes.Text.Occurs.pyramid`, `UniquePolytopes.Text.Occurs.product`, `UniquePolytopes.Text.Occurs.sum`, `UniquePolytopes.Text.small` (file `Remarks/LargeDimension.lean`).
 
@@ -1861,7 +1911,7 @@ Notes:
 - Reader: `large_dimension` SAME, from the three published theorems that are its hypotheses. The readers saw earlier wordings of this remark; its two conclusions on the numbers of vertices are the same in the final print. `every_number_of_published` is the second half of `large_dimension`.
 - [AZ] is Adiprasito and Ziegler, Invent. Math. 199 (2015); [McM] is McMullen, Discrete Math. 14 (1976); [CU] is the paper that the remark names for its parts (a) and (b).
 - The three definitions are the named hypotheses. `AdiprasitoZiegler_Theorem_II` was compared with the text of the preprint arXiv:1212.5812. `McMullen_Theorem_5_2` and `McMullen_Section_6` were compared with the printed article, pages 355 to 357.
-- Theorem 1.1 is proved in this folder for all `d ≥ 4` without these hypotheses.
+- Theorem 1.1 is proved in this folder for all `d ≥ 4` without these hypotheses. `every_number_of_published` has each $N\ge d+17$, so it contains the excesses $\ge100$ of the printed sentence.
 - The excess of a `d`-polytope with `N` vertices is `N - d - 1`. So the excesses $\ge83$ are the numbers `N ≥ d + 84`, and `every_excess` is the sentence on them. `Occurs d e` says that there is a projectively unique `d`-polytope with the excess `e`. The steps: `Occurs.product` (the product of two simplices; for `b = 0` the simplex with the excess 0), `Occurs.pyramid` (a pyramid keeps the excess), `Occurs.sum` (in a vertex sum the dimensions and the excesses add; from `McMullen_Theorem_5_2`) and `small` (each excess up to 12 occurs in dimension 7; from `McMullen_Section_6`). The polytopes with the excess `ab - 1` are the hypothesis `McMullen_Section_6`.
 - Reader: `Occurs.product` WEAKER: missing is that the polytope is the product of two simplices. `Occurs.pyramid` WEAKER: missing is that the pyramid over the given polytope is projectively unique. `Occurs.sum` WEAKER: missing is that the vertex sum is projectively unique; that is the hypothesis `McMullen_Theorem_5_2`. `small` STRONGER: each excess from 0 to 12, in dimension exactly 7. The theorems of `Remarks/Constructions.lean` have the missing words.
 - Statement reader: `product_two_simplices` STRONGER: all `a, b ≥ 0`, with coordinates and without a cited theorem; `b = 0` is the sentence on a simplex. `pyramid_excess` SAME, without a cited theorem. `vertex_sum_excess` SAME, from `McMullen_Theorem_5_2`; it asks `d, d' ≥ 1`, and the print names no bound. `excess_69` SAME, from `AdiprasitoZiegler_Theorem_II`; for each `j` such a polytope exists. `every_excess` SAME, from the three published theorems.
@@ -4019,7 +4069,7 @@ Notes:
 
 Printed text:
 
-> For which $N$ with $10\le N\le18$ is there a projectively unique $4$-polytope with $N$ vertices? The types in the list of Shephard have at most nine vertices [Adiprasito and Ziegler, Table A.1], and there is an example for each $N\ge19$. For $N\ge21$ this is Remark 1.3 (a), which is proved in [CU, Theorem 1.2]. For $N=19$ and $N=20$ there are formal proofs in Lean, and we do not print a proof; [...]. With pyramids one gets a projectively unique $d$-polytope with $N$ vertices for all $d\ge4$ and $N\ge d+15$.
+> For which $N$ with $10\le N\le18$ is there a projectively unique $4$-polytope with $N$ vertices? The types in the list of Shephard have at most nine vertices [Adiprasito and Ziegler, Table A.1], and there is an example for each $N\ge19$. For $N\ge21$ this is Remark 1.3 (a), which is proved in [CU, Theorem 1.2]. For $N=19$ and $N=20$ there are formal proofs in Lean, and we do not print a proof; [...]. With pyramids one gets a projectively unique $d$-polytope with $N$ vertices for all $d\ge4$ and $N\ge d+15$. These examples need not be rational. For which $N$ with $10\le N\le104$ is there a projectively unique $4$-polytope with $N$ vertices that all have rational coordinates?
 
 Status: proved. Lean: `UniquePolytopes.VertexNumbers.nineteen`, `UniquePolytopes.VertexNumbers.nineteen_facets`, `UniquePolytopes.VertexNumbers.twenty`, `UniquePolytopes.VertexNumbers.every_number` (file `VertexNumbers.lean`; the proofs are in `Library/Nineteen/` and `Library/Twenty/`).
 
@@ -4039,5 +4089,213 @@ Notes:
 - Two separate AI readers, one for 19 and one for 20 vertices, read the library theorems (`PT4.R19.r19`, `PT4.R19.projectively_unique_19`, `PT4.R19.projectively_unique_all_dim`, `PT4.R20.projectively_unique_20`, `PT4.R20.projectively_unique_all_dim`, `PT4.R20.every_vertex_number`, `PT4.R20.every_vertex_number_all_dim`) without the proofs. They found that each one says what its words say: there is such a polytope with 19 vertices and exactly the 26 listed facets; with 20 vertices; with each number $N\ge d+16$.
 - `nineteen`, `nineteen_facets` and `twenty` are these theorems for the definitions of `Challenge.lean`. `every_number` joins the cases $N=d+15$ and $N\ge d+16$. A separate AI reader compared these four theorems and the definitions of `Challenge.lean` with question (1) and with the note on formal verification at the end of the paper, without the proofs: FAITHFUL for each of the four. `nineteen_facets` says more than the print, which gives no facets; the reader did not have the table `Tab19` and did not check it. `every_number` states the existence only, and not that the polytope is a pyramid.
 - The proof for 19 vertices uses large computations: a table of integers that the kernel of Lean checks. The table was found by a program that is not in this repository and that the proof does not trust.
+- For rational coordinates, `UniquePolytopes.RationalVertexNumbers.rational_every_number_four` has each $N\ge105$. The last sentence of the print asks a question and has no Lean statement.
 - Not stated: the numbers $N\le18$, the face numbers of the polytopes, and a list of the facets of the polytope with 20 vertices.
 - The facts of the cited table (the types in the list of Shephard have at most nine vertices) have no Lean statement.
+
+### Section 14: rational polytopes with every number of vertices from 105 on
+
+The entries below are the numbered statements of Section 14, and the numbered formulas that have a Lean statement. Theorem 1.1 has its own entry. The proofs are in `Library/Rational/`; `UniquePolytopes/AsPrinted.lean` has the statements in the words of the paper.
+
+### Definition 14.1 (`def:admissible`)
+
+Printed text:
+
+> Let $\mathcal K$ be a finite set of centres. Let $S(\mathcal K)$ be the set of all sites at which the functions $w_{a,b}$ with $(a,b)\in\mathcal K$ and $w_1,\dots,w_5$ are non-negative. The set $\mathcal K$ is admissible for $(m,n)$ if the following holds.
+> (S1) Each integer from $3$ to $2m-3$ is the first coordinate of a centre in $\mathcal K$, and each integer from $3$ to $2n-3$ is the second coordinate of one.
+> (S2) For each centre in $\mathcal K$, at least three corners of each of its two rectangles are in $S(\mathcal K)$.
+> (S3) The twenty contacts in Table 14.1 are in $S(\mathcal K)$.
+
+Status: definition. Lean: `UniquePolytopes.AsPrinted.Section14.Admissible`, `RatPU.Adm` (files `Library/Rational/Defs.lean`, `UniquePolytopes/AsPrinted.lean`).
+
+Formal text:
+
+```lean
+structure Admissible (m n : ℤ) (K : Finset (ℤ × ℤ)) : Prop where
+  hm : 11 ≤ m
+  hn : 11 ≤ n
+  centres : ∀ c ∈ K, IsCentre m n c
+  S1a : ∀ a, 3 ≤ a → a ≤ 2 * m - 3 → ∃ b, (a, b) ∈ K
+  S1b : ∀ b, 3 ≤ b → b ≤ 2 * n - 3 → ∃ a, (a, b) ∈ K
+  S2 : ∀ c ∈ K, ThreeCorners (S m n K) c (r c.1) (R c.2) ∧ ThreeCorners (S m n K) c (R c.1) (r c.2)
+  S3 : ∀ i j, contacts m n i j ∈ S m n K
+structure Adm (m n : ℤ) (O : Finset (ℤ × ℤ)) (S : Set (ℤ × ℤ)) : Prop where
+  hm : 11 ≤ m
+  hn : 11 ≤ n
+  box : ∀ s ∈ S, 0 ≤ s.1 ∧ s.1 ≤ m ∧ 0 ≤ s.2 ∧ s.2 ≤ n
+  col : ∀ x, 0 ≤ x → x ≤ m → ∃ z, (x, z) ∈ S
+  row : ∀ z, 0 ≤ z → z ≤ n → ∃ x, (x, z) ∈ S
+  cen : ∀ c ∈ O, 3 ≤ c.1 ∧ c.1 ≤ 2 * m - 3 ∧ 3 ≤ c.2 ∧ c.2 ≤ 2 * n - 3
+  cenA : ∀ a, 3 ≤ a → a ≤ 2 * m - 3 → ∃ b, (a, b) ∈ O
+  cenB : ∀ b, 3 ≤ b → b ≤ 2 * n - 3 → ∃ a, (a, b) ∈ O
+  rect1 : ∀ c ∈ O, Three S c.1 c.2 (rr c.1) (rr c.2 + 2)
+  rect2 : ∀ c ∈ O, Three S c.1 c.2 (rr c.1 + 2) (rr c.2)
+  sp : ∀ s ∈ req m n, s ∈ S
+  nnO : ∀ c ∈ O, ∀ s ∈ S, 0 ≤ ord c ⬝ᵥ site s
+  nnS : ∀ f ∈ spec m n, ∀ s ∈ S, 0 ≤ f ⬝ᵥ site s
+```
+
+Notes:
+
+- `Adm m n O S` is for a set `O` of centres and a set `S` of sites. `nnO` and `nnS` say that all these functions are non-negative on `S`, so `S` is a subset of $S(\mathcal K)$ and can be smaller. `cen` says that `O` has only centres, `cenA` and `cenB` are (S1), `rect1` and `rect2` are (S2), and `sp` is (S3). `hm`, `hn` are $m,n\ge11$.
+- `col` and `row` say that `S` meets each column and each row. The paper derives this from (S1) and (S2); in Lean it is a part of the definition.
+- If `Adm m n O S` holds, then (S1), (S2) and (S3) hold for $S(\mathcal K)$, because $S\subseteq S(\mathcal K)$. This is `of_adm` in `AsPrinted.lean`.
+- A site `(x, z)` is the vector `site (x, z)` $=(1,x,x^2,z,z^2)$, and a function $c_0+c_1x+c_2x^2+c_3z+c_4z^2$ is the vector of its five coefficients. `pts m n S` is the set $E(\mathcal K)$ (for `S` in place of $S(\mathcal K)$), and `sel m n O` is the set of the basic functions.
+- `Section14.Admissible` in `AsPrinted.lean` is the printed definition, for the full set $S(\mathcal K)$ (`Section14.S`). `adm_of` and `of_adm` there show that it gives `Adm` for this set, and that `Adm` for any set of sites gives it. An AI system wrote this definition from the print. No separate reader has compared the two definitions with the print.
+
+### Lemma 14.2 (`lem:basic`)
+
+Printed text:
+
+> Let $\mathcal K$ be admissible. The basic functions of $\mathcal K$ are extreme for $\mathcal K$, and no two of them are proportional.
+
+Status: proved. Lean: `UniquePolytopes.AsPrinted.Section14.count`, `UniquePolytopes.AsPrinted.Section14.lemma_14_2`, `RatPU.B0_adm` (files `Library/Rational/BasicFunctions.lean`, `UniquePolytopes/AsPrinted.lean`).
+
+Formal text:
+
+```lean
+def Count : Prop := ∀ (m n : ℤ) (K : Finset (ℤ × ℤ)), Admissible m n K → ((basic m n K).ncard : ℤ) = m + n + 10 + K.card
+def Lemma_14_2 : Prop := ∀ (m n : ℤ) (K : Finset (ℤ × ℤ)), Admissible m n K →
+  (∀ F ∈ basic m n K, Extreme m n K F) ∧ NoTwoProportional (basic m n K)
+theorem B0_adm (m n : ℤ) (O : Finset (ℤ × ℤ)) (S : Set (ℤ × ℤ)) (h : Adm m n O S) :
+    ∃ H : Finset Z5, (H : Set Z5) = sel m n O ∧ DualData (pts m n S) (sel m n O) H ∧ (H.card : ℤ) = m + n + 10 + O.card
+```
+
+Notes:
+
+- `H` is the set of the basic functions. In `DualData X F H` the fields `nonneg`, `pos` and `rank` say that each function in `H` is extreme: it is non-negative at the forms in `X`, positive at one of them, and the forms at which it is $0$ have the common kernel spanned by it. `indep` says that no two functions in `H` are proportional, and `span` says that they span the space.
+- The theorem also has the number $m+n+10+|\mathcal K|$ of the basic functions, which the paper counts in the text before the lemma.
+- The set of sites can be smaller than $S(\mathcal K)$; see Definition 14.1.
+- `Section14.lemma_14_2` in `AsPrinted.lean` is the printed lemma, and `Section14.count` is the number of the basic functions. An AI system wrote this statement from the print, and Lean proved it from the theorems of `Library/Rational/`. No separate reader has compared it with the print.
+
+### Theorem 14.3 (`thm:rational`)
+
+Printed text:
+
+> Let $\mathcal K$ be admissible for $(m,n)$. Let $\mathcal G\subset\mathcal F$ be a finite set of functions with rational coefficients that contains the basic functions of $\mathcal K$. Suppose that all functions in $\mathcal G$ are extreme for $\mathcal K$ and that no two of them are proportional. Then there are a linear bijection from $\mathcal F$ to $\mathbb R^5$ and a $4$-polytope $P(\mathcal G)$ with rational vertices such that the bijection maps the functions in $\mathcal G$ to positive multiples of the vectors of the vertices. This polytope has exactly $|\mathcal G|$ vertices, and it is projectively unique.
+
+Status: proved. Lean: `UniquePolytopes.AsPrinted.Section14.theorem_14_3`, `RatPU.partA_proved`, `RatPU.partB_dual_proved` (files `Library/Rational/FormsRecovered.lean`, `Library/Rational/Polytopes.lean`, `UniquePolytopes/AsPrinted.lean`).
+
+Formal text:
+
+```lean
+def Theorem_14_3 : Prop := ∀ (m n : ℤ) (K : Finset (ℤ × ℤ)), Admissible m n K → ∀ G : Finset Fn,
+  (∀ F ∈ G, ∀ i, ∃ t : ℚ, F i = (t : ℝ)) → basic m n K ⊆ G → (∀ F ∈ G, Extreme m n K F) → NoTwoProportional (G : Set Fn) →
+  ∃ (e : Fn ≃ₗ[ℝ] (Fin 5 → ℝ)) (P : Set (Fin 4 → ℝ)), IsPolytope P ∧ ProjectivelyUnique P ∧ (Vertices P).ncard = G.card ∧
+    (∀ v ∈ Vertices P, ∀ i, ∃ t : ℚ, v i = (t : ℝ)) ∧
+    ∃ p : Fn → Fin 4 → ℝ, Set.BijOn p G (Vertices P) ∧ ∀ F ∈ G, ∃ c : ℝ, 0 < c ∧ e F = c • lift (p F)
+theorem partA_proved (m n : ℤ) (O : Finset (ℤ × ℤ)) (S : Set (ℤ × ℤ)) (h : Adm m n O S) : Rigid (pts m n S) (sel m n O)
+theorem partB_dual_proved (X F : Set Z5) (H : Finset Z5) (hR : Rigid X F) (hD : DualData X F H) (d : ℕ) (hd : 4 ≤ d) :
+    Good d (H.card + (d - 4))
+```
+
+Notes:
+
+- `Library/Rational/` has two theorems in place of the printed one. `partA_proved` recovers the forms: the zeros and the signs of the basic functions alone fix the vectors in `pts m n S` up to a linear bijection and positive factors (`Rigid`). This is the claim (14.7) of the printed proof. `partB_dual_proved` recovers the vertices from the forms and gives the polytope.
+- `Good d N` says that there is a projectively unique $d$-polytope with $N$ vertices and rational coordinates. So `partB_dual_proved` does not name the linear bijection from $\mathcal F$ to $\mathbb R^5$ of the print; it is in the proof. It is for each $d\ge4$, with $d-4$ pyramids.
+- The functions in $\mathcal G$ have integer coefficients in Lean. Nothing is lost: a function with rational coefficients has a positive multiple with integer coefficients, and this multiple gives the same vertex.
+- The set of sites can be smaller than $S(\mathcal K)$; see Definition 14.1.
+- A separate AI reader compared `partA_proved` with the statement in words in its comment: FAITHFUL. The comment was made more exact after this reading; the Lean statement did not change.
+- Credit: the integer grid, the functions with a centre, the five special functions and the main steps of the reconstruction are due to A. S. Ziegler, *Infinitely many projectively unique polytopes in every dimension at least four*, preprint, version 1, 27 December 2026, doi:10.5281/zenodo.25697872, Sections 2 and 3. Here the roles of vertices and facets are exchanged, as in Section 14 of the paper.
+- `Section14.theorem_14_3` in `AsPrinted.lean` is the whole printed theorem: rational coefficients, the linear bijection, the positive multiples, the number of the vertices, rational coordinates and projective uniqueness. An AI system wrote this statement from the print, and Lean proved it from the theorems of `Library/Rational/`. No separate reader has compared it with the print.
+
+### Lemma 14.4 (`lem:endid`)
+
+Printed text:
+
+> Write $F_1,\dots,F_4$ for the values of $F\in\mathcal F$ at the four contacts of a function in Table 14.1, in the order of the table. Then
+> $2\sigma_-(F)=-F_1+3F_2-3F_3+F_4$ for $w_1$, $2\rho_-(F)=-F_1+3F_2-3F_3+F_4$ for $w_3$, $2\rho_+(F)=3F_1-8F_2+6F_3-F_4$ for $w_5$, $2\sigma_+(F)=-F_1+6F_2-8F_3+3F_4$ for $w_5$.
+
+Status: proved. Lean: `UniquePolytopes.AsPrinted.Section14.lemma_14_4` (file `UniquePolytopes/AsPrinted.lean`).
+
+Formal text:
+
+```lean
+def Lemma_14_4 : Prop := ∀ (m n : ℤ) (F : Fn), let v := fun i j => ev F (contacts m n i j).1 (contacts m n i j).2
+  2 * sigM F = -v 0 0 + 3 * v 0 1 - 3 * v 0 2 + v 0 3 ∧ 2 * rhoM F = -v 2 0 + 3 * v 2 1 - 3 * v 2 2 + v 2 3 ∧
+  2 * rhoP m F = 3 * v 4 0 - 8 * v 4 1 + 6 * v 4 2 - v 4 3 ∧ 2 * sigP n F = -v 4 0 + 6 * v 4 1 - 8 * v 4 2 + 3 * v 4 3
+```
+
+Notes:
+
+- The four contacts are those of `Section14.contacts`, in the order of Table 14.1. In `Library/Rational/` these identities are a step inside the proof of `partA_proved`.
+- An AI system wrote this statement from the print, and Lean proved it from the theorems of `Library/Rational/`. No separate reader has compared it with the print.
+
+### Proposition 14.5 (`prop:sets`)
+
+Printed text:
+
+> The following sets are admissible.
+> (a) Let $m=n=25$, and let $\mathcal K_{25}$ be the set of the $45$ centres $(a,b(a))$ of the first row of Table 14.2. It has $105$ basic functions. The $119$ functions in Table 14.3 are extreme for $\mathcal K_{25}$. No two of these $224$ functions are proportional.
+> (b) Let $m=n=32$, and let $\mathcal K_{32}$ be the set of the $59$ centres $(a,b(a))$ of the second row of Table 14.2. It has $133$ basic functions. The $142$ functions in Table 14.4 are extreme for $\mathcal K_{32}$. No two of these $275$ functions are proportional.
+> (c) Let $n=58$, let $m\ge71$ and $0\le j\le2$. Let $\mathcal K_{m,j}$ consist of the $2m-5$ centres $(a,b(a))$ of the last row of Table 14.2 and of the first $j$ of the two centres $(20,59),(60,43)$. It has $3m+63+j$ basic functions.
+
+Status: proved. Lean: `UniquePolytopes.AsPrinted.Section14.prop_14_5_a`, `UniquePolytopes.AsPrinted.Section14.prop_14_5_b`, `UniquePolytopes.AsPrinted.Section14.prop_14_5_c`, `UniquePolytopes.AsPrinted.Section14.b58_exists`, `RatPU.partB_finite_proved`, `RatPU.partB_family_proved`, `RatPU.a25`, `RatPU.f25`, `RatPU.p25`, `RatPU.a32`, `RatPU.f32`, `RatPU.p32`, `RatPU.admB_spec`, `RatPU.okF_spec`, `RatPU.has_of`, `RatPU.fam_adm`, `RatPU.Os_card` (files `Library/Rational/Checker.lean`, `Library/Rational/LargeNumbers.lean`, `Library/Rational/SmallNumbers.lean`, `UniquePolytopes/AsPrinted.lean`).
+
+Formal text:
+
+```lean
+def Prop_14_5_a : Prop := Admissible 25 25 (centresOf row25) ∧ (centresOf row25).card = 45 ∧ (basic 25 25 (centresOf row25)).ncard = 105 ∧
+  add25.length = 119 ∧ (∀ f ∈ add25, Extreme 25 25 (centresOf row25) (fn f)) ∧
+  (basic 25 25 (centresOf row25) ∪ fn '' {f | f ∈ add25}).ncard = 224 ∧ NoTwoProportional (basic 25 25 (centresOf row25) ∪ fn '' {f | f ∈ add25})
+def Prop_14_5_b : Prop := Admissible 32 32 (centresOf row32) ∧ (centresOf row32).card = 59 ∧ (basic 32 32 (centresOf row32)).ncard = 133 ∧
+  add32.length = 142 ∧ (∀ f ∈ add32, Extreme 32 32 (centresOf row32) (fn f)) ∧
+  (basic 32 32 (centresOf row32) ∪ fn '' {f | f ∈ add32}).ncard = 275 ∧ NoTwoProportional (basic 32 32 (centresOf row32) ∪ fn '' {f | f ∈ add32})
+def Prop_14_5_c : Prop := ∀ b, IsB58 b → ∀ (m : ℤ) (j : ℕ), 71 ≤ m → j ≤ 2 →
+  Admissible m 58 (Kmj b m j) ∧ ((basic m 58 (Kmj b m j)).ncard : ℤ) = 3 * m + 63 + j
+theorem b58_exists : ∃ b, IsB58 b
+theorem partB_finite_proved (v : ℕ) (h1 : 105 ≤ v) (h2 : v ≤ 275) : Has v
+theorem partB_family_proved (v : ℕ) (h : 276 ≤ v) : Has v
+theorem a25 : admB 25 25 O25 R25 = true
+theorem f25 : L25.all (okF 25 25 R25) = true
+theorem p25 : npB 25 25 O25 L25 = true
+theorem a32 : admB 32 32 O32 R32 = true
+theorem f32 : L32.all (okF 32 32 R32) = true
+theorem p32 : npB 32 32 O32 L32 = true
+theorem admB_spec {m n : ℕ} {O : List (ℤ × ℤ)} {R : Rows} (h : admB m n O R = true) : Adm m n O.toFinset (Sof R)
+theorem okF_spec {m n : ℕ} {R : Rows} {c : Cert} (h : okF m n R c = true) : Fine m n R c.1
+theorem has_of (m n : ℕ) (O : List (ℤ × ℤ)) (R : Rows) (L : List Cert) (h1 : admB m n O R = true) (h2 : L.all (okF m n R) = true)
+    (h3 : npB m n O L = true) (j : ℕ) (hj : j ≤ L.length) : Has (m + n + 10 + O.length + j)
+theorem fam_adm {m : ℤ} (hm : 71 ≤ m) (j : ℕ) : Adm m 58 (Os m j) (Sm m (Os m j))
+theorem Os_card {m : ℤ} (hm : 71 ≤ m) {j : ℕ} (hj : j ≤ 2) : ((Os m j).card : ℤ) = 2 * m - 5 + j
+```
+
+Notes:
+
+- Parts (a) and (b) are finite checks of tables of integers. `O25`, `R25`, `L25` are the centres, the sites and the further functions for (a), and `O32`, `R32`, `L32` those for (b). `a25` and `a32` with `admB_spec` say that the sets are admissible, `f25` and `f32` with `okF_spec` say that the further functions are extreme, and `p25` and `p32` with the proof of `has_of` that no two functions are proportional. The kernel of Lean does the calculations (`decide +kernel`).
+- A script outside this repository compared the tables: the centres and the further functions of `Library/Rational/Tables.lean` and the first $132$ values $b(a)$ of `Library/Rational/LargeNumbers.lean` are those of Tables 14.2 to 14.4, in the same order, and `R25` and `R32` are the full sets $S(\mathcal K_{25})$ and $S(\mathcal K_{32})$, with $286$ and $546$ sites. `AsPrinted.lean` now has these equalities in Lean.
+- Part (c) is `fam_adm` and `Os_card`: the set `Os m j` is admissible and has $2m-5+j$ centres. With `B0_adm` it has $m+58+10+2m-5+j=3m+63+j$ basic functions.
+- `Has N` says that there are such an admissible set and a set of $N$ functions as in Theorem 14.3. `partB_finite_proved` and `partB_family_proved` have the conclusion that the proof of Theorem 1.1 uses: `Has N` for $105\le N\le275$ and for $N\ge276$.
+- `Section14.prop_14_5_a`, `prop_14_5_b` and `prop_14_5_c` in `AsPrinted.lean` are the three printed parts with the printed tables. Lean checks there that the centres and the functions are those of `Library/Rational/Tables.lean`, and that the listed sites are the full sets $S(\mathcal K_{25})$ and $S(\mathcal K_{32})$. `b58_exists` says that there is a function $b(a)$ as in the last row of Table 14.2. An AI system wrote these statements; the numbers of the tables came from the source of the paper by a script. No separate reader has compared them with the print.
+
+### Section 14: formulas and Table 14.1
+
+Printed text:
+
+> At the other end forms the functions are positive.
+
+Status: proved. Lean: `UniquePolytopes.AsPrinted.Section14.eq_14_1`, `UniquePolytopes.AsPrinted.Section14.eq_14_3`, `UniquePolytopes.AsPrinted.Section14.eq_14_5`, `UniquePolytopes.AsPrinted.Section14.eq_14_9`, `UniquePolytopes.AsPrinted.Section14.eq_14_10`, `UniquePolytopes.AsPrinted.Section14.table_14_1` (file `UniquePolytopes/AsPrinted.lean`).
+
+Formal text:
+
+```lean
+def Eq_14_1 : Prop := ∀ (m n : ℤ) (F : Fn), (rhoM F = F 2 - F 1 ∧ rhoP m F = (2 * m + 1) * F 2 + F 1 ∧ sigM F = F 4 - F 3 ∧ sigP n F = (2 * n + 1) * F 4 + F 3) ∧
+  ∀ t : ℝ, rhoM F = ev F (-1) t - ev F 0 t ∧ rhoP m F = ev F (m + 1) t - ev F m t ∧ sigM F = ev F t (-1) - ev F t 0 ∧ sigP n F = ev F t (n + 1) - ev F t n
+def Eq_14_3 : Prop := ∀ (m n a b A B L : ℤ) (F : Fn), (∀ x z, ev F x z = q a b A B L x z) →
+  rhoM F = 4 * A * (1 + a) ∧ rhoP m F = 4 * A * (2 * m + 1 - a) ∧ sigM F = 4 * B * (1 + b) ∧ sigP n F = 4 * B * (2 * n + 1 - b)
+def Eq_14_5 : Prop := ∀ (c : ℤ × ℤ) (x z : ℤ), 5 ≤ |2 * x - c.1| ∨ 5 ≤ |2 * z - c.2| → 0 < w c x z
+def Eq_14_9 : Prop := ∀ (m x z : ℤ), 71 ≤ m → 0 ≤ x → x ≤ m → 0 ≤ z → z ≤ 58 → 6 ≤ x → 0 ≤ ws m 58 0 x z ∧ 0 ≤ ws m 58 2 x z ∧ 0 ≤ ws m 58 3 x z
+def Eq_14_10 : Prop := ∀ (m x z : ℤ), 71 ≤ m → 0 ≤ x → x ≤ m → 0 ≤ z → z ≤ 58 → x ≤ m - 7 ∨ (6 ≤ z ∧ z ≤ 52) → 0 ≤ ws m 58 1 x z ∧ 0 ≤ ws m 58 4 x z
+def Table_14_1 : Prop := ∀ m n : ℤ, 11 ≤ m → 11 ≤ n → (∀ i j, ws m n i (contacts m n i j).1 (contacts m n i j).2 = 0) ∧
+  ∀ (i : Fin 5) (F : Fn), (∀ x z, ev F x z = ws m n i x z) →
+    (if i = 2 ∨ i = 3 then rhoM F = 0 else 0 < rhoM F) ∧ (if i = 4 then rhoP m F = 0 else 0 < rhoP m F) ∧
+    (if i = 0 ∨ i = 1 then sigM F = 0 else 0 < sigM F) ∧ (if i = 4 then sigP n F = 0 else 0 < sigP n F)
+```
+
+Notes:
+
+- The formulas are named by their printed numbers. (14.1) has the end forms and also their form as differences. Formulas (14.2) and (14.4) are part of the definitions `Section14.basic` and `Section14.w`.
+- `table_14_1` says that each of the five functions is $0$ at its four contacts and at the end forms that the table lists, and positive at the other end forms (the quoted sentence).
+- (14.9) and (14.10) are for $n=58$ and $m\ge71$, as in the proof of Proposition 14.5 (c).
+- Not stated: the formulas (14.6), (14.7) and (14.8), which are steps in the proof of Theorem 14.3.
+- An AI system wrote these statements from the print, and Lean proved them from the theorems of `Library/Rational/`. No separate reader has compared them with the print.

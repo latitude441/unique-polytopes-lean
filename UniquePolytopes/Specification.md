@@ -1,6 +1,6 @@
 # Specification: the definitions and the main theorems
 
-Paper: "Projectively unique polytopes in every dimension at least four: their number and their fields of realization". Release: `unique-polytopes-v2.1`, for version 2 of the paper.
+Paper: "Projectively unique polytopes in every dimension at least four: their number and their fields of realization". Release: `unique-polytopes-v2.2`, for version 2 of the paper.
 
 Section 1 has the 14 notions that the main theorems use, Section 2 has the statements, and Section 3 has the axioms. If these definitions and statements are right, then the proofs need no reading: Lean checks them. Each Lean block is copied from the named file by a script; comments and section headers are left out. `v : ι → Fin d → ℝ` is a list of points of `ℝ^d` with the names `ι`. Items 1 to 10 are in the namespace `UniquePolytopes.Challenge`, and their file imports Mathlib only. The library uses the same definitions under other names; `UniquePolytopes/DefinitionsAgree.lean` proves this by `rfl` for items 1 to 5, 10 and the flag numbers, and `isPyramid_iff` in `UniquePolytopes/Solution.lean` proves it for the pyramid of a polytope. `UniquePolytopes/UsualForms.lean` proves that items 3, 4 and 12 are the usual notions for convex hulls and ideals.
 
@@ -144,12 +144,21 @@ def IsoZ {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ
 
 ## 2. The main theorems
 
-For Theorems 1.1 to 1.5 the statement is a definition of type `Prop`, and the theorem of the named declaration has exactly this type. Theorem 1.2 has two proofs: `theorem_1_2` follows from Remark 1.3 (b), and `count_four` has the printed proof and the same statement in the terms of `Library/`. `PU6.IsPolytope` and `PU6.ProjectivelyUnique` are items 1 and 5. `Supp v a` says that `a` is a list of facet forms.
+For Theorems 1.1 to 1.5 and for Theorem 1.1 of version 1 the statement is a definition of type `Prop`, and the theorem of the named declaration has exactly this type. Theorem 1.2 has two proofs: `theorem_1_2` follows from Remark 1.3 (b), and `count_four` has the printed proof and the same statement in the terms of `Library/`. `PU6.IsPolytope` and `PU6.ProjectivelyUnique` are items 1 and 5. `Supp v a` says that `a` is a list of facet forms.
 
 **Theorem 1.1.** Declaration: `UniquePolytopes.Solution.theorem_1_1`. Source: `UniquePolytopes/Challenge.lean`, line 190
 
 ```lean
 def Theorem_1_1 : Prop :=
+  ∀ d : ℕ, 4 ≤ d →
+    (∀ N : ℕ, 105 + (d - 4) ≤ N → ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v ∧ ∀ i k, ∃ q : ℚ, v i k = q) ∧
+      InfinitelyManyTypes (d := d) fun v => ProjectivelyUnique v
+```
+
+**Theorem 1.1 of version 1 of the paper.** It has $N\ge384+(d-4)$ and no statement on the coordinates. Declaration: `UniquePolytopes.Solution.theorem_1_1_version_1`. Source: `UniquePolytopes/Challenge.lean`, line 244
+
+```lean
+def Theorem_1_1_version_1 : Prop :=
   ∀ d : ℕ, 4 ≤ d →
     (∀ N : ℕ, 384 + (d - 4) ≤ N → ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v) ∧
       InfinitelyManyTypes (d := d) fun v => ProjectivelyUnique v
@@ -213,6 +222,7 @@ Output of `#print axioms` with the toolchain `leanprover/lean4:v4.36.0-rc1`:
 
 ```
 'UniquePolytopes.Solution.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniquePolytopes.Solution.theorem_1_1_version_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UniquePolytopes.Solution.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UniquePolytopes.count_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UniquePolytopes.Solution.theorem_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,6 @@
 # Verification guide, continued: the statements that version 2 of the paper adds
 
-This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.1`. It has the last rows of `CLAIMS.tsv`, in the same form as [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md). "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
+This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.2`. It has the last rows of `CLAIMS.tsv`, in the same form as [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md). "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
 
 ### 11.8, proposition
 
@@ -2291,7 +2291,7 @@ theorem PT4.LinB.T3_simplicial {ι : Type} [Fintype ι] (v : ι → Fin 4 → �
 
 **Informal statement** (printed text):
 
-> For which $N$ with $10\le N\le18$ is there a projectively unique $4$-polytope with $N$ vertices? The types in the list of Shephard have at most nine vertices [Adiprasito and Ziegler, Table A.1], and there is an example for each $N\ge19$. For $N\ge21$ this is Remark 1.3 (a), which is proved in [CU, Theorem 1.2]. For $N=19$ and $N=20$ there are formal proofs in Lean, and we do not print a proof; [...]. With pyramids one gets a projectively unique $d$-polytope with $N$ vertices for all $d\ge4$ and $N\ge d+15$.
+> For which $N$ with $10\le N\le18$ is there a projectively unique $4$-polytope with $N$ vertices? The types in the list of Shephard have at most nine vertices [Adiprasito and Ziegler, Table A.1], and there is an example for each $N\ge19$. For $N\ge21$ this is Remark 1.3 (a), which is proved in [CU, Theorem 1.2]. For $N=19$ and $N=20$ there are formal proofs in Lean, and we do not print a proof; [...]. With pyramids one gets a projectively unique $d$-polytope with $N$ vertices for all $d\ge4$ and $N\ge d+15$. These examples need not be rational. For which $N$ with $10\le N\le104$ is there a projectively unique $4$-polytope with $N$ vertices that all have rational coordinates?
 
 **Status:** proved.
 
@@ -2366,5 +2366,740 @@ theorem UniquePolytopes.VertexNumbers.every_number (d : ℕ) (hd : 4 ≤ d) (N :
 - Two separate AI readers, one for 19 and one for 20 vertices, read the library theorems (`PT4.R19.r19`, `PT4.R19.projectively_unique_19`, `PT4.R19.projectively_unique_all_dim`, `PT4.R20.projectively_unique_20`, `PT4.R20.projectively_unique_all_dim`, `PT4.R20.every_vertex_number`, `PT4.R20.every_vertex_number_all_dim`) without the proofs. They found that each one says what its words say: there is such a polytope with 19 vertices and exactly the 26 listed facets; with 20 vertices; with each number $N\ge d+16$.
 - `nineteen`, `nineteen_facets` and `twenty` are these theorems for the definitions of `Challenge.lean`. `every_number` joins the cases $N=d+15$ and $N\ge d+16$. A separate AI reader compared these four theorems and the definitions of `Challenge.lean` with question (1) and with the note on formal verification at the end of the paper, without the proofs: FAITHFUL for each of the four. `nineteen_facets` says more than the print, which gives no facets; the reader did not have the table `Tab19` and did not check it. `every_number` states the existence only, and not that the polytope is a pyramid.
 - The proof for 19 vertices uses large computations: a table of integers that the kernel of Lean checks. The table was found by a program that is not in this repository and that the proof does not trust.
+- For rational coordinates, `UniquePolytopes.RationalVertexNumbers.rational_every_number_four` has each $N\ge105$. The last sentence of the print asks a question and has no Lean statement.
 - Not stated: the numbers $N\le18$, the face numbers of the polytopes, and a list of the facets of the polytope with 20 vertices.
 - The facts of the cited table (the types in the list of Shephard have at most nine vertices) have no Lean statement.
+
+### text after Theorem 1.1: Theorem 1.1 of version 1 follows from the present one
+
+**Informal statement:** Theorem 1.1 of the present version implies Theorem 1.1 of version 1 of the paper, each $N\ge384+(d-4)$. The entry of the theorem of version 1 is in Section 1 of [VERIFY.md](VERIFY.md).
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.RationalVertexNumbers.first_version` (file `UniquePolytopes/RationalVertexNumbers.lean`):
+
+```lean
+theorem UniquePolytopes.RationalVertexNumbers.first_version : UniquePolytopes.Challenge.Theorem_1_1_version_1
+
+def UniquePolytopes.Challenge.Theorem_1_1_version_1 : Prop :=
+∀ (d : ℕ),
+  4 ≤ d →
+    (∀ (N : ℕ),
+        384 + (d - 4) ≤ N →
+          ∃ (v : Fin N → Fin d → ℝ),
+            UniquePolytopes.Challenge.IsPolytope v ∧ UniquePolytopes.Challenge.ProjectivelyUnique v) ∧
+      UniquePolytopes.Challenge.InfinitelyManyTypes fun {ι : Type} (v : ι → Fin d → ℝ) ↦
+        UniquePolytopes.Challenge.ProjectivelyUnique v
+```
+
+```text
+'UniquePolytopes.RationalVertexNumbers.first_version' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Definitions of the project:** [`UniquePolytopes.Challenge.Theorem_1_1_version_1`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-challenge-theorem-1-1-version-1), [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.InfinitelyManyTypes`](VERIFY.md#def-uniquepolytopes-challenge-infinitelymanytypes), [`UniquePolytopes.Challenge.ProjectivelyUnique`](VERIFY.md#def-uniquepolytopes-challenge-projectivelyunique), [`UniquePolytopes.Challenge.CombEquiv`](VERIFY.md#def-uniquepolytopes-challenge-combequiv), [`UniquePolytopes.Challenge.IsCombIso`](VERIFY.md#def-uniquepolytopes-challenge-iscombiso), [`UniquePolytopes.Challenge.IsFace`](VERIFY.md#def-uniquepolytopes-challenge-isface), [`UniquePolytopes.Challenge.IsProjIso`](VERIFY.md#def-uniquepolytopes-challenge-isprojiso).
+
+### 14.1, definition
+
+**Informal statement** (printed text):
+
+> Let $\mathcal K$ be a finite set of centres. Let $S(\mathcal K)$ be the set of all sites at which the functions $w_{a,b}$ with $(a,b)\in\mathcal K$ and $w_1,\dots,w_5$ are non-negative. The set $\mathcal K$ is admissible for $(m,n)$ if the following holds.
+> (S1) Each integer from $3$ to $2m-3$ is the first coordinate of a centre in $\mathcal K$, and each integer from $3$ to $2n-3$ is the second coordinate of one.
+> (S2) For each centre in $\mathcal K$, at least three corners of each of its two rectangles are in $S(\mathcal K)$.
+> (S3) The twenty contacts in Table 14.1 are in $S(\mathcal K)$.
+
+**Status:** definition.
+
+**Lean definition** `UniquePolytopes.AsPrinted.Section14.Admissible` (file `UniquePolytopes/AsPrinted.lean`): its text is in [`UniquePolytopes.AsPrinted.Section14.Admissible`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-admissible).
+
+```text
+'UniquePolytopes.AsPrinted.Section14.Admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**Lean definition** `RatPU.Adm` (file `Library/Rational/Defs.lean`): its text is in [`RatPU.Adm`](VERIFY-DEFINITIONS.md#def-ratpu-adm).
+
+```text
+'RatPU.Adm' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**Definitions of the project:** [`UniquePolytopes.AsPrinted.Section14.Admissible`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-admissible), [`UniquePolytopes.AsPrinted.Section14.R`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-r-capital), [`UniquePolytopes.AsPrinted.Section14.ThreeCorners`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-threecorners), [`UniquePolytopes.AsPrinted.Section14.contacts`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-contacts), [`UniquePolytopes.AsPrinted.Section14.S`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-s), [`UniquePolytopes.AsPrinted.Section14.r`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-r), [`UniquePolytopes.AsPrinted.Section14.IsCentre`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-iscentre), [`UniquePolytopes.AsPrinted.Section14.w`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-w), [`UniquePolytopes.AsPrinted.Section14.ws`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-ws), [`UniquePolytopes.AsPrinted.Section14.Dl`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-dl), [`UniquePolytopes.AsPrinted.Section14.q`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-q), [`RatPU.Adm`](VERIFY-DEFINITIONS.md#def-ratpu-adm), [`RatPU.spec`](VERIFY-DEFINITIONS.md#def-ratpu-spec), [`RatPU.Z5`](VERIFY-DEFINITIONS.md#def-ratpu-z5), [`RatPU.site`](VERIFY-DEFINITIONS.md#def-ratpu-site), [`RatPU.rr`](VERIFY-DEFINITIONS.md#def-ratpu-rr), [`RatPU.Three`](VERIFY-DEFINITIONS.md#def-ratpu-three), [`RatPU.req`](VERIFY-DEFINITIONS.md#def-ratpu-req), [`RatPU.ord`](VERIFY-DEFINITIONS.md#def-ratpu-ord), [`RatPU.X1`](VERIFY-DEFINITIONS.md#def-ratpu-x1), [`RatPU.Zf`](VERIFY-DEFINITIONS.md#def-ratpu-zf), [`RatPU.Y1`](VERIFY-DEFINITIONS.md#def-ratpu-y1), [`RatPU.X2`](VERIFY-DEFINITIONS.md#def-ratpu-x2), [`RatPU.Y2`](VERIFY-DEFINITIONS.md#def-ratpu-y2), [`RatPU.mixed`](VERIFY-DEFINITIONS.md#def-ratpu-mixed), [`RatPU.dl`](VERIFY-DEFINITIONS.md#def-ratpu-dl).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `Adm m n O S` is for a set `O` of centres and a set `S` of sites. `nnO` and `nnS` say that all these functions are non-negative on `S`, so `S` is a subset of $S(\mathcal K)$ and can be smaller. `cen` says that `O` has only centres, `cenA` and `cenB` are (S1), `rect1` and `rect2` are (S2), and `sp` is (S3). `hm`, `hn` are $m,n\ge11$.
+- `col` and `row` say that `S` meets each column and each row. The paper derives this from (S1) and (S2); in Lean it is a part of the definition.
+- If `Adm m n O S` holds, then (S1), (S2) and (S3) hold for $S(\mathcal K)$, because $S\subseteq S(\mathcal K)$. This is `of_adm` in `AsPrinted.lean`.
+- A site `(x, z)` is the vector `site (x, z)` $=(1,x,x^2,z,z^2)$, and a function $c_0+c_1x+c_2x^2+c_3z+c_4z^2$ is the vector of its five coefficients. `pts m n S` is the set $E(\mathcal K)$ (for `S` in place of $S(\mathcal K)$), and `sel m n O` is the set of the basic functions.
+- `Section14.Admissible` in `AsPrinted.lean` is the printed definition, for the full set $S(\mathcal K)$ (`Section14.S`). `adm_of` and `of_adm` there show that it gives `Adm` for this set, and that `Adm` for any set of sites gives it. An AI system wrote this definition from the print. No separate reader has compared the two definitions with the print.
+
+### 14.2, lemma
+
+**Informal statement** (printed text):
+
+> Let $\mathcal K$ be admissible. The basic functions of $\mathcal K$ are extreme for $\mathcal K$, and no two of them are proportional.
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.AsPrinted.Section14.count` (file `UniquePolytopes/AsPrinted.lean`):
+
+```lean
+theorem UniquePolytopes.AsPrinted.Section14.count : UniquePolytopes.AsPrinted.Section14.Count
+
+def UniquePolytopes.AsPrinted.Section14.Count : Prop :=
+∀ (m n : ℤ) (K : Finset (ℤ × ℤ)),
+  UniquePolytopes.AsPrinted.Section14.Admissible m n K →
+    ↑(UniquePolytopes.AsPrinted.Section14.basic m n K).ncard = m + n + 10 + ↑K.card
+```
+
+```text
+'UniquePolytopes.AsPrinted.Section14.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.AsPrinted.Section14.lemma_14_2` (file `UniquePolytopes/AsPrinted.lean`):
+
+```lean
+theorem UniquePolytopes.AsPrinted.Section14.lemma_14_2 : UniquePolytopes.AsPrinted.Section14.Lemma_14_2
+
+def UniquePolytopes.AsPrinted.Section14.Lemma_14_2 : Prop :=
+∀ (m n : ℤ) (K : Finset (ℤ × ℤ)),
+  UniquePolytopes.AsPrinted.Section14.Admissible m n K →
+    (∀ F ∈ UniquePolytopes.AsPrinted.Section14.basic m n K, UniquePolytopes.AsPrinted.Section14.Extreme m n K F) ∧
+      UniquePolytopes.AsPrinted.Section14.NoTwoProportional (UniquePolytopes.AsPrinted.Section14.basic m n K)
+```
+
+```text
+'UniquePolytopes.AsPrinted.Section14.lemma_14_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `RatPU.B0_adm` (file `Library/Rational/BasicFunctions.lean`):
+
+```lean
+theorem RatPU.B0_adm (m n : ℤ) (O : Finset (ℤ × ℤ)) (S : Set (ℤ × ℤ)) (h : RatPU.Adm m n O S) :
+  ∃ (H : Finset RatPU.Z5),
+    ↑H = RatPU.sel m n O ∧ RatPU.DualData (RatPU.pts m n S) (RatPU.sel m n O) H ∧ ↑H.card = m + n + 10 + ↑O.card
+```
+
+```text
+'RatPU.B0_adm' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `RatPU.Adm m n O S` (named `h`)
+
+**Definitions of the project:** [`UniquePolytopes.AsPrinted.Section14.Count`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-count), [`UniquePolytopes.AsPrinted.Section14.Admissible`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-admissible), [`UniquePolytopes.AsPrinted.Section14.basic`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-basic), [`UniquePolytopes.AsPrinted.Section14.Fn`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.R`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-r-capital), [`UniquePolytopes.AsPrinted.Section14.ThreeCorners`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-threecorners), [`UniquePolytopes.AsPrinted.Section14.contacts`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-contacts), [`UniquePolytopes.AsPrinted.Section14.S`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-s), [`UniquePolytopes.AsPrinted.Section14.r`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-r), [`UniquePolytopes.AsPrinted.Section14.IsCentre`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-iscentre), [`UniquePolytopes.AsPrinted.Section14.w`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-w), [`UniquePolytopes.AsPrinted.Section14.ws`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-ws), [`UniquePolytopes.AsPrinted.Section14.Dl`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-dl), [`UniquePolytopes.AsPrinted.Section14.q`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-q), [`UniquePolytopes.AsPrinted.Section14.ev`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-ev), [`UniquePolytopes.AsPrinted.Section14.Lemma_14_2`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-lemma-14-2), [`UniquePolytopes.AsPrinted.Section14.NoTwoProportional`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-notwoproportional), [`UniquePolytopes.AsPrinted.Section14.Extreme`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-extreme), [`UniquePolytopes.AsPrinted.Section14.Proportional`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-proportional), [`UniquePolytopes.AsPrinted.Section14.E`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-e), [`UniquePolytopes.AsPrinted.Section14.sigP`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-sigp), [`UniquePolytopes.AsPrinted.Section14.rhoP`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-rhop), [`UniquePolytopes.AsPrinted.Section14.sigM`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-sigm), [`UniquePolytopes.AsPrinted.Section14.rhoM`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-rhom), [`RatPU.sel`](VERIFY-DEFINITIONS.md#def-ratpu-sel), [`RatPU.DualData`](VERIFY-DEFINITIONS.md#def-ratpu-dualdata), [`RatPU.Z5`](VERIFY-DEFINITIONS.md#def-ratpu-z5), [`RatPU.pts`](VERIFY-DEFINITIONS.md#def-ratpu-pts), [`RatPU.Adm`](VERIFY-DEFINITIONS.md#def-ratpu-adm), [`RatPU.ht`](VERIFY-DEFINITIONS.md#def-ratpu-ht), [`RatPU.Kf`](VERIFY-DEFINITIONS.md#def-ratpu-kf), [`RatPU.spec`](VERIFY-DEFINITIONS.md#def-ratpu-spec), [`RatPU.Hf`](VERIFY-DEFINITIONS.md#def-ratpu-hf), [`RatPU.ord`](VERIFY-DEFINITIONS.md#def-ratpu-ord), [`RatPU.X1`](VERIFY-DEFINITIONS.md#def-ratpu-x1), [`RatPU.Zf`](VERIFY-DEFINITIONS.md#def-ratpu-zf), [`RatPU.Y1`](VERIFY-DEFINITIONS.md#def-ratpu-y1), [`RatPU.X2`](VERIFY-DEFINITIONS.md#def-ratpu-x2), [`RatPU.Y2`](VERIFY-DEFINITIONS.md#def-ratpu-y2), [`RatPU.mixed`](VERIFY-DEFINITIONS.md#def-ratpu-mixed), [`RatPU.rr`](VERIFY-DEFINITIONS.md#def-ratpu-rr), [`RatPU.dl`](VERIFY-DEFINITIONS.md#def-ratpu-dl), [`RatPU.toR`](VERIFY-DEFINITIONS.md#def-ratpu-tor), [`RatPU.Vp`](VERIFY-DEFINITIONS.md#def-ratpu-vp), [`RatPU.site`](VERIFY-DEFINITIONS.md#def-ratpu-site), [`RatPU.Um`](VERIFY-DEFINITIONS.md#def-ratpu-um), [`RatPU.Vm`](VERIFY-DEFINITIONS.md#def-ratpu-vm), [`RatPU.Up`](VERIFY-DEFINITIONS.md#def-ratpu-up), [`RatPU.Three`](VERIFY-DEFINITIONS.md#def-ratpu-three), [`RatPU.req`](VERIFY-DEFINITIONS.md#def-ratpu-req).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `H` is the set of the basic functions. In `DualData X F H` the fields `nonneg`, `pos` and `rank` say that each function in `H` is extreme: it is non-negative at the forms in `X`, positive at one of them, and the forms at which it is $0$ have the common kernel spanned by it. `indep` says that no two functions in `H` are proportional, and `span` says that they span the space.
+- The theorem also has the number $m+n+10+|\mathcal K|$ of the basic functions, which the paper counts in the text before the lemma.
+- The set of sites can be smaller than $S(\mathcal K)$; see Definition 14.1.
+- `Section14.lemma_14_2` in `AsPrinted.lean` is the printed lemma, and `Section14.count` is the number of the basic functions. An AI system wrote this statement from the print, and Lean proved it from the theorems of `Library/Rational/`. No separate reader has compared it with the print.
+
+### 14.3, theorem
+
+**Informal statement** (printed text):
+
+> Let $\mathcal K$ be admissible for $(m,n)$. Let $\mathcal G\subset\mathcal F$ be a finite set of functions with rational coefficients that contains the basic functions of $\mathcal K$. Suppose that all functions in $\mathcal G$ are extreme for $\mathcal K$ and that no two of them are proportional. Then there are a linear bijection from $\mathcal F$ to $\mathbb R^5$ and a $4$-polytope $P(\mathcal G)$ with rational vertices such that the bijection maps the functions in $\mathcal G$ to positive multiples of the vectors of the vertices. This polytope has exactly $|\mathcal G|$ vertices, and it is projectively unique.
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.AsPrinted.Section14.theorem_14_3` (file `UniquePolytopes/AsPrinted.lean`):
+
+```lean
+theorem UniquePolytopes.AsPrinted.Section14.theorem_14_3 : UniquePolytopes.AsPrinted.Section14.Theorem_14_3
+
+def UniquePolytopes.AsPrinted.Section14.Theorem_14_3 : Prop :=
+∀ (m n : ℤ) (K : Finset (ℤ × ℤ)),
+  UniquePolytopes.AsPrinted.Section14.Admissible m n K →
+    ∀ (G : Finset UniquePolytopes.AsPrinted.Section14.Fn),
+      (∀ F ∈ G, ∀ (i : Fin 5), ∃ (t : ℚ), F i = ↑t) →
+        UniquePolytopes.AsPrinted.Section14.basic m n K ⊆ ↑G →
+          (∀ F ∈ G, UniquePolytopes.AsPrinted.Section14.Extreme m n K F) →
+            UniquePolytopes.AsPrinted.Section14.NoTwoProportional ↑G →
+              ∃ (e : UniquePolytopes.AsPrinted.Section14.Fn ≃ₗ[ℝ] Fin 5 → ℝ) (P : Set (Fin 4 → ℝ)),
+                UniquePolytopes.AsPrinted.IsPolytope P ∧
+                  UniquePolytopes.AsPrinted.ProjectivelyUnique P ∧
+                    (UniquePolytopes.AsPrinted.Vertices P).ncard = G.card ∧
+                      (∀ v ∈ UniquePolytopes.AsPrinted.Vertices P, ∀ (i : Fin 4), ∃ (t : ℚ), v i = ↑t) ∧
+                        ∃ (p : UniquePolytopes.AsPrinted.Section14.Fn → Fin 4 → ℝ),
+                          Set.BijOn p (↑G) (UniquePolytopes.AsPrinted.Vertices P) ∧
+                            ∀ F ∈ G, ∃ (c : ℝ), 0 < c ∧ e F = c • UniquePolytopes.AsPrinted.lift (p F)
+```
+
+```text
+'UniquePolytopes.AsPrinted.Section14.theorem_14_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `RatPU.partA_proved` (file `Library/Rational/FormsRecovered.lean`):
+
+```lean
+theorem RatPU.partA_proved (m n : ℤ) (O : Finset (ℤ × ℤ)) (S : Set (ℤ × ℤ)) (h : RatPU.Adm m n O S) :
+  RatPU.Rigid (RatPU.pts m n S) (RatPU.sel m n O)
+```
+
+```text
+'RatPU.partA_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `RatPU.Adm m n O S` (named `h`)
+
+**Lean theorem** `RatPU.partB_dual_proved` (file `Library/Rational/Polytopes.lean`):
+
+```lean
+theorem RatPU.partB_dual_proved (X F : Set RatPU.Z5) (H : Finset RatPU.Z5) (hR : RatPU.Rigid X F) (hD : RatPU.DualData X F H)
+  (d : ℕ) (hd : 4 ≤ d) : RatPU.Good d (H.card + (d - 4))
+```
+
+```text
+'RatPU.partB_dual_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `RatPU.Rigid X F` (named `hR`)
+  - `RatPU.DualData X F H` (named `hD`)
+  - `4 ≤ d` (named `hd`)
+
+**Definitions of the project:** [`UniquePolytopes.AsPrinted.Section14.Theorem_14_3`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-theorem-14-3), [`UniquePolytopes.AsPrinted.Section14.Admissible`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-admissible), [`UniquePolytopes.AsPrinted.lift`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-lift), [`UniquePolytopes.AsPrinted.Section14.basic`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-basic), [`UniquePolytopes.AsPrinted.Section14.Fn`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-projectivelyunique), [`UniquePolytopes.AsPrinted.Section14.NoTwoProportional`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-notwoproportional), [`UniquePolytopes.AsPrinted.IsPolytope`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-ispolytope), [`UniquePolytopes.AsPrinted.Vertices`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-vertices), [`UniquePolytopes.AsPrinted.Section14.Extreme`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-extreme), [`UniquePolytopes.AsPrinted.Section14.R`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-r-capital), [`UniquePolytopes.AsPrinted.Section14.ThreeCorners`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-threecorners), [`UniquePolytopes.AsPrinted.Section14.contacts`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-contacts), [`UniquePolytopes.AsPrinted.Section14.S`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-s), [`UniquePolytopes.AsPrinted.Section14.r`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-r), [`UniquePolytopes.AsPrinted.Section14.IsCentre`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-iscentre), [`UniquePolytopes.AsPrinted.Section14.w`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-w), [`UniquePolytopes.AsPrinted.Section14.ws`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-ws), [`UniquePolytopes.AsPrinted.Section14.Dl`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-dl), [`UniquePolytopes.AsPrinted.Section14.q`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-q), [`UniquePolytopes.AsPrinted.Section14.ev`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-ev), [`UniquePolytopes.AsPrinted.FaceLattice`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-facelattice), [`UniquePolytopes.AsPrinted.IsFace`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-isface), [`UniquePolytopes.AsPrinted.projMap`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-projmap), [`UniquePolytopes.AsPrinted.Section14.Proportional`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-proportional), [`UniquePolytopes.AsPrinted.Section14.E`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-e), [`UniquePolytopes.AsPrinted.Section14.sigP`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-sigp), [`UniquePolytopes.AsPrinted.Section14.rhoP`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-rhop), [`UniquePolytopes.AsPrinted.Section14.sigM`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-sigm), [`UniquePolytopes.AsPrinted.Section14.rhoM`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-rhom), [`RatPU.Rigid`](VERIFY-DEFINITIONS.md#def-ratpu-rigid), [`RatPU.sel`](VERIFY-DEFINITIONS.md#def-ratpu-sel), [`RatPU.pts`](VERIFY-DEFINITIONS.md#def-ratpu-pts), [`RatPU.Adm`](VERIFY-DEFINITIONS.md#def-ratpu-adm), [`RatPU.toR`](VERIFY-DEFINITIONS.md#def-ratpu-tor), [`RatPU.Z5`](VERIFY-DEFINITIONS.md#def-ratpu-z5), [`RatPU.ht`](VERIFY-DEFINITIONS.md#def-ratpu-ht), [`RatPU.Kf`](VERIFY-DEFINITIONS.md#def-ratpu-kf), [`RatPU.spec`](VERIFY-DEFINITIONS.md#def-ratpu-spec), [`RatPU.Hf`](VERIFY-DEFINITIONS.md#def-ratpu-hf), [`RatPU.ord`](VERIFY-DEFINITIONS.md#def-ratpu-ord), [`RatPU.X1`](VERIFY-DEFINITIONS.md#def-ratpu-x1), [`RatPU.Zf`](VERIFY-DEFINITIONS.md#def-ratpu-zf), [`RatPU.Y1`](VERIFY-DEFINITIONS.md#def-ratpu-y1), [`RatPU.X2`](VERIFY-DEFINITIONS.md#def-ratpu-x2), [`RatPU.Y2`](VERIFY-DEFINITIONS.md#def-ratpu-y2), [`RatPU.mixed`](VERIFY-DEFINITIONS.md#def-ratpu-mixed), [`RatPU.rr`](VERIFY-DEFINITIONS.md#def-ratpu-rr), [`RatPU.dl`](VERIFY-DEFINITIONS.md#def-ratpu-dl), [`RatPU.Vp`](VERIFY-DEFINITIONS.md#def-ratpu-vp), [`RatPU.site`](VERIFY-DEFINITIONS.md#def-ratpu-site), [`RatPU.Um`](VERIFY-DEFINITIONS.md#def-ratpu-um), [`RatPU.Vm`](VERIFY-DEFINITIONS.md#def-ratpu-vm), [`RatPU.Up`](VERIFY-DEFINITIONS.md#def-ratpu-up), [`RatPU.Three`](VERIFY-DEFINITIONS.md#def-ratpu-three), [`RatPU.req`](VERIFY-DEFINITIONS.md#def-ratpu-req), [`RatPU.Good`](VERIFY-DEFINITIONS.md#def-ratpu-good), [`RatPU.DualData`](VERIFY-DEFINITIONS.md#def-ratpu-dualdata), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.IsCombIso`](VERIFY-DEFINITIONS.md#def-pu6-iscombiso), [`PU6.IsProjIso`](VERIFY-DEFINITIONS.md#def-pu6-isprojiso), [`PU6.IsFace`](VERIFY-DEFINITIONS.md#def-pu6-isface).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `Library/Rational/` has two theorems in place of the printed one. `partA_proved` recovers the forms: the zeros and the signs of the basic functions alone fix the vectors in `pts m n S` up to a linear bijection and positive factors (`Rigid`). This is the claim (14.7) of the printed proof. `partB_dual_proved` recovers the vertices from the forms and gives the polytope.
+- `Good d N` says that there is a projectively unique $d$-polytope with $N$ vertices and rational coordinates. So `partB_dual_proved` does not name the linear bijection from $\mathcal F$ to $\mathbb R^5$ of the print; it is in the proof. It is for each $d\ge4$, with $d-4$ pyramids.
+- The functions in $\mathcal G$ have integer coefficients in Lean. Nothing is lost: a function with rational coefficients has a positive multiple with integer coefficients, and this multiple gives the same vertex.
+- The set of sites can be smaller than $S(\mathcal K)$; see Definition 14.1.
+- A separate AI reader compared `partA_proved` with the statement in words in its comment: FAITHFUL. The comment was made more exact after this reading; the Lean statement did not change.
+- Credit: the integer grid, the functions with a centre, the five special functions and the main steps of the reconstruction are due to A. S. Ziegler, *Infinitely many projectively unique polytopes in every dimension at least four*, preprint, version 1, 27 December 2026, doi:10.5281/zenodo.25697872, Sections 2 and 3. Here the roles of vertices and facets are exchanged, as in Section 14 of the paper.
+- `Section14.theorem_14_3` in `AsPrinted.lean` is the whole printed theorem: rational coefficients, the linear bijection, the positive multiples, the number of the vertices, rational coordinates and projective uniqueness. An AI system wrote this statement from the print, and Lean proved it from the theorems of `Library/Rational/`. No separate reader has compared it with the print.
+
+### 14.4, lemma
+
+**Informal statement** (printed text):
+
+> Write $F_1,\dots,F_4$ for the values of $F\in\mathcal F$ at the four contacts of a function in Table 14.1, in the order of the table. Then
+> $2\sigma_-(F)=-F_1+3F_2-3F_3+F_4$ for $w_1$, $2\rho_-(F)=-F_1+3F_2-3F_3+F_4$ for $w_3$, $2\rho_+(F)=3F_1-8F_2+6F_3-F_4$ for $w_5$, $2\sigma_+(F)=-F_1+6F_2-8F_3+3F_4$ for $w_5$.
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.AsPrinted.Section14.lemma_14_4` (file `UniquePolytopes/AsPrinted.lean`):
+
+```lean
+theorem UniquePolytopes.AsPrinted.Section14.lemma_14_4 : UniquePolytopes.AsPrinted.Section14.Lemma_14_4
+
+def UniquePolytopes.AsPrinted.Section14.Lemma_14_4 : Prop :=
+∀ (m n : ℤ) (F : UniquePolytopes.AsPrinted.Section14.Fn),
+  have v := fun (i : Fin 5) (j : Fin 4) ↦
+    UniquePolytopes.AsPrinted.Section14.ev F ↑(UniquePolytopes.AsPrinted.Section14.contacts m n i j).1
+      ↑(UniquePolytopes.AsPrinted.Section14.contacts m n i j).2;
+  2 * UniquePolytopes.AsPrinted.Section14.sigM F = -v 0 0 + 3 * v 0 1 - 3 * v 0 2 + v 0 3 ∧
+    2 * UniquePolytopes.AsPrinted.Section14.rhoM F = -v 2 0 + 3 * v 2 1 - 3 * v 2 2 + v 2 3 ∧
+      2 * UniquePolytopes.AsPrinted.Section14.rhoP m F = 3 * v 4 0 - 8 * v 4 1 + 6 * v 4 2 - v 4 3 ∧
+        2 * UniquePolytopes.AsPrinted.Section14.sigP n F = -v 4 0 + 6 * v 4 1 - 8 * v 4 2 + 3 * v 4 3
+```
+
+```text
+'UniquePolytopes.AsPrinted.Section14.lemma_14_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Definitions of the project:** [`UniquePolytopes.AsPrinted.Section14.Lemma_14_4`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-lemma-14-4), [`UniquePolytopes.AsPrinted.Section14.sigP`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-sigp), [`UniquePolytopes.AsPrinted.Section14.rhoP`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-rhop), [`UniquePolytopes.AsPrinted.Section14.Fn`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.ev`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-ev), [`UniquePolytopes.AsPrinted.Section14.contacts`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-contacts), [`UniquePolytopes.AsPrinted.Section14.sigM`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-sigm), [`UniquePolytopes.AsPrinted.Section14.rhoM`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-rhom).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- The four contacts are those of `Section14.contacts`, in the order of Table 14.1. In `Library/Rational/` these identities are a step inside the proof of `partA_proved`.
+- An AI system wrote this statement from the print, and Lean proved it from the theorems of `Library/Rational/`. No separate reader has compared it with the print.
+
+### 14.5, proposition
+
+**Informal statement** (printed text):
+
+> The following sets are admissible.
+> (a) Let $m=n=25$, and let $\mathcal K_{25}$ be the set of the $45$ centres $(a,b(a))$ of the first row of Table 14.2. It has $105$ basic functions. The $119$ functions in Table 14.3 are extreme for $\mathcal K_{25}$. No two of these $224$ functions are proportional.
+> (b) Let $m=n=32$, and let $\mathcal K_{32}$ be the set of the $59$ centres $(a,b(a))$ of the second row of Table 14.2. It has $133$ basic functions. The $142$ functions in Table 14.4 are extreme for $\mathcal K_{32}$. No two of these $275$ functions are proportional.
+> (c) Let $n=58$, let $m\ge71$ and $0\le j\le2$. Let $\mathcal K_{m,j}$ consist of the $2m-5$ centres $(a,b(a))$ of the last row of Table 14.2 and of the first $j$ of the two centres $(20,59),(60,43)$. It has $3m+63+j$ basic functions.
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.AsPrinted.Section14.prop_14_5_a` (file `UniquePolytopes/AsPrinted.lean`):
+
+```lean
+theorem UniquePolytopes.AsPrinted.Section14.prop_14_5_a : UniquePolytopes.AsPrinted.Section14.Prop_14_5_a
+
+def UniquePolytopes.AsPrinted.Section14.Prop_14_5_a : Prop :=
+UniquePolytopes.AsPrinted.Section14.Admissible 25 25
+    (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row25) ∧
+  (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row25).card = 45 ∧
+    (UniquePolytopes.AsPrinted.Section14.basic 25 25
+            (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row25)).ncard =
+        105 ∧
+      UniquePolytopes.AsPrinted.Section14.add25.length = 119 ∧
+        (∀ f ∈ UniquePolytopes.AsPrinted.Section14.add25,
+            UniquePolytopes.AsPrinted.Section14.Extreme 25 25
+              (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row25)
+              (UniquePolytopes.AsPrinted.Section14.fn f)) ∧
+          (UniquePolytopes.AsPrinted.Section14.basic 25 25
+                    (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row25) ∪
+                  UniquePolytopes.AsPrinted.Section14.fn ''
+                    {f : ℤ × ℤ × ℤ × ℤ × ℤ | f ∈ UniquePolytopes.AsPrinted.Section14.add25}).ncard =
+              224 ∧
+            UniquePolytopes.AsPrinted.Section14.NoTwoProportional
+              (UniquePolytopes.AsPrinted.Section14.basic 25 25
+                  (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row25) ∪
+                UniquePolytopes.AsPrinted.Section14.fn ''
+                  {f : ℤ × ℤ × ℤ × ℤ × ℤ | f ∈ UniquePolytopes.AsPrinted.Section14.add25})
+```
+
+```text
+'UniquePolytopes.AsPrinted.Section14.prop_14_5_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.AsPrinted.Section14.prop_14_5_b` (file `UniquePolytopes/AsPrinted.lean`):
+
+```lean
+theorem UniquePolytopes.AsPrinted.Section14.prop_14_5_b : UniquePolytopes.AsPrinted.Section14.Prop_14_5_b
+
+def UniquePolytopes.AsPrinted.Section14.Prop_14_5_b : Prop :=
+UniquePolytopes.AsPrinted.Section14.Admissible 32 32
+    (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row32) ∧
+  (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row32).card = 59 ∧
+    (UniquePolytopes.AsPrinted.Section14.basic 32 32
+            (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row32)).ncard =
+        133 ∧
+      UniquePolytopes.AsPrinted.Section14.add32.length = 142 ∧
+        (∀ f ∈ UniquePolytopes.AsPrinted.Section14.add32,
+            UniquePolytopes.AsPrinted.Section14.Extreme 32 32
+              (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row32)
+              (UniquePolytopes.AsPrinted.Section14.fn f)) ∧
+          (UniquePolytopes.AsPrinted.Section14.basic 32 32
+                    (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row32) ∪
+                  UniquePolytopes.AsPrinted.Section14.fn ''
+                    {f : ℤ × ℤ × ℤ × ℤ × ℤ | f ∈ UniquePolytopes.AsPrinted.Section14.add32}).ncard =
+              275 ∧
+            UniquePolytopes.AsPrinted.Section14.NoTwoProportional
+              (UniquePolytopes.AsPrinted.Section14.basic 32 32
+                  (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row32) ∪
+                UniquePolytopes.AsPrinted.Section14.fn ''
+                  {f : ℤ × ℤ × ℤ × ℤ × ℤ | f ∈ UniquePolytopes.AsPrinted.Section14.add32})
+```
+
+```text
+'UniquePolytopes.AsPrinted.Section14.prop_14_5_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.AsPrinted.Section14.prop_14_5_c` (file `UniquePolytopes/AsPrinted.lean`):
+
+```lean
+theorem UniquePolytopes.AsPrinted.Section14.prop_14_5_c : UniquePolytopes.AsPrinted.Section14.Prop_14_5_c
+
+def UniquePolytopes.AsPrinted.Section14.Prop_14_5_c : Prop :=
+∀ (b : ℤ → ℤ),
+  UniquePolytopes.AsPrinted.Section14.IsB58 b →
+    ∀ (m : ℤ) (j : ℕ),
+      71 ≤ m →
+        j ≤ 2 →
+          UniquePolytopes.AsPrinted.Section14.Admissible m 58 (UniquePolytopes.AsPrinted.Section14.Kmj b m j) ∧
+            ↑(UniquePolytopes.AsPrinted.Section14.basic m 58 (UniquePolytopes.AsPrinted.Section14.Kmj b m j)).ncard =
+              3 * m + 63 + ↑j
+```
+
+```text
+'UniquePolytopes.AsPrinted.Section14.prop_14_5_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.AsPrinted.Section14.b58_exists` (file `UniquePolytopes/AsPrinted.lean`):
+
+```lean
+theorem UniquePolytopes.AsPrinted.Section14.b58_exists : ∃ (b : ℤ → ℤ), UniquePolytopes.AsPrinted.Section14.IsB58 b
+```
+
+```text
+'UniquePolytopes.AsPrinted.Section14.b58_exists' depends on axioms: [propext, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `RatPU.partB_finite_proved` (file `Library/Rational/SmallNumbers.lean`):
+
+```lean
+theorem RatPU.partB_finite_proved (v : ℕ) (h1 : 105 ≤ v) (h2 : v ≤ 275) : RatPU.Has v
+```
+
+```text
+'RatPU.partB_finite_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `105 ≤ v` (named `h1`)
+  - `v ≤ 275` (named `h2`)
+
+**Lean theorem** `RatPU.partB_family_proved` (file `Library/Rational/LargeNumbers.lean`):
+
+```lean
+theorem RatPU.partB_family_proved (v : ℕ) (h : 276 ≤ v) : RatPU.Has v
+```
+
+```text
+'RatPU.partB_family_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `276 ≤ v` (named `h`)
+
+**Lean theorem** `RatPU.a25` (file `Library/Rational/SmallNumbers.lean`):
+
+```lean
+theorem RatPU.a25 : RatPU.admB 25 25 RatPU.O25 RatPU.R25 = true
+```
+
+```text
+'RatPU.a25' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `RatPU.f25` (file `Library/Rational/SmallNumbers.lean`):
+
+```lean
+theorem RatPU.f25 : RatPU.L25.all (RatPU.okF 25 25 RatPU.R25) = true
+```
+
+```text
+'RatPU.f25' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `RatPU.p25` (file `Library/Rational/SmallNumbers.lean`):
+
+```lean
+theorem RatPU.p25 : RatPU.npB 25 25 RatPU.O25 RatPU.L25 = true
+```
+
+```text
+'RatPU.p25' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `RatPU.a32` (file `Library/Rational/SmallNumbers.lean`):
+
+```lean
+theorem RatPU.a32 : RatPU.admB 32 32 RatPU.O32 RatPU.R32 = true
+```
+
+```text
+'RatPU.a32' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `RatPU.f32` (file `Library/Rational/SmallNumbers.lean`):
+
+```lean
+theorem RatPU.f32 : RatPU.L32.all (RatPU.okF 32 32 RatPU.R32) = true
+```
+
+```text
+'RatPU.f32' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `RatPU.p32` (file `Library/Rational/SmallNumbers.lean`):
+
+```lean
+theorem RatPU.p32 : RatPU.npB 32 32 RatPU.O32 RatPU.L32 = true
+```
+
+```text
+'RatPU.p32' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `RatPU.admB_spec` (file `Library/Rational/Checker.lean`):
+
+```lean
+theorem RatPU.admB_spec {m n : ℕ} {O : List (ℤ × ℤ)} {R : RatPU.Rows} (h : RatPU.admB m n O R = true) :
+  RatPU.Adm (↑m) (↑n) O.toFinset (RatPU.Sof R)
+```
+
+```text
+'RatPU.admB_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `RatPU.admB m n O R = true` (named `h`)
+
+**Lean theorem** `RatPU.okF_spec` (file `Library/Rational/Checker.lean`):
+
+```lean
+theorem RatPU.okF_spec {m n : ℕ} {R : RatPU.Rows} {c : RatPU.Cert} (h : RatPU.okF m n R c = true) : RatPU.Fine m n R c.1
+```
+
+```text
+'RatPU.okF_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `RatPU.okF m n R c = true` (named `h`)
+
+**Lean theorem** `RatPU.has_of` (file `Library/Rational/Checker.lean`):
+
+```lean
+theorem RatPU.has_of (m n : ℕ) (O : List (ℤ × ℤ)) (R : RatPU.Rows) (L : List RatPU.Cert) (h1 : RatPU.admB m n O R = true)
+  (h2 : L.all (RatPU.okF m n R) = true) (h3 : RatPU.npB m n O L = true) (j : ℕ) (hj : j ≤ L.length) :
+  RatPU.Has (m + n + 10 + O.length + j)
+```
+
+```text
+'RatPU.has_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `RatPU.admB m n O R = true` (named `h1`)
+  - `L.all (RatPU.okF m n R) = true` (named `h2`)
+  - `RatPU.npB m n O L = true` (named `h3`)
+  - `j ≤ L.length` (named `hj`)
+
+**Lean theorem** `RatPU.fam_adm` (file `Library/Rational/LargeNumbers.lean`):
+
+```lean
+theorem RatPU.fam_adm {m : ℤ} (hm : 71 ≤ m) (j : ℕ) : RatPU.Adm m 58 (RatPU.Os m j) (RatPU.Sm m (RatPU.Os m j))
+```
+
+```text
+'RatPU.fam_adm' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `71 ≤ m` (named `hm`)
+
+**Lean theorem** `RatPU.Os_card` (file `Library/Rational/LargeNumbers.lean`):
+
+```lean
+theorem RatPU.Os_card {m : ℤ} (hm : 71 ≤ m) {j : ℕ} (hj : j ≤ 2) : ↑(RatPU.Os m j).card = 2 * m - 5 + ↑j
+```
+
+```text
+'RatPU.Os_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `71 ≤ m` (named `hm`)
+  - `j ≤ 2` (named `hj`)
+
+**Definitions of the project:** [`UniquePolytopes.AsPrinted.Section14.Prop_14_5_a`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-prop-14-5-a), [`UniquePolytopes.AsPrinted.Section14.Admissible`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-admissible), [`UniquePolytopes.AsPrinted.Section14.basic`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-basic), [`UniquePolytopes.AsPrinted.Section14.Fn`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.centresOf`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-centresof), [`UniquePolytopes.AsPrinted.Section14.NoTwoProportional`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-notwoproportional), [`UniquePolytopes.AsPrinted.Section14.add25`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-add25), [`UniquePolytopes.AsPrinted.Section14.Extreme`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-extreme), [`UniquePolytopes.AsPrinted.Section14.fn`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-fn), [`UniquePolytopes.AsPrinted.Section14.row25`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-row25), [`UniquePolytopes.AsPrinted.Section14.R`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-r-capital), [`UniquePolytopes.AsPrinted.Section14.ThreeCorners`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-threecorners), [`UniquePolytopes.AsPrinted.Section14.contacts`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-contacts), [`UniquePolytopes.AsPrinted.Section14.S`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-s), [`UniquePolytopes.AsPrinted.Section14.r`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-r), [`UniquePolytopes.AsPrinted.Section14.IsCentre`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-iscentre), [`UniquePolytopes.AsPrinted.Section14.w`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-w), [`UniquePolytopes.AsPrinted.Section14.ws`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-ws), [`UniquePolytopes.AsPrinted.Section14.Dl`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-dl), [`UniquePolytopes.AsPrinted.Section14.q`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-q), [`UniquePolytopes.AsPrinted.Section14.ev`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-ev), [`UniquePolytopes.AsPrinted.Section14.Proportional`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-proportional), [`UniquePolytopes.AsPrinted.Section14.add25p4`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-add25p4), [`UniquePolytopes.AsPrinted.Section14.add25p2`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-add25p2), [`UniquePolytopes.AsPrinted.Section14.add25p0`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-add25p0), [`UniquePolytopes.AsPrinted.Section14.add25p3`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-add25p3), [`UniquePolytopes.AsPrinted.Section14.add25p5`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-add25p5), [`UniquePolytopes.AsPrinted.Section14.add25p1`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-add25p1), [`UniquePolytopes.AsPrinted.Section14.E`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-e), [`UniquePolytopes.AsPrinted.Section14.sigP`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-sigp), [`UniquePolytopes.AsPrinted.Section14.rhoP`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-rhop), [`UniquePolytopes.AsPrinted.Section14.sigM`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-sigm), [`UniquePolytopes.AsPrinted.Section14.rhoM`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-rhom), [`UniquePolytopes.AsPrinted.Section14.Prop_14_5_b`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-prop-14-5-b), [`UniquePolytopes.AsPrinted.Section14.row32`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-row32), [`UniquePolytopes.AsPrinted.Section14.add32`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-add32), [`UniquePolytopes.AsPrinted.Section14.add32p6`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-add32p6), [`UniquePolytopes.AsPrinted.Section14.add32p2`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-add32p2), [`UniquePolytopes.AsPrinted.Section14.add32p3`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-add32p3), [`UniquePolytopes.AsPrinted.Section14.add32p5`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-add32p5), [`UniquePolytopes.AsPrinted.Section14.add32p4`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-add32p4), [`UniquePolytopes.AsPrinted.Section14.add32p7`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-add32p7), [`UniquePolytopes.AsPrinted.Section14.add32p1`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-add32p1), [`UniquePolytopes.AsPrinted.Section14.add32p0`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-add32p0), [`UniquePolytopes.AsPrinted.Section14.Prop_14_5_c`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-prop-14-5-c), [`UniquePolytopes.AsPrinted.Section14.IsB58`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-isb58), [`UniquePolytopes.AsPrinted.Section14.Kmj`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-kmj), [`UniquePolytopes.AsPrinted.Section14.row58`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-row58), [`RatPU.Has`](VERIFY-DEFINITIONS.md#def-ratpu-has), [`RatPU.sel`](VERIFY-DEFINITIONS.md#def-ratpu-sel), [`RatPU.DualData`](VERIFY-DEFINITIONS.md#def-ratpu-dualdata), [`RatPU.Z5`](VERIFY-DEFINITIONS.md#def-ratpu-z5), [`RatPU.pts`](VERIFY-DEFINITIONS.md#def-ratpu-pts), [`RatPU.Adm`](VERIFY-DEFINITIONS.md#def-ratpu-adm), [`RatPU.ht`](VERIFY-DEFINITIONS.md#def-ratpu-ht), [`RatPU.Kf`](VERIFY-DEFINITIONS.md#def-ratpu-kf), [`RatPU.spec`](VERIFY-DEFINITIONS.md#def-ratpu-spec), [`RatPU.Hf`](VERIFY-DEFINITIONS.md#def-ratpu-hf), [`RatPU.ord`](VERIFY-DEFINITIONS.md#def-ratpu-ord), [`RatPU.X1`](VERIFY-DEFINITIONS.md#def-ratpu-x1), [`RatPU.Zf`](VERIFY-DEFINITIONS.md#def-ratpu-zf), [`RatPU.Y1`](VERIFY-DEFINITIONS.md#def-ratpu-y1), [`RatPU.X2`](VERIFY-DEFINITIONS.md#def-ratpu-x2), [`RatPU.Y2`](VERIFY-DEFINITIONS.md#def-ratpu-y2), [`RatPU.mixed`](VERIFY-DEFINITIONS.md#def-ratpu-mixed), [`RatPU.rr`](VERIFY-DEFINITIONS.md#def-ratpu-rr), [`RatPU.dl`](VERIFY-DEFINITIONS.md#def-ratpu-dl), [`RatPU.toR`](VERIFY-DEFINITIONS.md#def-ratpu-tor), [`RatPU.Vp`](VERIFY-DEFINITIONS.md#def-ratpu-vp), [`RatPU.site`](VERIFY-DEFINITIONS.md#def-ratpu-site), [`RatPU.Um`](VERIFY-DEFINITIONS.md#def-ratpu-um), [`RatPU.Vm`](VERIFY-DEFINITIONS.md#def-ratpu-vm), [`RatPU.Up`](VERIFY-DEFINITIONS.md#def-ratpu-up), [`RatPU.Three`](VERIFY-DEFINITIONS.md#def-ratpu-three), [`RatPU.req`](VERIFY-DEFINITIONS.md#def-ratpu-req), [`RatPU.R25`](VERIFY-DEFINITIONS.md#def-ratpu-r25), [`RatPU.admB`](VERIFY-DEFINITIONS.md#def-ratpu-admb), [`RatPU.O25`](VERIFY-DEFINITIONS.md#def-ratpu-o25), [`RatPU.Rows`](VERIFY-DEFINITIONS.md#def-ratpu-rows), [`RatPU.threeB`](VERIFY-DEFINITIONS.md#def-ratpu-threeb), [`RatPU.mx`](VERIFY-DEFINITIONS.md#def-ratpu-mx), [`RatPU.anyR`](VERIFY-DEFINITIONS.md#def-ratpu-anyr), [`RatPU.mv`](VERIFY-DEFINITIONS.md#def-ratpu-mv), [`RatPU.allR`](VERIFY-DEFINITIONS.md#def-ratpu-allr), [`RatPU.F5`](VERIFY-DEFINITIONS.md#def-ratpu-f5), [`RatPU.allS`](VERIFY-DEFINITIONS.md#def-ratpu-alls), [`RatPU.memB`](VERIFY-DEFINITIONS.md#def-ratpu-memb), [`RatPU.sg`](VERIFY-DEFINITIONS.md#def-ratpu-sg), [`RatPU.ordM`](VERIFY-DEFINITIONS.md#def-ratpu-ordm), [`RatPU.specM`](VERIFY-DEFINITIONS.md#def-ratpu-specm), [`RatPU.okF`](VERIFY-DEFINITIONS.md#def-ratpu-okf), [`RatPU.Cert`](VERIFY-DEFINITIONS.md#def-ratpu-cert), [`RatPU.L25`](VERIFY-DEFINITIONS.md#def-ratpu-l25), [`RatPU.pin`](VERIFY-DEFINITIONS.md#def-ratpu-pin), [`RatPU.dt`](VERIFY-DEFINITIONS.md#def-ratpu-dt), [`RatPU.det4`](VERIFY-DEFINITIONS.md#def-ratpu-det4), [`RatPU.pv`](VERIFY-DEFINITIONS.md#def-ratpu-pv), [`RatPU.d3`](VERIFY-DEFINITIONS.md#def-ratpu-d3), [`RatPU.L25p5`](VERIFY-DEFINITIONS.md#def-ratpu-l25p5), [`RatPU.L25p2`](VERIFY-DEFINITIONS.md#def-ratpu-l25p2), [`RatPU.L25p4`](VERIFY-DEFINITIONS.md#def-ratpu-l25p4), [`RatPU.L25p1`](VERIFY-DEFINITIONS.md#def-ratpu-l25p1), [`RatPU.L25p0`](VERIFY-DEFINITIONS.md#def-ratpu-l25p0), [`RatPU.L25p3`](VERIFY-DEFINITIONS.md#def-ratpu-l25p3), [`RatPU.npB`](VERIFY-DEFINITIONS.md#def-ratpu-npb), [`RatPU.mxF`](VERIFY-DEFINITIONS.md#def-ratpu-mxf), [`RatPU.pwB`](VERIFY-DEFINITIONS.md#def-ratpu-pwb), [`RatPU.npF`](VERIFY-DEFINITIONS.md#def-ratpu-npf), [`RatPU.O32`](VERIFY-DEFINITIONS.md#def-ratpu-o32), [`RatPU.R32`](VERIFY-DEFINITIONS.md#def-ratpu-r32), [`RatPU.L32`](VERIFY-DEFINITIONS.md#def-ratpu-l32), [`RatPU.L32p7`](VERIFY-DEFINITIONS.md#def-ratpu-l32p7), [`RatPU.L32p3`](VERIFY-DEFINITIONS.md#def-ratpu-l32p3), [`RatPU.L32p5`](VERIFY-DEFINITIONS.md#def-ratpu-l32p5), [`RatPU.L32p4`](VERIFY-DEFINITIONS.md#def-ratpu-l32p4), [`RatPU.L32p6`](VERIFY-DEFINITIONS.md#def-ratpu-l32p6), [`RatPU.L32p1`](VERIFY-DEFINITIONS.md#def-ratpu-l32p1), [`RatPU.L32p0`](VERIFY-DEFINITIONS.md#def-ratpu-l32p0), [`RatPU.L32p2`](VERIFY-DEFINITIONS.md#def-ratpu-l32p2), [`RatPU.Sof`](VERIFY-DEFINITIONS.md#def-ratpu-sof), [`RatPU.Fine`](VERIFY-DEFINITIONS.md#def-ratpu-fine), [`RatPU.toZ`](VERIFY-DEFINITIONS.md#def-ratpu-toz), [`RatPU.Sm`](VERIFY-DEFINITIONS.md#def-ratpu-sm), [`RatPU.Os`](VERIFY-DEFINITIONS.md#def-ratpu-os), [`RatPU.Ex`](VERIFY-DEFINITIONS.md#def-ratpu-ex), [`RatPU.bb`](VERIFY-DEFINITIONS.md#def-ratpu-bb), [`RatPU.ixB`](VERIFY-DEFINITIONS.md#def-ratpu-ixb), [`RatPU.tabB`](VERIFY-DEFINITIONS.md#def-ratpu-tabb).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Parts (a) and (b) are finite checks of tables of integers. `O25`, `R25`, `L25` are the centres, the sites and the further functions for (a), and `O32`, `R32`, `L32` those for (b). `a25` and `a32` with `admB_spec` say that the sets are admissible, `f25` and `f32` with `okF_spec` say that the further functions are extreme, and `p25` and `p32` with the proof of `has_of` that no two functions are proportional. The kernel of Lean does the calculations (`decide +kernel`).
+- A script outside this repository compared the tables: the centres and the further functions of `Library/Rational/Tables.lean` and the first $132$ values $b(a)$ of `Library/Rational/LargeNumbers.lean` are those of Tables 14.2 to 14.4, in the same order, and `R25` and `R32` are the full sets $S(\mathcal K_{25})$ and $S(\mathcal K_{32})$, with $286$ and $546$ sites. `AsPrinted.lean` now has these equalities in Lean.
+- Part (c) is `fam_adm` and `Os_card`: the set `Os m j` is admissible and has $2m-5+j$ centres. With `B0_adm` it has $m+58+10+2m-5+j=3m+63+j$ basic functions.
+- `Has N` says that there are such an admissible set and a set of $N$ functions as in Theorem 14.3. `partB_finite_proved` and `partB_family_proved` have the conclusion that the proof of Theorem 1.1 uses: `Has N` for $105\le N\le275$ and for $N\ge276$.
+- `Section14.prop_14_5_a`, `prop_14_5_b` and `prop_14_5_c` in `AsPrinted.lean` are the three printed parts with the printed tables. Lean checks there that the centres and the functions are those of `Library/Rational/Tables.lean`, and that the listed sites are the full sets $S(\mathcal K_{25})$ and $S(\mathcal K_{32})$. `b58_exists` says that there is a function $b(a)$ as in the last row of Table 14.2. An AI system wrote these statements; the numbers of the tables came from the source of the paper by a script. No separate reader has compared them with the print.
+
+### Section 14: formulas and Table 14.1, formulas (14.1), (14.3), (14.5), (14.9), (14.10) and Table 14.1
+
+**Informal statement** (printed text):
+
+> At the other end forms the functions are positive.
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.AsPrinted.Section14.eq_14_1` (file `UniquePolytopes/AsPrinted.lean`):
+
+```lean
+theorem UniquePolytopes.AsPrinted.Section14.eq_14_1 : UniquePolytopes.AsPrinted.Section14.Eq_14_1
+
+def UniquePolytopes.AsPrinted.Section14.Eq_14_1 : Prop :=
+∀ (m n : ℤ) (F : UniquePolytopes.AsPrinted.Section14.Fn),
+  (UniquePolytopes.AsPrinted.Section14.rhoM F = F 2 - F 1 ∧
+      UniquePolytopes.AsPrinted.Section14.rhoP m F = (2 * ↑m + 1) * F 2 + F 1 ∧
+        UniquePolytopes.AsPrinted.Section14.sigM F = F 4 - F 3 ∧
+          UniquePolytopes.AsPrinted.Section14.sigP n F = (2 * ↑n + 1) * F 4 + F 3) ∧
+    ∀ (t : ℝ),
+      UniquePolytopes.AsPrinted.Section14.rhoM F =
+          UniquePolytopes.AsPrinted.Section14.ev F (-1) t - UniquePolytopes.AsPrinted.Section14.ev F 0 t ∧
+        UniquePolytopes.AsPrinted.Section14.rhoP m F =
+            UniquePolytopes.AsPrinted.Section14.ev F (↑m + 1) t - UniquePolytopes.AsPrinted.Section14.ev F (↑m) t ∧
+          UniquePolytopes.AsPrinted.Section14.sigM F =
+              UniquePolytopes.AsPrinted.Section14.ev F t (-1) - UniquePolytopes.AsPrinted.Section14.ev F t 0 ∧
+            UniquePolytopes.AsPrinted.Section14.sigP n F =
+              UniquePolytopes.AsPrinted.Section14.ev F t (↑n + 1) - UniquePolytopes.AsPrinted.Section14.ev F t ↑n
+```
+
+```text
+'UniquePolytopes.AsPrinted.Section14.eq_14_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.AsPrinted.Section14.eq_14_3` (file `UniquePolytopes/AsPrinted.lean`):
+
+```lean
+theorem UniquePolytopes.AsPrinted.Section14.eq_14_3 : UniquePolytopes.AsPrinted.Section14.Eq_14_3
+
+def UniquePolytopes.AsPrinted.Section14.Eq_14_3 : Prop :=
+∀ (m n a b A B L : ℤ) (F : UniquePolytopes.AsPrinted.Section14.Fn),
+  (∀ (x z : ℝ), UniquePolytopes.AsPrinted.Section14.ev F x z = UniquePolytopes.AsPrinted.Section14.q a b A B L x z) →
+    UniquePolytopes.AsPrinted.Section14.rhoM F = 4 * ↑A * (1 + ↑a) ∧
+      UniquePolytopes.AsPrinted.Section14.rhoP m F = 4 * ↑A * (2 * ↑m + 1 - ↑a) ∧
+        UniquePolytopes.AsPrinted.Section14.sigM F = 4 * ↑B * (1 + ↑b) ∧
+          UniquePolytopes.AsPrinted.Section14.sigP n F = 4 * ↑B * (2 * ↑n + 1 - ↑b)
+```
+
+```text
+'UniquePolytopes.AsPrinted.Section14.eq_14_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.AsPrinted.Section14.eq_14_5` (file `UniquePolytopes/AsPrinted.lean`):
+
+```lean
+theorem UniquePolytopes.AsPrinted.Section14.eq_14_5 : UniquePolytopes.AsPrinted.Section14.Eq_14_5
+
+def UniquePolytopes.AsPrinted.Section14.Eq_14_5 : Prop :=
+∀ (c : ℤ × ℤ) (x z : ℤ), 5 ≤ |2 * x - c.1| ∨ 5 ≤ |2 * z - c.2| → 0 < UniquePolytopes.AsPrinted.Section14.w c ↑x ↑z
+```
+
+```text
+'UniquePolytopes.AsPrinted.Section14.eq_14_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.AsPrinted.Section14.eq_14_9` (file `UniquePolytopes/AsPrinted.lean`):
+
+```lean
+theorem UniquePolytopes.AsPrinted.Section14.eq_14_9 : UniquePolytopes.AsPrinted.Section14.Eq_14_9
+
+def UniquePolytopes.AsPrinted.Section14.Eq_14_9 : Prop :=
+∀ (m x z : ℤ),
+  71 ≤ m →
+    0 ≤ x →
+      x ≤ m →
+        0 ≤ z →
+          z ≤ 58 →
+            6 ≤ x →
+              0 ≤ UniquePolytopes.AsPrinted.Section14.ws m 58 0 ↑x ↑z ∧
+                0 ≤ UniquePolytopes.AsPrinted.Section14.ws m 58 2 ↑x ↑z ∧
+                  0 ≤ UniquePolytopes.AsPrinted.Section14.ws m 58 3 ↑x ↑z
+```
+
+```text
+'UniquePolytopes.AsPrinted.Section14.eq_14_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.AsPrinted.Section14.eq_14_10` (file `UniquePolytopes/AsPrinted.lean`):
+
+```lean
+theorem UniquePolytopes.AsPrinted.Section14.eq_14_10 : UniquePolytopes.AsPrinted.Section14.Eq_14_10
+
+def UniquePolytopes.AsPrinted.Section14.Eq_14_10 : Prop :=
+∀ (m x z : ℤ),
+  71 ≤ m →
+    0 ≤ x →
+      x ≤ m →
+        0 ≤ z →
+          z ≤ 58 →
+            x ≤ m - 7 ∨ 6 ≤ z ∧ z ≤ 52 →
+              0 ≤ UniquePolytopes.AsPrinted.Section14.ws m 58 1 ↑x ↑z ∧
+                0 ≤ UniquePolytopes.AsPrinted.Section14.ws m 58 4 ↑x ↑z
+```
+
+```text
+'UniquePolytopes.AsPrinted.Section14.eq_14_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.AsPrinted.Section14.table_14_1` (file `UniquePolytopes/AsPrinted.lean`):
+
+```lean
+theorem UniquePolytopes.AsPrinted.Section14.table_14_1 : UniquePolytopes.AsPrinted.Section14.Table_14_1
+
+def UniquePolytopes.AsPrinted.Section14.Table_14_1 : Prop :=
+∀ (m n : ℤ),
+  11 ≤ m →
+    11 ≤ n →
+      (∀ (i : Fin 5) (j : Fin 4),
+          UniquePolytopes.AsPrinted.Section14.ws m n i ↑(UniquePolytopes.AsPrinted.Section14.contacts m n i j).1
+              ↑(UniquePolytopes.AsPrinted.Section14.contacts m n i j).2 =
+            0) ∧
+        ∀ (i : Fin 5) (F : UniquePolytopes.AsPrinted.Section14.Fn),
+          (∀ (x z : ℝ),
+              UniquePolytopes.AsPrinted.Section14.ev F x z = UniquePolytopes.AsPrinted.Section14.ws m n i x z) →
+            (if i = 2 ∨ i = 3 then UniquePolytopes.AsPrinted.Section14.rhoM F = 0
+              else 0 < UniquePolytopes.AsPrinted.Section14.rhoM F) ∧
+              (if i = 4 then UniquePolytopes.AsPrinted.Section14.rhoP m F = 0
+                else 0 < UniquePolytopes.AsPrinted.Section14.rhoP m F) ∧
+                (if i = 0 ∨ i = 1 then UniquePolytopes.AsPrinted.Section14.sigM F = 0
+                  else 0 < UniquePolytopes.AsPrinted.Section14.sigM F) ∧
+                  if i = 4 then UniquePolytopes.AsPrinted.Section14.sigP n F = 0
+                  else 0 < UniquePolytopes.AsPrinted.Section14.sigP n F
+```
+
+```text
+'UniquePolytopes.AsPrinted.Section14.table_14_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Definitions of the project:** [`UniquePolytopes.AsPrinted.Section14.Eq_14_1`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-1), [`UniquePolytopes.AsPrinted.Section14.sigP`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-sigp), [`UniquePolytopes.AsPrinted.Section14.rhoP`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-rhop), [`UniquePolytopes.AsPrinted.Section14.Fn`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.ev`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-ev), [`UniquePolytopes.AsPrinted.Section14.sigM`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-sigm), [`UniquePolytopes.AsPrinted.Section14.rhoM`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-rhom), [`UniquePolytopes.AsPrinted.Section14.Eq_14_3`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-3), [`UniquePolytopes.AsPrinted.Section14.q`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-q), [`UniquePolytopes.AsPrinted.Section14.Eq_14_5`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-5), [`UniquePolytopes.AsPrinted.Section14.w`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-w), [`UniquePolytopes.AsPrinted.Section14.r`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-r), [`UniquePolytopes.AsPrinted.Section14.Dl`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-dl), [`UniquePolytopes.AsPrinted.Section14.R`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-r-capital), [`UniquePolytopes.AsPrinted.Section14.Eq_14_9`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-9), [`UniquePolytopes.AsPrinted.Section14.ws`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-ws), [`UniquePolytopes.AsPrinted.Section14.Eq_14_10`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-10), [`UniquePolytopes.AsPrinted.Section14.Table_14_1`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-table-14-1), [`UniquePolytopes.AsPrinted.Section14.contacts`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-contacts).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- The formulas are named by their printed numbers. (14.1) has the end forms and also their form as differences. Formulas (14.2) and (14.4) are part of the definitions `Section14.basic` and `Section14.w`.
+- `table_14_1` says that each of the five functions is $0$ at its four contacts and at the end forms that the table lists, and positive at the other end forms (the quoted sentence).
+- (14.9) and (14.10) are for $n=58$ and $m\ge71$, as in the proof of Proposition 14.5 (c).
+- Not stated: the formulas (14.6), (14.7) and (14.8), which are steps in the proof of Theorem 14.3.
+- An AI system wrote these statements from the print, and Lean proved them from the theorems of `Library/Rational/`. No separate reader has compared them with the print.

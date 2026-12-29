@@ -10,7 +10,7 @@ import Mathlib
 === HAND PROOF
 Written from the Lean proof.
 
-This file holds definitions only. It states Theorems 1.1, 1.2, 1.4, 1.5 and 3.4 and Remark 1.3 (a), (b) of the paper Projectively unique polytopes in every dimension at least four: their number and their fields of realization, and it proves none of them. Each theorem is a proposition with a name; the proofs are in another file. So there is no argument to check here, only the agreement of the definitions with the paper.
+This file holds definitions only. It states Theorems 1.1, 1.2, 1.4, 1.5 and 3.4 and Remark 1.3 (a), (b), and Theorem 1.1 of version 1, of the paper Projectively unique polytopes in every dimension at least four: their number and their fields of realization, and it proves none of them. Each theorem is a proposition with a name; the proofs are in another file. So there is no argument to check here, only the agreement of the definitions with the paper.
 
 Polytopes. A family v of points of R^d is a polytope if the points span R^d affinely and are convexly independent; so v lists the vertices, each of them once. A set Z of labels is a face if some affine function is >= 0 at all points and Z is the set of the labels where it is 0; the empty face and the whole polytope are faces. An isomorphism of face lattices is a bijection of the labels that carries faces to faces in both directions (IsCombIso). For polytopes this is the usual notion, because a face is determined by its vertices. Two families are combinatorially equivalent if there is such a bijection. The bijection is induced by a projective map (IsProjIso) if a linear bijection of R x R^d carries each (1, v_i) to a positive multiple of (1, w_(s(i))). A family v is projectively unique if every isomorphism of its face lattice with that of a polytope w, with a finite set of labels, is induced by a projective map.
 Realizations. A realization of v over a subfield L of R is a polytope w with the same face lattice whose coordinates are all in L. "Infinitely many types with a property" means a sequence of polytopes with this property, no two of them combinatorially equivalent.
@@ -18,8 +18,8 @@ Facets and flag numbers. A facet is a face whose vectors (1, v_i) span a space o
 Isolated over C. Choose for each facet F an affine function that is >= 0 at the vertices and 0 exactly at the vertices on F. The vectors (1, v_i) and the coefficient vectors of these functions are a system in C^(d+1). Two systems are equivalent if they differ by a linear bijection and nonzero factors. The family v is isolated if a polynomial h in all coordinates is not 0 at this system, and every complex system with a'_F(x'_i) = 0 for all i on F and with h not 0 is equivalent to it.
 The polytopes P_(n,T). Put theta = 2 pi/n and c = cos(theta). For residues t modulo n let a_t = (cos(t theta), sin(t theta)), and let v_t have the angle (t + 1/2) theta and the length 1/cos(theta/2). The points are (v_t, 0), (0, v_r) and the caps D(i,j) = (v_i, 2 a_j)/(1+2c), D'(i,j) = (2 a_i, v_j)/(1+2c), X(i,j) = (a_i, (1+2c) a_j)/(2c(1+c)), X'(i,j) = ((1+2c) a_i, a_j)/(2c(1+c)), O(i,j) = (a_i, a_j)/(1+c). The set of caps contains X(i,j) for i - 5j = 0, X'(i,j) for i - 5j = 8, D(i,j) for i - 5j = 19 or 22, D'(i,j) for i - 5j = 16 or 31, all modulo n, and O(i,j) for (i,j) in T. A set T is allowed if for each (i,j) in T the residue i - 5j is that of an odd number from 37 to n - 11.
 
-The eight propositions.
-Theorem_1_1: for every d >= 4 and every N >= 384 + (d-4) there is a projectively unique d-polytope with exactly N vertices, and there are infinitely many types of projectively unique d-polytopes.
+The nine propositions.
+Theorem_1_1: for every d >= 4 and every N >= 105 + (d-4) there is a projectively unique d-polytope with exactly N vertices whose coordinates are all rational, and there are infinitely many types of projectively unique d-polytopes. Theorem_1_1_version_1, at the end of the file, is Theorem 1.1 of version 1 of the paper: the same for every N >= 384 + (d-4), without a statement on the coordinates.
 Theorem_1_2: for every d >= 4 and every real e > 0 there is N_0 such that for all N >= N_0 there are K projectively unique d-polytopes with exactly N vertices, no two of them combinatorially equivalent, with K >= N^((4-e)N).
 Remark_1_3_a: for every d >= 4 and every N >= d + 17 there is a projectively unique d-polytope with exactly N vertices.
 Remark_1_3_b: as Theorem_1_2, with K >= N^((d(floor(d/2) - 1) - e)N).
@@ -185,11 +185,11 @@ def Allowed {n : ℕ} (T : Finset (ZMod n × ZMod n)) : Prop :=
 
 /-! ## The theorems -/
 
-/-- **Theorem 1.1.** Let `d ≥ 4`. For each `N ≥ 384 + (d - 4)` there is a projectively unique `d`-polytope with exactly `N` vertices.
+/-- **Theorem 1.1.** Let `d ≥ 4`. For each `N ≥ 105 + (d - 4)` there is a projectively unique `d`-polytope with exactly `N` vertices, and all its vertices have rational coordinates.
 Hence there are infinitely many combinatorial types of projectively unique `d`-polytopes. -/
 def Theorem_1_1 : Prop :=
   ∀ d : ℕ, 4 ≤ d →
-    (∀ N : ℕ, 384 + (d - 4) ≤ N → ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v) ∧
+    (∀ N : ℕ, 105 + (d - 4) ≤ N → ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v ∧ ∀ i k, ∃ q : ℚ, v i k = q) ∧
       InfinitelyManyTypes (d := d) fun v => ProjectivelyUnique v
 
 /-- **Theorem 1.2.** Let `d ≥ 4` and `ε > 0`. For all sufficiently large `N` there are at least `N ^ ((4 - ε) N)` projectively unique
@@ -238,5 +238,12 @@ def Theorem_3_4 : Prop :=
   ∀ n : ℕ, 42 ≤ n → n.Coprime 5 → ∀ T : Finset (ZMod n × ZMod n), Allowed T →
     (convexHull ℝ (points T)).extremePoints ℝ = points T ∧ (points T).ncard = 8 * n + T.card ∧
       ∃ (ι : Type) (_ : Fintype ι) (p : ι → Fin 4 → ℝ), Set.range p = points T ∧ IsPolytope p ∧ ProjectivelyUnique p
+
+/-- **Theorem 1.1 of version 1 of the paper.** Let `d ≥ 4`. For each `N ≥ 384 + (d - 4)` there is a projectively unique `d`-polytope with exactly `N` vertices.
+Hence there are infinitely many combinatorial types of projectively unique `d`-polytopes. Theorem 1.1 of the present version implies it. -/
+def Theorem_1_1_version_1 : Prop :=
+  ∀ d : ℕ, 4 ≤ d →
+    (∀ N : ℕ, 384 + (d - 4) ≤ N → ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v) ∧
+      InfinitelyManyTypes (d := d) fun v => ProjectivelyUnique v
 
 end UniquePolytopes.Challenge

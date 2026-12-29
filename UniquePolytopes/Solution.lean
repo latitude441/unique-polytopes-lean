@@ -3,17 +3,20 @@ Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import UniquePolytopes.Challenge
+import UniquePolytopes.RationalVertexNumbers
 import UniquePolytopes.Statements
 
 /-!
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Printed: Theorems 1.1 and 1.2, Remark 1.3 (a) and (b), and Theorems 1.4, 1.5 and 3.4 of the paper Projectively unique polytopes in every dimension at least four: their number and their fields of realization.
+Printed: Theorems 1.1 and 1.2 (and Theorem 1.1 of version 1), Remark 1.3 (a) and (b), and Theorems 1.4, 1.5 and 3.4 of the paper Projectively unique polytopes in every dimension at least four: their number and their fields of realization.
 
 The file connects two lists of definitions. UniquePolytopes.Challenge states the theorems with its own definitions, made only from the basic library. The files of the library use the same definitions under other names. They unfold to the same terms, so a theorem for one list is a theorem for the other. The only exception is the notion of a pyramid: one list asks for a facet as a face of dimension d-1 that has all vertices but one, the other for a maximal proper face of this kind. For a polytope both notions of a facet agree (isFacet_iff), so both notions of a pyramid agree (isPyramid_iff).
 
-theorem_1_1. It is thm_main. For N >= 384 write N = 8n + r with n >= 48 prime to 5 and 0 <= r <= 15. The polytope P_(n,T) with |T| = r optional caps is a projectively unique 4-polytope with exactly N vertices. A pyramid over a projectively unique polytope is projectively unique and has one vertex more; d-4 pyramids give dimension d. So every N >= 384 + (d-4) occurs. Polytopes with different numbers of vertices have different combinatorial types, so there are infinitely many types.
+theorem_1_1. The first part is rational_every_number of RationalVertexNumbers.lean, whose proof is in Library/Rational/ and in Section 14 of the paper. The second part is a weaker form of the second part of theorem_1_1 of that file: there the infinitely many types have rational vertices too.
+
+theorem_1_1_version_1. It is thm_main. For N >= 384 write N = 8n + r with n >= 48 prime to 5 and 0 <= r <= 15. The polytope P_(n,T) with |T| = r optional caps is a projectively unique 4-polytope with exactly N vertices. A pyramid over a projectively unique polytope is projectively unique and has one vertex more; d-4 pyramids give dimension d. So every N >= 384 + (d-4) occurs. Polytopes with different numbers of vertices have different combinatorial types, so there are infinitely many types.
 
 theorem_1_2. It follows from thm_strong_dim. For each e > 0 and all large N there are at least N^((D-e)N) pairwise inequivalent projectively unique d-polytopes with N vertices, where D = d*([d/2] - 1). For d >= 4 we have [d/2] >= 2, so D >= d >= 4, and N^x grows with x for N >= 1. So there are at least N^((4-e)N) of them. This is not the printed argument, which takes pyramids over the 4-polytopes of Proposition 11.6. The theorem `count_four` in `Separate.lean` has the same statement, and its proof is the printed one; it cannot be imported here, for the reason in the first comment of that file.
 
@@ -30,7 +33,9 @@ theorem_1_5_b. It is thm_flag_iso, together with isPyramid_iff. Consider the equ
 theorem_3_4. It is thm_PnT. The holes of the caps are disjoint, and no rim cell is in a hole. So for each named point there are open cells whose forms are 0 at this point, are >= 0 at all named points and have only the line of this point as common kernel. So the 8n + |T| named points are different and are the vertices of their convex hull. For a second polytope Q with the same face lattice the caps force the two spaces V and U of dimension 3 that meet in a line, and parallel chords show that the two polar polygons are affine images of the regular n-gon. So one linear bijection carries the facet forms of Q at all open cells to those of P_(n,T). It carries each vertex of Q to a positive multiple of the vertex with the same name, because the forms that are 0 at a vertex determine it.
 
 === STATEMENTS
-* theorem_1_1 : For every natural number d >= 4: for every natural number N >= 384 + (d-4) there is a list of N points in R^d which are the vertices of a d-polytope (the points are in convex position and span R^d affinely) that is projectively unique; and there is a sequence of projectively unique d-polytopes, indexed by the natural numbers, no two of them combinatorially equivalent. A polytope is projectively unique if every isomorphism from its face lattice to the face lattice of a d-polytope (a bijection of the vertices that carries faces to faces in both directions) is induced by a projective map: a linear bijection of R x R^d carries each vector (1,v_i) to a positive multiple of (1, image of v_i).
+* theorem_1_1 : For every natural number d >= 4: for every natural number N >= 105 + (d-4) there is a list of N points in R^d, each coordinate of each point a rational number, which are the vertices of a d-polytope that is projectively unique; and there is a sequence of projectively unique d-polytopes, indexed by the natural numbers, no two of them combinatorially equivalent.
+  Reader verdict: none for this statement. An AI system wrote the printed theorem again in Lean with sets in place of lists, and Lean proved that text from this theorem's sources (`AsPrinted.lean`). No separate reader has compared the two with the print.
+* theorem_1_1_version_1 : For every natural number d >= 4: for every natural number N >= 384 + (d-4) there is a list of N points in R^d which are the vertices of a d-polytope (the points are in convex position and span R^d affinely) that is projectively unique; and there is a sequence of projectively unique d-polytopes, indexed by the natural numbers, no two of them combinatorially equivalent. A polytope is projectively unique if every isomorphism from its face lattice to the face lattice of a d-polytope (a bijection of the vertices that carries faces to faces in both directions) is induced by a projective map: a linear bijection of R x R^d carries each vector (1,v_i) to a positive multiple of (1, image of v_i).
   Reader verdict: FAITHFUL
 * theorem_1_2 : For every natural number d >= 4 and every real e > 0 there is N_0 such that for every natural number N >= N_0 there are a natural number K >= N^((4-e)*N) (real power) and a list of K projectively unique d-polytopes with exactly N vertices each, no two of them combinatorially equivalent. The number N_0 depends on d and e.
   Reader verdict: FAITHFUL
@@ -74,7 +79,11 @@ theorem vertex_spec {n : ℕ} (hn : 7 ≤ n) (t : ZMod n) : a t ⬝ᵥ vertex t 
   haveI : NeZero n := ⟨by omega⟩
   PT4.Lnk.v_spec hn t
 
-theorem theorem_1_1 : Theorem_1_1 := fun d hd => thm_main d hd
+theorem theorem_1_1 : Theorem_1_1 := fun d hd =>
+  ⟨RationalVertexNumbers.rational_every_number d hd,
+   let ⟨V, f, v, h, ht⟩ := (RationalVertexNumbers.theorem_1_1 d hd).2; ⟨V, f, v, fun t => ⟨(h t).1, (h t).2.1⟩, ht⟩⟩
+
+theorem theorem_1_1_version_1 : Theorem_1_1_version_1 := fun d hd => thm_main d hd
 
 theorem theorem_1_2 : Theorem_1_2 := by
   intro d hd ε hε

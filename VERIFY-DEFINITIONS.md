@@ -1,6 +1,6 @@
 # Verification guide, third part: the other definitions
 
-This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.1`.
+This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.2`.
 
 The definitions of the project that only the statements in `VERIFY-STATEMENTS.md` and `VERIFY-ADDED.md` use, by file. The text is what Lean prints for the compiled definition. `SpecificationAudit.md` compares the main ones with the literature and gives examples on which you can test them.
 
@@ -3655,6 +3655,1245 @@ def PL.U3.Val : Fin 6 → Fin 7 → ℝ :=
   ![0, 0, 0, 0, 0, 672, 1568], ![0, 0, 0, 144, 48, 0, 0]]
 ```
 
+### File `Library/Rational/Checker.lean`
+
+<a id="def-ratpu-rows"></a>
+**`RatPU.Rows`** (line 20). the sites, column by column: `(x, [z, ...])`
+
+```lean
+@[reducible] def RatPU.Rows : Type :=
+List (ℤ × List ℤ)
+```
+
+<a id="def-ratpu-f5"></a>
+**`RatPU.F5`** (line 22). 
+
+```lean
+@[reducible] def RatPU.F5 : Type :=
+ℤ × ℤ × ℤ × ℤ × ℤ
+```
+
+<a id="def-ratpu-cert"></a>
+**`RatPU.Cert`** (line 23). a further form with four zeros; a zero `(x, z)` with `x < 0` is a ray
+
+```lean
+@[reducible] def RatPU.Cert : Type :=
+RatPU.F5 × (ℤ × ℤ) × (ℤ × ℤ) × (ℤ × ℤ) × ℤ × ℤ
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5).
+
+<a id="def-ratpu-memb"></a>
+**`RatPU.memB`** (line 26). 
+
+```lean
+def RatPU.memB : RatPU.Rows → ℤ → ℤ → Bool :=
+fun (R : RatPU.Rows) (x z : ℤ) ↦ List.any R fun (r : ℤ × List ℤ) ↦ r.1 == x && r.2.any fun (t : ℤ) ↦ t == z
+```
+
+Uses: [`RatPU.Rows`](#def-ratpu-rows).
+
+<a id="def-ratpu-sof"></a>
+**`RatPU.Sof`** (line 27). 
+
+```lean
+def RatPU.Sof : RatPU.Rows → Set (ℤ × ℤ) :=
+fun (R : RatPU.Rows) ↦ {s : ℤ × ℤ | RatPU.memB R s.1 s.2 = true}
+```
+
+Uses: [`RatPU.Rows`](#def-ratpu-rows), [`RatPU.memB`](#def-ratpu-memb).
+
+<a id="def-ratpu-alls"></a>
+**`RatPU.allS`** (line 28). 
+
+```lean
+def RatPU.allS : RatPU.Rows → (ℤ → ℤ → Bool) → Bool :=
+fun (R : RatPU.Rows) (p : ℤ → ℤ → Bool) ↦ List.all R fun (r : ℤ × List ℤ) ↦ r.2.all fun (z : ℤ) ↦ p r.1 z
+```
+
+Uses: [`RatPU.Rows`](#def-ratpu-rows).
+
+<a id="def-ratpu-allr"></a>
+**`RatPU.allR`** (line 29). 
+
+```lean
+def RatPU.allR : ℤ → ℕ → (ℤ → Bool) → Bool :=
+fun (a : ℤ) (k : ℕ) (p : ℤ → Bool) ↦ (List.range k).all fun (i : ℕ) ↦ p (a + ↑i)
+```
+
+<a id="def-ratpu-anyr"></a>
+**`RatPU.anyR`** (line 30). 
+
+```lean
+def RatPU.anyR : ℤ → ℕ → (ℤ → Bool) → Bool :=
+fun (a : ℤ) (k : ℕ) (p : ℤ → Bool) ↦ (List.range k).any fun (i : ℕ) ↦ p (a + ↑i)
+```
+
+<a id="def-ratpu-sg"></a>
+**`RatPU.sg`** (line 48). 
+
+```lean
+def RatPU.sg : List (ℤ × ℤ) :=
+[(1, 1), (1, -1), (-1, 1), (-1, -1)]
+```
+
+<a id="def-ratpu-threeb"></a>
+**`RatPU.threeB`** (line 49). 
+
+```lean
+def RatPU.threeB : RatPU.Rows → ℤ → ℤ → ℤ → ℤ → Bool :=
+fun (R : RatPU.Rows) (a b u v : ℤ) ↦
+  RatPU.sg.any fun (q : ℤ × ℤ) ↦
+    RatPU.sg.all fun (r : ℤ × ℤ) ↦ r == q || RatPU.memB R ((a + r.1 * u) / 2) ((b + r.2 * v) / 2)
+```
+
+Uses: [`RatPU.Rows`](#def-ratpu-rows), [`RatPU.memB`](#def-ratpu-memb), [`RatPU.sg`](#def-ratpu-sg).
+
+<a id="def-ratpu-mv"></a>
+**`RatPU.mv`** (line 51). a mixed form as `(a, b, A, B, L)`
+
+```lean
+def RatPU.mv : RatPU.F5 → ℤ → ℤ → ℤ :=
+fun (t : RatPU.F5) (x z : ℤ) ↦
+  t.2.2.1 * ((2 * x - t.1) * (2 * x - t.1)) + t.2.2.2.1 * ((2 * z - t.2.1) * (2 * z - t.2.1)) - t.2.2.2.2
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5).
+
+<a id="def-ratpu-ordm"></a>
+**`RatPU.ordM`** (line 53). 
+
+```lean
+def RatPU.ordM : ℤ × ℤ → RatPU.F5 :=
+fun (c : ℤ × ℤ) ↦
+  (c.1, c.2, RatPU.dl c.2, RatPU.dl c.1,
+    RatPU.dl c.2 * RatPU.rr c.1 ^ 2 + RatPU.dl c.1 * RatPU.rr c.2 ^ 2 + RatPU.dl c.2 * RatPU.dl c.1)
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5), [`RatPU.rr`](#def-ratpu-rr), [`RatPU.dl`](#def-ratpu-dl).
+
+<a id="def-ratpu-specm"></a>
+**`RatPU.specM`** (line 54). 
+
+```lean
+def RatPU.specM : ℤ → ℤ → List RatPU.F5 :=
+fun (m n : ℤ) ↦
+  [(1, -1, 5, 1, 126), (2 * m - 2, -1, 5, 4, 504), (-1, 17, 1, 5, 126), (-1, 2 * n - 2, 4, 5, 504),
+    (2 * m + 1, 2 * n + 1, 1, 1, 130)]
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5).
+
+<a id="def-ratpu-mx"></a>
+**`RatPU.mx`** (line 56). 
+
+```lean
+def RatPU.mx : ℤ → ℤ → List (ℤ × ℤ) → List RatPU.F5 :=
+fun (m n : ℤ) (O : List (ℤ × ℤ)) ↦ List.map RatPU.ordM O ++ RatPU.specM m n
+```
+
+Uses: [`RatPU.ordM`](#def-ratpu-ordm), [`RatPU.F5`](#def-ratpu-f5), [`RatPU.specM`](#def-ratpu-specm).
+
+<a id="def-ratpu-admb"></a>
+**`RatPU.admB`** (line 59). 
+
+```lean
+def RatPU.admB : ℕ → ℕ → List (ℤ × ℤ) → RatPU.Rows → Bool :=
+fun (m n : ℕ) (O : List (ℤ × ℤ)) (R : RatPU.Rows) ↦
+  (((((((((decide (11 ≤ m) && decide (11 ≤ n) &&
+                      RatPU.allS R fun (x z : ℤ) ↦
+                        decide (0 ≤ x) && decide (x ≤ ↑m) && decide (0 ≤ z) && decide (z ≤ ↑n)) &&
+                    RatPU.allR 0 (m + 1) fun (x : ℤ) ↦ RatPU.anyR 0 (n + 1) fun (z : ℤ) ↦ RatPU.memB R x z) &&
+                  RatPU.allR 0 (n + 1) fun (z : ℤ) ↦ RatPU.anyR 0 (m + 1) fun (x : ℤ) ↦ RatPU.memB R x z) &&
+                O.all fun (c : ℤ × ℤ) ↦
+                  decide (3 ≤ c.1) && decide (c.1 ≤ 2 * ↑m - 3) && decide (3 ≤ c.2) && decide (c.2 ≤ 2 * ↑n - 3)) &&
+              RatPU.allR 3 (2 * m - 5) fun (a : ℤ) ↦ O.any fun (c : ℤ × ℤ) ↦ c.1 == a) &&
+            RatPU.allR 3 (2 * n - 5) fun (b : ℤ) ↦ O.any fun (c : ℤ × ℤ) ↦ c.2 == b) &&
+          O.all fun (c : ℤ × ℤ) ↦ RatPU.threeB R c.1 c.2 (RatPU.rr c.1) (RatPU.rr c.2 + 2)) &&
+        O.all fun (c : ℤ × ℤ) ↦ RatPU.threeB R c.1 c.2 (RatPU.rr c.1 + 2) (RatPU.rr c.2)) &&
+      (RatPU.req ↑m ↑n).all fun (s : ℤ × ℤ) ↦ RatPU.memB R s.1 s.2) &&
+    (RatPU.mx (↑m) (↑n) O).all fun (t : RatPU.F5) ↦ RatPU.allS R fun (x z : ℤ) ↦ decide (0 ≤ RatPU.mv t x z)
+```
+
+Uses: [`RatPU.threeB`](#def-ratpu-threeb), [`RatPU.mx`](#def-ratpu-mx), [`RatPU.anyR`](#def-ratpu-anyr), [`RatPU.mv`](#def-ratpu-mv), [`RatPU.allR`](#def-ratpu-allr), [`RatPU.F5`](#def-ratpu-f5), [`RatPU.rr`](#def-ratpu-rr), [`RatPU.Rows`](#def-ratpu-rows), [`RatPU.req`](#def-ratpu-req), [`RatPU.allS`](#def-ratpu-alls), [`RatPU.memB`](#def-ratpu-memb).
+
+<a id="def-ratpu-toz"></a>
+**`RatPU.toZ`** (line 124). 
+
+```lean
+def RatPU.toZ : RatPU.F5 → RatPU.Z5 :=
+fun (f : RatPU.F5) ↦ ![f.1, f.2.1, f.2.2.1, f.2.2.2.1, f.2.2.2.2]
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5), [`RatPU.Z5`](#def-ratpu-z5).
+
+<a id="def-ratpu-dt"></a>
+**`RatPU.dt`** (line 125). 
+
+```lean
+def RatPU.dt : RatPU.F5 → RatPU.F5 → ℤ :=
+fun (f p : RatPU.F5) ↦ f.1 * p.1 + f.2.1 * p.2.1 + f.2.2.1 * p.2.2.1 + f.2.2.2.1 * p.2.2.2.1 + f.2.2.2.2 * p.2.2.2.2
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5).
+
+<a id="def-ratpu-pv"></a>
+**`RatPU.pv`** (line 126). 
+
+```lean
+def RatPU.pv : ℕ → ℕ → ℤ × ℤ → RatPU.F5 :=
+fun (m n : ℕ) (p : ℤ × ℤ) ↦
+  if 0 ≤ p.1 then (1, p.1, p.1 * p.1, p.2, p.2 * p.2)
+  else
+    if p.2 = 0 then (0, -1, 1, 0, 0)
+    else if p.2 = 1 then (0, 1, 2 * ↑m + 1, 0, 0) else if p.2 = 2 then (0, 0, 0, -1, 1) else (0, 0, 0, 1, 2 * ↑n + 1)
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5).
+
+<a id="def-ratpu-pin"></a>
+**`RatPU.pin`** (line 129). 
+
+```lean
+def RatPU.pin : RatPU.Rows → ℤ × ℤ → Bool :=
+fun (R : RatPU.Rows) (p : ℤ × ℤ) ↦ decide (p.1 < 0) || RatPU.memB R p.1 p.2
+```
+
+Uses: [`RatPU.Rows`](#def-ratpu-rows), [`RatPU.memB`](#def-ratpu-memb).
+
+<a id="def-ratpu-d3"></a>
+**`RatPU.d3`** (line 130). 
+
+```lean
+def RatPU.d3 : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ :=
+fun (a b c d e f g h i : ℤ) ↦ a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g)
+```
+
+<a id="def-ratpu-det4"></a>
+**`RatPU.det4`** (line 131). the determinant of the entries 0, 1, 3, 4 of four vectors
+
+```lean
+def RatPU.det4 : RatPU.F5 → RatPU.F5 → RatPU.F5 → RatPU.F5 → ℤ :=
+fun (p q r s : RatPU.F5) ↦
+  p.1 * RatPU.d3 q.2.1 q.2.2.2.1 q.2.2.2.2 r.2.1 r.2.2.2.1 r.2.2.2.2 s.2.1 s.2.2.2.1 s.2.2.2.2 -
+        q.1 * RatPU.d3 p.2.1 p.2.2.2.1 p.2.2.2.2 r.2.1 r.2.2.2.1 r.2.2.2.2 s.2.1 s.2.2.2.1 s.2.2.2.2 +
+      r.1 * RatPU.d3 p.2.1 p.2.2.2.1 p.2.2.2.2 q.2.1 q.2.2.2.1 q.2.2.2.2 s.2.1 s.2.2.2.1 s.2.2.2.2 -
+    s.1 * RatPU.d3 p.2.1 p.2.2.2.1 p.2.2.2.2 q.2.1 q.2.2.2.1 q.2.2.2.2 r.2.1 r.2.2.2.1 r.2.2.2.2
+```
+
+Uses: [`RatPU.d3`](#def-ratpu-d3), [`RatPU.F5`](#def-ratpu-f5).
+
+<a id="def-ratpu-okf"></a>
+**`RatPU.okF`** (line 138). 
+
+```lean
+def RatPU.okF : ℕ → ℕ → RatPU.Rows → RatPU.Cert → Bool :=
+fun (m n : ℕ) (R : RatPU.Rows) (c : RatPU.Cert) ↦
+  decide (0 < c.1.2.2.1) && decide (0 < c.1.2.2.2.2) && decide (0 ≤ RatPU.dt c.1 (RatPU.pv m n (-1, 0))) &&
+                decide (0 ≤ RatPU.dt c.1 (RatPU.pv m n (-1, 1))) &&
+              decide (0 ≤ RatPU.dt c.1 (RatPU.pv m n (-1, 2))) &&
+            decide (0 ≤ RatPU.dt c.1 (RatPU.pv m n (-1, 3))) &&
+          (RatPU.pin R c.2.1 && RatPU.pin R c.2.2.1 && RatPU.pin R c.2.2.2.1 && RatPU.pin R c.2.2.2.2) &&
+        (RatPU.dt c.1 (RatPU.pv m n c.2.1) == 0 && RatPU.dt c.1 (RatPU.pv m n c.2.2.1) == 0 &&
+            RatPU.dt c.1 (RatPU.pv m n c.2.2.2.1) == 0 &&
+          RatPU.dt c.1 (RatPU.pv m n c.2.2.2.2) == 0) &&
+      RatPU.det4 (RatPU.pv m n c.2.1) (RatPU.pv m n c.2.2.1) (RatPU.pv m n c.2.2.2.1) (RatPU.pv m n c.2.2.2.2) != 0 &&
+    RatPU.allS R fun (x z : ℤ) ↦
+      decide (0 ≤ c.1.1 + x * (c.1.2.1 + x * c.1.2.2.1) + z * (c.1.2.2.2.1 + z * c.1.2.2.2.2))
+```
+
+Uses: [`RatPU.pin`](#def-ratpu-pin), [`RatPU.F5`](#def-ratpu-f5), [`RatPU.dt`](#def-ratpu-dt), [`RatPU.Cert`](#def-ratpu-cert), [`RatPU.det4`](#def-ratpu-det4), [`RatPU.Rows`](#def-ratpu-rows), [`RatPU.pv`](#def-ratpu-pv), [`RatPU.allS`](#def-ratpu-alls).
+
+<a id="def-ratpu-fine"></a>
+**`RatPU.Fine`** (line 185). what the check says about one further form
+
+```lean
+def RatPU.Fine : ℕ → ℕ → RatPU.Rows → RatPU.F5 → Prop :=
+fun (m n : ℕ) (R : RatPU.Rows) (f : RatPU.F5) ↦
+  0 < f.2.2.1 ∧
+    0 < f.2.2.2.2 ∧
+      (∀ x ∈ RatPU.pts (↑m) (↑n) (RatPU.Sof R), 0 ≤ RatPU.toZ f ⬝ᵥ x) ∧
+        (∃ x ∈ RatPU.pts (↑m) (↑n) (RatPU.Sof R), 0 < RatPU.toZ f ⬝ᵥ x) ∧
+          ∀ (y : Fin 5 → ℝ),
+            (∀ x ∈ RatPU.pts (↑m) (↑n) (RatPU.Sof R), RatPU.toZ f ⬝ᵥ x = 0 → y ⬝ᵥ RatPU.toR x = 0) →
+              ∃ (t : ℝ), y = t • RatPU.toR (RatPU.toZ f)
+```
+
+Uses: [`RatPU.Sof`](#def-ratpu-sof), [`RatPU.toR`](#def-ratpu-tor), [`RatPU.F5`](#def-ratpu-f5), [`RatPU.Z5`](#def-ratpu-z5), [`RatPU.pts`](#def-ratpu-pts), [`RatPU.Rows`](#def-ratpu-rows), [`RatPU.toZ`](#def-ratpu-toz).
+
+<a id="def-ratpu-npf"></a>
+**`RatPU.npF`** (line 240). 
+
+```lean
+def RatPU.npF : RatPU.F5 → RatPU.F5 → Bool :=
+fun (f g : RatPU.F5) ↦
+  f.2.1 * g.2.2.1 != f.2.2.1 * g.2.1 || f.2.2.2.1 * g.2.2.2.2 != f.2.2.2.2 * g.2.2.2.1 ||
+      f.2.2.1 * g.2.2.2.2 != f.2.2.2.2 * g.2.2.1 ||
+    f.1 * g.2.2.1 != f.2.2.1 * g.1
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5).
+
+<a id="def-ratpu-mxf"></a>
+**`RatPU.mxF`** (line 243). 
+
+```lean
+def RatPU.mxF : RatPU.F5 → RatPU.F5 :=
+fun (t : RatPU.F5) ↦
+  (t.2.2.1 * t.1 ^ 2 + t.2.2.2.1 * t.2.1 ^ 2 - t.2.2.2.2, -(4 * t.2.2.1 * t.1), 4 * t.2.2.1, -(4 * t.2.2.2.1 * t.2.1),
+    4 * t.2.2.2.1)
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5).
+
+<a id="def-ratpu-pwb"></a>
+**`RatPU.pwB`** (line 245). 
+
+```lean
+def RatPU.pwB : List RatPU.F5 → Bool :=
+fun (x : List RatPU.F5) ↦ List.brecOn x RatPU.pwB._f
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5).
+
+<a id="def-ratpu-npb"></a>
+**`RatPU.npB`** (line 248). 
+
+```lean
+def RatPU.npB : ℕ → ℕ → List (ℤ × ℤ) → List RatPU.Cert → Bool :=
+fun (m n : ℕ) (O : List (ℤ × ℤ)) (L : List RatPU.Cert) ↦
+  decide O.Nodup && RatPU.pwB (List.map Prod.fst L) &&
+    (List.map RatPU.mxF (RatPU.mx (↑m) (↑n) O)).all fun (g : RatPU.F5) ↦ (List.map Prod.fst L).all (RatPU.npF g)
+```
+
+Uses: [`RatPU.mxF`](#def-ratpu-mxf), [`RatPU.mx`](#def-ratpu-mx), [`RatPU.pwB`](#def-ratpu-pwb), [`RatPU.F5`](#def-ratpu-f5), [`RatPU.Cert`](#def-ratpu-cert), [`RatPU.npF`](#def-ratpu-npf).
+
+### File `Library/Rational/Defs.lean`
+
+<a id="def-ratpu-z5"></a>
+**`RatPU.Z5`** (line 28). 
+
+```lean
+@[reducible] def RatPU.Z5 : Type :=
+Fin 5 → ℤ
+```
+
+<a id="def-ratpu-tor"></a>
+**`RatPU.toR`** (line 30). the real vector of an integer vector
+
+```lean
+def RatPU.toR : RatPU.Z5 → Fin 5 → ℝ :=
+fun (f : RatPU.Z5) (i : Fin 5) ↦ ↑(f i)
+```
+
+Uses: [`RatPU.Z5`](#def-ratpu-z5).
+
+<a id="def-ratpu-site"></a>
+**`RatPU.site`** (line 34). 
+
+```lean
+def RatPU.site : ℤ × ℤ → RatPU.Z5 :=
+fun (s : ℤ × ℤ) ↦ ![1, s.1, s.1 ^ 2, s.2, s.2 ^ 2]
+```
+
+Uses: [`RatPU.Z5`](#def-ratpu-z5).
+
+<a id="def-ratpu-um"></a>
+**`RatPU.Um`** (line 35). 
+
+```lean
+def RatPU.Um : RatPU.Z5 :=
+![0, -1, 1, 0, 0]
+```
+
+Uses: [`RatPU.Z5`](#def-ratpu-z5).
+
+<a id="def-ratpu-up"></a>
+**`RatPU.Up`** (line 36). 
+
+```lean
+def RatPU.Up : ℤ → RatPU.Z5 :=
+fun (m : ℤ) ↦ ![0, 1, 2 * m + 1, 0, 0]
+```
+
+Uses: [`RatPU.Z5`](#def-ratpu-z5).
+
+<a id="def-ratpu-vm"></a>
+**`RatPU.Vm`** (line 37). 
+
+```lean
+def RatPU.Vm : RatPU.Z5 :=
+![0, 0, 0, -1, 1]
+```
+
+Uses: [`RatPU.Z5`](#def-ratpu-z5).
+
+<a id="def-ratpu-vp"></a>
+**`RatPU.Vp`** (line 38). 
+
+```lean
+def RatPU.Vp : ℤ → RatPU.Z5 :=
+fun (n : ℤ) ↦ ![0, 0, 0, 1, 2 * n + 1]
+```
+
+Uses: [`RatPU.Z5`](#def-ratpu-z5).
+
+<a id="def-ratpu-pts"></a>
+**`RatPU.pts`** (line 39). the vertices of `P(m, n, S)`, not scaled to a section
+
+```lean
+def RatPU.pts : ℤ → ℤ → Set (ℤ × ℤ) → Set RatPU.Z5 :=
+fun (m n : ℤ) (S : Set (ℤ × ℤ)) ↦ RatPU.site '' S ∪ {RatPU.Um, RatPU.Up m, RatPU.Vm, RatPU.Vp n}
+```
+
+Uses: [`RatPU.Vp`](#def-ratpu-vp), [`RatPU.Z5`](#def-ratpu-z5), [`RatPU.site`](#def-ratpu-site), [`RatPU.Um`](#def-ratpu-um), [`RatPU.Vm`](#def-ratpu-vm), [`RatPU.Up`](#def-ratpu-up).
+
+<a id="def-ratpu-ht"></a>
+**`RatPU.ht`** (line 43). 
+
+```lean
+def RatPU.ht : RatPU.Z5 :=
+![1, 0, 0, 0, 0]
+```
+
+Uses: [`RatPU.Z5`](#def-ratpu-z5).
+
+<a id="def-ratpu-hf"></a>
+**`RatPU.Hf`** (line 44). 
+
+```lean
+def RatPU.Hf : ℤ → RatPU.Z5 :=
+fun (s : ℤ) ↦ ![s * (s + 1), -(2 * s + 1), 1, 0, 0]
+```
+
+Uses: [`RatPU.Z5`](#def-ratpu-z5).
+
+<a id="def-ratpu-kf"></a>
+**`RatPU.Kf`** (line 45). 
+
+```lean
+def RatPU.Kf : ℤ → RatPU.Z5 :=
+fun (s : ℤ) ↦ ![s * (s + 1), 0, 0, -(2 * s + 1), 1]
+```
+
+Uses: [`RatPU.Z5`](#def-ratpu-z5).
+
+<a id="def-ratpu-mixed"></a>
+**`RatPU.mixed`** (line 46). `A(2x-a)² + B(2z-b)² - L`
+
+```lean
+def RatPU.mixed : ℤ → ℤ → ℤ → ℤ → ℤ → RatPU.Z5 :=
+fun (a b A B L : ℤ) ↦ ![A * a ^ 2 + B * b ^ 2 - L, -(4 * A * a), 4 * A, -(4 * B * b), 4 * B]
+```
+
+Uses: [`RatPU.Z5`](#def-ratpu-z5).
+
+<a id="def-ratpu-rr"></a>
+**`RatPU.rr`** (line 48). 
+
+```lean
+def RatPU.rr : ℤ → ℤ :=
+fun (t : ℤ) ↦ 2 - t % 2
+```
+
+<a id="def-ratpu-dl"></a>
+**`RatPU.dl`** (line 49). 
+
+```lean
+def RatPU.dl : ℤ → ℤ :=
+fun (t : ℤ) ↦ (RatPU.rr t + 2) ^ 2 - RatPU.rr t ^ 2
+```
+
+Uses: [`RatPU.rr`](#def-ratpu-rr).
+
+<a id="def-ratpu-ord"></a>
+**`RatPU.ord`** (line 50). the ordinary form with centre `(a,b)`
+
+```lean
+def RatPU.ord : ℤ × ℤ → RatPU.Z5 :=
+fun (c : ℤ × ℤ) ↦
+  RatPU.mixed c.1 c.2 (RatPU.dl c.2) (RatPU.dl c.1)
+    (RatPU.dl c.2 * RatPU.rr c.1 ^ 2 + RatPU.dl c.1 * RatPU.rr c.2 ^ 2 + RatPU.dl c.2 * RatPU.dl c.1)
+```
+
+Uses: [`RatPU.mixed`](#def-ratpu-mixed), [`RatPU.Z5`](#def-ratpu-z5), [`RatPU.rr`](#def-ratpu-rr), [`RatPU.dl`](#def-ratpu-dl).
+
+<a id="def-ratpu-x1"></a>
+**`RatPU.X1`** (line 52). 
+
+```lean
+def RatPU.X1 : RatPU.Z5 :=
+RatPU.mixed 1 (-1) 5 1 126
+```
+
+Uses: [`RatPU.mixed`](#def-ratpu-mixed), [`RatPU.Z5`](#def-ratpu-z5).
+
+<a id="def-ratpu-x2"></a>
+**`RatPU.X2`** (line 53). 
+
+```lean
+def RatPU.X2 : ℤ → RatPU.Z5 :=
+fun (m : ℤ) ↦ RatPU.mixed (2 * m - 2) (-1) 5 4 504
+```
+
+Uses: [`RatPU.mixed`](#def-ratpu-mixed), [`RatPU.Z5`](#def-ratpu-z5).
+
+<a id="def-ratpu-y1"></a>
+**`RatPU.Y1`** (line 54). 
+
+```lean
+def RatPU.Y1 : RatPU.Z5 :=
+RatPU.mixed (-1) 17 1 5 126
+```
+
+Uses: [`RatPU.mixed`](#def-ratpu-mixed), [`RatPU.Z5`](#def-ratpu-z5).
+
+<a id="def-ratpu-y2"></a>
+**`RatPU.Y2`** (line 55). 
+
+```lean
+def RatPU.Y2 : ℤ → RatPU.Z5 :=
+fun (n : ℤ) ↦ RatPU.mixed (-1) (2 * n - 2) 4 5 504
+```
+
+Uses: [`RatPU.mixed`](#def-ratpu-mixed), [`RatPU.Z5`](#def-ratpu-z5).
+
+<a id="def-ratpu-zf"></a>
+**`RatPU.Zf`** (line 56). 
+
+```lean
+def RatPU.Zf : ℤ → ℤ → RatPU.Z5 :=
+fun (m n : ℤ) ↦ RatPU.mixed (2 * m + 1) (2 * n + 1) 1 1 130
+```
+
+Uses: [`RatPU.mixed`](#def-ratpu-mixed), [`RatPU.Z5`](#def-ratpu-z5).
+
+<a id="def-ratpu-spec"></a>
+**`RatPU.spec`** (line 57). the five special forms
+
+```lean
+def RatPU.spec : ℤ → ℤ → Set RatPU.Z5 :=
+fun (m n : ℤ) ↦ {RatPU.X1, RatPU.X2 m, RatPU.Y1, RatPU.Y2 n, RatPU.Zf m n}
+```
+
+Uses: [`RatPU.X1`](#def-ratpu-x1), [`RatPU.Zf`](#def-ratpu-zf), [`RatPU.Z5`](#def-ratpu-z5), [`RatPU.Y1`](#def-ratpu-y1), [`RatPU.X2`](#def-ratpu-x2), [`RatPU.Y2`](#def-ratpu-y2).
+
+<a id="def-ratpu-sel"></a>
+**`RatPU.sel`** (line 59). the selected forms, that is, the basic functions of the paper: `m + n + 10 + |O|` of them
+
+```lean
+def RatPU.sel : ℤ → ℤ → Finset (ℤ × ℤ) → Set RatPU.Z5 :=
+fun (m n : ℤ) (O : Finset (ℤ × ℤ)) ↦
+  {RatPU.ht} ∪ RatPU.Hf '' Set.Icc (-1) m ∪ RatPU.Kf '' Set.Icc (-1) n ∪ RatPU.ord '' ↑O ∪ RatPU.spec m n
+```
+
+Uses: [`RatPU.ht`](#def-ratpu-ht), [`RatPU.Kf`](#def-ratpu-kf), [`RatPU.spec`](#def-ratpu-spec), [`RatPU.Z5`](#def-ratpu-z5), [`RatPU.Hf`](#def-ratpu-hf), [`RatPU.ord`](#def-ratpu-ord).
+
+<a id="def-ratpu-three"></a>
+**`RatPU.Three`** (line 63). at least three of the four sites `(2x, 2z) = (a ± u, b ± v)` are in `S`: all but at most the one with signs `(σ, τ)`
+
+```lean
+def RatPU.Three : Set (ℤ × ℤ) → ℤ → ℤ → ℤ → ℤ → Prop :=
+fun (S : Set (ℤ × ℤ)) (a b u v : ℤ) ↦
+  ∃ (σ : ℤ) (τ : ℤ),
+    (σ = 1 ∨ σ = -1) ∧
+      (τ = 1 ∨ τ = -1) ∧
+        ∀ (σ' τ' : ℤ),
+          σ' = 1 ∨ σ' = -1 → τ' = 1 ∨ τ' = -1 → (σ', τ') ≠ (σ, τ) → ((a + σ' * u) / 2, (b + τ' * v) / 2) ∈ S
+```
+
+<a id="def-ratpu-req"></a>
+**`RatPU.req`** (line 68). the twenty required sites of the table of special forms
+
+```lean
+def RatPU.req : ℤ → ℤ → List (ℤ × ℤ) :=
+fun (m n : ℤ) ↦
+  [(0, 5), (1, 5), (2, 4), (3, 0), (m, 5), (m - 2, 5), (m - 4, 4), (m - 6, 0), (5, 8), (5, 9), (4, 10), (0, 11), (5, n),
+    (5, n - 2), (4, n - 4), (0, n - 6), (m - 1, n - 5), (m - 3, n - 4), (m - 4, n - 3), (m - 5, n - 1)]
+```
+
+<a id="def-ratpu-adm"></a>
+**`RatPU.Adm`** (line 74). `S` is admissible for `m`, `n` and the centres `O`
+
+```lean
+structure RatPU.Adm (m n : ℤ) (O : Finset (ℤ × ℤ)) (S : Set (ℤ × ℤ)) : Prop
+number of parameters: 4
+fields:
+  RatPU.Adm.hm : 11 ≤ m
+  RatPU.Adm.hn : 11 ≤ n
+  RatPU.Adm.box : ∀ s ∈ S, 0 ≤ s.1 ∧ s.1 ≤ m ∧ 0 ≤ s.2 ∧ s.2 ≤ n
+  RatPU.Adm.col : ∀ (x : ℤ), 0 ≤ x → x ≤ m → ∃ (z : ℤ), (x, z) ∈ S
+  RatPU.Adm.row : ∀ (z : ℤ), 0 ≤ z → z ≤ n → ∃ (x : ℤ), (x, z) ∈ S
+  RatPU.Adm.cen : ∀ c ∈ O, 3 ≤ c.1 ∧ c.1 ≤ 2 * m - 3 ∧ 3 ≤ c.2 ∧ c.2 ≤ 2 * n - 3
+  RatPU.Adm.cenA : ∀ (a : ℤ), 3 ≤ a → a ≤ 2 * m - 3 → ∃ (b : ℤ), (a, b) ∈ O
+  RatPU.Adm.cenB : ∀ (b : ℤ), 3 ≤ b → b ≤ 2 * n - 3 → ∃ (a : ℤ), (a, b) ∈ O
+  RatPU.Adm.rect1 : ∀ c ∈ O, RatPU.Three S c.1 c.2 (RatPU.rr c.1) (RatPU.rr c.2 + 2)
+  RatPU.Adm.rect2 : ∀ c ∈ O, RatPU.Three S c.1 c.2 (RatPU.rr c.1 + 2) (RatPU.rr c.2)
+  RatPU.Adm.sp : ∀ s ∈ RatPU.req m n, s ∈ S
+  RatPU.Adm.nnO : ∀ c ∈ O, ∀ s ∈ S, 0 ≤ RatPU.ord c ⬝ᵥ RatPU.site s
+  RatPU.Adm.nnS : ∀ f ∈ RatPU.spec m n, ∀ s ∈ S, 0 ≤ f ⬝ᵥ RatPU.site s
+constructor:
+  RatPU.Adm.mk {m n : ℤ} {O : Finset (ℤ × ℤ)} {S : Set (ℤ × ℤ)} (hm : 11 ≤ m) (hn : 11 ≤ n)
+    (box : ∀ s ∈ S, 0 ≤ s.1 ∧ s.1 ≤ m ∧ 0 ≤ s.2 ∧ s.2 ≤ n) (col : ∀ (x : ℤ), 0 ≤ x → x ≤ m → ∃ (z : ℤ), (x, z) ∈ S)
+    (row : ∀ (z : ℤ), 0 ≤ z → z ≤ n → ∃ (x : ℤ), (x, z) ∈ S)
+    (cen : ∀ c ∈ O, 3 ≤ c.1 ∧ c.1 ≤ 2 * m - 3 ∧ 3 ≤ c.2 ∧ c.2 ≤ 2 * n - 3)
+    (cenA : ∀ (a : ℤ), 3 ≤ a → a ≤ 2 * m - 3 → ∃ (b : ℤ), (a, b) ∈ O)
+    (cenB : ∀ (b : ℤ), 3 ≤ b → b ≤ 2 * n - 3 → ∃ (a : ℤ), (a, b) ∈ O)
+    (rect1 : ∀ c ∈ O, RatPU.Three S c.1 c.2 (RatPU.rr c.1) (RatPU.rr c.2 + 2))
+    (rect2 : ∀ c ∈ O, RatPU.Three S c.1 c.2 (RatPU.rr c.1 + 2) (RatPU.rr c.2)) (sp : ∀ s ∈ RatPU.req m n, s ∈ S)
+    (nnO : ∀ c ∈ O, ∀ s ∈ S, 0 ≤ RatPU.ord c ⬝ᵥ RatPU.site s)
+    (nnS : ∀ f ∈ RatPU.spec m n, ∀ s ∈ S, 0 ≤ f ⬝ᵥ RatPU.site s) : RatPU.Adm m n O S
+```
+
+Uses: [`RatPU.spec`](#def-ratpu-spec), [`RatPU.Z5`](#def-ratpu-z5), [`RatPU.site`](#def-ratpu-site), [`RatPU.rr`](#def-ratpu-rr), [`RatPU.Three`](#def-ratpu-three), [`RatPU.req`](#def-ratpu-req), [`RatPU.ord`](#def-ratpu-ord).
+
+<a id="def-ratpu-rigid"></a>
+**`RatPU.Rigid`** (line 90). the strong form of rigidity: zeros and signs of the forms `F` alone fix the labelled vectors `X`, up to a linear map and positive
+factors
+
+```lean
+def RatPU.Rigid : Set RatPU.Z5 → Set RatPU.Z5 → Prop :=
+fun (X F : Set RatPU.Z5) ↦
+  ∀ (V : Type) [inst : AddCommGroup V] [inst_1 : _root_.Module ℝ V] [FiniteDimensional ℝ V],
+    Module.finrank ℝ V = 5 →
+      ∀ (x' : ↑X → V) (f' : ↑F → Module.Dual ℝ V),
+        (∀ (f : ↑F) (x : ↑X), 0 ≤ (f' f) (x' x) ∧ ((f' f) (x' x) = 0 ↔ ↑f ⬝ᵥ ↑x = 0)) →
+          ∃ (g : (Fin 5 → ℝ) ≃ₗ[ℝ] V) (k : ↑X → ℝ), ∀ (x : ↑X), 0 < k x ∧ x' x = k x • g (RatPU.toR ↑x)
+```
+
+Uses: [`RatPU.toR`](#def-ratpu-tor), [`RatPU.Z5`](#def-ratpu-z5).
+
+<a id="def-ratpu-dualdata"></a>
+**`RatPU.DualData`** (line 97). what the dual side needs of the list `H` of facet forms: it holds the selected forms `F`, each form is nonnegative on `X`, its zeros in
+`X` have rank four, and no two forms are proportional
+
+```lean
+structure RatPU.DualData (X F : Set RatPU.Z5) (H : Finset RatPU.Z5) : Prop
+number of parameters: 3
+fields:
+  RatPU.DualData.sub : ∀ f ∈ F, f ∈ H
+  RatPU.DualData.nonneg : ∀ h ∈ H, ∀ x ∈ X, 0 ≤ h ⬝ᵥ x
+  RatPU.DualData.pos : ∀ h ∈ H, ∃ x ∈ X, 0 < h ⬝ᵥ x
+  RatPU.DualData.rank : ∀ h ∈ H,
+      ∀ (y : Fin 5 → ℝ), (∀ x ∈ X, h ⬝ᵥ x = 0 → y ⬝ᵥ RatPU.toR x = 0) → ∃ (c : ℝ), y = c • RatPU.toR h
+  RatPU.DualData.indep : ∀ h ∈ H, ∀ h' ∈ H, ∀ (c : ℝ), RatPU.toR h' = c • RatPU.toR h → h' = h
+  RatPU.DualData.span : Submodule.span ℝ (RatPU.toR '' ↑H) = ⊤
+constructor:
+  RatPU.DualData.mk {X F : Set RatPU.Z5} {H : Finset RatPU.Z5} (sub : ∀ f ∈ F, f ∈ H)
+    (nonneg : ∀ h ∈ H, ∀ x ∈ X, 0 ≤ h ⬝ᵥ x) (pos : ∀ h ∈ H, ∃ x ∈ X, 0 < h ⬝ᵥ x)
+    (rank : ∀ h ∈ H, ∀ (y : Fin 5 → ℝ), (∀ x ∈ X, h ⬝ᵥ x = 0 → y ⬝ᵥ RatPU.toR x = 0) → ∃ (c : ℝ), y = c • RatPU.toR h)
+    (indep : ∀ h ∈ H, ∀ h' ∈ H, ∀ (c : ℝ), RatPU.toR h' = c • RatPU.toR h → h' = h)
+    (span : Submodule.span ℝ (RatPU.toR '' ↑H) = ⊤) : RatPU.DualData X F H
+```
+
+Uses: [`RatPU.toR`](#def-ratpu-tor), [`RatPU.Z5`](#def-ratpu-z5).
+
+<a id="def-ratpu-has"></a>
+**`RatPU.Has`** (line 107). the data for the vertex number `v`
+
+```lean
+def RatPU.Has : ℕ → Prop :=
+fun (v : ℕ) ↦
+  ∃ (m : ℤ) (n : ℤ) (O : Finset (ℤ × ℤ)) (S : Set (ℤ × ℤ)) (H : Finset RatPU.Z5),
+    RatPU.Adm m n O S ∧ RatPU.DualData (RatPU.pts m n S) (RatPU.sel m n O) H ∧ H.card = v
+```
+
+Uses: [`RatPU.sel`](#def-ratpu-sel), [`RatPU.DualData`](#def-ratpu-dualdata), [`RatPU.Z5`](#def-ratpu-z5), [`RatPU.pts`](#def-ratpu-pts), [`RatPU.Adm`](#def-ratpu-adm).
+
+<a id="def-ratpu-good"></a>
+**`RatPU.Good`** (line 111). the conclusion of both targets
+
+```lean
+def RatPU.Good : ℕ → ℕ → Prop :=
+fun (d v : ℕ) ↦
+  ∃ (p : Fin v → Fin d → ℝ),
+    (∀ (i : Fin v) (k : Fin d), ∃ (q : ℚ), p i k = ↑q) ∧ PU6.IsPolytope p ∧ PU6.ProjectivelyUnique p
+```
+
+Uses: [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+### File `Library/Rational/LargeNumbers.lean`
+
+<a id="def-ratpu-tabb"></a>
+**`RatPU.tabB`** (line 21). the centre rows of the columns 3 to 134 (the last row of Table 14.2)
+
+```lean
+def RatPU.tabB : List ℤ :=
+have y :=
+  have y :=
+    have y :=
+      have y :=
+        have y := [24, 88, 44, 33, 97];
+        57 :: 66 :: 75 :: 15 :: y;
+      have y := 85 :: 46 :: 35 :: 111 :: y;
+      102 :: 76 :: 20 :: 5 :: y;
+    have y :=
+      have y := 47 :: 35 :: 111 :: 61 :: y;
+      71 :: 26 :: 11 :: 93 :: y;
+    have y := 113 :: 80 :: 60 :: 102 :: y;
+    19 :: 91 :: 37 :: 46 :: y;
+  have y :=
+    have y :=
+      have y := 56 :: 80 :: 65 :: 104 :: 9 :: y;
+      18 :: 95 :: 44 :: 28 :: y;
+    have y := 82 :: 70 :: 105 :: 5 :: y;
+    96 :: 42 :: 27 :: 55 :: y;
+  have y :=
+    have y := 73 :: 107 :: 8 :: 17 :: y;
+    45 :: 33 :: 54 :: 84 :: y;
+  have y := 106 :: 10 :: 20 :: 97 :: y;
+  36 :: 88 :: 78 :: 64 :: y;
+have y :=
+  have y :=
+    have y :=
+      have y := 108 :: 15 :: 24 :: 97 :: 53 :: y;
+      34 :: 81 :: 72 :: 63 :: y;
+    have y := 52 :: 25 :: 90 :: 6 :: y;
+    74 :: 62 :: 16 :: 109 :: y;
+  have y :=
+    have y := 32 :: 83 :: 99 :: 43 :: y;
+    58 :: 23 :: 110 :: 7 :: y;
+  have y := 76 :: 92 :: 49 :: 67 :: y;
+  30 :: 14 :: 40 :: 101 :: y;
+have y :=
+  have y :=
+    have y := 66 :: 86 :: 51 :: 111 :: 5 :: y;
+    75 :: 21 :: 41 :: 100 :: y;
+  have y := 85 :: 31 :: 112 :: 12 :: y;
+  103 :: 50 :: 94 :: 3 :: y;
+have y :=
+  have y := 113 :: 13 :: 22 :: 69 :: y;
+  4 :: 89 :: 79 :: 38 :: y;
+have y := 59 :: 29 :: 68 :: 98 :: y;
+87 :: 77 :: 39 :: 48 :: y
+```
+
+<a id="def-ratpu-ixb"></a>
+**`RatPU.ixB`** (line 29). 
+
+```lean
+def RatPU.ixB : ℤ → ℤ :=
+fun (a : ℤ) ↦ if a < 126 then a - 3 else 123 + (a - 126) % 9
+```
+
+<a id="def-ratpu-bb"></a>
+**`RatPU.bb`** (line 30). the centre row of the column value `a`; period 9 from `a = 126`
+
+```lean
+def RatPU.bb : ℤ → ℤ :=
+fun (a : ℤ) ↦ RatPU.tabB.getD (RatPU.ixB a).toNat 0
+```
+
+Uses: [`RatPU.ixB`](#def-ratpu-ixb), [`RatPU.tabB`](#def-ratpu-tabb).
+
+<a id="def-ratpu-ex"></a>
+**`RatPU.Ex`** (line 32). the further centres
+
+```lean
+def RatPU.Ex : ℕ → Finset (ℤ × ℤ) :=
+fun (j : ℕ) ↦ if j = 0 then ∅ else if j = 1 then {(20, 59)} else {(20, 59), (60, 43)}
+```
+
+<a id="def-ratpu-os"></a>
+**`RatPU.Os`** (line 34). 
+
+```lean
+def RatPU.Os : ℤ → ℕ → Finset (ℤ × ℤ) :=
+fun (m : ℤ) (j : ℕ) ↦ Finset.image (fun (a : ℤ) ↦ (a, RatPU.bb a)) (Finset.Icc 3 (2 * m - 3)) ∪ RatPU.Ex j
+```
+
+Uses: [`RatPU.Ex`](#def-ratpu-ex), [`RatPU.bb`](#def-ratpu-bb).
+
+<a id="def-ratpu-sm"></a>
+**`RatPU.Sm`** (line 195). all grid sites at which no ordinary and no special form is negative
+
+```lean
+def RatPU.Sm : ℤ → Finset (ℤ × ℤ) → Set (ℤ × ℤ) :=
+fun (m : ℤ) (O : Finset (ℤ × ℤ)) ↦
+  {s : ℤ × ℤ |
+    (0 ≤ s.1 ∧ s.1 ≤ m ∧ 0 ≤ s.2 ∧ s.2 ≤ 58) ∧
+      (∀ c ∈ O, 0 ≤ RatPU.ord c ⬝ᵥ RatPU.site s) ∧ ∀ f ∈ RatPU.spec m 58, 0 ≤ f ⬝ᵥ RatPU.site s}
+```
+
+Uses: [`RatPU.spec`](#def-ratpu-spec), [`RatPU.Z5`](#def-ratpu-z5), [`RatPU.site`](#def-ratpu-site), [`RatPU.ord`](#def-ratpu-ord).
+
+### File `Library/Rational/Tables.lean`
+
+<a id="def-ratpu-o25"></a>
+**`RatPU.O25`** (line 20). 
+
+```lean
+def RatPU.O25 : List (ℤ × ℤ) :=
+have y :=
+  have y :=
+    have y := [(42, 37), (43, 38), (44, 24), (45, 15), (46, 22), (47, 33)];
+    (36, 47) :: (37, 5) :: (38, 43) :: (39, 30) :: (40, 17) :: (41, 11) :: y;
+  have y := (30, 21) :: (31, 20) :: (32, 10) :: (33, 41) :: (34, 12) :: (35, 28) :: y;
+  (25, 6) :: (26, 36) :: (27, 4) :: (28, 45) :: (29, 46) :: y;
+have y :=
+  have y := (19, 44) :: (20, 23) :: (21, 42) :: (22, 14) :: (23, 29) :: (24, 16) :: y;
+  (14, 19) :: (15, 18) :: (16, 9) :: (17, 8) :: (18, 32) :: y;
+have y := (8, 13) :: (9, 31) :: (10, 39) :: (11, 40) :: (12, 3) :: (13, 27) :: y;
+(3, 34) :: (4, 35) :: (5, 26) :: (6, 25) :: (7, 7) :: y
+```
+
+<a id="def-ratpu-r25"></a>
+**`RatPU.R25`** (line 26). 
+
+```lean
+def RatPU.R25 : RatPU.Rows :=
+[(0, [5, 6, 11, 12, 13, 14, 15, 16, 18, 19]), (1, [5, 6, 11, 12, 14, 15, 19]), (2, [4, 5, 6, 11, 15]),
+  (3, [0, 1, 2, 5, 15, 16, 19, 20]), (4, [0, 1, 2, 10, 11, 14, 17, 18, 21]),
+  (5, [0, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 17, 22, 23, 25]),
+  (6, [4, 5, 6, 7, 8, 11, 12, 15, 16, 17, 18, 22, 23, 24, 25]),
+  (7, [0, 3, 6, 7, 12, 15, 17, 18, 19, 21, 22, 23, 24, 25]),
+  (8, [0, 1, 2, 7, 11, 12, 13, 14, 18, 19, 20, 21, 23, 24, 25]), (9, [0, 1, 2, 6, 8, 10, 13, 19, 20, 24, 25]),
+  (10, [0, 1, 2, 3, 5, 9, 14, 18, 19, 24, 25]), (11, [0, 1, 2, 4, 10, 13, 17, 19, 23, 24, 25]),
+  (12, [0, 1, 5, 11, 12, 13, 16, 20, 22, 23, 24, 25]), (13, [0, 5, 6, 10, 11, 12, 13, 14, 15, 21, 24, 25]),
+  (14, [0, 4, 6, 7, 9, 12, 13, 14, 15, 16, 20, 25]), (15, [0, 1, 3, 7, 8, 13, 14, 15, 16, 17, 19, 20, 21, 25]),
+  (16, [0, 1, 2, 8, 12, 13, 15, 16, 17, 18, 19, 22, 24, 25]), (17, [0, 1, 2, 3, 9, 11, 12, 16, 17, 18, 19, 22, 25]),
+  (18, [0, 1, 4, 8, 9, 10, 11, 12, 16, 17, 18, 19, 20]), (19, [0, 1, 4, 5, 7, 10, 11, 12, 13, 17, 18, 19, 25]),
+  (20, [3, 4, 11, 13, 17, 20, 23, 24]), (21, [4, 7, 10, 14, 16, 21, 22]), (22, [5, 6, 9, 15, 16, 17, 21]),
+  (23, [5, 6, 14, 15, 18, 20]), (24, [6, 7, 8, 9, 13, 14, 15, 18, 19, 20]),
+  (25, [5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19])]
+```
+
+Uses: [`RatPU.Rows`](#def-ratpu-rows).
+
+<a id="def-ratpu-l25p0"></a>
+**`RatPU.L25p0`** (line 40). 
+
+```lean
+def RatPU.L25p0 : List RatPU.Cert :=
+[((348, -52, 2, -15, 3), (11, 2), (12, 1), (14, 4), 15, 3), ((-60, 5, 5, 2, 2), (0, 5), (3, 0), (-1, 0), -1, 2),
+  ((650, -25, 5, -51, 1), (3, 20), (4, 21), (5, 25), -1, 3), ((456, -2, 2, -118, 7), (0, 6), (1, 6), (4, 10), 5, 8),
+  ((584, -12, 4, -150, 9), (1, 6), (2, 6), (4, 10), 5, 8),
+  ((584, -66, 3, -30, 1), (10, 14), (11, 13), (11, 17), 12, 16),
+  ((4736, -132, 7, -532, 17), (7, 15), (10, 14), (11, 17), 12, 16),
+  ((150, 1, 1, -123, 21), (2, 4), (3, 2), (5, 3), -1, 0), ((710, -3, 1, -202, 14), (1, 6), (2, 6), (5, 8), 6, 7),
+  ((1020, -1, 1, -290, 20), (0, 6), (1, 6), (5, 8), 6, 7), ((1386, 1, 1, -393, 27), (0, 6), (5, 8), (6, 7), -1, 0),
+  ((5760, 1, 1, -680, 20), (0, 16), (0, 18), (4, 17), -1, 0),
+  ((1152, -3, 1, -136, 4), (0, 16), (0, 18), (3, 16), 4, 17), ((3040, 7, 7, -255, 5), (0, 19), (5, 25), (-1, 0), -1, 3),
+  ((988, 1, 1, -90, 2), (0, 19), (3, 20), (4, 21), -1, 0), ((8930, -1, 17, -774, 16), (0, 19), (3, 20), (4, 21), 5, 25),
+  ((186, -24, 4, -25, 1), (2, 11), (3, 15), (4, 11), 4, 14),
+  ((270, -120, 20, -21, 1), (2, 11), (3, 15), (4, 10), 4, 11), ((-60, -4, 8, -3, 3), (0, 5), (2, 4), (3, 0), 3, 1),
+  ((-60, 5, 5, -3, 3), (0, 5), (3, 0), (3, 1), -1, 0)]
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5), [`RatPU.Cert`](#def-ratpu-cert).
+
+<a id="def-ratpu-l25p1"></a>
+**`RatPU.L25p1`** (line 52). 
+
+```lean
+def RatPU.L25p1 : List RatPU.Cert :=
+[((3380, -235, 5, -51, 1), (22, 21), (23, 20), (24, 20), -1, 3),
+  ((6870, -576, 12, 1, 1), (23, 5), (24, 6), (25, 5), -1, 2), ((2500, -225, 5, 1, 1), (21, 4), (22, 5), (23, 5), -1, 2),
+  ((650, -51, 1, -25, 5), (20, 3), (21, 4), (25, 5), -1, 1),
+  ((2435, -204, 4, -12, 9), (19, 1), (20, 3), (25, 5), -1, 1),
+  ((710, -51, 1, -138, 36), (17, 2), (19, 1), (20, 3), -1, 1),
+  ((1125, -46, 1, -110, 5), (20, 11), (21, 10), (25, 10), 25, 12),
+  ((4250, -51, 1, -660, 30), (20, 11), (25, 10), (25, 12), -1, 1),
+  ((314, -46, 2, -15, 1), (10, 9), (11, 10), (12, 5), 13, 6), ((238, -23, 1, -30, 2), (9, 8), (10, 9), (13, 6), 14, 7),
+  ((2435, -12, 9, -204, 4), (1, 19), (3, 20), (5, 25), -1, 3),
+  ((6080, -21, 21, -510, 10), (0, 19), (1, 19), (5, 25), -1, 3),
+  ((4750, -15, 15, -402, 8), (0, 19), (1, 19), (3, 20), 5, 25),
+  ((316, -16, 4, -35, 1), (1, 19), (2, 15), (3, 16), 3, 19), ((440, -80, 20, -39, 1), (1, 19), (2, 15), (3, 19), 3, 20),
+  ((824, -290, 74, -51, 1), (1, 19), (2, 15), (3, 20), -1, 3), ((700, -240, 20, 1, 1), (5, 0), (6, 4), (7, 0), -1, 2),
+  ((988, -90, 2, 1, 1), (19, 0), (20, 3), (21, 4), -1, 2), ((8930, -774, 16, -1, 17), (19, 0), (20, 3), (21, 4), 25, 5),
+  ((4750, -402, 8, -15, 15), (19, 0), (19, 1), (20, 3), 25, 5)]
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5), [`RatPU.Cert`](#def-ratpu-cert).
+
+<a id="def-ratpu-l25p2"></a>
+**`RatPU.L25p2`** (line 64). 
+
+```lean
+def RatPU.L25p2 : List RatPU.Cert :=
+[((3040, -255, 5, 7, 7), (19, 0), (25, 5), (-1, 1), -1, 2),
+  ((6080, -510, 10, -21, 21), (19, 0), (19, 1), (25, 5), -1, 1),
+  ((2757, -230, 5, -22, 1), (22, 9), (23, 14), (24, 9), 24, 13),
+  ((764, -45, 1, -46, 2), (20, 11), (21, 10), (24, 13), 25, 12),
+  ((1138, -90, 2, -23, 1), (21, 10), (22, 9), (23, 14), 24, 13),
+  ((4508, -51, 1, -306, 6), (19, 25), (20, 24), (-1, 1), -1, 3),
+  ((260, -120, 15, -12, 1), (3, 5), (4, 2), (4, 10), 5, 5), ((126, -46, 8, -17, 1), (2, 6), (2, 11), (3, 5), 4, 10),
+  ((588, -293, 49, -40, 2), (2, 11), (3, 5), (3, 15), 4, 10), ((190, -80, 10, -13, 1), (3, 5), (4, 10), (5, 5), 5, 8),
+  ((1014, -214, 32, -197, 13), (2, 6), (3, 5), (4, 10), 5, 8),
+  ((1696, -20, 1, -212, 7), (7, 15), (10, 14), (12, 16), 13, 15),
+  ((1578, -40, 2, -129, 3), (8, 21), (9, 20), (11, 23), 12, 22),
+  ((4844, -480, 12, -15, 1), (19, 7), (20, 4), (20, 11), 21, 7),
+  ((1232, -120, 3, -12, 1), (19, 5), (19, 7), (20, 4), 21, 7),
+  ((504, -40, 1, -36, 3), (19, 5), (19, 7), (21, 7), 22, 6), ((326, -33, 1, -22, 2), (14, 6), (15, 7), (18, 4), 19, 5),
+  ((460, -34, 1, -60, 5), (14, 6), (15, 7), (19, 5), 19, 7),
+  ((848, -36, 1, -180, 15), (14, 6), (19, 5), (19, 7), 22, 6),
+  ((8019, -690, 15, -20, 1), (22, 9), (23, 6), (23, 14), 24, 9)]
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5), [`RatPU.Cert`](#def-ratpu-cert).
+
+<a id="def-ratpu-l25p3"></a>
+**`RatPU.L25p3`** (line 76). 
+
+```lean
+def RatPU.L25p3 : List RatPU.Cert :=
+[((568, -66, 2, -11, 1), (15, 7), (16, 8), (17, 3), 18, 4),
+  ((5586, -491, 13, -88, 2), (18, 20), (19, 19), (19, 25), 20, 23),
+  ((10340, -1080, 30, -51, 1), (17, 25), (18, 20), (19, 25), -1, 3),
+  ((110, -48, 6, -9, 1), (3, 5), (4, 2), (5, 4), 5, 5), ((856, -80, 4, -43, 1), (9, 20), (10, 19), (10, 24), 11, 23),
+  ((3380, -51, 1, -235, 5), (20, 23), (20, 24), (21, 22), -1, 1),
+  ((676, -104, 4, -5, 1), (12, 1), (13, 0), (13, 5), 14, 4),
+  ((1900, -152, 4, -43, 1), (18, 20), (19, 19), (20, 20), 20, 23),
+  ((8704, -32, 1, -736, 16), (12, 23), (16, 22), (16, 24), 20, 23),
+  ((2320, -29, 1, -184, 4), (12, 23), (13, 24), (16, 22), 16, 24),
+  ((3584, -76, 2, -387, 13), (16, 15), (18, 16), (21, 14), 22, 15),
+  ((3220, -72, 2, -367, 13), (15, 14), (16, 15), (19, 13), 21, 14),
+  ((966, -37, 1, -87, 3), (16, 15), (18, 16), (19, 13), 21, 14),
+  ((1084, -35, 1, -112, 4), (15, 14), (16, 13), (16, 15), 19, 13),
+  ((4508, -306, 6, -51, 1), (24, 20), (25, 19), (-1, 1), -1, 3),
+  ((1960, -84, 2, -273, 17), (18, 8), (21, 7), (22, 9), 24, 8),
+  ((3240, -276, 6, -17, 1), (22, 9), (23, 6), (24, 8), 24, 9),
+  ((6870, 1, 1, -576, 12), (5, 23), (5, 25), (6, 24), -1, 0),
+  ((1526, -111, 3, -45, 1), (17, 22), (18, 20), (19, 25), 20, 23),
+  ((3780, -360, 10, -47, 1), (17, 22), (17, 25), (18, 20), 19, 25)]
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5), [`RatPU.Cert`](#def-ratpu-cert).
+
+<a id="def-ratpu-l25p4"></a>
+**`RatPU.L25p4`** (line 90). 
+
+```lean
+def RatPU.L25p4 : List RatPU.Cert :=
+[((6608, -33, 1, -552, 12), (16, 22), (16, 24), (17, 22), 20, 23),
+  ((8148, -72, 2, -715, 17), (15, 21), (17, 22), (18, 20), 21, 21),
+  ((1274, -39, 1, -120, 4), (18, 16), (21, 14), (21, 16), 22, 15),
+  ((2500, 1, 1, -225, 5), (4, 21), (5, 22), (5, 23), -1, 0), ((202, -6, 2, -51, 3), (1, 6), (1, 11), (2, 6), 4, 10),
+  ((198, -1, 1, -51, 3), (0, 6), (0, 11), (1, 6), 4, 10), ((186, -25, 1, -24, 4), (10, 3), (11, 2), (11, 4), 14, 4),
+  ((192, -27, 1, -16, 4), (11, 2), (12, 1), (15, 1), 15, 3),
+  ((2555, -220, 5, -24, 1), (21, 10), (21, 14), (22, 9), 23, 14),
+  ((775, -120, 5, -16, 1), (11, 10), (12, 5), (12, 11), 13, 6), ((-10, 1, 1, -3, 1), (0, 5), (2, 4), (3, 1), 3, 2),
+  ((676, -5, 1, -104, 4), (0, 13), (1, 12), (1, 14), 4, 14), ((270, -64, 4, -9, 1), (7, 3), (7, 6), (8, 2), 9, 6),
+  ((357, -22, 1, -70, 5), (8, 7), (9, 6), (9, 8), 13, 6), ((645, -110, 5, -14, 1), (10, 5), (10, 9), (11, 4), 12, 5),
+  ((526, -80, 4, -23, 1), (9, 10), (9, 13), (10, 9), 11, 10), ((374, -15, 1, -72, 4), (5, 9), (6, 8), (9, 8), 9, 10),
+  ((130, -17, 1, -32, 4), (6, 4), (7, 3), (10, 3), 10, 5), ((140, -48, 4, -3, 1), (5, 0), (5, 3), (6, 4), 7, 0),
+  ((1195, -44, 1, -120, 5), (19, 12), (20, 11), (20, 13), 24, 13)]
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5), [`RatPU.Cert`](#def-ratpu-cert).
+
+<a id="def-ratpu-l25p5"></a>
+**`RatPU.L25p5`** (line 103). 
+
+```lean
+def RatPU.L25p5 : List RatPU.Cert :=
+[((1004, -120, 4, -21, 1), (14, 9), (14, 12), (15, 8), 16, 12),
+  ((455, -24, 1, -80, 5), (9, 8), (10, 9), (14, 7), 14, 9), ((634, -31, 1, -80, 4), (13, 10), (14, 9), (17, 9), 17, 11),
+  ((1666, -160, 4, -17, 1), (19, 7), (19, 10), (20, 11), 21, 7),
+  ((1296, -160, 5, -10, 1), (15, 3), (15, 7), (16, 2), 17, 3),
+  ((1780, -26, 1, -180, 5), (10, 18), (11, 17), (11, 19), 15, 17),
+  ((280, -56, 4, -19, 1), (6, 8), (6, 11), (7, 7), 8, 11), ((652, -90, 5, -32, 1), (8, 14), (8, 18), (9, 13), 10, 14),
+  ((2020, -19, 1, -176, 4), (7, 22), (8, 21), (8, 23), 11, 23),
+  ((1868, -21, 1, -168, 4), (8, 21), (9, 20), (12, 20), 12, 22),
+  ((1284, -112, 4, -45, 1), (13, 21), (13, 24), (14, 20), 15, 21),
+  ((1160, -130, 5, -36, 1), (12, 16), (12, 20), (13, 15), 14, 16),
+  ((372, -32, 1, -50, 5), (13, 5), (14, 4), (14, 6), 18, 4),
+  ((1900, -43, 1, -152, 4), (19, 19), (20, 20), (23, 18), 23, 20),
+  ((1352, -18, 1, -160, 5), (6, 16), (7, 15), (7, 17), 11, 17),
+  ((1472, -170, 5, -12, 1), (16, 8), (17, 3), (17, 9), 18, 4),
+  ((2100, -168, 4, -37, 1), (20, 17), (20, 20), (21, 16), 22, 17),
+  ((474, -40, 4, -39, 1), (4, 18), (4, 21), (5, 17), 6, 18),
+  ((1624, -11, 1, -160, 4), (3, 20), (4, 21), (7, 19), 7, 21)]
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5), [`RatPU.Cert`](#def-ratpu-cert).
+
+<a id="def-ratpu-l25"></a>
+**`RatPU.L25`** (line 115). 
+
+```lean
+def RatPU.L25 : List RatPU.Cert :=
+RatPU.L25p0 ++ RatPU.L25p1 ++ RatPU.L25p2 ++ RatPU.L25p3 ++ RatPU.L25p4 ++ RatPU.L25p5
+```
+
+Uses: [`RatPU.L25p5`](#def-ratpu-l25p5), [`RatPU.L25p2`](#def-ratpu-l25p2), [`RatPU.L25p4`](#def-ratpu-l25p4), [`RatPU.Cert`](#def-ratpu-cert), [`RatPU.L25p1`](#def-ratpu-l25p1), [`RatPU.L25p0`](#def-ratpu-l25p0), [`RatPU.L25p3`](#def-ratpu-l25p3).
+
+<a id="def-ratpu-o32"></a>
+**`RatPU.O32`** (line 117). 
+
+```lean
+def RatPU.O32 : List (ℤ × ℤ) :=
+have y :=
+  have y :=
+    have y :=
+      have y := [(58, 28), (59, 16), (60, 41), (61, 50)];
+      (54, 45) :: (55, 12) :: (56, 53) :: (57, 38) :: y;
+    (47, 60) :: (48, 29) :: (49, 15) :: (50, 7) :: (51, 58) :: (52, 47) :: (53, 23) :: y;
+  have y :=
+    have y := (43, 40) :: (44, 52) :: (45, 5) :: (46, 21) :: y;
+    (39, 26) :: (40, 19) :: (41, 13) :: (42, 54) :: y;
+  (32, 49) :: (33, 43) :: (34, 24) :: (35, 35) :: (36, 8) :: (37, 33) :: (38, 61) :: y;
+have y :=
+  have y :=
+    have y := (28, 31) :: (29, 10) :: (30, 17) :: (31, 56) :: y;
+    (24, 37) :: (25, 55) :: (26, 3) :: (27, 44) :: y;
+  (17, 14) :: (18, 32) :: (19, 4) :: (20, 30) :: (21, 18) :: (22, 39) :: (23, 9) :: y;
+have y := (10, 51) :: (11, 22) :: (12, 6) :: (13, 20) :: (14, 57) :: (15, 42) :: (16, 59) :: y;
+(3, 48) :: (4, 36) :: (5, 25) :: (6, 11) :: (7, 27) :: (8, 46) :: (9, 34) :: y
+```
+
+<a id="def-ratpu-r32"></a>
+**`RatPU.R32`** (line 124). 
+
+```lean
+def RatPU.R32 : RatPU.Rows :=
+have y :=
+  have y :=
+    have y :=
+      [(28, [4, 9, 10, 11, 12, 16, 17, 21, 24, 29]), (29, [5, 10, 11, 17, 22, 23, 24, 28]),
+        (30, [5, 6, 10, 11, 12, 16, 17, 18, 23, 27]), (31, [6, 7, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 22, 23, 27]),
+        (32, [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 26])];
+    (24, [0, 1, 2, 5, 6, 9, 12, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 28, 32]) ::
+      (25, [0, 1, 6, 9, 10, 11, 12, 13, 16, 17, 18, 19, 20, 21, 22, 25, 26, 27, 31, 32]) ::
+        (26, [0, 1, 2, 5, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 26, 27, 31, 32]) ::
+          (27, [3, 4, 8, 9, 10, 13, 15, 16, 17, 18, 20, 25, 28, 30, 31]) :: y;
+  have y :=
+    (20, [0, 1, 2, 3, 5, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 29, 32]) ::
+      (21, [0, 1, 2, 3, 4, 5, 8, 11, 12, 14, 15, 16, 17, 18, 22, 23, 24, 30, 31, 32]) ::
+        (22, [0, 1, 4, 5, 6, 7, 8, 9, 12, 13, 14, 15, 16, 17, 18, 22, 23, 29, 31, 32]) ::
+          (23, [0, 1, 4, 5, 6, 7, 8, 13, 16, 17, 18, 19, 21, 22, 23, 24, 28, 32]) :: y;
+  (16, [0, 1, 2, 3, 6, 7, 10, 14, 15, 16, 17, 18, 19, 20, 30, 31, 32]) ::
+    (17, [0, 1, 2, 6, 7, 8, 9, 15, 16, 19, 20, 23, 26, 27, 29, 30, 31, 32]) ::
+      (18, [0, 1, 7, 8, 9, 10, 14, 15, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 32]) ::
+        (19, [0, 1, 2, 6, 7, 8, 11, 15, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28]) :: y;
+have y :=
+  have y :=
+    (12, [0, 3, 6, 7, 8, 10, 11, 12, 13, 14, 16, 21, 23, 24, 25, 26, 29, 30, 31, 32]) ::
+      (13, [4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 20, 24, 25, 26, 29, 30, 31, 32]) ::
+        (14, [0, 3, 7, 10, 11, 12, 13, 18, 19, 20, 24, 25, 26, 27, 29, 30, 31, 32]) ::
+          (15, [0, 1, 2, 3, 11, 13, 14, 17, 18, 19, 20, 21, 23, 26, 30, 31, 32]) :: y;
+  (8, [0, 1, 4, 5, 9, 11, 12, 13, 14, 18, 19, 23, 24, 25, 26, 27, 32]) ::
+    (9, [0, 4, 5, 10, 11, 12, 13, 19, 20, 22, 23, 24, 25, 26, 27, 28, 31, 32]) ::
+      (10, [0, 4, 5, 6, 11, 12, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]) ::
+        (11, [0, 1, 3, 6, 7, 11, 12, 13, 17, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]) :: y;
+have y :=
+  (4, [0, 1, 2, 4, 7, 10, 12, 15, 19, 20, 27, 28]) ::
+    (5, [0, 1, 5, 6, 7, 8, 9, 13, 14, 15, 19, 20, 21, 28, 29, 30, 32]) ::
+      (6, [0, 6, 7, 8, 13, 14, 15, 16, 18, 19, 20, 22, 24, 27, 30, 31, 32]) ::
+        (7, [0, 1, 5, 6, 8, 12, 13, 14, 15, 17, 18, 19, 23, 24, 25, 26, 31, 32]) :: y;
+(0, [5, 6, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 25, 26]) ::
+  (1, [5, 6, 11, 12, 13, 14, 15, 16, 20, 21, 22, 26]) ::
+    (2, [4, 11, 14, 15, 21, 22, 26]) :: (3, [0, 1, 2, 3, 11, 15, 16, 20, 21, 25, 26, 27]) :: y
+```
+
+Uses: [`RatPU.Rows`](#def-ratpu-rows).
+
+<a id="def-ratpu-l32p0"></a>
+**`RatPU.L32p0`** (line 154). 
+
+```lean
+def RatPU.L32p0 : List RatPU.Cert :=
+[((4320, -295, 5, 1, 1), (28, 4), (29, 5), (30, 5), -1, 2),
+  ((1187, -36, 1, -102, 3), (16, 17), (17, 16), (19, 18), 20, 17),
+  ((3172, -224, 4, -13, 1), (27, 8), (28, 4), (28, 9), 29, 5),
+  ((5070, -325, 5, 7, 7), (26, 0), (32, 5), (-1, 1), -1, 2),
+  ((1257, -108, 3, -34, 1), (17, 16), (18, 15), (18, 19), 19, 18),
+  ((3414, -232, 4, -15, 1), (28, 9), (29, 5), (29, 10), 30, 6),
+  ((2526, -171, 3, -28, 2), (27, 8), (28, 9), (29, 5), 30, 6),
+  ((3633, -480, 16, -14, 1), (14, 7), (15, 3), (15, 11), 16, 7),
+  ((8256, -760, 20, -65, 1), (18, 32), (19, 28), (20, 32), -1, 3),
+  ((22134, -101, 17, -2526, 72), (0, 17), (3, 16), (4, 19), 6, 18),
+  ((11490, -744, 12, 1, 1), (30, 5), (31, 6), (32, 5), -1, 2),
+  ((10140, -650, 10, -21, 21), (26, 0), (26, 1), (32, 5), -1, 1),
+  ((1686, -112, 2, -39, 3), (26, 7), (27, 8), (29, 5), 30, 6), ((120, -14, 1, -62, 11), (3, 3), (4, 2), (8, 4), 11, 3),
+  ((168, -23, 1, -48, 12), (11, 1), (11, 3), (12, 3), 15, 2),
+  ((13566, 1, 1, -1512, 42), (0, 17), (0, 19), (6, 18), -1, 0),
+  ((3876, -4, 1, -432, 12), (0, 17), (0, 19), (4, 19), 6, 18),
+  ((2730, -360, 12, -13, 1), (14, 7), (15, 3), (16, 6), 16, 7),
+  ((1056, -65, 1, -25, 5), (27, 3), (28, 4), (32, 5), -1, 1),
+  ((4059, -260, 4, -12, 9), (26, 1), (27, 3), (32, 5), -1, 1)]
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5), [`RatPU.Cert`](#def-ratpu-cert).
+
+<a id="def-ratpu-l32p1"></a>
+**`RatPU.L32p1`** (line 167). 
+
+```lean
+def RatPU.L32p1 : List RatPU.Cert :=
+[((1026, -65, 1, -18, 6), (26, 1), (26, 2), (27, 3), -1, 1),
+  ((15132, -998, 16, -1, 17), (26, 0), (27, 3), (28, 4), 32, 5),
+  ((7956, -514, 8, -15, 15), (26, 0), (26, 1), (27, 3), 32, 5),
+  ((1716, -118, 2, 1, 1), (26, 0), (27, 3), (28, 4), -1, 2),
+  ((4920, -480, 12, -23, 1), (19, 11), (20, 15), (21, 11), 21, 12),
+  ((78, -10, 2, -17, 1), (2, 11), (3, 11), (4, 7), 4, 10), ((5070, 7, 7, -325, 5), (0, 26), (5, 32), (-1, 0), -1, 3),
+  ((16494, -611, 17, -1794, 72), (15, 13), (18, 14), (19, 11), 21, 12),
+  ((408, -40, 2, -51, 3), (8, 9), (9, 10), (11, 7), 12, 8), ((294, -31, 1, -27, 3), (13, 4), (15, 3), (16, 3), 16, 6),
+  ((3360, -520, 20, 1, 1), (12, 0), (13, 4), (14, 0), -1, 2),
+  ((3738, -232, 4, -39, 1), (28, 21), (29, 17), (29, 22), 30, 18),
+  ((2464, -59, 1, -160, 4), (27, 20), (28, 21), (31, 19), 32, 20),
+  ((2814, -116, 2, -117, 3), (27, 20), (28, 21), (30, 18), 31, 19),
+  ((3402, -177, 3, -80, 2), (28, 21), (29, 22), (30, 18), 31, 19),
+  ((1002, -57, 1, -56, 4), (26, 7), (27, 8), (30, 6), 31, 7),
+  ((1842, -116, 2, -45, 3), (27, 8), (28, 9), (30, 6), 31, 7),
+  ((1650, -43, 1, -240, 12), (18, 10), (21, 11), (22, 9), 25, 10),
+  ((1000, -34, 1, -120, 5), (14, 12), (15, 11), (15, 13), 19, 11),
+  ((1470, -35, 1, -194, 8), (14, 12), (15, 13), (19, 11), 21, 12)]
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5), [`RatPU.Cert`](#def-ratpu-cert).
+
+<a id="def-ratpu-l32p2"></a>
+**`RatPU.L32p2`** (line 180). 
+
+```lean
+def RatPU.L32p2 : List RatPU.Cert :=
+[((1050, -39, 1, -104, 4), (18, 14), (21, 12), (21, 14), 22, 13),
+  ((1812, -37, 1, -231, 9), (15, 13), (18, 14), (21, 12), 22, 13),
+  ((4612, -23, 1, -600, 20), (7, 15), (12, 14), (12, 16), 16, 15),
+  ((1216, -20, 1, -150, 5), (7, 15), (8, 14), (12, 14), 12, 16),
+  ((564, -19, 1, -62, 2), (7, 15), (8, 14), (11, 17), 12, 16),
+  ((466, -80, 4, -17, 1), (9, 10), (10, 6), (10, 11), 11, 7), ((390, -57, 3, -32, 2), (8, 9), (9, 10), (10, 6), 11, 7),
+  ((6, 1, 1, -15, 3), (2, 4), (3, 2), (3, 3), -1, 0), ((246, -129, 23, -28, 2), (2, 4), (3, 3), (3, 11), 4, 7),
+  ((80, -30, 6, -15, 1), (2, 4), (2, 11), (3, 11), 4, 7), ((512, -6, 1, -78, 3), (1, 13), (2, 14), (4, 12), 5, 13),
+  ((414, -38, 2, -31, 1), (8, 14), (9, 13), (10, 18), 11, 17), ((394, -24, 2, -63, 3), (4, 10), (5, 9), (7, 12), 8, 11),
+  ((640, -29, 1, -180, 18), (10, 5), (13, 4), (13, 6), 16, 6),
+  ((39606, -103, 17, -3378, 72), (0, 23), (2, 22), (3, 25), 6, 24),
+  ((2652, -8, 1, -230, 5), (2, 22), (6, 22), (6, 24), 7, 23),
+  ((4278, -7, 1, -370, 8), (0, 23), (2, 22), (6, 24), 7, 23),
+  ((1056, -25, 5, -65, 1), (3, 27), (4, 28), (5, 32), -1, 3),
+  ((15132, -1, 17, -998, 16), (0, 26), (3, 27), (4, 28), 5, 32),
+  ((1716, 1, 1, -118, 2), (0, 26), (3, 27), (4, 28), -1, 0)]
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5), [`RatPU.Cert`](#def-ratpu-cert).
+
+<a id="def-ratpu-l32p3"></a>
+**`RatPU.L32p3`** (line 192). 
+
+```lean
+def RatPU.L32p3 : List RatPU.Cert :=
+[((7350, -390, 6, -65, 1), (31, 27), (32, 26), (-1, 1), -1, 3),
+  ((5676, -305, 5, -65, 1), (29, 28), (30, 27), (31, 27), -1, 3),
+  ((2812, -53, 1, -184, 4), (24, 23), (25, 22), (28, 24), 29, 23),
+  ((10374, -116, 2, -673, 13), (26, 26), (27, 25), (30, 27), 32, 26),
+  ((2814, -59, 1, -153, 3), (27, 25), (29, 24), (30, 27), 32, 26),
+  ((7168, -61, 1, -500, 10), (27, 25), (29, 24), (32, 24), 32, 26),
+  ((19776, -65, 1, -1500, 30), (27, 25), (32, 24), (32, 26), -1, 1),
+  ((1860, -43, 1, -106, 2), (19, 26), (20, 25), (23, 28), 24, 27),
+  ((24150, 1, 1, -2016, 42), (0, 23), (0, 25), (6, 24), -1, 0),
+  ((10350, -3, 1, -864, 18), (0, 23), (0, 25), (3, 25), 6, 24),
+  ((1290, -96, 2, -103, 17), (21, 3), (23, 4), (24, 2), 27, 3),
+  ((1170, -9, 1, -136, 4), (3, 16), (6, 16), (6, 18), 7, 17),
+  ((2652, -7, 1, -309, 9), (0, 17), (3, 16), (6, 18), 7, 17),
+  ((2844, -25, 1, -360, 12), (12, 14), (12, 16), (13, 14), 16, 15),
+  ((300, -25, 1, -60, 6), (10, 5), (12, 6), (13, 4), 13, 6), ((744, -40, 4, -51, 1), (4, 27), (5, 28), (6, 24), 6, 27),
+  ((3156, -159, 3, -92, 2), (25, 22), (26, 21), (27, 25), 28, 24),
+  ((6744, -768, 24, -50, 1), (15, 26), (16, 20), (16, 30), 17, 26),
+  ((1026, -18, 6, -65, 1), (1, 26), (2, 26), (3, 27), -1, 3),
+  ((10140, -21, 21, -650, 10), (0, 26), (1, 26), (5, 32), -1, 3)]
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5), [`RatPU.Cert`](#def-ratpu-cert).
+
+<a id="def-ratpu-l32p4"></a>
+**`RatPU.L32p4`** (line 207). 
+
+```lean
+def RatPU.L32p4 : List RatPU.Cert :=
+[((4059, -12, 9, -260, 4), (1, 26), (3, 27), (5, 32), -1, 3),
+  ((7956, -15, 15, -514, 8), (0, 26), (1, 26), (3, 27), 5, 32),
+  ((192, -18, 3, -26, 1), (2, 14), (3, 11), (3, 15), 4, 12), ((84, -17, 1, -15, 3), (8, 1), (8, 4), (9, 4), 11, 3),
+  ((4008, -51, 1, -232, 4), (24, 28), (27, 28), (27, 30), 28, 29),
+  ((1620, -86, 2, -53, 1), (20, 25), (21, 24), (22, 29), 23, 28),
+  ((12252, -100, 2, -757, 13), (22, 29), (24, 28), (27, 30), 28, 29),
+  ((3762, -384, 12, -53, 1), (15, 26), (16, 30), (17, 26), 17, 27),
+  ((11028, -642, 72, -815, 17), (3, 25), (4, 27), (5, 21), 6, 24),
+  ((798, -87, 9, -49, 1), (4, 27), (5, 21), (5, 28), 6, 24),
+  ((1570, -23, 1, -152, 4), (9, 19), (10, 18), (13, 20), 14, 19),
+  ((1110, -69, 3, -76, 2), (10, 18), (11, 17), (12, 21), 13, 20),
+  ((2450, -240, 6, -15, 1), (19, 7), (19, 8), (20, 5), 21, 8),
+  ((395, -36, 1, -40, 5), (16, 3), (20, 3), (20, 5), 21, 4),
+  ((9675, -960, 24, -20, 1), (19, 11), (20, 5), (20, 15), 21, 11),
+  ((465, -34, 1, -92, 11), (13, 4), (16, 3), (20, 5), 21, 4),
+  ((1510, -60, 2, -447, 45), (10, 5), (13, 4), (16, 6), 20, 5), ((72, -12, 1, -30, 5), (3, 3), (4, 2), (4, 4), 8, 4),
+  ((60, -24, 4, -11, 1), (2, 4), (3, 3), (4, 4), 4, 7), ((340, -19, 1, -64, 4), (7, 8), (8, 9), (11, 7), 12, 8)]
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5), [`RatPU.Cert`](#def-ratpu-cert).
+
+<a id="def-ratpu-l32p5"></a>
+**`RatPU.L32p5`** (line 220). 
+
+```lean
+def RatPU.L32p5 : List RatPU.Cert :=
+[((322, -36, 2, -45, 3), (7, 8), (8, 9), (10, 6), 11, 7), ((224, -78, 16, -45, 3), (1, 6), (2, 4), (2, 11), 4, 7),
+  ((-60, 5, 5, 2, 2), (0, 5), (3, 0), (-1, 0), -1, 2), ((-60, 5, 5, -3, 3), (0, 5), (3, 0), (3, 1), -1, 0),
+  ((-60, -4, 8, -3, 3), (0, 5), (2, 4), (3, 0), 3, 1), ((7350, -65, 1, -390, 6), (26, 32), (27, 31), (-1, 1), -1, 3),
+  ((5676, -65, 1, -305, 5), (27, 30), (27, 31), (28, 29), -1, 1),
+  ((600, -40, 5, -46, 1), (3, 21), (3, 25), (4, 20), 5, 21), ((676, -66, 8, -47, 1), (3, 25), (4, 20), (4, 27), 5, 21),
+  ((6006, -29, 1, -528, 12), (11, 22), (15, 21), (15, 23), 18, 22),
+  ((1248, -96, 3, -44, 1), (15, 21), (15, 23), (16, 20), 17, 23),
+  ((1704, -32, 1, -132, 3), (15, 21), (15, 23), (17, 23), 18, 22),
+  ((374, -72, 4, -15, 1), (8, 9), (9, 5), (9, 10), 10, 6), ((248, -48, 4, -21, 1), (5, 9), (6, 8), (6, 13), 7, 12),
+  ((9606, -29, 1, -672, 12), (11, 28), (14, 27), (14, 29), 18, 28),
+  ((3414, -15, 1, -232, 4), (5, 29), (6, 30), (9, 28), 10, 29),
+  ((4320, 1, 1, -295, 5), (4, 28), (5, 29), (5, 30), -1, 0),
+  ((11490, 1, 1, -744, 12), (5, 30), (5, 32), (6, 31), -1, 0),
+  ((4880, -27, 1, -336, 6), (11, 28), (13, 29), (14, 27), 14, 29),
+  ((1842, -45, 3, -116, 2), (6, 30), (7, 31), (8, 27), 9, 28)]
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5), [`RatPU.Cert`](#def-ratpu-cert).
+
+<a id="def-ratpu-l32p6"></a>
+**`RatPU.L32p6`** (line 232). 
+
+```lean
+def RatPU.L32p6 : List RatPU.Cert :=
+[((3204, -49, 1, -177, 3), (22, 29), (24, 28), (25, 31), 27, 30),
+  ((12744, -96, 2, -777, 13), (21, 30), (22, 29), (25, 31), 27, 30),
+  ((4146, -47, 1, -240, 4), (21, 30), (22, 29), (22, 31), 25, 31),
+  ((428, -21, 1, -72, 4), (8, 9), (9, 10), (12, 8), 12, 10),
+  ((966, -120, 4, -17, 1), (14, 7), (14, 10), (15, 11), 16, 7), ((436, -13, 1, -80, 4), (4, 10), (5, 9), (8, 9), 8, 11),
+  ((672, -104, 4, -3, 1), (12, 0), (12, 3), (13, 4), 14, 0),
+  ((4077, -42, 1, -270, 5), (18, 27), (19, 26), (19, 28), 23, 28),
+  ((1120, -59, 1, -64, 4), (27, 8), (28, 9), (31, 7), 31, 9), ((508, -11, 1, -88, 4), (3, 11), (4, 10), (4, 12), 7, 12),
+  ((2250, -57, 1, -152, 4), (26, 19), (27, 18), (27, 20), 30, 18),
+  ((4014, -240, 4, -41, 1), (29, 22), (30, 18), (30, 23), 31, 19),
+  ((3780, -171, 3, -104, 2), (27, 25), (28, 24), (29, 24), 29, 28),
+  ((2508, -192, 4, -29, 1), (23, 13), (23, 16), (24, 12), 25, 13),
+  ((2220, -184, 4, -21, 1), (22, 9), (22, 12), (23, 8), 24, 9),
+  ((1352, -18, 1, -160, 5), (6, 16), (7, 15), (7, 17), 11, 17),
+  ((1580, -170, 5, -24, 1), (16, 10), (16, 14), (17, 9), 18, 10),
+  ((716, -100, 5, -30, 1), (9, 13), (10, 12), (10, 18), 11, 13),
+  ((2056, -43, 1, -160, 4), (19, 20), (20, 19), (20, 21), 23, 19),
+  ((3416, -216, 4, -45, 1), (26, 21), (27, 20), (27, 25), 28, 21)]
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5), [`RatPU.Cert`](#def-ratpu-cert).
+
+<a id="def-ratpu-l32p7"></a>
+**`RatPU.L32p7`** (line 246). 
+
+```lean
+def RatPU.L32p7 : List RatPU.Cert :=
+[((5188, -576, 18, -49, 1), (15, 23), (15, 26), (16, 20), 17, 23),
+  ((1812, -58, 1, -140, 5), (26, 14), (27, 13), (27, 15), 31, 13)]
+```
+
+Uses: [`RatPU.F5`](#def-ratpu-f5), [`RatPU.Cert`](#def-ratpu-cert).
+
+<a id="def-ratpu-l32"></a>
+**`RatPU.L32`** (line 250). 
+
+```lean
+def RatPU.L32 : List RatPU.Cert :=
+RatPU.L32p0 ++ RatPU.L32p1 ++ RatPU.L32p2 ++ RatPU.L32p3 ++ RatPU.L32p4 ++ RatPU.L32p5 ++ RatPU.L32p6 ++ RatPU.L32p7
+```
+
+Uses: [`RatPU.L32p7`](#def-ratpu-l32p7), [`RatPU.L32p3`](#def-ratpu-l32p3), [`RatPU.L32p5`](#def-ratpu-l32p5), [`RatPU.Cert`](#def-ratpu-cert), [`RatPU.L32p4`](#def-ratpu-l32p4), [`RatPU.L32p6`](#def-ratpu-l32p6), [`RatPU.L32p1`](#def-ratpu-l32p1), [`RatPU.L32p0`](#def-ratpu-l32p0), [`RatPU.L32p2`](#def-ratpu-l32p2).
+
 ### File `Library/Restrict/Slack.lean`
 
 <a id="def-pt4-gconv-fac"></a>
@@ -3678,6 +4917,842 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 ```
 
 Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.GConv.Fac`](#def-pt4-gconv-fac).
+
+### File `UniquePolytopes/AsPrinted.lean`
+
+<a id="def-uniquepolytopes-asprinted-ispolytope"></a>
+**`UniquePolytopes.AsPrinted.IsPolytope`** (line 39). A `d`-polytope in `ℝ^d`: the convex hull of a finite set, of dimension `d`.
+
+```lean
+def UniquePolytopes.AsPrinted.IsPolytope : {d : ℕ} → Set (Fin d → ℝ) → Prop :=
+fun {d : ℕ} (P : Set (Fin d → ℝ)) ↦ (∃ (s : Finset (Fin d → ℝ)), P = (convexHull ℝ) ↑s) ∧ affineSpan ℝ P = ⊤
+```
+
+<a id="def-uniquepolytopes-asprinted-vertices"></a>
+**`UniquePolytopes.AsPrinted.Vertices`** (line 43). The vertices of `P`.
+
+```lean
+def UniquePolytopes.AsPrinted.Vertices : {d : ℕ} → Set (Fin d → ℝ) → Set (Fin d → ℝ) :=
+fun {d : ℕ} (P : Set (Fin d → ℝ)) ↦ Set.extremePoints ℝ P
+```
+
+<a id="def-uniquepolytopes-asprinted-isface"></a>
+**`UniquePolytopes.AsPrinted.IsFace`** (line 46). A face: the empty set, or the points of `P` at which a linear function is maximal
+(the function `0` gives `P` itself).
+
+```lean
+def UniquePolytopes.AsPrinted.IsFace : {d : ℕ} → Set (Fin d → ℝ) → Set (Fin d → ℝ) → Prop :=
+fun {d : ℕ} (P F : Set (Fin d → ℝ)) ↦
+  F = ∅ ∨ ∃ (l : (Fin d → ℝ) →ₗ[ℝ] ℝ), F = {x : Fin d → ℝ | x ∈ P ∧ ∀ y ∈ P, l y ≤ l x}
+```
+
+<a id="def-uniquepolytopes-asprinted-facelattice"></a>
+**`UniquePolytopes.AsPrinted.FaceLattice`** (line 51). The face lattice, ordered by inclusion.
+
+```lean
+@[reducible] def UniquePolytopes.AsPrinted.FaceLattice : {d : ℕ} → Set (Fin d → ℝ) → Type :=
+fun {d : ℕ} (P : Set (Fin d → ℝ)) ↦ { F : Set (Fin d → ℝ) // UniquePolytopes.AsPrinted.IsFace P F }
+```
+
+Uses: [`UniquePolytopes.AsPrinted.IsFace`](#def-uniquepolytopes-asprinted-isface).
+
+<a id="def-uniquepolytopes-asprinted-lift"></a>
+**`UniquePolytopes.AsPrinted.lift`** (line 54). The vector `(1,x)` of `ℝ^(d+1)`.
+
+```lean
+def UniquePolytopes.AsPrinted.lift : {d : ℕ} → (Fin d → ℝ) → Fin (d + 1) → ℝ :=
+fun {d : ℕ} (x : Fin d → ℝ) ↦ Fin.cons 1 x
+```
+
+<a id="def-uniquepolytopes-asprinted-projmap"></a>
+**`UniquePolytopes.AsPrinted.projMap`** (line 57). The value at `x` of the map that the linear bijection `L` of `ℝ^(d+1)` induces.
+
+```lean
+def UniquePolytopes.AsPrinted.projMap : {d : ℕ} → ((Fin (d + 1) → ℝ) ≃ₗ[ℝ] Fin (d + 1) → ℝ) → (Fin d → ℝ) → Fin d → ℝ :=
+fun {d : ℕ} (L : (Fin (d + 1) → ℝ) ≃ₗ[ℝ] Fin (d + 1) → ℝ) (x : Fin d → ℝ) (i : Fin d) ↦
+  L (UniquePolytopes.AsPrinted.lift x) i.succ / L (UniquePolytopes.AsPrinted.lift x) 0
+```
+
+Uses: [`UniquePolytopes.AsPrinted.lift`](#def-uniquepolytopes-asprinted-lift).
+
+<a id="def-uniquepolytopes-asprinted-projectivelyunique"></a>
+**`UniquePolytopes.AsPrinted.ProjectivelyUnique`** (line 61). Every isomorphism from the face lattice of `P` to that of a `d`-polytope `Q` is induced by a projective map
+that is defined at all points of `P` and maps `P` onto `Q`.
+
+```lean
+def UniquePolytopes.AsPrinted.ProjectivelyUnique : {d : ℕ} → Set (Fin d → ℝ) → Prop :=
+fun {d : ℕ} (P : Set (Fin d → ℝ)) ↦
+  ∀ (Q : Set (Fin d → ℝ)),
+    UniquePolytopes.AsPrinted.IsPolytope Q →
+      ∀ (φ : UniquePolytopes.AsPrinted.FaceLattice P ≃o UniquePolytopes.AsPrinted.FaceLattice Q),
+        ∃ (L : (Fin (d + 1) → ℝ) ≃ₗ[ℝ] Fin (d + 1) → ℝ),
+          (∀ x ∈ P, L (UniquePolytopes.AsPrinted.lift x) 0 ≠ 0) ∧
+            UniquePolytopes.AsPrinted.projMap L '' P = Q ∧
+              ∀ (F : UniquePolytopes.AsPrinted.FaceLattice P), UniquePolytopes.AsPrinted.projMap L '' ↑F = ↑(φ F)
+```
+
+Uses: [`UniquePolytopes.AsPrinted.FaceLattice`](#def-uniquepolytopes-asprinted-facelattice), [`UniquePolytopes.AsPrinted.lift`](#def-uniquepolytopes-asprinted-lift), [`UniquePolytopes.AsPrinted.IsFace`](#def-uniquepolytopes-asprinted-isface), [`UniquePolytopes.AsPrinted.IsPolytope`](#def-uniquepolytopes-asprinted-ispolytope), [`UniquePolytopes.AsPrinted.projMap`](#def-uniquepolytopes-asprinted-projmap).
+
+<a id="def-uniquepolytopes-asprinted-firstsentence"></a>
+**`UniquePolytopes.AsPrinted.FirstSentence`** (line 69). Theorem 1.1, first sentence.
+
+```lean
+def UniquePolytopes.AsPrinted.FirstSentence : Prop :=
+∀ (d N : ℕ),
+  4 ≤ d →
+    105 + (d - 4) ≤ N →
+      ∃ (P : Set (Fin d → ℝ)),
+        UniquePolytopes.AsPrinted.IsPolytope P ∧
+          UniquePolytopes.AsPrinted.ProjectivelyUnique P ∧
+            (UniquePolytopes.AsPrinted.Vertices P).ncard = N ∧
+              ∀ v ∈ UniquePolytopes.AsPrinted.Vertices P, ∀ (i : Fin d), ∃ (q : ℚ), v i = ↑q
+```
+
+Uses: [`UniquePolytopes.AsPrinted.ProjectivelyUnique`](#def-uniquepolytopes-asprinted-projectivelyunique), [`UniquePolytopes.AsPrinted.IsPolytope`](#def-uniquepolytopes-asprinted-ispolytope), [`UniquePolytopes.AsPrinted.Vertices`](#def-uniquepolytopes-asprinted-vertices).
+
+<a id="def-uniquepolytopes-asprinted-secondsentence"></a>
+**`UniquePolytopes.AsPrinted.SecondSentence`** (line 75). Theorem 1.1, second sentence: infinitely many types, as a sequence of polytopes of pairwise different types.
+
+```lean
+def UniquePolytopes.AsPrinted.SecondSentence : Prop :=
+∀ (d : ℕ),
+  4 ≤ d →
+    ∃ (P : ℕ → Set (Fin d → ℝ)),
+      (∀ (k : ℕ), UniquePolytopes.AsPrinted.IsPolytope (P k) ∧ UniquePolytopes.AsPrinted.ProjectivelyUnique (P k)) ∧
+        ∀ (j k : ℕ),
+          j ≠ k → IsEmpty (UniquePolytopes.AsPrinted.FaceLattice (P j) ≃o UniquePolytopes.AsPrinted.FaceLattice (P k))
+```
+
+Uses: [`UniquePolytopes.AsPrinted.FaceLattice`](#def-uniquepolytopes-asprinted-facelattice), [`UniquePolytopes.AsPrinted.IsFace`](#def-uniquepolytopes-asprinted-isface), [`UniquePolytopes.AsPrinted.ProjectivelyUnique`](#def-uniquepolytopes-asprinted-projectivelyunique), [`UniquePolytopes.AsPrinted.IsPolytope`](#def-uniquepolytopes-asprinted-ispolytope).
+
+<a id="def-uniquepolytopes-asprinted-section14-fn-capital"></a>
+**`UniquePolytopes.AsPrinted.Section14.Fn`** (line 228). The space `𝓕`: `F` is the function `F 0 + F 1 x + F 2 x² + F 3 z + F 4 z²`.
+
+```lean
+@[reducible] def UniquePolytopes.AsPrinted.Section14.Fn : Type :=
+Fin 5 → ℝ
+```
+
+<a id="def-uniquepolytopes-asprinted-section14-ev"></a>
+**`UniquePolytopes.AsPrinted.Section14.ev`** (line 230). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.ev : UniquePolytopes.AsPrinted.Section14.Fn → ℝ → ℝ → ℝ :=
+fun (F : UniquePolytopes.AsPrinted.Section14.Fn) (x z : ℝ) ↦ F 0 + F 1 * x + F 2 * x ^ 2 + F 3 * z + F 4 * z ^ 2
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital).
+
+<a id="def-uniquepolytopes-asprinted-section14-rhom"></a>
+**`UniquePolytopes.AsPrinted.Section14.rhoM`** (line 231). the end forms (14.1), as differences of `F` across the ends of the grid
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.rhoM : UniquePolytopes.AsPrinted.Section14.Fn → ℝ :=
+fun (F : UniquePolytopes.AsPrinted.Section14.Fn) ↦
+  UniquePolytopes.AsPrinted.Section14.ev F (-1) 0 - UniquePolytopes.AsPrinted.Section14.ev F 0 0
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.ev`](#def-uniquepolytopes-asprinted-section14-ev).
+
+<a id="def-uniquepolytopes-asprinted-section14-rhop"></a>
+**`UniquePolytopes.AsPrinted.Section14.rhoP`** (line 233). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.rhoP : ℤ → UniquePolytopes.AsPrinted.Section14.Fn → ℝ :=
+fun (m : ℤ) (F : UniquePolytopes.AsPrinted.Section14.Fn) ↦
+  UniquePolytopes.AsPrinted.Section14.ev F (↑m + 1) 0 - UniquePolytopes.AsPrinted.Section14.ev F (↑m) 0
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.ev`](#def-uniquepolytopes-asprinted-section14-ev).
+
+<a id="def-uniquepolytopes-asprinted-section14-sigm"></a>
+**`UniquePolytopes.AsPrinted.Section14.sigM`** (line 234). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.sigM : UniquePolytopes.AsPrinted.Section14.Fn → ℝ :=
+fun (F : UniquePolytopes.AsPrinted.Section14.Fn) ↦
+  UniquePolytopes.AsPrinted.Section14.ev F 0 (-1) - UniquePolytopes.AsPrinted.Section14.ev F 0 0
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.ev`](#def-uniquepolytopes-asprinted-section14-ev).
+
+<a id="def-uniquepolytopes-asprinted-section14-sigp"></a>
+**`UniquePolytopes.AsPrinted.Section14.sigP`** (line 235). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.sigP : ℤ → UniquePolytopes.AsPrinted.Section14.Fn → ℝ :=
+fun (n : ℤ) (F : UniquePolytopes.AsPrinted.Section14.Fn) ↦
+  UniquePolytopes.AsPrinted.Section14.ev F 0 (↑n + 1) - UniquePolytopes.AsPrinted.Section14.ev F 0 ↑n
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.ev`](#def-uniquepolytopes-asprinted-section14-ev).
+
+<a id="def-uniquepolytopes-asprinted-section14-r"></a>
+**`UniquePolytopes.AsPrinted.Section14.r`** (line 237). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.r : ℤ → ℤ :=
+fun (t : ℤ) ↦ if Odd t then 1 else 2
+```
+
+<a id="def-uniquepolytopes-asprinted-section14-r-capital"></a>
+**`UniquePolytopes.AsPrinted.Section14.R`** (line 238). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.R : ℤ → ℤ :=
+fun (t : ℤ) ↦ UniquePolytopes.AsPrinted.Section14.r t + 2
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.r`](#def-uniquepolytopes-asprinted-section14-r).
+
+<a id="def-uniquepolytopes-asprinted-section14-dl"></a>
+**`UniquePolytopes.AsPrinted.Section14.Dl`** (line 239). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Dl : ℤ → ℤ :=
+fun (t : ℤ) ↦ UniquePolytopes.AsPrinted.Section14.R t ^ 2 - UniquePolytopes.AsPrinted.Section14.r t ^ 2
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.R`](#def-uniquepolytopes-asprinted-section14-r-capital), [`UniquePolytopes.AsPrinted.Section14.r`](#def-uniquepolytopes-asprinted-section14-r).
+
+<a id="def-uniquepolytopes-asprinted-section14-w"></a>
+**`UniquePolytopes.AsPrinted.Section14.w`** (line 240). (14.4)
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.w : ℤ × ℤ → ℝ → ℝ → ℝ :=
+fun (c : ℤ × ℤ) (x z : ℝ) ↦
+  ↑(UniquePolytopes.AsPrinted.Section14.Dl c.2) *
+        ((2 * x - ↑c.1) ^ 2 - ↑(UniquePolytopes.AsPrinted.Section14.r c.1) ^ 2) +
+      ↑(UniquePolytopes.AsPrinted.Section14.Dl c.1) *
+        ((2 * z - ↑c.2) ^ 2 - ↑(UniquePolytopes.AsPrinted.Section14.r c.2) ^ 2) -
+    ↑(UniquePolytopes.AsPrinted.Section14.Dl c.1) * ↑(UniquePolytopes.AsPrinted.Section14.Dl c.2)
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.r`](#def-uniquepolytopes-asprinted-section14-r), [`UniquePolytopes.AsPrinted.Section14.Dl`](#def-uniquepolytopes-asprinted-section14-dl).
+
+<a id="def-uniquepolytopes-asprinted-section14-q"></a>
+**`UniquePolytopes.AsPrinted.Section14.q`** (line 243). Table 14.1: the functions `w₁, …, w₅`
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.q : ℤ → ℤ → ℤ → ℤ → ℤ → ℝ → ℝ → ℝ :=
+fun (a b A B L : ℤ) (x z : ℝ) ↦ ↑A * (2 * x - ↑a) ^ 2 + ↑B * (2 * z - ↑b) ^ 2 - ↑L
+```
+
+<a id="def-uniquepolytopes-asprinted-section14-ws"></a>
+**`UniquePolytopes.AsPrinted.Section14.ws`** (line 245). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.ws : ℤ → ℤ → Fin 5 → ℝ → ℝ → ℝ :=
+fun (m n : ℤ) ↦
+  ![UniquePolytopes.AsPrinted.Section14.q 1 (-1) 5 1 126,
+    UniquePolytopes.AsPrinted.Section14.q (2 * m - 2) (-1) 5 4 504,
+    UniquePolytopes.AsPrinted.Section14.q (-1) 17 1 5 126,
+    UniquePolytopes.AsPrinted.Section14.q (-1) (2 * n - 2) 4 5 504,
+    UniquePolytopes.AsPrinted.Section14.q (2 * m + 1) (2 * n + 1) 1 1 130]
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.q`](#def-uniquepolytopes-asprinted-section14-q).
+
+<a id="def-uniquepolytopes-asprinted-section14-contacts"></a>
+**`UniquePolytopes.AsPrinted.Section14.contacts`** (line 247). Table 14.1: the contacts
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.contacts : ℤ → ℤ → Fin 5 → Fin 4 → ℤ × ℤ :=
+fun (m n : ℤ) ↦
+  ![![(0, 5), (1, 5), (2, 4), (3, 0)], ![(m, 5), (m - 2, 5), (m - 4, 4), (m - 6, 0)],
+    ![(5, 8), (5, 9), (4, 10), (0, 11)], ![(5, n), (5, n - 2), (4, n - 4), (0, n - 6)],
+    ![(m - 1, n - 5), (m - 3, n - 4), (m - 4, n - 3), (m - 5, n - 1)]]
+```
+
+<a id="def-uniquepolytopes-asprinted-section14-iscentre"></a>
+**`UniquePolytopes.AsPrinted.Section14.IsCentre`** (line 251). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.IsCentre : ℤ → ℤ → ℤ × ℤ → Prop :=
+fun (m n : ℤ) (c : ℤ × ℤ) ↦ 3 ≤ c.1 ∧ c.1 ≤ 2 * m - 3 ∧ 3 ≤ c.2 ∧ c.2 ≤ 2 * n - 3
+```
+
+<a id="def-uniquepolytopes-asprinted-section14-s"></a>
+**`UniquePolytopes.AsPrinted.Section14.S`** (line 252). the set `S(𝓚)`
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.S : ℤ → ℤ → Finset (ℤ × ℤ) → Set (ℤ × ℤ) :=
+fun (m n : ℤ) (K : Finset (ℤ × ℤ)) ↦
+  {s : ℤ × ℤ |
+    (0 ≤ s.1 ∧ s.1 ≤ m ∧ 0 ≤ s.2 ∧ s.2 ≤ n) ∧
+      (∀ c ∈ K, 0 ≤ UniquePolytopes.AsPrinted.Section14.w c ↑s.1 ↑s.2) ∧
+        ∀ (i : Fin 5), 0 ≤ UniquePolytopes.AsPrinted.Section14.ws m n i ↑s.1 ↑s.2}
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.w`](#def-uniquepolytopes-asprinted-section14-w), [`UniquePolytopes.AsPrinted.Section14.ws`](#def-uniquepolytopes-asprinted-section14-ws).
+
+<a id="def-uniquepolytopes-asprinted-section14-threecorners"></a>
+**`UniquePolytopes.AsPrinted.Section14.ThreeCorners`** (line 255). the four corners `(|2x-a|, |2z-b|) = (u, v)`; at least three of them are in `T`, that is, all but at most one
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.ThreeCorners : Set (ℤ × ℤ) → ℤ × ℤ → ℤ → ℤ → Prop :=
+fun (T : Set (ℤ × ℤ)) (c : ℤ × ℤ) (u v : ℤ) ↦
+  ∃ (s₀ : ℤ × ℤ), ∀ (s : ℤ × ℤ), |2 * s.1 - c.1| = u → |2 * s.2 - c.2| = v → s ≠ s₀ → s ∈ T
+```
+
+<a id="def-uniquepolytopes-asprinted-section14-admissible"></a>
+**`UniquePolytopes.AsPrinted.Section14.Admissible`** (line 258). Definition 14.1
+
+```lean
+structure UniquePolytopes.AsPrinted.Section14.Admissible (m n : ℤ) (K : Finset (ℤ × ℤ)) : Prop
+number of parameters: 3
+fields:
+  UniquePolytopes.AsPrinted.Section14.Admissible.hm : 11 ≤ m
+  UniquePolytopes.AsPrinted.Section14.Admissible.hn : 11 ≤ n
+  UniquePolytopes.AsPrinted.Section14.Admissible.centres : ∀ c ∈ K, UniquePolytopes.AsPrinted.Section14.IsCentre m n c
+  UniquePolytopes.AsPrinted.Section14.Admissible.S1a : ∀ (a : ℤ), 3 ≤ a → a ≤ 2 * m - 3 → ∃ (b : ℤ), (a, b) ∈ K
+  UniquePolytopes.AsPrinted.Section14.Admissible.S1b : ∀ (b : ℤ), 3 ≤ b → b ≤ 2 * n - 3 → ∃ (a : ℤ), (a, b) ∈ K
+  UniquePolytopes.AsPrinted.Section14.Admissible.S2 : ∀ c ∈ K,
+      UniquePolytopes.AsPrinted.Section14.ThreeCorners (UniquePolytopes.AsPrinted.Section14.S m n K) c
+          (UniquePolytopes.AsPrinted.Section14.r c.1) (UniquePolytopes.AsPrinted.Section14.R c.2) ∧
+        UniquePolytopes.AsPrinted.Section14.ThreeCorners (UniquePolytopes.AsPrinted.Section14.S m n K) c
+          (UniquePolytopes.AsPrinted.Section14.R c.1) (UniquePolytopes.AsPrinted.Section14.r c.2)
+  UniquePolytopes.AsPrinted.Section14.Admissible.S3 : ∀ (i : Fin 5) (j : Fin 4),
+      UniquePolytopes.AsPrinted.Section14.contacts m n i j ∈ UniquePolytopes.AsPrinted.Section14.S m n K
+constructor:
+  UniquePolytopes.AsPrinted.Section14.Admissible.mk {m n : ℤ} {K : Finset (ℤ × ℤ)} (hm : 11 ≤ m) (hn : 11 ≤ n)
+    (centres : ∀ c ∈ K, UniquePolytopes.AsPrinted.Section14.IsCentre m n c)
+    (S1a : ∀ (a : ℤ), 3 ≤ a → a ≤ 2 * m - 3 → ∃ (b : ℤ), (a, b) ∈ K)
+    (S1b : ∀ (b : ℤ), 3 ≤ b → b ≤ 2 * n - 3 → ∃ (a : ℤ), (a, b) ∈ K)
+    (S2 :
+      ∀ c ∈ K,
+        UniquePolytopes.AsPrinted.Section14.ThreeCorners (UniquePolytopes.AsPrinted.Section14.S m n K) c
+            (UniquePolytopes.AsPrinted.Section14.r c.1) (UniquePolytopes.AsPrinted.Section14.R c.2) ∧
+          UniquePolytopes.AsPrinted.Section14.ThreeCorners (UniquePolytopes.AsPrinted.Section14.S m n K) c
+            (UniquePolytopes.AsPrinted.Section14.R c.1) (UniquePolytopes.AsPrinted.Section14.r c.2))
+    (S3 :
+      ∀ (i : Fin 5) (j : Fin 4),
+        UniquePolytopes.AsPrinted.Section14.contacts m n i j ∈ UniquePolytopes.AsPrinted.Section14.S m n K) :
+    UniquePolytopes.AsPrinted.Section14.Admissible m n K
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.R`](#def-uniquepolytopes-asprinted-section14-r-capital), [`UniquePolytopes.AsPrinted.Section14.ThreeCorners`](#def-uniquepolytopes-asprinted-section14-threecorners), [`UniquePolytopes.AsPrinted.Section14.contacts`](#def-uniquepolytopes-asprinted-section14-contacts), [`UniquePolytopes.AsPrinted.Section14.S`](#def-uniquepolytopes-asprinted-section14-s), [`UniquePolytopes.AsPrinted.Section14.r`](#def-uniquepolytopes-asprinted-section14-r), [`UniquePolytopes.AsPrinted.Section14.IsCentre`](#def-uniquepolytopes-asprinted-section14-iscentre).
+
+<a id="def-uniquepolytopes-asprinted-section14-basic"></a>
+**`UniquePolytopes.AsPrinted.Section14.basic`** (line 267). the basic functions of `𝓚`
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.basic : ℤ → ℤ → Finset (ℤ × ℤ) → Set UniquePolytopes.AsPrinted.Section14.Fn :=
+fun (m n : ℤ) (K : Finset (ℤ × ℤ)) ↦
+  {F : UniquePolytopes.AsPrinted.Section14.Fn |
+    (∀ (x z : ℝ), UniquePolytopes.AsPrinted.Section14.ev F x z = 1) ∨
+      (∃ (s : ℤ),
+          -1 ≤ s ∧ s ≤ m ∧ ∀ (x z : ℝ), UniquePolytopes.AsPrinted.Section14.ev F x z = (x - ↑s) * (x - ↑s - 1)) ∨
+        (∃ (s : ℤ),
+            -1 ≤ s ∧ s ≤ n ∧ ∀ (x z : ℝ), UniquePolytopes.AsPrinted.Section14.ev F x z = (z - ↑s) * (z - ↑s - 1)) ∨
+          (∃ c ∈ K,
+              ∀ (x z : ℝ), UniquePolytopes.AsPrinted.Section14.ev F x z = UniquePolytopes.AsPrinted.Section14.w c x z) ∨
+            ∃ (i : Fin 5),
+              ∀ (x z : ℝ),
+                UniquePolytopes.AsPrinted.Section14.ev F x z = UniquePolytopes.AsPrinted.Section14.ws m n i x z}
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.ev`](#def-uniquepolytopes-asprinted-section14-ev), [`UniquePolytopes.AsPrinted.Section14.w`](#def-uniquepolytopes-asprinted-section14-w), [`UniquePolytopes.AsPrinted.Section14.ws`](#def-uniquepolytopes-asprinted-section14-ws).
+
+<a id="def-uniquepolytopes-asprinted-section14-e"></a>
+**`UniquePolytopes.AsPrinted.Section14.E`** (line 272). the set `E(𝓚)` of linear forms, as functions on `𝓕`
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.E : ℤ → ℤ → Finset (ℤ × ℤ) → Set (UniquePolytopes.AsPrinted.Section14.Fn → ℝ) :=
+fun (m n : ℤ) (K : Finset (ℤ × ℤ)) ↦
+  {e : UniquePolytopes.AsPrinted.Section14.Fn → ℝ |
+    (∃ s ∈ UniquePolytopes.AsPrinted.Section14.S m n K,
+        e = fun (F : UniquePolytopes.AsPrinted.Section14.Fn) ↦ UniquePolytopes.AsPrinted.Section14.ev F ↑s.1 ↑s.2) ∨
+      e = UniquePolytopes.AsPrinted.Section14.rhoM ∨
+        e = UniquePolytopes.AsPrinted.Section14.rhoP m ∨
+          e = UniquePolytopes.AsPrinted.Section14.sigM ∨ e = UniquePolytopes.AsPrinted.Section14.sigP n}
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.sigP`](#def-uniquepolytopes-asprinted-section14-sigp), [`UniquePolytopes.AsPrinted.Section14.rhoP`](#def-uniquepolytopes-asprinted-section14-rhop), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.ev`](#def-uniquepolytopes-asprinted-section14-ev), [`UniquePolytopes.AsPrinted.Section14.sigM`](#def-uniquepolytopes-asprinted-section14-sigm), [`UniquePolytopes.AsPrinted.Section14.S`](#def-uniquepolytopes-asprinted-section14-s), [`UniquePolytopes.AsPrinted.Section14.rhoM`](#def-uniquepolytopes-asprinted-section14-rhom).
+
+<a id="def-uniquepolytopes-asprinted-section14-extreme"></a>
+**`UniquePolytopes.AsPrinted.Section14.Extreme`** (line 275). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Extreme : ℤ →
+  ℤ → Finset (ℤ × ℤ) → UniquePolytopes.AsPrinted.Section14.Fn → Prop :=
+fun (m n : ℤ) (K : Finset (ℤ × ℤ)) (F : UniquePolytopes.AsPrinted.Section14.Fn) ↦
+  F ≠ 0 ∧
+    (∀ e ∈ UniquePolytopes.AsPrinted.Section14.E m n K, 0 ≤ e F) ∧
+      ∀ (G : UniquePolytopes.AsPrinted.Section14.Fn),
+        (∀ e ∈ UniquePolytopes.AsPrinted.Section14.E m n K, e F = 0 → e G = 0) ↔ ∃ (c : ℝ), G = c • F
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.E`](#def-uniquepolytopes-asprinted-section14-e).
+
+<a id="def-uniquepolytopes-asprinted-section14-proportional"></a>
+**`UniquePolytopes.AsPrinted.Section14.Proportional`** (line 277). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Proportional : UniquePolytopes.AsPrinted.Section14.Fn →
+  UniquePolytopes.AsPrinted.Section14.Fn → Prop :=
+fun (F G : UniquePolytopes.AsPrinted.Section14.Fn) ↦ ∃ (c : ℝ), c ≠ 0 ∧ G = c • F
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital).
+
+<a id="def-uniquepolytopes-asprinted-section14-notwoproportional"></a>
+**`UniquePolytopes.AsPrinted.Section14.NoTwoProportional`** (line 278). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.NoTwoProportional : Set UniquePolytopes.AsPrinted.Section14.Fn → Prop :=
+fun (A : Set UniquePolytopes.AsPrinted.Section14.Fn) ↦
+  ∀ F ∈ A, ∀ G ∈ A, F ≠ G → ¬UniquePolytopes.AsPrinted.Section14.Proportional F G
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Proportional`](#def-uniquepolytopes-asprinted-section14-proportional), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital).
+
+<a id="def-uniquepolytopes-asprinted-section14-count"></a>
+**`UniquePolytopes.AsPrinted.Section14.Count`** (line 280). the count after Definition 14.1
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Count : Prop :=
+∀ (m n : ℤ) (K : Finset (ℤ × ℤ)),
+  UniquePolytopes.AsPrinted.Section14.Admissible m n K →
+    ↑(UniquePolytopes.AsPrinted.Section14.basic m n K).ncard = m + n + 10 + ↑K.card
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Admissible`](#def-uniquepolytopes-asprinted-section14-admissible), [`UniquePolytopes.AsPrinted.Section14.basic`](#def-uniquepolytopes-asprinted-section14-basic), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital).
+
+<a id="def-uniquepolytopes-asprinted-section14-lemma-14-2"></a>
+**`UniquePolytopes.AsPrinted.Section14.Lemma_14_2`** (line 282). Lemma 14.2
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Lemma_14_2 : Prop :=
+∀ (m n : ℤ) (K : Finset (ℤ × ℤ)),
+  UniquePolytopes.AsPrinted.Section14.Admissible m n K →
+    (∀ F ∈ UniquePolytopes.AsPrinted.Section14.basic m n K, UniquePolytopes.AsPrinted.Section14.Extreme m n K F) ∧
+      UniquePolytopes.AsPrinted.Section14.NoTwoProportional (UniquePolytopes.AsPrinted.Section14.basic m n K)
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Admissible`](#def-uniquepolytopes-asprinted-section14-admissible), [`UniquePolytopes.AsPrinted.Section14.basic`](#def-uniquepolytopes-asprinted-section14-basic), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.NoTwoProportional`](#def-uniquepolytopes-asprinted-section14-notwoproportional), [`UniquePolytopes.AsPrinted.Section14.Extreme`](#def-uniquepolytopes-asprinted-section14-extreme).
+
+<a id="def-uniquepolytopes-asprinted-section14-theorem-14-3"></a>
+**`UniquePolytopes.AsPrinted.Section14.Theorem_14_3`** (line 285). Theorem 14.3
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Theorem_14_3 : Prop :=
+∀ (m n : ℤ) (K : Finset (ℤ × ℤ)),
+  UniquePolytopes.AsPrinted.Section14.Admissible m n K →
+    ∀ (G : Finset UniquePolytopes.AsPrinted.Section14.Fn),
+      (∀ F ∈ G, ∀ (i : Fin 5), ∃ (t : ℚ), F i = ↑t) →
+        UniquePolytopes.AsPrinted.Section14.basic m n K ⊆ ↑G →
+          (∀ F ∈ G, UniquePolytopes.AsPrinted.Section14.Extreme m n K F) →
+            UniquePolytopes.AsPrinted.Section14.NoTwoProportional ↑G →
+              ∃ (e : UniquePolytopes.AsPrinted.Section14.Fn ≃ₗ[ℝ] Fin 5 → ℝ) (P : Set (Fin 4 → ℝ)),
+                UniquePolytopes.AsPrinted.IsPolytope P ∧
+                  UniquePolytopes.AsPrinted.ProjectivelyUnique P ∧
+                    (UniquePolytopes.AsPrinted.Vertices P).ncard = G.card ∧
+                      (∀ v ∈ UniquePolytopes.AsPrinted.Vertices P, ∀ (i : Fin 4), ∃ (t : ℚ), v i = ↑t) ∧
+                        ∃ (p : UniquePolytopes.AsPrinted.Section14.Fn → Fin 4 → ℝ),
+                          Set.BijOn p (↑G) (UniquePolytopes.AsPrinted.Vertices P) ∧
+                            ∀ F ∈ G, ∃ (c : ℝ), 0 < c ∧ e F = c • UniquePolytopes.AsPrinted.lift (p F)
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Admissible`](#def-uniquepolytopes-asprinted-section14-admissible), [`UniquePolytopes.AsPrinted.lift`](#def-uniquepolytopes-asprinted-lift), [`UniquePolytopes.AsPrinted.Section14.basic`](#def-uniquepolytopes-asprinted-section14-basic), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.ProjectivelyUnique`](#def-uniquepolytopes-asprinted-projectivelyunique), [`UniquePolytopes.AsPrinted.Section14.NoTwoProportional`](#def-uniquepolytopes-asprinted-section14-notwoproportional), [`UniquePolytopes.AsPrinted.IsPolytope`](#def-uniquepolytopes-asprinted-ispolytope), [`UniquePolytopes.AsPrinted.Vertices`](#def-uniquepolytopes-asprinted-vertices), [`UniquePolytopes.AsPrinted.Section14.Extreme`](#def-uniquepolytopes-asprinted-section14-extreme).
+
+<a id="def-uniquepolytopes-asprinted-section14-lemma-14-4"></a>
+**`UniquePolytopes.AsPrinted.Section14.Lemma_14_4`** (line 291). Lemma 14.4
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Lemma_14_4 : Prop :=
+∀ (m n : ℤ) (F : UniquePolytopes.AsPrinted.Section14.Fn),
+  have v := fun (i : Fin 5) (j : Fin 4) ↦
+    UniquePolytopes.AsPrinted.Section14.ev F ↑(UniquePolytopes.AsPrinted.Section14.contacts m n i j).1
+      ↑(UniquePolytopes.AsPrinted.Section14.contacts m n i j).2;
+  2 * UniquePolytopes.AsPrinted.Section14.sigM F = -v 0 0 + 3 * v 0 1 - 3 * v 0 2 + v 0 3 ∧
+    2 * UniquePolytopes.AsPrinted.Section14.rhoM F = -v 2 0 + 3 * v 2 1 - 3 * v 2 2 + v 2 3 ∧
+      2 * UniquePolytopes.AsPrinted.Section14.rhoP m F = 3 * v 4 0 - 8 * v 4 1 + 6 * v 4 2 - v 4 3 ∧
+        2 * UniquePolytopes.AsPrinted.Section14.sigP n F = -v 4 0 + 6 * v 4 1 - 8 * v 4 2 + 3 * v 4 3
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.sigP`](#def-uniquepolytopes-asprinted-section14-sigp), [`UniquePolytopes.AsPrinted.Section14.rhoP`](#def-uniquepolytopes-asprinted-section14-rhop), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.ev`](#def-uniquepolytopes-asprinted-section14-ev), [`UniquePolytopes.AsPrinted.Section14.contacts`](#def-uniquepolytopes-asprinted-section14-contacts), [`UniquePolytopes.AsPrinted.Section14.sigM`](#def-uniquepolytopes-asprinted-section14-sigm), [`UniquePolytopes.AsPrinted.Section14.rhoM`](#def-uniquepolytopes-asprinted-section14-rhom).
+
+<a id="def-uniquepolytopes-asprinted-section14-row25"></a>
+**`UniquePolytopes.AsPrinted.Section14.row25`** (line 297). 
+
+A long table of integers; see line 297 of the file.
+
+<a id="def-uniquepolytopes-asprinted-section14-row32"></a>
+**`UniquePolytopes.AsPrinted.Section14.row32`** (line 298). 
+
+A long table of integers; see line 298 of the file.
+
+<a id="def-uniquepolytopes-asprinted-section14-row58"></a>
+**`UniquePolytopes.AsPrinted.Section14.row58`** (line 299). 
+
+A long table of integers; see line 299 of the file.
+
+<a id="def-uniquepolytopes-asprinted-section14-add25p0"></a>
+**`UniquePolytopes.AsPrinted.Section14.add25p0`** (line 300). 
+
+A long table of integers; see line 300 of the file.
+
+<a id="def-uniquepolytopes-asprinted-section14-add25p1"></a>
+**`UniquePolytopes.AsPrinted.Section14.add25p1`** (line 321). 
+
+A long table of integers; see line 321 of the file.
+
+<a id="def-uniquepolytopes-asprinted-section14-add25p2"></a>
+**`UniquePolytopes.AsPrinted.Section14.add25p2`** (line 342). 
+
+A long table of integers; see line 342 of the file.
+
+<a id="def-uniquepolytopes-asprinted-section14-add25p3"></a>
+**`UniquePolytopes.AsPrinted.Section14.add25p3`** (line 363). 
+
+A long table of integers; see line 363 of the file.
+
+<a id="def-uniquepolytopes-asprinted-section14-add25p4"></a>
+**`UniquePolytopes.AsPrinted.Section14.add25p4`** (line 384). 
+
+A long table of integers; see line 384 of the file.
+
+<a id="def-uniquepolytopes-asprinted-section14-add25p5"></a>
+**`UniquePolytopes.AsPrinted.Section14.add25p5`** (line 405). 
+
+A long table of integers; see line 405 of the file.
+
+<a id="def-uniquepolytopes-asprinted-section14-add25"></a>
+**`UniquePolytopes.AsPrinted.Section14.add25`** (line 425). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.add25 : List (ℤ × ℤ × ℤ × ℤ × ℤ) :=
+UniquePolytopes.AsPrinted.Section14.add25p0 ++ UniquePolytopes.AsPrinted.Section14.add25p1 ++
+        UniquePolytopes.AsPrinted.Section14.add25p2 ++
+      UniquePolytopes.AsPrinted.Section14.add25p3 ++
+    UniquePolytopes.AsPrinted.Section14.add25p4 ++
+  UniquePolytopes.AsPrinted.Section14.add25p5
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.add25p4`](#def-uniquepolytopes-asprinted-section14-add25p4), [`UniquePolytopes.AsPrinted.Section14.add25p2`](#def-uniquepolytopes-asprinted-section14-add25p2), [`UniquePolytopes.AsPrinted.Section14.add25p0`](#def-uniquepolytopes-asprinted-section14-add25p0), [`UniquePolytopes.AsPrinted.Section14.add25p3`](#def-uniquepolytopes-asprinted-section14-add25p3), [`UniquePolytopes.AsPrinted.Section14.add25p5`](#def-uniquepolytopes-asprinted-section14-add25p5), [`UniquePolytopes.AsPrinted.Section14.add25p1`](#def-uniquepolytopes-asprinted-section14-add25p1).
+
+<a id="def-uniquepolytopes-asprinted-section14-add32p0"></a>
+**`UniquePolytopes.AsPrinted.Section14.add32p0`** (line 426). 
+
+A long table of integers; see line 426 of the file.
+
+<a id="def-uniquepolytopes-asprinted-section14-add32p1"></a>
+**`UniquePolytopes.AsPrinted.Section14.add32p1`** (line 447). 
+
+A long table of integers; see line 447 of the file.
+
+<a id="def-uniquepolytopes-asprinted-section14-add32p2"></a>
+**`UniquePolytopes.AsPrinted.Section14.add32p2`** (line 468). 
+
+A long table of integers; see line 468 of the file.
+
+<a id="def-uniquepolytopes-asprinted-section14-add32p3"></a>
+**`UniquePolytopes.AsPrinted.Section14.add32p3`** (line 489). 
+
+A long table of integers; see line 489 of the file.
+
+<a id="def-uniquepolytopes-asprinted-section14-add32p4"></a>
+**`UniquePolytopes.AsPrinted.Section14.add32p4`** (line 510). 
+
+A long table of integers; see line 510 of the file.
+
+<a id="def-uniquepolytopes-asprinted-section14-add32p5"></a>
+**`UniquePolytopes.AsPrinted.Section14.add32p5`** (line 531). 
+
+A long table of integers; see line 531 of the file.
+
+<a id="def-uniquepolytopes-asprinted-section14-add32p6"></a>
+**`UniquePolytopes.AsPrinted.Section14.add32p6`** (line 552). 
+
+A long table of integers; see line 552 of the file.
+
+<a id="def-uniquepolytopes-asprinted-section14-add32p7"></a>
+**`UniquePolytopes.AsPrinted.Section14.add32p7`** (line 573). 
+
+A long table of integers; see line 573 of the file.
+
+<a id="def-uniquepolytopes-asprinted-section14-add32"></a>
+**`UniquePolytopes.AsPrinted.Section14.add32`** (line 576). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.add32 : List (ℤ × ℤ × ℤ × ℤ × ℤ) :=
+UniquePolytopes.AsPrinted.Section14.add32p0 ++ UniquePolytopes.AsPrinted.Section14.add32p1 ++
+            UniquePolytopes.AsPrinted.Section14.add32p2 ++
+          UniquePolytopes.AsPrinted.Section14.add32p3 ++
+        UniquePolytopes.AsPrinted.Section14.add32p4 ++
+      UniquePolytopes.AsPrinted.Section14.add32p5 ++
+    UniquePolytopes.AsPrinted.Section14.add32p6 ++
+  UniquePolytopes.AsPrinted.Section14.add32p7
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.add32p6`](#def-uniquepolytopes-asprinted-section14-add32p6), [`UniquePolytopes.AsPrinted.Section14.add32p2`](#def-uniquepolytopes-asprinted-section14-add32p2), [`UniquePolytopes.AsPrinted.Section14.add32p3`](#def-uniquepolytopes-asprinted-section14-add32p3), [`UniquePolytopes.AsPrinted.Section14.add32p5`](#def-uniquepolytopes-asprinted-section14-add32p5), [`UniquePolytopes.AsPrinted.Section14.add32p4`](#def-uniquepolytopes-asprinted-section14-add32p4), [`UniquePolytopes.AsPrinted.Section14.add32p7`](#def-uniquepolytopes-asprinted-section14-add32p7), [`UniquePolytopes.AsPrinted.Section14.add32p1`](#def-uniquepolytopes-asprinted-section14-add32p1), [`UniquePolytopes.AsPrinted.Section14.add32p0`](#def-uniquepolytopes-asprinted-section14-add32p0).
+
+<a id="def-uniquepolytopes-asprinted-section14-centresof"></a>
+**`UniquePolytopes.AsPrinted.Section14.centresOf`** (line 577). the centres `(a, b(a))`, `a = 3, 4, …`, of a row of Table 14.2
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.centresOf : List ℤ → Finset (ℤ × ℤ) :=
+fun (l : List ℤ) ↦ (List.map (fun (p : ℤ × ℕ) ↦ (↑p.2 + 3, p.1)) l.zipIdx).toFinset
+```
+
+<a id="def-uniquepolytopes-asprinted-section14-fn"></a>
+**`UniquePolytopes.AsPrinted.Section14.fn`** (line 579). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.fn : ℤ × ℤ × ℤ × ℤ × ℤ → UniquePolytopes.AsPrinted.Section14.Fn :=
+fun (f : ℤ × ℤ × ℤ × ℤ × ℤ) ↦ ![↑f.1, ↑f.2.1, ↑f.2.2.1, ↑f.2.2.2.1, ↑f.2.2.2.2]
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital).
+
+<a id="def-uniquepolytopes-asprinted-section14-isb58"></a>
+**`UniquePolytopes.AsPrinted.Section14.IsB58`** (line 580). the third row of Table 14.2: `b(a)` is the printed number for `3 ≤ a ≤ 134`, and `b(a) = b(a-9)` for `a ≥ 135`
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.IsB58 : (ℤ → ℤ) → Prop :=
+fun (b : ℤ → ℤ) ↦
+  (∀ i < 132, b (↑i + 3) = UniquePolytopes.AsPrinted.Section14.row58.getD i 0) ∧ ∀ (a : ℤ), 135 ≤ a → b a = b (a - 9)
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.row58`](#def-uniquepolytopes-asprinted-section14-row58).
+
+<a id="def-uniquepolytopes-asprinted-section14-kmj"></a>
+**`UniquePolytopes.AsPrinted.Section14.Kmj`** (line 582). `𝓚_{m,j}`
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Kmj : (ℤ → ℤ) → ℤ → ℕ → Finset (ℤ × ℤ) :=
+fun (b : ℤ → ℤ) (m : ℤ) (j : ℕ) ↦
+  Finset.image (fun (a : ℤ) ↦ (a, b a)) (Finset.Icc 3 (2 * m - 3)) ∪ (List.take j [(20, 59), (60, 43)]).toFinset
+```
+
+<a id="def-uniquepolytopes-asprinted-section14-prop-14-5-a"></a>
+**`UniquePolytopes.AsPrinted.Section14.Prop_14_5_a`** (line 585). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Prop_14_5_a : Prop :=
+UniquePolytopes.AsPrinted.Section14.Admissible 25 25
+    (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row25) ∧
+  (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row25).card = 45 ∧
+    (UniquePolytopes.AsPrinted.Section14.basic 25 25
+            (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row25)).ncard =
+        105 ∧
+      UniquePolytopes.AsPrinted.Section14.add25.length = 119 ∧
+        (∀ f ∈ UniquePolytopes.AsPrinted.Section14.add25,
+            UniquePolytopes.AsPrinted.Section14.Extreme 25 25
+              (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row25)
+              (UniquePolytopes.AsPrinted.Section14.fn f)) ∧
+          (UniquePolytopes.AsPrinted.Section14.basic 25 25
+                    (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row25) ∪
+                  UniquePolytopes.AsPrinted.Section14.fn ''
+                    {f : ℤ × ℤ × ℤ × ℤ × ℤ | f ∈ UniquePolytopes.AsPrinted.Section14.add25}).ncard =
+              224 ∧
+            UniquePolytopes.AsPrinted.Section14.NoTwoProportional
+              (UniquePolytopes.AsPrinted.Section14.basic 25 25
+                  (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row25) ∪
+                UniquePolytopes.AsPrinted.Section14.fn ''
+                  {f : ℤ × ℤ × ℤ × ℤ × ℤ | f ∈ UniquePolytopes.AsPrinted.Section14.add25})
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Admissible`](#def-uniquepolytopes-asprinted-section14-admissible), [`UniquePolytopes.AsPrinted.Section14.basic`](#def-uniquepolytopes-asprinted-section14-basic), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.centresOf`](#def-uniquepolytopes-asprinted-section14-centresof), [`UniquePolytopes.AsPrinted.Section14.NoTwoProportional`](#def-uniquepolytopes-asprinted-section14-notwoproportional), [`UniquePolytopes.AsPrinted.Section14.add25`](#def-uniquepolytopes-asprinted-section14-add25), [`UniquePolytopes.AsPrinted.Section14.Extreme`](#def-uniquepolytopes-asprinted-section14-extreme), [`UniquePolytopes.AsPrinted.Section14.fn`](#def-uniquepolytopes-asprinted-section14-fn), [`UniquePolytopes.AsPrinted.Section14.row25`](#def-uniquepolytopes-asprinted-section14-row25).
+
+<a id="def-uniquepolytopes-asprinted-section14-prop-14-5-b"></a>
+**`UniquePolytopes.AsPrinted.Section14.Prop_14_5_b`** (line 588). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Prop_14_5_b : Prop :=
+UniquePolytopes.AsPrinted.Section14.Admissible 32 32
+    (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row32) ∧
+  (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row32).card = 59 ∧
+    (UniquePolytopes.AsPrinted.Section14.basic 32 32
+            (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row32)).ncard =
+        133 ∧
+      UniquePolytopes.AsPrinted.Section14.add32.length = 142 ∧
+        (∀ f ∈ UniquePolytopes.AsPrinted.Section14.add32,
+            UniquePolytopes.AsPrinted.Section14.Extreme 32 32
+              (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row32)
+              (UniquePolytopes.AsPrinted.Section14.fn f)) ∧
+          (UniquePolytopes.AsPrinted.Section14.basic 32 32
+                    (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row32) ∪
+                  UniquePolytopes.AsPrinted.Section14.fn ''
+                    {f : ℤ × ℤ × ℤ × ℤ × ℤ | f ∈ UniquePolytopes.AsPrinted.Section14.add32}).ncard =
+              275 ∧
+            UniquePolytopes.AsPrinted.Section14.NoTwoProportional
+              (UniquePolytopes.AsPrinted.Section14.basic 32 32
+                  (UniquePolytopes.AsPrinted.Section14.centresOf UniquePolytopes.AsPrinted.Section14.row32) ∪
+                UniquePolytopes.AsPrinted.Section14.fn ''
+                  {f : ℤ × ℤ × ℤ × ℤ × ℤ | f ∈ UniquePolytopes.AsPrinted.Section14.add32})
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Admissible`](#def-uniquepolytopes-asprinted-section14-admissible), [`UniquePolytopes.AsPrinted.Section14.basic`](#def-uniquepolytopes-asprinted-section14-basic), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.centresOf`](#def-uniquepolytopes-asprinted-section14-centresof), [`UniquePolytopes.AsPrinted.Section14.NoTwoProportional`](#def-uniquepolytopes-asprinted-section14-notwoproportional), [`UniquePolytopes.AsPrinted.Section14.row32`](#def-uniquepolytopes-asprinted-section14-row32), [`UniquePolytopes.AsPrinted.Section14.add32`](#def-uniquepolytopes-asprinted-section14-add32), [`UniquePolytopes.AsPrinted.Section14.Extreme`](#def-uniquepolytopes-asprinted-section14-extreme), [`UniquePolytopes.AsPrinted.Section14.fn`](#def-uniquepolytopes-asprinted-section14-fn).
+
+<a id="def-uniquepolytopes-asprinted-section14-prop-14-5-c"></a>
+**`UniquePolytopes.AsPrinted.Section14.Prop_14_5_c`** (line 591). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Prop_14_5_c : Prop :=
+∀ (b : ℤ → ℤ),
+  UniquePolytopes.AsPrinted.Section14.IsB58 b →
+    ∀ (m : ℤ) (j : ℕ),
+      71 ≤ m →
+        j ≤ 2 →
+          UniquePolytopes.AsPrinted.Section14.Admissible m 58 (UniquePolytopes.AsPrinted.Section14.Kmj b m j) ∧
+            ↑(UniquePolytopes.AsPrinted.Section14.basic m 58 (UniquePolytopes.AsPrinted.Section14.Kmj b m j)).ncard =
+              3 * m + 63 + ↑j
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Admissible`](#def-uniquepolytopes-asprinted-section14-admissible), [`UniquePolytopes.AsPrinted.Section14.IsB58`](#def-uniquepolytopes-asprinted-section14-isb58), [`UniquePolytopes.AsPrinted.Section14.basic`](#def-uniquepolytopes-asprinted-section14-basic), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.Kmj`](#def-uniquepolytopes-asprinted-section14-kmj).
+
+<a id="def-uniquepolytopes-asprinted-section14-eq-14-1"></a>
+**`UniquePolytopes.AsPrinted.Section14.Eq_14_1`** (line 1135). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Eq_14_1 : Prop :=
+∀ (m n : ℤ) (F : UniquePolytopes.AsPrinted.Section14.Fn),
+  (UniquePolytopes.AsPrinted.Section14.rhoM F = F 2 - F 1 ∧
+      UniquePolytopes.AsPrinted.Section14.rhoP m F = (2 * ↑m + 1) * F 2 + F 1 ∧
+        UniquePolytopes.AsPrinted.Section14.sigM F = F 4 - F 3 ∧
+          UniquePolytopes.AsPrinted.Section14.sigP n F = (2 * ↑n + 1) * F 4 + F 3) ∧
+    ∀ (t : ℝ),
+      UniquePolytopes.AsPrinted.Section14.rhoM F =
+          UniquePolytopes.AsPrinted.Section14.ev F (-1) t - UniquePolytopes.AsPrinted.Section14.ev F 0 t ∧
+        UniquePolytopes.AsPrinted.Section14.rhoP m F =
+            UniquePolytopes.AsPrinted.Section14.ev F (↑m + 1) t - UniquePolytopes.AsPrinted.Section14.ev F (↑m) t ∧
+          UniquePolytopes.AsPrinted.Section14.sigM F =
+              UniquePolytopes.AsPrinted.Section14.ev F t (-1) - UniquePolytopes.AsPrinted.Section14.ev F t 0 ∧
+            UniquePolytopes.AsPrinted.Section14.sigP n F =
+              UniquePolytopes.AsPrinted.Section14.ev F t (↑n + 1) - UniquePolytopes.AsPrinted.Section14.ev F t ↑n
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.sigP`](#def-uniquepolytopes-asprinted-section14-sigp), [`UniquePolytopes.AsPrinted.Section14.rhoP`](#def-uniquepolytopes-asprinted-section14-rhop), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.ev`](#def-uniquepolytopes-asprinted-section14-ev), [`UniquePolytopes.AsPrinted.Section14.sigM`](#def-uniquepolytopes-asprinted-section14-sigm), [`UniquePolytopes.AsPrinted.Section14.rhoM`](#def-uniquepolytopes-asprinted-section14-rhom).
+
+<a id="def-uniquepolytopes-asprinted-section14-eq-14-3"></a>
+**`UniquePolytopes.AsPrinted.Section14.Eq_14_3`** (line 1137). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Eq_14_3 : Prop :=
+∀ (m n a b A B L : ℤ) (F : UniquePolytopes.AsPrinted.Section14.Fn),
+  (∀ (x z : ℝ), UniquePolytopes.AsPrinted.Section14.ev F x z = UniquePolytopes.AsPrinted.Section14.q a b A B L x z) →
+    UniquePolytopes.AsPrinted.Section14.rhoM F = 4 * ↑A * (1 + ↑a) ∧
+      UniquePolytopes.AsPrinted.Section14.rhoP m F = 4 * ↑A * (2 * ↑m + 1 - ↑a) ∧
+        UniquePolytopes.AsPrinted.Section14.sigM F = 4 * ↑B * (1 + ↑b) ∧
+          UniquePolytopes.AsPrinted.Section14.sigP n F = 4 * ↑B * (2 * ↑n + 1 - ↑b)
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.sigP`](#def-uniquepolytopes-asprinted-section14-sigp), [`UniquePolytopes.AsPrinted.Section14.rhoP`](#def-uniquepolytopes-asprinted-section14-rhop), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.ev`](#def-uniquepolytopes-asprinted-section14-ev), [`UniquePolytopes.AsPrinted.Section14.sigM`](#def-uniquepolytopes-asprinted-section14-sigm), [`UniquePolytopes.AsPrinted.Section14.q`](#def-uniquepolytopes-asprinted-section14-q), [`UniquePolytopes.AsPrinted.Section14.rhoM`](#def-uniquepolytopes-asprinted-section14-rhom).
+
+<a id="def-uniquepolytopes-asprinted-section14-eq-14-5"></a>
+**`UniquePolytopes.AsPrinted.Section14.Eq_14_5`** (line 1139). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Eq_14_5 : Prop :=
+∀ (c : ℤ × ℤ) (x z : ℤ), 5 ≤ |2 * x - c.1| ∨ 5 ≤ |2 * z - c.2| → 0 < UniquePolytopes.AsPrinted.Section14.w c ↑x ↑z
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.w`](#def-uniquepolytopes-asprinted-section14-w).
+
+<a id="def-uniquepolytopes-asprinted-section14-eq-14-9"></a>
+**`UniquePolytopes.AsPrinted.Section14.Eq_14_9`** (line 1140). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Eq_14_9 : Prop :=
+∀ (m x z : ℤ),
+  71 ≤ m →
+    0 ≤ x →
+      x ≤ m →
+        0 ≤ z →
+          z ≤ 58 →
+            6 ≤ x →
+              0 ≤ UniquePolytopes.AsPrinted.Section14.ws m 58 0 ↑x ↑z ∧
+                0 ≤ UniquePolytopes.AsPrinted.Section14.ws m 58 2 ↑x ↑z ∧
+                  0 ≤ UniquePolytopes.AsPrinted.Section14.ws m 58 3 ↑x ↑z
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.ws`](#def-uniquepolytopes-asprinted-section14-ws).
+
+<a id="def-uniquepolytopes-asprinted-section14-eq-14-10"></a>
+**`UniquePolytopes.AsPrinted.Section14.Eq_14_10`** (line 1141). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Eq_14_10 : Prop :=
+∀ (m x z : ℤ),
+  71 ≤ m →
+    0 ≤ x →
+      x ≤ m →
+        0 ≤ z →
+          z ≤ 58 →
+            x ≤ m - 7 ∨ 6 ≤ z ∧ z ≤ 52 →
+              0 ≤ UniquePolytopes.AsPrinted.Section14.ws m 58 1 ↑x ↑z ∧
+                0 ≤ UniquePolytopes.AsPrinted.Section14.ws m 58 4 ↑x ↑z
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.ws`](#def-uniquepolytopes-asprinted-section14-ws).
+
+<a id="def-uniquepolytopes-asprinted-section14-table-14-1"></a>
+**`UniquePolytopes.AsPrinted.Section14.Table_14_1`** (line 1142). Table 14.1: zero at the contacts, and zero at exactly the listed end forms, positive at the others
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Table_14_1 : Prop :=
+∀ (m n : ℤ),
+  11 ≤ m →
+    11 ≤ n →
+      (∀ (i : Fin 5) (j : Fin 4),
+          UniquePolytopes.AsPrinted.Section14.ws m n i ↑(UniquePolytopes.AsPrinted.Section14.contacts m n i j).1
+              ↑(UniquePolytopes.AsPrinted.Section14.contacts m n i j).2 =
+            0) ∧
+        ∀ (i : Fin 5) (F : UniquePolytopes.AsPrinted.Section14.Fn),
+          (∀ (x z : ℝ),
+              UniquePolytopes.AsPrinted.Section14.ev F x z = UniquePolytopes.AsPrinted.Section14.ws m n i x z) →
+            (if i = 2 ∨ i = 3 then UniquePolytopes.AsPrinted.Section14.rhoM F = 0
+              else 0 < UniquePolytopes.AsPrinted.Section14.rhoM F) ∧
+              (if i = 4 then UniquePolytopes.AsPrinted.Section14.rhoP m F = 0
+                else 0 < UniquePolytopes.AsPrinted.Section14.rhoP m F) ∧
+                (if i = 0 ∨ i = 1 then UniquePolytopes.AsPrinted.Section14.sigM F = 0
+                  else 0 < UniquePolytopes.AsPrinted.Section14.sigM F) ∧
+                  if i = 4 then UniquePolytopes.AsPrinted.Section14.sigP n F = 0
+                  else 0 < UniquePolytopes.AsPrinted.Section14.sigP n F
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.sigP`](#def-uniquepolytopes-asprinted-section14-sigp), [`UniquePolytopes.AsPrinted.Section14.rhoP`](#def-uniquepolytopes-asprinted-section14-rhop), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.ev`](#def-uniquepolytopes-asprinted-section14-ev), [`UniquePolytopes.AsPrinted.Section14.contacts`](#def-uniquepolytopes-asprinted-section14-contacts), [`UniquePolytopes.AsPrinted.Section14.sigM`](#def-uniquepolytopes-asprinted-section14-sigm), [`UniquePolytopes.AsPrinted.Section14.ws`](#def-uniquepolytopes-asprinted-section14-ws), [`UniquePolytopes.AsPrinted.Section14.rhoM`](#def-uniquepolytopes-asprinted-section14-rhom).
+
+### File `UniquePolytopes/Challenge.lean`
+
+<a id="def-uniquepolytopes-challenge-theorem-1-1"></a>
+**`UniquePolytopes.Challenge.Theorem_1_1`** (line 188). **Theorem 1.1.** Let `d ≥ 4`. For each `N ≥ 105 + (d - 4)` there is a projectively unique `d`-polytope with exactly `N` vertices, and all its vertices have rational coordinates.
+Hence there are infinitely many combinatorial types of projectively unique `d`-polytopes.
+
+```lean
+def UniquePolytopes.Challenge.Theorem_1_1 : Prop :=
+∀ (d : ℕ),
+  4 ≤ d →
+    (∀ (N : ℕ),
+        105 + (d - 4) ≤ N →
+          ∃ (v : Fin N → Fin d → ℝ),
+            UniquePolytopes.Challenge.IsPolytope v ∧
+              UniquePolytopes.Challenge.ProjectivelyUnique v ∧ ∀ (i : Fin N) (k : Fin d), ∃ (q : ℚ), v i k = ↑q) ∧
+      UniquePolytopes.Challenge.InfinitelyManyTypes fun {ι : Type} (v : ι → Fin d → ℝ) ↦
+        UniquePolytopes.Challenge.ProjectivelyUnique v
+```
+
+Uses: [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.InfinitelyManyTypes`](VERIFY.md#def-uniquepolytopes-challenge-infinitelymanytypes), [`UniquePolytopes.Challenge.ProjectivelyUnique`](VERIFY.md#def-uniquepolytopes-challenge-projectivelyunique).
+
+<a id="def-uniquepolytopes-challenge-theorem-1-1-version-1"></a>
+**`UniquePolytopes.Challenge.Theorem_1_1_version_1`** (line 242). **Theorem 1.1 of version 1 of the paper.** Let `d ≥ 4`. For each `N ≥ 384 + (d - 4)` there is a projectively unique `d`-polytope with exactly `N` vertices.
+Hence there are infinitely many combinatorial types of projectively unique `d`-polytopes. Theorem 1.1 of the present version implies it.
+
+```lean
+def UniquePolytopes.Challenge.Theorem_1_1_version_1 : Prop :=
+∀ (d : ℕ),
+  4 ≤ d →
+    (∀ (N : ℕ),
+        384 + (d - 4) ≤ N →
+          ∃ (v : Fin N → Fin d → ℝ),
+            UniquePolytopes.Challenge.IsPolytope v ∧ UniquePolytopes.Challenge.ProjectivelyUnique v) ∧
+      UniquePolytopes.Challenge.InfinitelyManyTypes fun {ι : Type} (v : ι → Fin d → ℝ) ↦
+        UniquePolytopes.Challenge.ProjectivelyUnique v
+```
+
+Uses: [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.InfinitelyManyTypes`](VERIFY.md#def-uniquepolytopes-challenge-infinitelymanytypes), [`UniquePolytopes.Challenge.ProjectivelyUnique`](VERIFY.md#def-uniquepolytopes-challenge-projectivelyunique).
 
 ### File `UniquePolytopes/Remarks/AcnodeArc.lean`
 

@@ -1,5 +1,6 @@
 printed	label	kind	lean	challenge	status	assumptions	second_proof
-1.1	thm:main	theorem	UniquePolytopes.thm_main	UniquePolytopes.Solution.theorem_1_1	proved	none	-
+1.1	thm:main	theorem	UniquePolytopes.RationalVertexNumbers.theorem_1_1 UniquePolytopes.RationalVertexNumbers.rational_every_number UniquePolytopes.RationalVertexNumbers.rational_every_number_four UniquePolytopes.AsPrinted.first_sentence UniquePolytopes.AsPrinted.second_sentence	UniquePolytopes.Solution.theorem_1_1	proved	none	-
+-	-	text after Theorem 1.1: the first proof, each N >= 384 + (d-4), without rational coordinates (Theorem 1.1 of version 1)	UniquePolytopes.thm_main UniquePolytopes.RationalVertexNumbers.first_version	UniquePolytopes.Solution.theorem_1_1_version_1	proved	none	-
 1.2	thm:count	theorem	UniquePolytopes.count_four	UniquePolytopes.Solution.theorem_1_2	proved	none	-
 1.3	thm:strong	remark, parts (a) and (b)	UniquePolytopes.thm_strong_hub UniquePolytopes.thm_strong_dim UniquePolytopes.Remark13.remark_1_3_a	UniquePolytopes.Solution.remark_1_3_a UniquePolytopes.Solution.remark_1_3_b	proved	none	-
 1.3	thm:strong	remark, comparison with the published lower bound	UniquePolytopes.Remark13.lower_bound_all_types UniquePolytopes.Remark13.comparison_dim_four	-	proved relative to a cited hypothesis	Padrol, Philippe and Santos, Math. Ann. 389 (2024), Theorem 1.1, is the named hypothesis PadrolPhilippeSantos_Theorem_1_1.	-
@@ -123,3 +124,9 @@ printed	label	kind	lean	challenge	status	assumptions	second_proof
 12.27	prop:linbound	proposition	PT4.LinB.T1 PT4.LinB.T2 PT4.LinB.vertices_iff PT4.LinB.facets_iff UniquePolytopes.PrintedForms.natural_guess	-	proved	none	-
 -	-	the exceptions to the linear bound, and polytopes with all facets simplices or all vertices simple	PT4.LinB.vertices_exception PT4.LinB.facets_exception PT4.LinB.simplicial PT4.LinB.simple PT4.LinB.T3_simplicial	-	proved	none	-
 -	-	question (1) of Section 13: 19 vertices, 20 vertices and each larger number; the paper prints no proof	UniquePolytopes.VertexNumbers.nineteen UniquePolytopes.VertexNumbers.nineteen_facets UniquePolytopes.VertexNumbers.twenty UniquePolytopes.VertexNumbers.every_number	-	proved	none	-
+14.1	def:admissible	definition	UniquePolytopes.AsPrinted.Section14.Admissible RatPU.Adm	-	definition	none	-
+14.2	lem:basic	lemma	UniquePolytopes.AsPrinted.Section14.count UniquePolytopes.AsPrinted.Section14.lemma_14_2 RatPU.B0_adm	-	proved	none	-
+14.3	thm:rational	theorem	UniquePolytopes.AsPrinted.Section14.theorem_14_3 RatPU.partA_proved RatPU.partB_dual_proved	-	proved	none	-
+14.4	lem:endid	lemma	UniquePolytopes.AsPrinted.Section14.lemma_14_4	-	proved	none	-
+14.5	prop:sets	proposition	UniquePolytopes.AsPrinted.Section14.prop_14_5_a UniquePolytopes.AsPrinted.Section14.prop_14_5_b UniquePolytopes.AsPrinted.Section14.prop_14_5_c UniquePolytopes.AsPrinted.Section14.b58_exists RatPU.partB_finite_proved RatPU.partB_family_proved RatPU.a25 RatPU.f25 RatPU.p25 RatPU.a32 RatPU.f32 RatPU.p32 RatPU.admB_spec RatPU.okF_spec RatPU.has_of RatPU.fam_adm RatPU.Os_card	-	proved	none	-
+-	-	formulas (14.1), (14.3), (14.5), (14.9), (14.10) and Table 14.1	UniquePolytopes.AsPrinted.Section14.eq_14_1 UniquePolytopes.AsPrinted.Section14.eq_14_3 UniquePolytopes.AsPrinted.Section14.eq_14_5 UniquePolytopes.AsPrinted.Section14.eq_14_9 UniquePolytopes.AsPrinted.Section14.eq_14_10 UniquePolytopes.AsPrinted.Section14.table_14_1	-	proved	none	-
