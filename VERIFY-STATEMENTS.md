@@ -3480,6 +3480,8 @@ theorem UniquePolytopes.Remarks.least_f0 :
 
 > In dimension at most $3$ there are only finitely many combinatorial types of projectively unique polytopes [Adiprasito and Ziegler, Section 1].
 >
+> [...]
+>
 > The main point of the theorem is the dimension: four is the smallest dimension with infinitely many types.
 
 **Status:** proved relative to a cited hypothesis.
@@ -5894,7 +5896,7 @@ theorem UniquePolytopes.Text.square_cap_rigid {n m : ℕ} {x z : ℕ → ℝ} {p
 
 **Informal statement** (printed text):
 
-> *Example.* We want a system with $\mathbb{Q}(Y)=K$ for a given real number field $K$. For $K=\mathbb{Q}(\sqrt2)$ the construction is short, and it shows the idea of the general proof. Let $p=2\sqrt2$. Then $p>2$ and $\frac12p^2=4$. We use the columns $p$, $p+1$, $1-p$ and integer columns. The three caps of Lemma 11.1(b) for $s=p$ and $j=0,1,2$ give a real number $p'$ such that $p$ and $p+1$ are good with the values $p'$ and $p'+1$. The chord caps for $\{1-p,p\},\{0,1\}$ and for $\{1-p,p+1\},\{0,2\}$ make $1-p$ good with the value $1-p'$, by Lemma 11.1(c). The column $\frac12p^2+1=5$ is an integer, so it is good with the value $5$. Hence the square cap for $p$ gives $4=\frac12p'^2$ by Lemma 11.1(d). So $p'=2\sqrt2$ or $p'=-2\sqrt2$. The column $p$ lies between the columns $2$ and $3$, and the cyclic order of the vertices of the convex polygon gives $2<p'<3$. So $p'=p$. After a translation by an integer, these six caps, with disjoint sets of rows, and the three columns in $Y$ are an arithmetic system with $\mathbb{Q}(Y)=\mathbb{Q}(\sqrt2)$.
+> *Example.* We want a system with $\mathbb{Q}(Y)=K$ for a given real number field $K$. For $K=\mathbb{Q}(\sqrt2)$ the construction is short, and it shows the idea of the general proof. Let $p=2\sqrt2$. Then $p>2$ and $\frac12p^2=4$. We use the columns $p$, $p+1$, $1-p$ and integer columns. The three caps of Lemma 11.1(b) for $s=p$ and $j=0,1,2$ give a real number $p'$ such that $p$ and $p+1$ are good with the values $p'$ and $p'+1$. The chord caps for $\{1-p,p\},\{0,1\}$ and for $\{1-p,p+1\},\{0,2\}$ make $1-p$ good with the value $1-p'$, by Lemma 11.1(c); Figure 11.2 shows this step. The column $\frac12p^2+1=5$ is an integer, so it is good with the value $5$. Hence the square cap for $p$ gives $4=\frac12p'^2$ by Lemma 11.1(d). So $p'=2\sqrt2$ or $p'=-2\sqrt2$. The column $p$ lies between the columns $2$ and $3$, and the cyclic order of the vertices of the convex polygon gives $2<p'<3$. So $p'=p$. After a translation by an integer, these six caps, with disjoint sets of rows, and the three columns in $Y$ are an arithmetic system with $\mathbb{Q}(Y)=\mathbb{Q}(\sqrt2)$.
 
 **Status:** proved.
 

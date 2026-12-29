@@ -645,7 +645,7 @@ theorem PT4.Ger.germ_conv {V : Type} [Fintype V] {v : V → Fin 4 → ℝ} (hv :
 
 > Let $c$ be an isolated point of the set of real zeros of a system of polynomials with rational coefficients. Then there are infinitely many types of projectively unique $4$-polytopes, not pyramids, whose normalized equations at $P$ are locally isomorphic to this system at $c$. Conversely, the normalized equations of each projectively unique $4$-polytope that is not a pyramid are locally isomorphic to such a system.
 >
-> For example, the equation $y^2=0$ has one real solution, and this solution is double. By the theorem there are infinitely many types of projectively unique $4$-polytopes whose normalized equations are locally isomorphic to this equation at $0$.
+> [...] For example, the equation $y^2=0$ has one real solution, and this solution is double. By the theorem there are infinitely many types of projectively unique $4$-polytopes whose normalized equations are locally isomorphic to this equation at $0$.
 
 **Status:** proved.
 
@@ -1469,7 +1469,7 @@ theorem PT4.LocSys.square_lift {A : Type} [CommRing A] [Algebra ℝ A] (L : PT4.
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - Second reading: STRONGER for the seven theorems. The columns and rows are any sets that contain the named ones, and `B` is any real number larger than 1. `good_mult`, `new_mult` and `sum_mult` have the relation of part (a) as the hypothesis and not the caps; `chord_lift` gives this relation from the caps. In `new_mult` and `new_good` the number `s` can be an integer. In `square_lift` the number `h` is real, and it is a hypothesis that the column `h-1` is good; for an integer `h` this holds.
-- Part (c) was printed in a shorter form when the readers saw it ("Lemma 11.1 (c) holds for values in $A$"). The present text has the condition that the caps can be lifted, as `sum_good` has it (`l`, `l'`); the Lean theorem did not change. No separate reader compared `sum_good` with the new text.
+- Part (c) was printed in a shorter form at the second reading ("Lemma 11.1 (c) holds for values in $A$"). The present text has the condition that the caps can be lifted, as `sum_good` has it (`l`, `l'`); the Lean theorem did not change. After that a separate AI reader compared the seven theorems with the present text of (a) to (d), without the proofs: FAITHFUL for each part, on the scope of the hypotheses. The hypotheses in question are: in (a) the four columns are in the order $x_1<x_3<x_4<x_2$; in (c) the two columns of each pair are different; in (b) the integer columns $j-1$ and $j$, and in (d) the column $h-1$, are good with their own values. The paper has them too: Section 11 has this order of the columns of a cap, the number $h$ is an integer there, and an integer column $k$ is good with the value $k$. The reader did not have the definition of `CapOf`. We compared it afterwards: it allows the two pairs, and the two columns of a pair, in each order.
 - `new_good` and `sum_good` are (b) and (c) with the caps; `CapOf` says that a cap belongs to two pairs of columns and has only its named rim cells. In `new_mult` and `sum_mult` the caps enter by part (a).
 
 ### 12.23, proposition
@@ -1523,9 +1523,9 @@ theorem PT4.LocSys.arithmetic_system {n r : ℕ} (g : Fin r → MvPolynomial (Fi
 
 **Informal statement** (printed text):
 
-> Let $P(\mathcal C)$ be the polytope of Theorem 10.2 for a system of Proposition 12.23 with $N_1>N$. It is projectively unique and has more than $N$ vertices. It is not a pyramid.
+> Let $P(\mathcal C)$ be the polytope of Theorem 10.2 for a system of Proposition 12.23 with $N_1>N$. It is projectively unique and has more than $N$ vertices. It is not a pyramid [...].
 >
-> Then $(X_i)\mapsto(g(X_i))$ is a natural bijection from the classes of $A$-realizations of $P(\mathcal C)$ to those of $P'$.
+> [...] Then $(X_i)\mapsto(g(X_i))$ is a natural bijection from the classes of $A$-realizations of $P(\mathcal C)$ to those of $P'$.
 
 **Status:** proved.
 
@@ -1571,9 +1571,9 @@ theorem PT4.LocSys.polytope_of_zero {n r : ℕ} (g : Fin r → MvPolynomial (Fin
 
 **Informal statement** (printed text):
 
-> Let $P(\mathcal C)$ be the polytope of Theorem 10.2 for a system of Proposition 12.23 with $N_1>N$. It is projectively unique and has more than $N$ vertices. It is not a pyramid.
+> Let $P(\mathcal C)$ be the polytope of Theorem 10.2 for a system of Proposition 12.23 with $N_1>N$. It is projectively unique and has more than $N$ vertices. It is not a pyramid [...].
 >
-> Then $(X_i)\mapsto(g(X_i))$ is a natural bijection from the classes of $A$-realizations of $P(\mathcal C)$ to those of $P'$.
+> [...] Then $(X_i)\mapsto(g(X_i))$ is a natural bijection from the classes of $A$-realizations of $P(\mathcal C)$ to those of $P'$.
 
 **Status:** proved.
 
@@ -2291,7 +2291,7 @@ theorem PT4.LinB.T3_simplicial {ι : Type} [Fintype ι] (v : ι → Fin 4 → �
 
 **Informal statement** (printed text):
 
-> For which $N$ with $10\le N\le18$ is there a projectively unique $4$-polytope with $N$ vertices? The types in the list of Shephard have at most nine vertices [Adiprasito and Ziegler, Table A.1], and there is an example for each $N\ge19$. For $N\ge21$ this is Remark 1.3 (a), which is proved in [CU, Theorem 1.1]. For $N=19$ and $N=20$ there are formal proofs in Lean, and we do not print a proof; [...]. With pyramids one gets a projectively unique $d$-polytope with $N$ vertices for all $d\ge4$ and $N\ge d+15$.
+> For which $N$ with $10\le N\le18$ is there a projectively unique $4$-polytope with $N$ vertices? The types in the list of Shephard have at most nine vertices [Adiprasito and Ziegler, Table A.1], and there is an example for each $N\ge19$. For $N\ge21$ this is Remark 1.3 (a), which is proved in [CU, Theorem 1.2]. For $N=19$ and $N=20$ there are formal proofs in Lean, and we do not print a proof; [...]. With pyramids one gets a projectively unique $d$-polytope with $N$ vertices for all $d\ge4$ and $N\ge d+15$.
 
 **Status:** proved.
 
@@ -2364,7 +2364,7 @@ theorem UniquePolytopes.VertexNumbers.every_number (d : ℕ) (hd : 4 ≤ d) (N :
 
 - **The paper prints no proof of this.** The proofs in words are in the comments of the Lean files. The numbers of formulas and the names of sections in the lines "SOURCE" of `Library/Nineteen/` and `Library/Twenty/` are those of longer proofs in words that this repository does not have.
 - Two separate AI readers, one for 19 and one for 20 vertices, read the library theorems (`PT4.R19.r19`, `PT4.R19.projectively_unique_19`, `PT4.R19.projectively_unique_all_dim`, `PT4.R20.projectively_unique_20`, `PT4.R20.projectively_unique_all_dim`, `PT4.R20.every_vertex_number`, `PT4.R20.every_vertex_number_all_dim`) without the proofs. They found that each one says what its words say: there is such a polytope with 19 vertices and exactly the 26 listed facets; with 20 vertices; with each number $N\ge d+16$.
-- `nineteen`, `nineteen_facets` and `twenty` are these theorems for the definitions of `Challenge.lean`. `every_number` joins the cases $N=d+15$ and $N\ge d+16$. No separate reader compared these four theorems or the printed question with them.
+- `nineteen`, `nineteen_facets` and `twenty` are these theorems for the definitions of `Challenge.lean`. `every_number` joins the cases $N=d+15$ and $N\ge d+16$. A separate AI reader compared these four theorems and the definitions of `Challenge.lean` with question (1) and with the note on formal verification at the end of the paper, without the proofs: FAITHFUL for each of the four. `nineteen_facets` says more than the print, which gives no facets; the reader did not have the table `Tab19` and did not check it. `every_number` states the existence only, and not that the polytope is a pyramid.
 - The proof for 19 vertices uses large computations: a table of integers that the kernel of Lean checks. The table was found by a program that is not in this repository and that the proof does not trust.
 - Not stated: the numbers $N\le18$, the face numbers of the polytopes, and a list of the facets of the polytope with 20 vertices.
 - The facts of the cited table (the types in the list of Shephard have at most nine vertices) have no Lean statement.
