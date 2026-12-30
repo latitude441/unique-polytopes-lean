@@ -4,17 +4,31 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Library.LocalStructure.NoPyramid
 import Library.LinearSize.Main
+import Library.LinearSize.PrintedLength
 
 /-! # The number of vertices is linear in the size of a system with one solution
 
-The hand proof and the fidelity statement are in the comment of the theorem. -/
+`one_solution_printed` is the printed statement, and its proof is the printed proof: the polytope is the completion P(C) of an arithmetic system. `one_solution` is a second proof with another polytope and with smaller, explicit constants. The hand proofs and the fidelity statements are in the comments of the theorems. -/
 
 namespace PT4.Ger
 
 open PU6 (IsPolytope IsCombIso IsProjIso ProjectivelyUnique)
 open PT4.Sz
 
-/-- **A LINEAR BOUND FOR THE NUMBER OF VERTICES.**
+/-- **Proposition 11.9, by the printed construction.** There is a constant c such that for each system P of B unknowns and conditions with exactly one real solution x there is a projectively unique 4-polytope, not a pyramid, with at most c(B + 1) vertices and with the least field of realization ℚ(x).
+Printed words: "There is a constant C with the following property. Let a system consist of B unknowns and conditions in all, where each condition has one of the forms x_a + x_b = x_c, x_a x_b = x_c, x_a = 1, x_a > 0, and let it have exactly one real solution x. Then there is
+a projectively unique 4-polytope, not a pyramid, with at most C(B + 1) vertices and with the least field of realization ℚ(x), the field that the coordinates of x generate."
+HAND PROOF. This is the printed proof. Replace the unknowns by the small numbers S = 1/(8(1 + Σ x_i²)) and U_i = S x_i. Form the names 3 + S, 3 + U_i, 8(S² + Σ U_i²) - S, one name for each equation, and their caps. This gives an arithmetic system with a bounded N₁ and with M₁ ≤ 10⁸(B + 1). The polytope is P(C) of the theorem on completion.
+The steps are `PT4.OneSol.state` (the names, their values and condition (A4)), `PT4.OneSol.placement` (the rows of the caps) and `PT4.OneSol.printed_length` (the number of vertices, not a pyramid, the least field). FIDELITY. `P.size` = B counts the unknowns and the conditions, and `P.Sol` is the set of the real solutions. "A realization over L" is a polytope with the
+same faces and with vertices in L⁴. The proof gives c = 6·10⁸. That the polytope is the printed one is in the statement of `PT4.OneSol.printed_length`. -/
+theorem one_solution_printed : ∃ c : ℕ, ∀ (P : Prog) (x : Fin P.n → ℝ), x ∈ P.Sol → (∀ y ∈ P.Sol, y = x) →
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), Fintype.card V ≤ c * (P.size + 1) ∧ IsPolytope v ∧ ProjectivelyUnique v ∧ ¬ PT4FlagP.IsPyramid v ∧
+      ∀ L : Subfield ℝ, (∃ (κ : Type) (_ : Fintype κ) (w : κ → Fin 4 → ℝ) (σ : V ≃ κ), IsPolytope w ∧ IsCombIso v w σ ∧ ∀ i l, w i l ∈ L) ↔ Subfield.closure (Set.range x) ≤ L := by
+  refine ⟨6 * 10 ^ 8, fun P x hx h1 => ?_⟩
+  obtain ⟨N1, M1, Y, C₁, C, p, -, -, -, -, -, h2, h3, h4, h5, h6⟩ := PT4.OneSol.printed_length P x hx h1
+  exact ⟨_, _, p, h2, h3, h4, h5, fun L => (exists_congr fun κ => exists_congr fun _ => exists_congr fun w => ⟨fun ⟨σ, a, b, c⟩ => ⟨a, ⟨σ, b⟩, c⟩, fun ⟨a, ⟨σ, b⟩, c⟩ => ⟨σ, a, b, c⟩⟩).trans (h6 L)⟩
+
+/-- **A LINEAR BOUND FOR THE NUMBER OF VERTICES, with small constants.** This is not the printed proof: the polytope is another one.
 Printed words: "There is a constant C with the following property. Let a system consist of B unknowns and conditions in all, where each condition has one of the forms x_a + x_b = x_c, x_a x_b = x_c, x_a = 1, x_a > 0, and let it have exactly one real solution x. Then there is
 a projectively unique 4-polytope, not a pyramid, with at most C(B + 1) vertices and with the least field of realization ℚ(x)."
 HAND PROOF. By `prog_polytope` there is a 4-polytope Q_x with at most 53785 B + 111373 vertices such that each polytope with the faces of Q_x is projectively equivalent, by the given matching, to Q_y for exactly one solution y. There is only

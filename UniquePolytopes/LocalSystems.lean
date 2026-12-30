@@ -18,9 +18,9 @@ The modules are in `Library/LocalSystems/`.
 * `SquareForm.lean`: polynomial equations as linear equations and squares.
 * `Caps.lean`, `FewRimCells.lean`: caps with free row distances, and caps whose rim has only the named cells.
 * `LiftedCaps.lean`: arithmetic with lifted caps over a local ring.
-* `Names.lean`, `ColumnChoice.lean`, `Placement.lean`, `Layout.lean`, `ArithmeticSystem.lean`: the arithmetic system of an isolated zero.
+* `Names.lean`, `ColumnChoice.lean`, `Placement.lean`, `Layout.lean`, `ArithmeticSystem.lean`: the arithmetic system of an isolated zero, with the caps of the printed list of names. The theorem `card_caps` of `Layout.lean` counts them.
 * `ProjectiveClasses.lean`, `PolytopeOfZero.lean`: projective isomorphisms and classes, and the polytope of an isolated zero.
 
 The table `CLAIMS.tsv` lists the theorems.
 
-In `four_vertices_system` and `local_correspondence` the set C₀ is `PT4.PapForm.C0`, the printed set: it places the three caps D'_x of a column by the value x. The theorems `four_vertices_numbers` and `local_correspondence_numbers` are for the set `PT4.PapLay.C0`, which places these caps by the number of the column. The polytope of an isolated zero (`PolytopeOfZero.lean`) is that of the second set. `PrintedCompletion.lean` has the theorem on completion (Theorem 10.2) for the printed set. -/
+In `four_vertices_system` and `local_correspondence` the set C₀ is `PT4.PapForm.C0`, the printed set: it places the three caps D'_x of a column by the value x. The theorems `four_vertices_numbers` and `local_correspondence_numbers` are for the set `PT4.PapLay.C0`, which places these caps by the number of the column. The polytope of an isolated zero (`PolytopeOfZero.lean`) is the polytope P(C) for the printed set, and `Remarks/LocalStructure.lean` uses it. `PrintedCompletion.lean` has the theorem on completion (Theorem 10.2) for the printed set. -/

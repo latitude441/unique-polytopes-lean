@@ -307,7 +307,7 @@ theorem noBorder (hs : System N1 M1 Y C₁) (h5 : A5 N1 M1 Y C₁) : NoBorder (n
     have b := bord (cell hg ht) c0 ((c0_signs hg d.2 ht r).1 h) d.2
     simp only [nn, mm]; omega
 
-/-- Four vertices for the set with the blocks by numbers (`PT4.PapLay.C0`): for an arithmetic system with (A5) each facet of the polytope of this set and of C₁ that is not the facet of an open cell has exactly four vertices. The theorem on isolated zeros uses this set.
+/-- Four vertices for the set with the blocks by numbers (`PT4.PapLay.C0`): for an arithmetic system with (A5) each facet of the polytope of this set and of C₁ that is not the facet of an open cell has exactly four vertices. The theorem on isolated zeros uses the printed set.
 HAND PROOF. See the heading and the lemma `four_vertices`. FIDELITY. This is not the printed lemma: the caps D'_x are at the rows given by the number of the column x. The printed one is `four_vertices_system` in `PrintedCaps.lean`. -/
 theorem four_vertices_numbers (hs : System N1 M1 Y C₁) (h5 : A5 N1 M1 Y C₁) {p : Name (nn N1 Y) (mm M1) (CC N1 M1 Y C₁) → Fin 4 → ℝ}
     (hp : IsP (nn N1 Y) (mm M1) (col N1 Y) row (CC N1 M1 Y C₁) p) {Z : Set (Name (nn N1 Y) (mm M1) (CC N1 M1 Y C₁))} (hZ : IsFacet p Z) :

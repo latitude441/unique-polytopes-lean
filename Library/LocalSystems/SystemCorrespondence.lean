@@ -10,7 +10,7 @@ import Library.LocalSystems.PointsOfClass
 
 HAND PROOF. `correspondence_of` proves the proposition for each finite set C of caps with the properties `HostC`. So these properties are to be shown for the union of the printed set C₀ and of C₁.
 (G1), (G2), (G3), the rigid caps and the four vertices are in `PrintedCaps.lean`. A cap D'_x is λ (y - x')(y - x'') + (z - j)(z - j - 1)/2 with the columns x', x'' next to x, so its rim cells are in the columns x', x, x''. For each family the function on these three points is a combination of three functions, and `cdom_lift` gives a lift. The rim cells of the other caps are in integer columns, where α_k = (k, k²), so the cap itself, with constant coefficients, is a lift. The caps D, X, D', X' and the three level caps with integer centres are in the set, with the rows q + 15 + 3 (i mod 3) and q + 24 + 3 (i mod 4).
-The set `PT4.PapLay.C0`, in which the blocks of the caps D'_x depend on the numbers of the columns, has the same properties. The theorem on isolated zeros uses the polytope of that set.
+The set `PT4.PapLay.C0`, in which the blocks of the caps D'_x depend on the numbers of the columns, has the same properties. The theorem on isolated zeros uses the polytope of the printed set.
 
 FIDELITY. `local_correspondence` is the printed proposition: `System` is an arithmetic system, `A5` the condition (A5), C is the union of the printed set C₀ (`PT4.PapForm.C0`) and of C₁, and there is no other condition. `exists_polytope` shows that P(C) exists. The families and the classes are those of `LocalCorrespondence.lean`. -/
 
@@ -268,7 +268,7 @@ theorem local_correspondence (hs : System N1 M1 Y C₁) (h5 : A5 N1 M1 Y C₁) (
         F B LB (famMap φ hφ α) = dmap φ hφ p (F A LA α) :=
   correspondence_of (host_printed hs h5 hC) hp
 
-/-- The proposition for the set with the blocks by numbers (`PT4.PapLay.C0`): the classes of A-realizations of the polytope of this set and of C₁ correspond bijectively and naturally to the families of points. The theorem on isolated zeros uses this set.
+/-- The proposition for the set with the blocks by numbers (`PT4.PapLay.C0`): the classes of A-realizations of the polytope of this set and of C₁ correspond bijectively and naturally to the families of points. The theorem on isolated zeros uses the printed set.
 HAND PROOF. `correspondence_of` with `host_numbers`. FIDELITY. This is not the printed proposition: the caps D'_x are at the rows given by the number of the column x. The printed one is `local_correspondence`. -/
 theorem local_correspondence_numbers (hs : System N1 M1 Y C₁) (h5 : A5 N1 M1 Y C₁) {p : Name (nn N1 Y) (mm M1) (CC N1 M1 Y C₁) → Fin 4 → ℝ} (hp : IsP (nn N1 Y) (mm M1) (col N1 Y) row (CC N1 M1 Y C₁) p) :
     ∃ F : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Fam N1 M1 Y C₁ L → Def L p,

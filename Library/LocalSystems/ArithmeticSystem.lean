@@ -8,8 +8,8 @@ import Library.LocalSystems.SquareForm
 
 /-! # An arithmetic system for each isolated zero
 
-HAND PROOF. Take the normal form of the equations, with the solution ζ, and the layout of the columns and the caps.
-(A4) Let points α_x of the plane be given as in (A4). Integer columns are good, different columns have different points, and good points with different points have different values. All chords hold. So all columns are good and their values come from a solution z of the linear equations. If a column x is strictly between the integers n and n+1, then its value is between n and n+1,
+HAND PROOF. Take the normal form of the equations, with the solution ζ, and the layout of the columns and the caps. The caps are those of the printed list: three for each name p_a, r_a, κ; four for each other name; one for κ_(J-1) and κ; one for each linear equation; and the square caps. Their number is in `card_caps`.
+(A4) Let points α_x of the plane be given as in (A4). Integer columns are good, different columns have different points, and good points with different points have different values. The printed chords hold. So all columns are good and their values come from a solution z of the linear equations. If a column x is strictly between the integers n and n+1, then its value is between n and n+1,
 because the determinant of the three points (n, n²), (v, v²), (n+1, (n+1)²) is (v-n)(n+1-v) and it is positive. So the value of each name differs from its number by less than 1. For the names κ + K p_a this gives K |z_a - ζ_a| < 1. The square caps give r_a = p_a²/2. So z is a solution near ζ, z = ζ, and each column has its own number as its value.
 (Families) Let A be a test ring. A solution over A with the residue ζ gives the good points with the values of the names; all chord caps can be lifted because their equations hold at solutions, and the square caps because r = p²/2. Different solutions give different families, since the values of the columns of the unknowns are different.
 Conversely let a family be given. The chord caps say that the chords are parallel, and values with different residues differ by a unit. So all columns are good with the values of a solution z of the linear equations, and the square caps give r = p²/2. The residue of z is ζ. So the family comes from z. All steps are compatible with homomorphisms.
@@ -20,24 +20,6 @@ FIDELITY. `System` and `A5` are the definitions of an arithmetic system and of (
 open PT4.Arith PT4.PapLay PT4.LocSch PT4.LocSco PT4.LocShp
 
 namespace PT4.LocSys
-
-theorem crs_all {I K : Type} [Fintype I] {G : NSys I K} {J Kn : ℕ} {l : K → List (Bool × Zt G)} {A : Type} [CommRing A] {t : Nm G J Kn l → ℤ} {ζ : Zt G → ℝ} {W : ℤ × ℤ} {α : ℝ → A × A}
-    (H : ∀ c₁ c₂ c₃ c₄ : Cl' G J Kn l, Cd W t ζ c₁ c₂ c₃ c₄ → Crs (α (rc t ζ c₁)) (α (rc t ζ c₂)) (α (rc t ζ c₃)) (α (rc t ζ c₄))) (c₁ c₂ c₃ c₄ : Cl' G J Kn l)
-    (v₁ : Val W c₁) (v₂ : Val W c₂) (v₃ : Val W c₃) (v₄ : Val W c₄) (s : rc t ζ c₁ + rc t ζ c₂ = rc t ζ c₃ + rc t ζ c₄) (n12 : rc t ζ c₁ ≠ rc t ζ c₂) (n13 : rc t ζ c₁ ≠ rc t ζ c₃) (n14 : rc t ζ c₁ ≠ rc t ζ c₄) (n34 : rc t ζ c₃ ≠ rc t ζ c₄)
-    (sn : Snd t c₁ c₂ c₃ c₄) : Crs (α (rc t ζ c₁)) (α (rc t ζ c₂)) (α (rc t ζ c₃)) (α (rc t ζ c₄)) := by
-  have sw : ∀ {a b c d : A × A}, Crs a b c d → Crs b a c d := fun {a b c d} h => by unfold Crs at h ⊢; linear_combination -h
-  have sw' : ∀ {a b c d : A × A}, Crs a b c d → Crs a b d c := fun {a b c d} h => by unfold Crs at h ⊢; linear_combination -h
-  have sv : ∀ {a b c d : A × A}, Crs a b c d → Crs c d a b := fun {a b c d} h => by unfold Crs at h ⊢; linear_combination -h
-  have H1 : ∀ c₁ c₂ c₃ c₄ : Cl' G J Kn l, Val W c₁ → Val W c₂ → Val W c₃ → Val W c₄ → rc t ζ c₁ + rc t ζ c₂ = rc t ζ c₃ + rc t ζ c₄ → rc t ζ c₁ < rc t ζ c₂ → rc t ζ c₃ < rc t ζ c₄ → rc t ζ c₁ ≠ rc t ζ c₃ → Snd t c₁ c₂ c₃ c₄ →
-      Crs (α (rc t ζ c₁)) (α (rc t ζ c₂)) (α (rc t ζ c₃)) (α (rc t ζ c₄)) := fun c₁ c₂ c₃ c₄ v₁ v₂ v₃ v₄ s h12 h34 h13 sn => by
-    rcases lt_or_gt_of_ne h13 with h | h
-    · exact H _ _ _ _ ⟨v₁, v₂, v₃, v₄, h, h34, s, sn⟩
-    · exact sv (H _ _ _ _ ⟨v₃, v₄, v₁, v₂, h, h12, s.symm, fun A _ _ k z q => (sn A k z q).symm⟩)
-  rcases lt_or_gt_of_ne n12 with a | a <;> rcases lt_or_gt_of_ne n34 with b | b
-  · exact H1 _ _ _ _ v₁ v₂ v₃ v₄ s a b n13 sn
-  · exact sw' (H1 _ _ _ _ v₁ v₂ v₄ v₃ (by linarith) a b n14 fun A _ _ k z q => (sn A k z q).trans (add_comm _ _))
-  · exact sw (H1 _ _ _ _ v₂ v₁ v₃ v₄ (by linarith) a b (fun e => n14 (by linarith)) fun A _ _ k z q => (add_comm _ _).trans (sn A k z q))
-  · exact sw (sw' (H1 _ _ _ _ v₂ v₁ v₄ v₃ (by linarith) a b (fun e => n13 (by linarith)) fun A _ _ k z q => (add_comm _ _).trans ((sn A k z q).trans (add_comm _ _))))
 
 /-- a column between two neighbouring integers has its value between them -/
 theorem between {N1 : ℕ} {Y : Finset ℝ} (hg : PT4.Arith.Good N1 Y) {α : ℝ → ℝ × ℝ} (cp : ConvexPolygon (nn N1 Y) fun s => α (col N1 Y s)) (hi : ∀ k : ℕ, k ≤ N1 + 100 → α k = ((k : ℝ), (k : ℝ) ^ 2)) {x v : ℝ} (hx : x ∈ ColS N1 Y) {n : ℕ} (hn : n + 1 ≤ N1 + 100)
@@ -71,14 +53,14 @@ theorem gd_sq {A : Type} [CommRing A] [Algebra ℝ A] (P : Pos (nv (1 / J : ℝ)
     good_of (gd (.inl (.z (.inl a.1), 0)) (Nat.zero_le _)) rfl (by simp only [cv, nv, (hS a).1]; push_cast; ring), good_of (gd (.inl (.neg a, 0)) (Nat.zero_le _)) rfl (by simp only [cv, nv]; push_cast; ring)⟩
 
 /-- (A4) -/
-theorem lay_A4 (Λ : Lay W t ζ N1 M1 Y C₁) (P : Pos (nv (1 / J : ℝ) ζ) t T M W) (hJ : 2 ≤ J) (hζ : G.Sol (fun a => ζ (.inl a)) fun a => ζ (.inr a)) (hp : ∀ a, 2 < ζ (.inl a))
+theorem lay_A4 (Λ : Lay T W t ζ N1 M1 Y C₁) (P : Pos (nv (1 / J : ℝ) ζ) t T M W) (hJ : 2 ≤ J) (hζ : G.Sol (fun a => ζ (.inl a)) fun a => ζ (.inr a)) (hp : ∀ a, 2 < ζ (.inl a))
     (hl : ∀ e, ∀ {A : Type} [CommRing A] (z : Zt G → A), ls (l e) z = ∑ a, (G.cp e a : A) * z (.inl a) + ∑ a, (G.cr e a : A) * z (.inr a))
     (hS : ∀ a : {a // a ∈ G.S}, t (.z (.inl a.1)) = t (.neg a) ∧ t (.z (.inr a)) = t (.neg a)) {ε : ℝ} (hε : 0 < ε) (hK : 1 < Kn * ε)
     (iso : ∀ z : Zt G → ℝ, G.Sol (fun a => z (.inl a)) (fun a => z (.inr a)) → (∀ a, |z (.inl a) - ζ (.inl a)| < ε) → z = ζ) : A4 N1 M1 Y C₁ := by
   intro α cp hi hF y hy
   have hg : PT4.Arith.Good N1 Y := Λ.hY
-  have R : Reg t ζ W α := by
-    refine ⟨fun n h1 h2 => ?_, fun c c' v v' ne y y' e e' => ?_, crs_all fun c₁ c₂ c₃ c₄ h => ?_⟩
+  have R : Reg t ζ T W α := by
+    refine ⟨fun n h1 h2 => ?_, fun c c' v v' ne y y' e e' => ?_, fun q => ?_⟩
     · obtain ⟨a, b⟩ := Λ.win n h1 h2
       obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le a
       have := hi m (by omega)
@@ -87,8 +69,8 @@ theorem lay_A4 (Λ : Lay W t ζ N1 M1 Y C₁) (P : Pos (nv (1 / J : ℝ) ζ) t T
       obtain ⟨s, hs, q1⟩ := Λ.cl c v; obtain ⟨s', hs', q2⟩ := Λ.cl c' v'
       have := cp.inj (by simp only [nn]; omega) hs hs' (by show α (col N1 Y s) = α (col N1 Y s'); rw [q1, q2, e, e', q])
       rw [← q1, ← q2, this]
-    · obtain ⟨w, hw, h⟩ := Λ.ch _ _ _ _ h
-      exact h.2 α (hF w hw)
+    · obtain ⟨q', -, hq, w, hw, h⟩ := Λ.ch q
+      exact hq ℝ α (h.2 α (hF w hw))
   obtain ⟨z, gd, lin⟩ := force P R hJ hζ hl
   have near : ∀ i, |nv (algebraMap ℝ ℝ (1 / J)) z i - nv (1 / J : ℝ) ζ i| < 1 := fun i => by
     set x := rc t ζ (.inl (i, 0)) with hx
@@ -113,10 +95,12 @@ theorem lay_A4 (Λ : Lay W t ζ N1 M1 Y C₁) (P : Pos (nv (1 / J : ℝ) ζ) t T
       simp only [nv] at n1
       rw [abs_lt] at n1
       nlinarith [n1.1]
-    · have n1 := near (.kp a ⟨Kn, Nat.lt_succ_self _⟩)
-      have e : nv (algebraMap ℝ ℝ (1 / J)) z (.kp a ⟨Kn, Nat.lt_succ_self _⟩ : Nm G J Kn l) - nv (1 / J : ℝ) ζ (.kp a ⟨Kn, Nat.lt_succ_self _⟩ : Nm G J Kn l) = Kn * (z (.inl a) - ζ (.inl a)) := by
-        simp only [nv, Algebra.algebraMap_self, RingHom.id_apply]; ring
-      have K0 : (0 : ℝ) < Kn := by by_contra q; have := le_antisymm (not_lt.1 q) (Nat.cast_nonneg _); rw [this] at hK; linarith
+    · have K0 : (0 : ℝ) < Kn := by by_contra q; have := le_antisymm (not_lt.1 q) (Nat.cast_nonneg _); rw [this] at hK; linarith
+      have K1 : 0 < Kn := by exact_mod_cast K0
+      have K2 : ((Kn - 1 : ℕ) : ℝ) + 1 = Kn := by exact_mod_cast Nat.sub_add_cancel K1
+      have n1 := near (.kp a ⟨Kn - 1, by omega⟩)
+      have e : nv (algebraMap ℝ ℝ (1 / J)) z (.kp a ⟨Kn - 1, by omega⟩ : Nm G J Kn l) - nv (1 / J : ℝ) ζ (.kp a ⟨Kn - 1, by omega⟩ : Nm G J Kn l) = Kn * (z (.inl a) - ζ (.inl a)) := by
+        simp only [nv, Algebra.algebraMap_self, RingHom.id_apply, K2]; ring
       rw [e, abs_mul, abs_of_pos K0] at n1
       exact lt_of_mul_lt_mul_left (n1.trans hK) K0.le
   obtain ⟨i, e, he, rfl⟩ := (Λ.memY y).1 hy
@@ -125,11 +109,11 @@ theorem lay_A4 (Λ : Lay W t ζ N1 M1 Y C₁) (P : Pos (nv (1 / J : ℝ) ζ) t T
   exact this
 
 /-- the family of a solution -/
-noncomputable def famOf {A : Type} [CommRing A] [Algebra ℝ A] (Λ : Lay W t ζ N1 M1 Y C₁) (z : Zt G → A) (y : {y // y ∈ Y}) : A × A :=
+noncomputable def famOf {A : Type} [CommRing A] [Algebra ℝ A] (Λ : Lay T W t ζ N1 M1 Y C₁) (z : Zt G → A) (y : {y // y ∈ Y}) : A × A :=
   let c : Cl' G J Kn l := .inl (((Λ.memY y.1).1 y.2).choose, ((Λ.memY y.1).1 y.2).choose_spec.choose)
   (cv t (algebraMap ℝ A (1 / J)) z c, cv t (algebraMap ℝ A (1 / J)) z c ^ 2)
 
-theorem famOf_gd {A : Type} [CommRing A] [Algebra ℝ A] (Λ : Lay W t ζ N1 M1 Y C₁) (P : Pos (nv (1 / J : ℝ) ζ) t T M W) (z : Zt G → A) (c : Cl' G J Kn l) (hc : Val W c) : Gd t ζ (ext (famOf Λ z)) (algebraMap ℝ A (1 / J)) z c := by
+theorem famOf_gd {A : Type} [CommRing A] [Algebra ℝ A] (Λ : Lay T W t ζ N1 M1 Y C₁) (P : Pos (nv (1 / J : ℝ) ζ) t T M W) (z : Zt G → A) (c : Cl' G J Kn l) (hc : Val W c) : Gd t ζ (ext (famOf Λ z)) (algebraMap ℝ A (1 / J)) z c := by
   rcases c with ⟨i, e⟩ | n
   · have hy : rc t ζ (.inl (i, e)) ∈ Y := (Λ.memY _).2 ⟨i, e, hc, rfl⟩
     have h := (Λ.memY _).1 hy
@@ -195,13 +179,13 @@ theorem cv_mem (S : Subfield ℝ) (h : ∀ i, ζ i ∈ S) (c : Cl' G J Kn l) : r
     | kap => exact hk
     | neg a => exact neg_mem (h _)
     | kj j => exact mul_mem (add_mem (natCast_mem S _) (one_mem _)) hk
-    | kp a m => exact add_mem hk (mul_mem (natCast_mem S _) (h _))
+    | kp a m => exact add_mem hk (mul_mem (add_mem (natCast_mem S _) (one_mem _)) (h _))
     | ps e j => exact add_mem hk (hls _)
   · exact intCast_mem S n
 
 variable {ζp : I → ℝ} {ζr : {a // a ∈ G.S} → ℝ}
 
-theorem lay_famP {A : Type} [CommRing A] [Algebra ℝ A] {L : Loc A} (Λ : Lay W t ζ N1 M1 Y C₁) (P : Pos (nv (1 / J : ℝ) ζ) t T M W) (hS : ∀ a : {a // a ∈ G.S}, t (.z (.inl a.1)) = t (.neg a) ∧ t (.z (.inr a)) = t (.neg a))
+theorem lay_famP {A : Type} [CommRing A] [Algebra ℝ A] {L : Loc A} (Λ : Lay T W t ζ N1 M1 Y C₁) (P : Pos (nv (1 / J : ℝ) ζ) t T M W) (hS : ∀ a : {a // a ∈ G.S}, t (.z (.inl a.1)) = t (.neg a) ∧ t (.z (.inr a)) = t (.neg a))
     {z : Zt G → A} (hz : ∀ i, L.π (z i) = ζ i) (sol : G.Sol (fun a => z (.inl a)) fun a => z (.inr a)) : FamP N1 M1 C₁ L (famOf Λ z) := by
   have gd := famOf_gd Λ P z
   have r0 : ∀ y, L.π (famOf Λ z y).1 = y.1 ∧ L.π (famOf Λ z y).2 = y.1 ^ 2 := fun y => by
@@ -220,20 +204,21 @@ theorem lay_famP {A : Type} [CommRing A] [Algebra ℝ A] {L : Loc A} (Λ : Lay W
     exact sol.1 a
 
 /-- each family comes from exactly one solution -/
-theorem lay_surj {A : Type} [CommRing A] [Algebra ℝ A] {L : Loc A} (Λ : Lay W t ζ N1 M1 Y C₁) (P : Pos (nv (1 / J : ℝ) ζ) t T M W) (hJ : 2 ≤ J) (hζ : G.Sol (fun a => ζ (.inl a)) fun a => ζ (.inr a))
+theorem lay_surj {A : Type} [CommRing A] [Algebra ℝ A] {L : Loc A} (Λ : Lay T W t ζ N1 M1 Y C₁) (P : Pos (nv (1 / J : ℝ) ζ) t T M W) (hJ : 2 ≤ J) (hζ : G.Sol (fun a => ζ (.inl a)) fun a => ζ (.inr a))
     (hl : ∀ e, ∀ {A : Type} [CommRing A] (z : Zt G → A), ls (l e) z = ∑ a, (G.cp e a : A) * z (.inl a) + ∑ a, (G.cr e a : A) * z (.inr a))
     (hS : ∀ a : {a // a ∈ G.S}, t (.z (.inl a.1)) = t (.neg a) ∧ t (.z (.inr a)) = t (.neg a)) {α : {y // y ∈ Y} → A × A} (h : FamP N1 M1 C₁ L α) :
     ∃ z : Zt G → A, (∀ i, L.π (z i) = ζ i) ∧ G.Sol (fun a => z (.inl a)) (fun a => z (.inr a)) ∧ famOf Λ z = α := by
   have R := ext_res h.1
-  have Rg : Reg t ζ W (ext α) := by
-    refine ⟨fun n h1 h2 => ?_, fun c c' v v' ne y y' e e' => ?_, crs_all fun c₁ c₂ c₃ c₄ q => ?_⟩
+  have Rg : Reg t ζ T W (ext α) := by
+    refine ⟨fun n h1 h2 => ?_, fun c c' v v' ne y y' e e' => ?_, fun q₀ => ?_⟩
     · rw [ext_not α fun h => (Λ.hY _ h).2.2 n rfl]; simp [ptA]
     · have a := (R (rc t ζ c)).1; have b := (R (rc t ζ c')).1
       rw [e] at a; rw [e'] at b
       exact pi_ne (L := L) (by rw [a, b]; exact ne)
-    · obtain ⟨w, hw, k⟩ := Λ.ch _ _ _ _ q
+    · obtain ⟨q', q, hq, w, hw, k⟩ := Λ.ch q₀
+      refine hq A _ ?_
       have m := (k.1 A L _ R).1 (h.2 w hw)
-      have h12 : rc t ζ c₂ ≠ rc t ζ c₁ := by have := q.h13; have := q.h34; have := q.hs; intro e; linarith
+      have h12 : rc t ζ q'.2.1 ≠ rc t ζ q'.1 := by have := q.h13; have := q.h34; have := q.hs; intro e; linarith
       exact (mult_iff (pi_ne (by rw [(R _).1, (R _).1]; exact h12)) (pi_ne (by rw [(R _).1, (R _).1]; exact q.h34.ne'))).1 m
   obtain ⟨z, gd, lin⟩ := force P Rg hJ hζ hl
   have hz : ∀ i, L.π (z i) = ζ i := fun i => by
@@ -251,7 +236,7 @@ theorem lay_surj {A : Type} [CommRing A] [Algebra ℝ A] {L : Loc A} (Λ : Lay W
     rw [q, ext_mem] at g g'
     rw [g, g']
 
-theorem famOf_inj {A : Type} [CommRing A] [Algebra ℝ A] (Λ : Lay W t ζ N1 M1 Y C₁) (P : Pos (nv (1 / J : ℝ) ζ) t T M W) {z z' : Zt G → A} (h : famOf Λ z = famOf Λ z') : z = z' := by
+theorem famOf_inj {A : Type} [CommRing A] [Algebra ℝ A] (Λ : Lay T W t ζ N1 M1 Y C₁) (P : Pos (nv (1 / J : ℝ) ζ) t T M W) {z z' : Zt G → A} (h : famOf Λ z = famOf Λ z') : z = z' := by
   funext i
   have g := famOf_gd Λ P z (.inl (.z i, 0)) (Nat.zero_le _)
   have g' := famOf_gd Λ P z' (.inl (.z i, 0)) (Nat.zero_le _)
@@ -263,11 +248,17 @@ theorem famOf_inj {A : Type} [CommRing A] [Algebra ℝ A] (Λ : Lay W t ζ N1 M1
 
 end
 
-/-- THE ARITHMETIC SYSTEM OF AN ISOLATED ZERO. For all polynomials g with rational coefficients, each isolated real zero c of g and each N there is an arithmetic system with (A5) and N₁ ≥ N, whose extra columns are in each field that contains the coordinates of c, and for each test ring A a bijection of the set of the zeros of g over A with the residue c onto the set of the families of the system over A; the bijections are natural.
-Printed words: "For g_1,…,g_r and c as in Theorem [local structure](a) there are arithmetic systems with (A5) and with N₁ as large as we want, for which the families (eq:lift) correspond bijectively and naturally to the solutions of g_1=…=g_r=0 over A with the residue c."
-HAND PROOF. See the heading. FIDELITY. See the heading. -/
-theorem arithmetic_system {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : IsoZ g c) (N : ℕ) :
-    ∃ (N1 M1 : ℕ) (Y : Finset ℝ) (C₁ : Finset Ell), N ≤ N1 ∧ System N1 M1 Y C₁ ∧ A5 N1 M1 Y C₁ ∧ (∀ S : Subfield ℝ, (∀ i, c i ∈ S) → ∀ y ∈ Y, y ∈ S) ∧
+/-- THE ARITHMETIC SYSTEM OF AN ISOLATED ZERO, WITH THE PRINTED LIST OF CAPS. For all polynomials g with rational coefficients, each isolated real zero c of g and each N there are a system G of squares r_a = ½p_a² (a in S) and linear equations with a real zero ζ, a form ε₁z_{i₁} + … + ε_q z_{i_q} = n₀ of each linear equation (the list `l e`, of length q_e), integers J ≥ 2 and K ≥ 1 (`Kn`), and an arithmetic system (N₁, M₁, Y, C₁) such that:
+(1) Y and C₁ are the columns and the caps of the printed list of names (`Lay`), and the number of the caps is 3(m + |S| + 1) + 4(|S| + (J - 1) + mK + Σ_e (q_e - 1)) + 1 + #{e : q_e ≥ 2} + |S|, where m is the number of the unknowns p_a;
+(2) (A5) holds, N₁ ≥ N, the extra columns are in each field that contains the coordinates of c, and for each test ring A there is a bijection of the set of the zeros of g over A with the residue c onto the set of the families of the system over A; the bijections are natural.
+Printed words: "We use the following names: the unknowns p_a, r_a, the name κ, and -p_a for a ∈ S; κ_1,…,κ_(J-1) with κ_1=κ+0 and κ_j=κ_(j-1)+κ; κ+p_a, κ+2p_a, …, κ+Kp_a for each a …; for each equation the names s_j=s_(j-1)+ε_j z_(i_j) for 1≤j≤q-1, where s_0=κ." and "For the names s=p_a, r_a, κ: the caps for {j-1,s°+1},{j,s°} with three integers j<s°. For a name s=u+v: the four caps … For a name s=u-v: the four caps … One cap for {κ_(J-1)°,κ°},{n,n'} … For each equation …: one cap … For a∈S we also take the translate of the square cap".
+HAND PROOF. See the heading, and `card_caps` for the number. FIDELITY. See the heading. An equation with q_e < 2 is 0 = 0, and the paper leaves it out. -/
+theorem arithmetic_system_counted {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : IsoZ g c) (N : ℕ) :
+    ∃ (I K : Type) (_ : Fintype I) (_ : Fintype K) (G : NSys I K) (ζ : Zt G → ℝ) (l : K → List (Bool × Zt G)) (J Kn N1 M1 : ℕ) (Y : Finset ℝ) (C₁ : Finset Ell),
+      (G.Sol (fun a => ζ (.inl a)) (fun a => ζ (.inr a)) ∧ (∀ e, ∀ z : Zt G → ℝ, ls (l e) z = ∑ a, (G.cp e a : ℝ) * z (.inl a) + ∑ a, (G.cr e a : ℝ) * z (.inr a)) ∧ 2 ≤ J ∧ 1 ≤ Kn ∧
+        (∃ (T : ℤ) (W : ℤ × ℤ) (t : Nm G J Kn l → ℤ), Lay T W t ζ N1 M1 Y C₁) ∧
+        C₁.card = 3 * (Fintype.card I + G.S.card + 1) + 4 * (G.S.card + (J - 1) + Fintype.card I * Kn + ∑ e, ((l e).length - 1)) + 1 + (Finset.univ.filter fun e : K => 2 ≤ (l e).length).card + G.S.card) ∧
+      N ≤ N1 ∧ System N1 M1 Y C₁ ∧ A5 N1 M1 Y C₁ ∧ (∀ S : Subfield ℝ, (∀ i, c i ∈ S) → ∀ y ∈ Y, y ∈ S) ∧
       ∃ F : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Zr g c L → Fam N1 M1 Y C₁ L,
         (∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Function.Bijective (F A L)) ∧
         ∀ (A B : Type) [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (LA : Loc A) (LB : Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ a, LB.π (φ a) = LA.π a) (x : Zr g c LA),
@@ -280,7 +271,7 @@ theorem arithmetic_system {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (
     rw [hl0]; simp [Fintype.sum_sum_type]
   obtain ⟨Kn, hKn⟩ := exists_nat_gt (1 / ε)
   have hK : 1 < Kn * ε := by rwa [div_lt_iff₀ hε] at hKn
-  let F0 : Set ℝ := {0} ∪ Set.range (fun q : I × Fin (Kn + 1) => (q.2 : ℕ) * ζp q.1) ∪ Set.range fun q : Σ e : K, Fin ((l e).length + 1) => ls ((l q.1).take q.2) ζ
+  let F0 : Set ℝ := {0} ∪ Set.range (fun q : I × Fin Kn => ((q.2 : ℕ) + 1) * ζp q.1) ∪ Set.range fun q : Σ e : K, Fin ((l e).length - 1) => ls ((l q.1).take (q.2 + 1)) ζ
   obtain ⟨J, hJ, nJ⟩ := exists_J (F := F0) (((Set.finite_singleton _).union (Set.finite_range _)).union (Set.finite_range _))
   have J0 : (0 : ℝ) < J := by have : 0 < J := by omega
                               exact_mod_cast this
@@ -302,7 +293,7 @@ theorem arithmetic_system {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (
     · exact nJ _ (Or.inl (Or.inr ⟨(a, m), rfl⟩))
     · exact nJ _ (Or.inr ⟨⟨e, j⟩, rfl⟩)
   obtain ⟨t, T, M, P, hT, hS⟩ := exists_pos ni (fun a => h2 a) (fun a => (h1 a.1).2) N
-  obtain ⟨N1, M1, Y, C₁, hN, Λ⟩ := exists_lay P N hT (fun a => sol.1 a) (fun a => (h1 a).1) (fun a => ⟨(h2 a).2.2.1, (h2 a).2.2.2.1⟩) hS
+  obtain ⟨N1, M1, Y, C₁, hN, Λ⟩ := exists_lay P N hT sol hl (fun a => sol.1 a) (fun a => (h1 a).1) (fun a => ⟨(h2 a).2.2.1, (h2 a).2.2.2.1⟩) hS
   have hS' : ∀ a : {a // a ∈ G.S}, t (.z (.inl a.1)) = t (.neg a) ∧ t (.z (.inr a)) = t (.neg a) := fun a => ⟨(hS a).2.1, (hS a).2.2.1⟩
   have a4 := lay_A4 Λ P hJ sol (fun a => (h1 a).1) hl hS' hε hK fun z hz h => by
     obtain ⟨e1, e2⟩ := iso _ _ hz h
@@ -321,7 +312,11 @@ theorem arithmetic_system {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (
     · have : ζr a = (1 / 2 : ℝ) * ζp a.1 ^ 2 := sol.1 a
       show ζr a ∈ S
       rw [this]; exact mul_mem (div_mem (one_mem _) (ofNat_mem S 2)) (pow_mem (hF S hS a.1) 2)
-  refine ⟨N1, M1, Y, C₁, hN, Λ.sys a4, Λ.a5, fld, fun A _ _ L x => ⟨famOf Λ (Sum.elim (F A L x).1.1 (F A L x).1.2), lay_famP Λ P hS' (hz _) (F A L x).2.2.2⟩, fun A _ _ L => ⟨fun x x' h => ?_, fun α => ?_⟩, fun A B _ _ _ _ LA LB φ hφ x => ?_⟩
+  have Kn1 : 1 ≤ Kn := by
+    rcases Nat.eq_zero_or_pos Kn with h | h
+    · rw [h, Nat.cast_zero, zero_mul] at hK; exact absurd hK (by norm_num)
+    · exact h
+  refine ⟨I, K, inferInstance, inferInstance, G, ζ, l, J, Kn, N1, M1, Y, C₁, ⟨sol, fun e z => hl e z, hJ, Kn1, ⟨T, _, t, Λ⟩, card_caps Λ hJ⟩, hN, Λ.sys a4, Λ.a5, fld, fun A _ _ L x => ⟨famOf Λ (Sum.elim (F A L x).1.1 (F A L x).1.2), lay_famP Λ P hS' (hz _) (F A L x).2.2.2⟩, fun A _ _ L => ⟨fun x x' h => ?_, fun α => ?_⟩, fun A B _ _ _ _ LA LB φ hφ x => ?_⟩
   · have e := famOf_inj Λ P (congrArg Subtype.val h)
     refine (Fb A L).1 (Subtype.ext (Prod.ext ?_ ?_))
     · funext a; exact congrFun e (.inl a)
@@ -339,5 +334,17 @@ theorem arithmetic_system {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (
       funext i; rcases i with a | a <;> rfl
     rw [e]
     simp only [famOf, map_pow, map_cv]
+
+/-- THE ARITHMETIC SYSTEM OF AN ISOLATED ZERO. For all polynomials g with rational coefficients, each isolated real zero c of g and each N there is an arithmetic system with (A5) and N₁ ≥ N, whose extra columns are in each field that contains the coordinates of c, and for each test ring A a bijection of the set of the zeros of g over A with the residue c onto the set of the families of the system over A; the bijections are natural.
+Printed words: "For g_1,…,g_r and c as in Theorem [local structure](a) there are arithmetic systems with (A5) and with N₁ as large as we want, for which the families (eq:lift) correspond bijectively and naturally to the solutions of g_1=…=g_r=0 over A with the residue c."
+HAND PROOF. This is `arithmetic_system_counted` without the list of the caps. FIDELITY. See the heading. -/
+theorem arithmetic_system {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : IsoZ g c) (N : ℕ) :
+    ∃ (N1 M1 : ℕ) (Y : Finset ℝ) (C₁ : Finset Ell), N ≤ N1 ∧ System N1 M1 Y C₁ ∧ A5 N1 M1 Y C₁ ∧ (∀ S : Subfield ℝ, (∀ i, c i ∈ S) → ∀ y ∈ Y, y ∈ S) ∧
+      ∃ F : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Zr g c L → Fam N1 M1 Y C₁ L,
+        (∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Function.Bijective (F A L)) ∧
+        ∀ (A B : Type) [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (LA : Loc A) (LB : Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ a, LB.π (φ a) = LA.π a) (x : Zr g c LA),
+          F B LB (zrMap g c φ hφ x) = famMap φ hφ (F A LA x) := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, N1, M1, Y, C₁, -, h⟩ := arithmetic_system_counted g c hc N
+  exact ⟨N1, M1, Y, C₁, h⟩
 
 end PT4.LocSys

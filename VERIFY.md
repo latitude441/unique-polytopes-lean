@@ -1,6 +1,6 @@
 # Verification guide: *Projectively unique polytopes in every dimension at least four: their number and their fields of realization*
 
-This guide says, for each theorem of the paper, what Lean has proved and how you can check it yourself. It is for release `unique-polytopes-v2.2`.
+This guide says, for each theorem of the paper, what Lean has proved and how you can check it yourself. It is for release `unique-polytopes-v2.3`.
 The repository is https://github.com/latitude441/unique-polytopes-lean. The statements and the axiom lists below were printed by Lean from the compiled files. `CORRESPONDENCE.md` compares each statement with the printed text.
 The numbers and the quotations are those of the version of the paper dated December 2026, version 2 ([10.5281/zenodo.25703393](https://doi.org/10.5281/zenodo.25703393) is the DOI of all versions; it leads to the newest one that is published).
 
@@ -173,7 +173,7 @@ The two theorems of `AsPrinted.lean` have definitions of their own, with sets in
 
 **Hand proof** (the proof in words): the first comments of `UniquePolytopes/Solution.lean`, `UniquePolytopes/RationalVertexNumbers.lean` and `UniquePolytopes/AsPrinted.lean`, then the comments before the two theorems of `Library/Rational/Main.lean`, and the comments before `partA_proved`, `partB_dual_proved`, `B0_adm`, `partB_finite_proved` and `partB_family_proved` in the other files of `Library/Rational/`.
 
-**Commit and toolchain.** Release `unique-polytopes-v2.2` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
+**Commit and toolchain.** Release `unique-polytopes-v2.3` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
 
 ### Theorem 1.1 of version 1 of the paper
 
@@ -224,7 +224,7 @@ def UniquePolytopes.Challenge.Theorem_1_1_version_1 : Prop :=
 
 **Hand proof** (the proof in words): the first comment of `UniquePolytopes/Solution.lean` (the deduction), then the first comments of `UniquePolytopes/Statements.lean` and `Library/PaperForms/MainTheorems.lean` (entry thm_main), and of `Library/LinkedCaps/Main.lean` (the polytopes and the pyramids).
 
-**Commit and toolchain.** Release `unique-polytopes-v2.2` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
+**Commit and toolchain.** Release `unique-polytopes-v2.3` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
 
 ### Theorem 1.2
 
@@ -282,7 +282,7 @@ def UniquePolytopes.Challenge.Theorem_1_2 : Prop :=
 
 **Hand proof** (the proof in words): the first comment of `UniquePolytopes/Solution.lean` (the deduction), then the first comments of `Library/CapsAllDims/Main.lean` (entry count_dim). The printed proof in words is the first comment of `UniquePolytopes/Remarks/CountFour.lean`.
 
-**Commit and toolchain.** Release `unique-polytopes-v2.2` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
+**Commit and toolchain.** Release `unique-polytopes-v2.3` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
 
 ### Remark 1.3 (a)
 
@@ -337,7 +337,7 @@ def UniquePolytopes.Challenge.Remark_1_3_a : Prop :=
 
 **Hand proof** (the proof in words): the first comment of `UniquePolytopes/Solution.lean` (the deduction), then the first comments of `Library/TwentyOne/Main.lean` (the polytopes with 21 and 22 vertices) and `Library/Hub/Main.lean` (the family for the larger numbers and the pyramids).
 
-**Commit and toolchain.** Release `unique-polytopes-v2.2` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
+**Commit and toolchain.** Release `unique-polytopes-v2.3` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
 
 ### Remark 1.3 (b)
 
@@ -403,7 +403,7 @@ def UniquePolytopes.Challenge.Remark_1_3_b : Prop :=
 
 **Hand proof** (the proof in words): the first comment of `UniquePolytopes/Solution.lean` (the deduction), then the first comments of `Library/CapsAllDims/Main.lean` (entry count_dim).
 
-**Commit and toolchain.** Release `unique-polytopes-v2.2` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
+**Commit and toolchain.** Release `unique-polytopes-v2.3` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
 
 ### Theorem 1.4
 
@@ -455,7 +455,7 @@ def UniquePolytopes.Challenge.Theorem_1_4 : Prop :=
 
 **Hand proof** (the proof in words): the first comment of `UniquePolytopes/Solution.lean` (the deduction), then the first comments of `Library/PaperForms/MainTheorems.lean` (entry thm_field) and `Library/NumberFields/Main.lean` (the polytope of an arithmetic system).
 
-**Commit and toolchain.** Release `unique-polytopes-v2.2` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
+**Commit and toolchain.** Release `unique-polytopes-v2.3` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
 
 ### Theorem 1.5 (a)
 
@@ -515,7 +515,7 @@ def UniquePolytopes.Challenge.Theorem_1_5_a : Prop :=
 
 **Hand proof** (the proof in words): the first comments of `Library/PaperForms/MainTheorems.lean` (entries flag_family and thm_flag_a), `Library/PaperForms/AcnodeFamily.lean` (the polytopes `P(a,b)` and their numbers), `Library/FlagCounterexample/End.lean` and `Library/FlagCounterexample/Main.lean`; `UniquePolytopes/Statements.lean` has a short form.
 
-**Commit and toolchain.** Release `unique-polytopes-v2.2` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
+**Commit and toolchain.** Release `unique-polytopes-v2.3` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
 
 ### Theorem 1.5 (b)
 
@@ -575,7 +575,7 @@ def UniquePolytopes.Challenge.Theorem_1_5_b : Prop :=
 
 **Hand proof** (the proof in words): the first comments of `Library/PaperForms/MainTheorems.lean` (entry thm_flag_b) and `Library/FlagInequality/Main.lean`; `UniquePolytopes/Statements.lean` has a short form.
 
-**Commit and toolchain.** Release `unique-polytopes-v2.2` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
+**Commit and toolchain.** Release `unique-polytopes-v2.3` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
 
 ### Theorem 3.4
 
@@ -644,7 +644,7 @@ def UniquePolytopes.Challenge.Theorem_3_4 : Prop :=
 
 **Hand proof** (the proof in words): the first comments of `UniquePolytopes/Statements.lean` (entry thm_PnT) and `Library/PaperForms/CapTable.lean`, and of the files in `Library/LinkedCaps/`.
 
-**Commit and toolchain.** Release `unique-polytopes-v2.2` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
+**Commit and toolchain.** Release `unique-polytopes-v2.3` of https://github.com/latitude441/unique-polytopes-lean, `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`; the commit: Section 4. **Reproduction:** Section 5.
 
 ### Other theorems of the axiom list
 
@@ -1214,7 +1214,7 @@ fun {n : ℕ} (T : Finset (ZMod n × ZMod n)) ↦ ∀ s ∈ T, ∃ (r : ℕ), Od
 | What | Value |
 |---|---|
 | Repository | https://github.com/latitude441/unique-polytopes-lean |
-| Release tag | `unique-polytopes-v2.2` |
+| Release tag | `unique-polytopes-v2.3` |
 | Lean toolchain | `leanprover/lean4:v4.36.0-rc1` |
 | Mathlib | `957aaac3eedba59f06dde6e25469a7a0c556097c` |
 
@@ -1237,13 +1237,13 @@ All packages, from `lake-manifest.json`:
 1. Ask git for the commit of the tag. This is the exact commit of the release. Write it down when you cite a check. If the paper or an archive record of the release prints a hash, compare the two:
 
 ```bash
-git rev-parse 'unique-polytopes-v2.2^{commit}'
+git rev-parse 'unique-polytopes-v2.3^{commit}'
 ```
 
 2. Compare the files with this guide. This guide lies outside the two folders of Lean files, so it can hold their hashes. The command must print exactly the lines below:
 
 ```bash
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library UniquePolytopes; do echo "$(git rev-parse "unique-polytopes-v2.2:$f")  $f"; done
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library UniquePolytopes; do echo "$(git rev-parse "unique-polytopes-v2.3:$f")  $f"; done
 ```
 
 ```text
@@ -1251,14 +1251,14 @@ for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library Unique
 313d59cb42603aea5cacb3532c2ba69be01e3716  lakefile.toml
 4447f614203d2ed55c1f504c0b475e279dd1ddb9  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
-e7b58799c1e4af37d34cfaba0f713e5fe5dc1791  Library
-bb19a178063f1fd299e811af1c5625c8169073bb  UniquePolytopes
+3191ed398e3bb8b4ac2a41ccaa915ff48e9aebce  Library
+bd258467b7db626ffeafe706f2ad5ccd09383b9f  UniquePolytopes
 ```
 
 These hashes cover the Lean files, the settings and the check script. This guide (four files `VERIFY*.md`), `README.md`, `CITATION.cff` and the licences are covered by the commit hash only.
 
 If step 2 agrees, the Lean files, the settings and the check script are the ones that this guide describes, whatever the commit is. Run it before you build. If only step 1 fails, the tag was moved
-or a different revision was cited; `git log --oneline unique-polytopes-v2.2` and the changes of this file show what is new. A later revision gets a new tag, as this one did after `unique-polytopes-v2.1`; a published tag is not moved.
+or a different revision was cited; `git log --oneline unique-polytopes-v2.3` and the changes of this file show what is new. A later revision gets a new tag, as this one did after `unique-polytopes-v2.2`; a published tag is not moved.
 
 ## 5. How to repeat the check
 
@@ -1269,17 +1269,17 @@ curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y   # only if you 
 . "$HOME/.elan/env"                                                # puts lake on the PATH of this shell
 git clone https://github.com/latitude441/unique-polytopes-lean
 cd unique-polytopes-lean
-git checkout unique-polytopes-v2.2    # the tag of this release
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library UniquePolytopes; do echo "$(git rev-parse "unique-polytopes-v2.2:$f")  $f"; done
+git checkout unique-polytopes-v2.3    # the tag of this release
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library UniquePolytopes; do echo "$(git rev-parse "unique-polytopes-v2.3:$f")  $f"; done
                                       # these lines must be those of Section 4 of VERIFY.md
 lake exe cache get                    # compiled Mathlib, for the commit in lake-manifest.json
 LEAN_NUM_THREADS=8 bash check.sh UniquePolytopes    # for 64 GB of memory; with 32 GB put 2 in place of 8
 ```
 
-The last line must be `CHECK PASS: UniquePolytopes`. After the line `step 1` the script prints nothing until the build is complete. To see the progress, run `tail -f .lake/build-UniquePolytopes.log` in a second terminal. The count in the log starts near 18,200 of 19,046, because it includes the files of Mathlib; so it is near the end from the start and then moves slowly. The log has about 1,000 warnings (style, deprecated names, the module system), and none of them is on a `sorry`: `grep -c 'declaration uses' .lake/build-UniquePolytopes.log` prints `0` (and ends with exit code 1, as `grep` does when it finds nothing). The script builds the paper and its library, lists the axioms of 317 theorems and two definitions, and compares the list with `UniquePolytopes/AXIOMS.txt`. The script prints the number 320 and the list has 320 lines, because `ShortProofs.Slack.toric_vertices_le` is in two columns of `CLAIMS.tsv`.
+The last line must be `CHECK PASS: UniquePolytopes`. After the line `step 1` the script prints nothing until the build is complete. To see the progress, run `tail -f .lake/build-UniquePolytopes.log` in a second terminal. The count in the log starts near 18,200 of 19,052, because it includes the files of Mathlib; so it is near the end from the start and then moves slowly. The log has about 1,000 warnings (style, deprecated names, the module system), and none of them is on a `sorry`: `grep -c 'declaration uses' .lake/build-UniquePolytopes.log` prints `0` (and ends with exit code 1, as `grep` does when it finds nothing). The script builds the paper and its library, lists the axioms of 328 theorems and two definitions, and compares the list with `UniquePolytopes/AXIOMS.txt`. The script prints the number 331 and the list has 331 lines, because `ShortProofs.Slack.toric_vertices_le` is in two columns of `CLAIMS.tsv`.
 
-**What it costs.** We measured one run of `unique-polytopes-v2.1`, which has 13 files fewer, from an empty build folder with this command, 8 threads, on a shared and busy machine: 1,231 seconds (21 minutes) for `check.sh`, after about one minute for `lake exe cache get`.
-- **Memory: have 64 GB for 8 threads, and not less than 32 GB for 2.** The largest single process reached 18.3 GB; with 8 threads all processes of the build together reached 52 GB (file `Library/TwentyOne/RunC.lean` for the largest one). Two other checks of ours ran on the machine at the same time. The release `unique-polytopes-v2`, with 63 fewer files, took 460 seconds there with 8 threads, with 50 GB for all processes. The 13 new files of this release took 135 seconds together; the longest are `Library/Rational/SmallNumbers.lean` (44 seconds) and `UniquePolytopes/AsPrinted.lean` (22 seconds).
+**What it costs.** We measured one run of `unique-polytopes-v2.1`, which has 16 files fewer, from an empty build folder with this command, 8 threads, on a shared and busy machine: 1,231 seconds (21 minutes) for `check.sh`, after about one minute for `lake exe cache get`.
+- **Memory: have 64 GB for 8 threads, and not less than 32 GB for 2.** The largest single process reached 18.3 GB; with 8 threads all processes of the build together reached 52 GB (file `Library/TwentyOne/RunC.lean` for the largest one). Two other checks of ours ran on the machine at the same time. The release `unique-polytopes-v2`, with 63 fewer files, took 460 seconds there with 8 threads, with 50 GB for all processes. 13 of the 16 files that are new since `unique-polytopes-v2.1` took 135 seconds together, `UniquePolytopes/AsPrintedForms.lean` took 24 seconds, `Library/LinearSize/PrintedNames.lean` 48 seconds and `Library/LinearSize/PrintedLength.lean` 27 seconds; the longest of the 13 are `Library/Rational/SmallNumbers.lean` (44 seconds) and `UniquePolytopes/AsPrinted.lean` (22 seconds).
 - **Threads.** `LEAN_NUM_THREADS` limits the number of files that are compiled at the same time. Without it Lean uses all cores. With 32 GB use `LEAN_NUM_THREADS=2`; we tested only 8 threads.
 - **Disk: have 16 GB free.** The Lean toolchain has 3.1 GB, Mathlib and its packages 7.3 GB, the download cache of Mathlib 0.5 GB, and the build folder 3.9 GB.
 
@@ -1340,13 +1340,15 @@ lake comparator --config .lake/compare/comparator.json --challenge-from-export .
 
 The first command that builds the challenge prints 9 warnings "declaration uses `sorry`"; they are expected. The last line of a complete run is `Your solution is okay!`.
 
-Our run for this release, with the nine theorems, ended with `Lean default kernel accepts the solution` and `Your solution is okay!` (exit code 0, 1418 seconds on a busy machine). Most of this time is the last stage, where the kernel of Lean checks the whole export of the 9 theorems.
+Our run for this release, with the nine theorems and with the option `--paranoid`, ended with `Your solution is okay!` (exit code 0, 8,008 seconds). With this option six programs check the export, one after the other: `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron` and the kernel of Lean accepted the solution. The printed command, without the option, runs the kernel of Lean only; it took 1,418 seconds on another, busy machine. After the run we changed comments and documents only; we then built and exported again, and the two exports are the same, byte for byte.
 
-For this release we gave the program one false input: a challenge in which Theorem 1.1 is replaced by Theorem 1.1 of version 1. It refused it after 22 seconds. For an earlier state of these files it also refused a solution that uses `sorry`.
+For this release we gave the program a false input: a challenge in which Theorem 1.1 is replaced by Theorem 1.1 of version 1. It refused it after 46 seconds. For an earlier state of these files it also refused a solution that uses `sorry`.
+
+We also ran the program on `eq_14_3_real`, `eq_14_6`, `eq_14_7` and `eq_14_8` of `AsPrintedForms.lean`, against a challenge file with the same statements and `sorry` for the proofs, and with the option `--paranoid`. The same six programs accepted the solution (exit code 0, 321 seconds). It refused a challenge with `κ ^ 2 - 1` in place of `κ ^ 2 - 2` in (14.8), and one with `1 - a` in place of `1 + a` in (14.3).
 
 In this Lean version `lake comparator` runs on Linux only and needs the program `bwrap`: `sudo apt install bubblewrap`. `bwrap` needs user namespaces that a normal user can make, or an installation with the setuid bit of root.
 
-**In a container** (Docker, a rented machine) this is often not allowed, and `lake comparator` then stops. Two ways out: run it on a machine or a virtual machine with user namespaces, or put the option `--inadvisably-no-sandbox` after `lake comparator`. Our machine is a container without `bwrap`, so we ran it with this option, and not with the printed line. Lean then prints that the run is not trustworthy, because the sandbox protects the verdict against hostile files. So with this option the result says something only if you trust the code that you built. The exports need 1 GB of disk.
+**In a container** (Docker, a rented machine) this is often not allowed, and `lake comparator` then stops. Two ways out: run it on a machine or a virtual machine with user namespaces, or put the option `--inadvisably-no-sandbox` after `lake comparator`. With this option Lean prints that the run is not trustworthy, because the sandbox protects the verdict against hostile files; the result then says something only if you trust the code that you built. Our machine for this release was a container that has `bwrap` but refuses a new `/proc`. There we kept the sandbox and set the variable `COMPARATOR_BWRAP` to a small script: it starts `bwrap` in a process and mount namespace of its own, and it replaces the option `--proc /proc` by a read-only view of the private `/proc` of that namespace. All other options of `bwrap` stay as Lean gives them. The exports need 1 GB of disk.
 
 **Optional: run the kernel again on the compiled files.**
 
@@ -1356,7 +1358,7 @@ lake env bash -c 'find Library UniquePolytopes -name "*.lean" | while read -r f;
   echo "$(wc -l < .lake/modules.txt) modules checked, $(wc -l < .lake/failed.txt) failed"'
 ```
 
-Our run for `unique-polytopes-v2`, with four processes, checked all its modules with this command: `366 modules checked, 0 failed`, in 1,263 seconds. For `unique-polytopes-v2.1` we ran `leanchecker` on the 67 modules that were new, that changed, or that import such a module: 0 failed. For this release we ran it on the 50 modules that are new, that changed, or that import such a module: 0 failed. Give `leanchecker` one module in each call: in this Lean version a call that checks two or more modules crashed in our tests (exit code 139), also for two modules that pass one by one. A name stands for all modules that begin with it. So the command leaves out `UniquePolytopes/Remarks.lean`, whose name stands for the whole folder `Remarks/`; this file only imports other modules, and a copy of it under another name passes.
+Our run for `unique-polytopes-v2`, with four processes, checked all its modules with this command: `366 modules checked, 0 failed`, in 1,263 seconds. For `unique-polytopes-v2.1` we ran `leanchecker` on the 67 modules that were new, that changed, or that import such a module: 0 failed. For this release we ran it on the 70 modules that are new or that changed since `unique-polytopes-v2.1`, or that import such a module: 0 failed. Give `leanchecker` one module in each call: in this Lean version a call that checks two or more modules crashed in our tests (exit code 139), also for two modules that pass one by one. A name stands for all modules that begin with it. So the command leaves out `UniquePolytopes/Remarks.lean`, whose name stands for the whole folder `Remarks/`; this file only imports other modules, and a copy of it under another name passes.
 
 This is the same kernel, not an independent one. It finds a file in which something other than the kernel put a theorem.
 
@@ -1371,7 +1373,7 @@ This is the same kernel, not an independent one. It finds a file in which someth
 - Section 1: the eleven known types have at most nine vertices. This is a fact of a cited table. The theorem on the list does not use it.
 - Section 1, the idea: the recurrence with one number `κ` is proved for the closed polygon of each realization of `P_{n,T}` and for the open chain. For the open chain the caps of Proposition 9.1 are a hypothesis; that the polytopes of the paper have these caps is not a part of that theorem.
 - Section 1, after Theorem 1.1, and Section 13, question (1): that 105 is only what the construction gives, and the question on a rational polytope with fewer vertices.
-- Section 14: the formulas (14.6), (14.7) and (14.8) are steps in the proof of Theorem 14.3 and have no statement of their own. The numbers of Tables 14.2 to 14.4 in `AsPrinted.lean` came from the source of the paper by a script.
+- Section 14: the steps of the proof of Theorem 14.3, except the formulas (14.6), (14.7) and (14.8), have no statement of their own. The numbers of Tables 14.2 to 14.4 in `AsPrinted.lean` came from the source of the paper by a script.
 - Section 12, before Theorem 12.13: the equation `y^m = 0` has the solution `y = t` over `ℝ[t]/(t^m)`. After Proposition 12.25: no power of the radical of the slack ideal with an exponent less than `m` is in the slack ideal. Both follow at once, the second from Proposition 12.25.
 - Section 1: seven types in the list of Shephard are not pyramids and satisfy (1.1) with equality. This is a fact of the same cited table.
 - Section 1, on least fields: the largest degree of the least field for `N` vertices lies between `2^{cN}` and `2^{c'N}`. The lower bound is `degree_large`, and the upper bound follows from `vertices_ge`; there is no Lean statement on the largest degree.
@@ -1379,7 +1381,7 @@ This is the same kernel, not an independent one. It finds a file in which someth
 - Section 3: that the number five in the residues `t - 5r` is the smallest possible. Section 9: that 8 is the smallest `e` for the equation of the level caps. No proof uses these two sentences.
 - Section 13: what is open, and the facts of the list of Shephard. The part of question (1) that is not open, 19 vertices, 20 vertices and each larger number, is proved in `VertexNumbers.lean`.
 - The drawings. For Figure 12.3 the statements of the caption are proved; the names of these theorems have the number 12.1 (`figure_12_1_caption` and three others). That the conditions on `w_1` and `w_2` give (12.3) and (12.5) is not part of that theorem.
-- The steps inside a printed proof have no entry of their own.
+- The steps inside a printed proof have no entry of their own, except the formulas (14.6), (14.7) and (14.8).
 
 **Published theorems that are assumed.** Several entries of `VERIFY-STATEMENTS.md` have them, all on remarks and on the text without a number: the comparison in Remark 1.3 (Padrol, Philippe and Santos, Theorem 1.1; for an added upper bound that the paper does not print also Alon, Theorem 5.1), the dimensions at most three (Adiprasito and Ziegler, Section 1), the large dimensions (Adiprasito and Ziegler, Theorem II; McMullen, Theorem 5.2 and Section 6), and the positive semidefinite rank (Gouveia, Pashkovich, Robinson and Thomas, Theorem 4.1 and Section 1). If one of them were false, the entry that uses it would show nothing. No theorem, proposition, corollary or lemma of the paper uses them.
 
@@ -1393,12 +1395,13 @@ This is the same kernel, not an independent one. It finds a file in which someth
 
 - *Projectively unique* has two forms in the literature. The Lean form, with labels, is the form of the paper. It implies the form without labels. So the theorems that give such polytopes are true in both forms. Lemma 2.1, Proposition 12.8 (a) and Proposition 12.9 (a) assume the notion, and there Lean covers the form with labels only.
 - Theorem 1.2 has two Lean proofs: `theorem_1_2` in `Solution.lean` follows from Remark 1.3 (b), and `count_four` in `Separate.lean` is the printed one. For Proposition 12.9 (b) the main Lean proof is not the printed one; `ShortProofs/Slack.lean` has a second proof along the print. The same holds for the first count at the beginning of Section 7 (`ShortProofs/Count.lean`).
-- The Lean proofs of Proposition 11.9, Theorem 12.13 (a) and Corollary 12.14 (a) use other polytopes than the paper, and the proof of Proposition 12.25 starts from them too. They confirm the statements and do not follow the printed proofs. The steps of the printed proof of Theorem 12.13 (a), that is, Lemmas 12.17, 12.18, 12.20, 12.21 and 12.22 and Propositions 12.19 and 12.23, have Lean proofs of their own.
-- *The set `C_0` of Section 10.* `thm_completion_printed` (Theorem 10.2), `four_vertices_system` (Lemma 12.18) and `local_correspondence` (Proposition 12.19) are for the set that the paper describes, `PT4.PapForm.C0`. `Library/` has a second set, `PT4.PapLay.C0`: there the rows of the three caps `D'_x` of a column `x` depend on the number of the column, and in the print they depend on the value of `x`. The other theorems on polytopes `P(C)` with a set of this kind, for example the polytope of an isolated zero in Section 12, use the second set. Theorems 1.4 and 12.13 do not name a set of caps, so their statements do not depend on this choice.
-- The Lean proofs of these results also differ from the printed ones, in the whole argument or in one step: Lemmas 2.1 (b), 5.2, 12.17, 12.20 and 12.21 (a), Theorem 10.2, Propositions 11.8, 12.8 (a), 12.19, 12.23 and 12.27 (b), and Corollary 12.12.
+- The Lean proofs of Proposition 11.9, Theorem 12.13 (a), Corollary 12.14 (a) and Proposition 12.25 use the polytopes of the paper. Proposition 11.9 has a second theorem, `one_solution`, with another polytope and a smaller constant.
+- *The set `C_0` of Section 10.* `thm_completion_printed` (Theorem 10.2), `four_vertices_system` (Lemma 12.18) and `local_correspondence` (Proposition 12.19) are for the set that the paper describes, `PT4.PapForm.C0`. `Library/` has a second set, `PT4.PapLay.C0`: there the rows of the three caps `D'_x` of a column `x` depend on the number of the column, and in the print they depend on the value of `x`. The polytope of an isolated zero (Theorem 12.13 (a), Corollary 12.14 (a), Proposition 12.25) and the polytope of Proposition 11.9 have the printed set too. `thm_completion`, `four_vertices_numbers` and `local_correspondence_numbers` are for the second set. Theorems 1.4 and 12.13 do not name a set of caps, so their statements do not depend on this choice.
+- `UniquePolytopes/PROOF-ROUTES.md` lists all numbered statements whose Lean proof differs from the printed one, in the whole argument or in at least one step. There are 19 of them.
 - The statements that version 2 adds were read twice. The first statement readers saw them before the last wording of the paper. After it, a reader saw the Lean statements only, and another reader compared that reading with the final text. The entries of `CORRESPONDENCE.md` have the results ("Second reading"). The theorems of `UsualForms.lean` were read once. Separate AI readers also compared the Lean statements of all numbered items with the print once more, with the Lean files open. They found one difference: the hypothesis of `flex_order` is not the printed one of Corollary 12.14 (b). `flex_order_locIso` has the printed hypothesis.
-- Later readings, for this release, without the proofs: `flex_order_locIso`, `degree_large`, `local_structure` and `degree_count_floor` are FAITHFUL. On a smaller scope than the print, or with a note: `degree_count_large` does not name the field for `k = ⌊c₀ ε N⌋` (`degree_count_floor` does); `natural_guess` has the condition "projectively unique", which stands at the head of the printed proposition; `double_point` is for the equation `y^2 = 0`, which the print names in the sentence before.
-- Theorem 1.1 and Section 14: `AsPrinted.lean` states them as they are printed, and Lean proves these statements from `Library/Rational/`. An AI system wrote the statements, and the same system wrote the proofs. It wrote the statement of Theorem 1.1 before it had read the Lean statements of `Library/Rational/`; for Section 14 it had read the Lean definitions first. It then made 24 planted changes, each in one printed statement, and with each of them the proof failed. This finds a false statement, not a statement that says less than the print. No separate reader has compared `Theorem_1_1` of `Challenge.lean`, `AsPrinted.lean` and the theorems of Section 14 with the print. A separate AI reader read the two library theorems that give Theorem 1.1, and `RatPU.partA_proved`, without the proofs: FAITHFUL to their statements in words.
+- Later readings, without the proofs: `flex_order_locIso`, `degree_large`, `local_structure` and `degree_count_floor` are FAITHFUL. On a smaller scope than the print, or with a note: `degree_count_large` does not name the field for `k = ⌊c₀ ε N⌋` (`degree_count_floor` does); `natural_guess` has the condition "projectively unique", which stands at the head of the printed proposition; `double_point` is for the equation `y^2 = 0`, which the print names in the sentence before.
+- Theorem 1.1 and Section 14: `AsPrinted.lean` states them as they are printed, and Lean proves these statements from `Library/Rational/`. An AI system wrote the statements, and the same system wrote the proofs. It wrote the statement of Theorem 1.1 before it had read the Lean statements of `Library/Rational/`; for Section 14 it had read the Lean definitions first. It then made 24 planted changes, each in one printed statement, and with each of them the proof failed. This finds a false statement, not a statement that says less than the print. `AsPrintedForms.lean` has the formulas (14.6) to (14.8) and formula (14.3) for real coefficients; they were written in the same way, with 10 and 5 planted changes. Separate AI readers of two model families then compared 17 items of Section 14 with the print: Definition 14.1, the number of the basic functions, Lemmas 14.2 and 14.4, Theorem 14.3, the three parts of Proposition 14.5, Table 14.1 and the formulas (14.1), (14.3) and (14.5) to (14.10). They saw the Lean statements and definitions without the names and without the proofs. Each item was there three times, in three separate packets: as it is, with one planted change, and written in another way with the same content. One family refused 17 of 17 changed items and accepted 17 of 17 rewritten items and 17 of 17 items of this repository. The other family refused 17 of 17 changed items and accepted 16 of 17 rewritten items and 16 of 17 items of this repository. Its two other verdicts are one finding: `eq_14_3` is formula (14.3) for integers $a,b,A,B,L$ only, and the print does not restrict these numbers. We then added `eq_14_3_real`, for all real numbers. No separate reader has compared `eq_14_3_real` with the print. No separate reader has compared the statement of Theorem 1.1 in `Challenge.lean` and in `AsPrinted.lean` with the print. A separate AI reader read the two library theorems that give Theorem 1.1, and `RatPU.partA_proved`, without the proofs: FAITHFUL to their statements in words.
+- New statements for Sections 11 and 12: `one_solution_printed` and `printed_length` (Proposition 11.9), `arithmetic_system_counted` (Proposition 12.23), and `polytope_of_zero`, `polytope_of_zero_over` and `power_polytope` (the polytopes of Theorem 12.13 (a) and Corollary 12.14 (a)). No separate reader has compared their present form with the print. The Lean statements `germ_zero`, `germ_pow`, `arithmetic_system`, `slack_nilpotent` and `slack_not_radical` did not change with the new proofs.
 - The four theorems of `VertexNumbers.lean`: a separate AI reader compared them with question (1) of Section 13 and with the end of the paper, without the proofs: FAITHFUL. The table of the 26 facets in `nineteen_facets` was not in this reading, and the paper gives no facets. Lemma 12.22: the text of part (c) became longer after the second reading, and the Lean theorem did not change. A separate AI reader then compared the seven Lean theorems with the present text of (a) to (d), without the proofs: FAITHFUL, on the scope of the hypotheses that the notes in `CORRESPONDENCE.md` name.
 - `prop_slack_not` (Proposition 12.9 (b)) has the condition `193 ≤ t`. The printed statement, for each `t ≥ 1`, is `ShortProofs.Slack.prop_slack_not_printed`.
 - Some Lean theorems state less than the printed text by themselves, for example `remark_12_4`, `prop_acncount`, `flag_exact`, `every_integer`, `least_example`, `small_example`, `smallest_family_member`, `prop_slack_not`, `recurrence_parabola_polygon`, `caps_force_two`, `table_10_1`, `least_count`, `least_f0`, `pair_qualifies`, `free_sum_facets`, `not_proportional`, `figure_12_1`, `figure_12_1_frame`, `Occurs.product`, `Occurs.pyramid`, `Occurs.sum`. The notes in `VERIFY-STATEMENTS.md` say for each what is missing and, where there is one, which other theorem has it. Some of these theorems are only steps of a printed proof.

@@ -113,12 +113,12 @@ printed	label	kind	lean	challenge	status	assumptions	second_proof
 12.20	lem:nform	lemma	PT4.LocSys.square_form	-	proved	none	-
 12.21	lem:norim	lemma	PT4.LocSys.chordB_rim PT4.LocSys.squareB_rim	-	proved	none	-
 12.22	lem:arithA	lemma	PT4.LocSys.chord_lift PT4.LocSys.good_mult PT4.LocSys.new_good PT4.LocSys.new_mult PT4.LocSys.sum_good PT4.LocSys.sum_mult PT4.LocSys.square_lift	-	proved	none	-
-12.23	prop:sysA	proposition	PT4.LocSys.arithmetic_system	-	proved	none	-
+12.23	prop:sysA	proposition	PT4.LocSys.arithmetic_system PT4.LocSys.arithmetic_system_counted	-	proved	none	-
 -	-	text of the proof of Theorem 12.13 (a): the polytope of the system	PT4.LocSys.polytope_of_zero	-	proved	none	-
--	-	text of the proof of Corollary 12.14: rational vertices, and the classes of a projective image	PT4.LocSys.polytope_of_zero PT4.LocSys.classes_proj	-	proved	none	-
+-	-	text of the proof of Corollary 12.14: rational vertices, and the classes of a projective image	PT4.LocSys.polytope_of_zero_over PT4.LocSys.power_polytope PT4.LocSys.classes_proj	-	proved	none	-
 12.24	lem:slackA	lemma	PT4.Slk.real_of_slack PT4.Slk.scale_of_eqv	-	proved	none	-
 12.25	prop:notradical	proposition	PT4.Slk.slack_nilpotent PT4.Slk.slack_not_radical PT4.Slk.slack_of_param UniquePolytopes.UsualForms.slack_infinitely_many	-	proved	none	-
-11.9	prop:length	proposition	PT4.Ger.one_solution	-	proved	none	-
+11.9	prop:length	proposition	PT4.Ger.one_solution_printed PT4.OneSol.printed_length PT4.Ger.one_solution	-	proved	none	-
 12.26	prop:pabgerm	proposition	UniquePolytopes.Germ.locIso_cubs UniquePolytopes.Germ.germ_nodes UniquePolytopes.Germ.dim_nsys UniquePolytopes.Germ.lin_nsys UniquePolytopes.Germ.flexes_exact	-	proved	none	-
 -	-	text on the choice of the five vertices and of the tree for P(a,b)	UniquePolytopes.Germ.exists_norm_pab	-	proved	none	-
 12.27	prop:linbound	proposition	PT4.LinB.T1 PT4.LinB.T2 PT4.LinB.vertices_iff PT4.LinB.facets_iff UniquePolytopes.PrintedForms.natural_guess	-	proved	none	-
@@ -129,4 +129,5 @@ printed	label	kind	lean	challenge	status	assumptions	second_proof
 14.3	thm:rational	theorem	UniquePolytopes.AsPrinted.Section14.theorem_14_3 RatPU.partA_proved RatPU.partB_dual_proved	-	proved	none	-
 14.4	lem:endid	lemma	UniquePolytopes.AsPrinted.Section14.lemma_14_4	-	proved	none	-
 14.5	prop:sets	proposition	UniquePolytopes.AsPrinted.Section14.prop_14_5_a UniquePolytopes.AsPrinted.Section14.prop_14_5_b UniquePolytopes.AsPrinted.Section14.prop_14_5_c UniquePolytopes.AsPrinted.Section14.b58_exists RatPU.partB_finite_proved RatPU.partB_family_proved RatPU.a25 RatPU.f25 RatPU.p25 RatPU.a32 RatPU.f32 RatPU.p32 RatPU.admB_spec RatPU.okF_spec RatPU.has_of RatPU.fam_adm RatPU.Os_card	-	proved	none	-
--	-	formulas (14.1), (14.3), (14.5), (14.9), (14.10) and Table 14.1	UniquePolytopes.AsPrinted.Section14.eq_14_1 UniquePolytopes.AsPrinted.Section14.eq_14_3 UniquePolytopes.AsPrinted.Section14.eq_14_5 UniquePolytopes.AsPrinted.Section14.eq_14_9 UniquePolytopes.AsPrinted.Section14.eq_14_10 UniquePolytopes.AsPrinted.Section14.table_14_1	-	proved	none	-
+-	-	formulas (14.1), (14.3), (14.5), (14.9), (14.10) and Table 14.1	UniquePolytopes.AsPrinted.Section14.eq_14_1 UniquePolytopes.AsPrinted.Section14.eq_14_3 UniquePolytopes.AsPrinted.Section14.eq_14_3_real UniquePolytopes.AsPrinted.Section14.eq_14_5 UniquePolytopes.AsPrinted.Section14.eq_14_9 UniquePolytopes.AsPrinted.Section14.eq_14_10 UniquePolytopes.AsPrinted.Section14.table_14_1	-	proved	none	-
+-	-	formulas (14.6), (14.7) and (14.8), steps in the proof of Theorem 14.3	UniquePolytopes.AsPrinted.Section14.eq_14_6 UniquePolytopes.AsPrinted.Section14.eq_14_7 UniquePolytopes.AsPrinted.Section14.eq_14_8 UniquePolytopes.AsPrinted.Section14.pg_exists UniquePolytopes.AsPrinted.Section14.E_linear	-	proved	none	-

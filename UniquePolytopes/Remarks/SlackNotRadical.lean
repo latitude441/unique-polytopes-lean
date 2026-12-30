@@ -2,7 +2,7 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.LocalStructure.Powers
+import Library.LocalSystems.PolytopeOfZero
 import Library.LocalStructure.Helpers
 
 /-!
@@ -23,7 +23,7 @@ W(N)^m = 0, and (g(N) W(N))^(m-1) is not 0 for each polynomial g with g(S) not 0
 y be its class and φ: U -> A, t -> y. By compatibility and (2) this matrix is (r_F c_i φ(N(F,i))), so W^m is 0 in A by (4). So W^m is in J + n^(k+1) for all k.
 (6) `krull`: by the intersection theorem of Krull for the module R[X]/J there is r in n with (1 - r) W^m in J. Put h = (1 - r) W. Then h^m is in J.
 (7) Let K be a field that contains R. If a monomial times h^(m-1) is in the ideal of the minors over K, its value at N in K[t]/(t^m) is 0. The value of the monomial is a unit, so h(N)^(m-1) = 0, against (4).
-The input is `deform_pow` of `Library/LocalStructure/Powers.lean`; no cited theorem is a hypothesis.
+The input is `power_family` of `Library/LocalSystems/PolytopeOfZero.lean`: the polytope is the polytope P(C) of the printed corollary for y^m = 0, realized over ℚ. No cited theorem is a hypothesis.
 
 === STATEMENTS
 `slack_nilpotent`: for all integers m >= 2 and N >= 0 there are a projectively unique 4-polytope with rational vertices and more than N vertices, and a real polynomial h in the unknowns of its symbolic slack
@@ -882,12 +882,12 @@ theorem slack_of_param {V : Type} [Fintype V] {d : ℕ} {v : V → Fin d → ℝ
 /-- for each m >= 2 and N: a projectively unique rational 4-polytope with more than N vertices and a real polynomial h with h^m in the slack ideal and h^(m-1) not in the slack ideal, over ℝ and over each
 larger field
 Printed words: "For all integers m ≥ 2 and N ≥ 1 there are a projectively unique 4-polytope P with rational vertices and more than N vertices, and a polynomial h in the unknowns X_{F,i}, such that h^m is in the slack ideal of P and h^{m-1} is not."
-HAND PROOF. `deform_pow` gives the polytope, and `slack_of_param` gives h; see the heading.
+HAND PROOF. As in print, P is the polytope of the corollary for the equation y^m = 0 (`power_family`), and `slack_of_param` gives h; see the heading.
 FIDELITY. The Lean statement is stronger: h has real coefficients, and the conclusion holds over ℝ and over each field that contains ℝ. -/
 theorem slack_nilpotent (m : ℕ) (hm : 2 ≤ m) (N : ℕ) : ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), N < Fintype.card V ∧ PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v ∧
     (∀ i k, ∃ q : ℚ, v i k = q) ∧ ∃ h : MvPolynomial (Pr v) ℝ, ∀ (K : Type*) [Field K] [Algebra ℝ K],
       (MvPolynomial.map (algebraMap ℝ K) h) ^ m ∈ slackIdeal K v ∧ (MvPolynomial.map (algebraMap ℝ K) h) ^ (m - 1) ∉ slackIdeal K v := by
-  obtain ⟨V, fV, v, h1, h2, h3, h4, F, h5, h6⟩ := PT4.LocSb.deform_pow m (by omega) N
+  obtain ⟨V, fV, v, h1, h2, h3, h4, F, h5, h6⟩ := PT4.LocSys.power_family m (by omega) N
   exact ⟨V, fV, v, h1, h2, h3, h4, slack_of_param h2 m hm F ⟨h5, h6⟩⟩
 
 /-- for each N: a projectively unique rational 4-polytope with more than N vertices whose complex slack ideal is not radical

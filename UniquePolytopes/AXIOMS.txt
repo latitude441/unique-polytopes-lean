@@ -232,7 +232,10 @@ PT4.LocSys.sum_good: Classical.choice, Quot.sound, propext
 PT4.LocSys.sum_mult: Classical.choice, Quot.sound, propext
 PT4.LocSys.square_lift: Classical.choice, Quot.sound, propext
 PT4.LocSys.arithmetic_system: Classical.choice, Quot.sound, propext
+PT4.LocSys.arithmetic_system_counted: Classical.choice, Quot.sound, propext
 PT4.LocSys.polytope_of_zero: Classical.choice, Quot.sound, propext
+PT4.LocSys.polytope_of_zero_over: Classical.choice, Quot.sound, propext
+PT4.LocSys.power_polytope: Classical.choice, Quot.sound, propext
 PT4.LocSys.classes_proj: Classical.choice, Quot.sound, propext
 PT4.Slk.real_of_slack: Classical.choice, Quot.sound, propext
 PT4.Slk.scale_of_eqv: Classical.choice, Quot.sound, propext
@@ -240,6 +243,8 @@ PT4.Slk.slack_nilpotent: Classical.choice, Quot.sound, propext
 PT4.Slk.slack_not_radical: Classical.choice, Quot.sound, propext
 PT4.Slk.slack_of_param: Classical.choice, Quot.sound, propext
 UniquePolytopes.UsualForms.slack_infinitely_many: Classical.choice, Quot.sound, propext
+PT4.Ger.one_solution_printed: Classical.choice, Quot.sound, propext
+PT4.OneSol.printed_length: Classical.choice, Quot.sound, propext
 PT4.Ger.one_solution: Classical.choice, Quot.sound, propext
 UniquePolytopes.Germ.locIso_cubs: Classical.choice, Quot.sound, propext
 UniquePolytopes.Germ.germ_nodes: Classical.choice, Quot.sound, propext
@@ -289,10 +294,16 @@ RatPU.fam_adm: Classical.choice, Quot.sound, propext
 RatPU.Os_card: Classical.choice, Quot.sound, propext
 UniquePolytopes.AsPrinted.Section14.eq_14_1: Classical.choice, Quot.sound, propext
 UniquePolytopes.AsPrinted.Section14.eq_14_3: Classical.choice, Quot.sound, propext
+UniquePolytopes.AsPrinted.Section14.eq_14_3_real: Classical.choice, Quot.sound, propext
 UniquePolytopes.AsPrinted.Section14.eq_14_5: Classical.choice, Quot.sound, propext
 UniquePolytopes.AsPrinted.Section14.eq_14_9: Classical.choice, Quot.sound, propext
 UniquePolytopes.AsPrinted.Section14.eq_14_10: Classical.choice, Quot.sound, propext
 UniquePolytopes.AsPrinted.Section14.table_14_1: Classical.choice, Quot.sound, propext
+UniquePolytopes.AsPrinted.Section14.eq_14_6: Classical.choice, Quot.sound, propext
+UniquePolytopes.AsPrinted.Section14.eq_14_7: Classical.choice, Quot.sound, propext
+UniquePolytopes.AsPrinted.Section14.eq_14_8: Classical.choice, Quot.sound, propext
+UniquePolytopes.AsPrinted.Section14.pg_exists: Classical.choice, Quot.sound, propext
+UniquePolytopes.AsPrinted.Section14.E_linear: Classical.choice, Quot.sound, propext
 UniquePolytopes.Solution.isPyramid_iff: Classical.choice, Quot.sound, propext
 UniquePolytopes.Solution.vertex_spec: Classical.choice, Quot.sound, propext
 UniquePolytopes.Solution.theorem_1_1: Classical.choice, Quot.sound, propext

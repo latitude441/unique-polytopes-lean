@@ -40,9 +40,9 @@ theorem mv_row {w : Ell} (h : IsCap w) {H : ℕ} (hH : w.rho / w.mu + 1 ≤ H) {
   rw [← sq_abs] at b
   nlinarith
 
-/-- THE PLACEMENT: (A1), (A2), (A3), (A5) for finitely many caps -/
+/-- THE PLACEMENT: (A1), (A2), (A3), (A5) for finitely many caps; the caps of different indices are different, so there are as many caps as indices -/
 theorem place {κ : Type} [Finite κ] {N1 : ℕ} {Y : Finset ℝ} (hN : 1 ≤ N1) (hY : ∀ y ∈ Y, 0 < y ∧ y < N1 ∧ ∀ k : ℤ, y ≠ k) (w : κ → Ell) (ok : ∀ i, Okc (ColS N1 Y) N1 (w i)) :
-    ∃ (M1 : ℕ) (d : κ → ℤ) (C₁ : Finset Ell), (∀ v, v ∈ C₁ ↔ ∃ i, mv (w i) (d i) = v) ∧ (∀ i, ∀ x : ℝ, ∀ z : ℤ, (mv (w i) (d i)).F x z ≤ 0 → (z : ℝ) ∈ RowS M1) ∧
+    ∃ (M1 : ℕ) (d : κ → ℤ) (C₁ : Finset Ell), (∀ v, v ∈ C₁ ↔ ∃ i, mv (w i) (d i) = v) ∧ C₁.card = Nat.card κ ∧ (∀ i, ∀ x : ℝ, ∀ z : ℤ, (mv (w i) (d i)).F x z ≤ 0 → (z : ℝ) ∈ RowS M1) ∧
       A5 N1 M1 Y C₁ ∧ (A4 N1 M1 Y C₁ → System N1 M1 Y C₁) := by
   classical
   haveI := Fintype.ofFinite κ
@@ -87,7 +87,16 @@ theorem place {κ : Type} [Finite κ] {N1 : ℕ} {Y : Finset ℝ} (hN : 1 ≤ N1
       nlinarith
     · have : (q j : ℝ) + 1 ≤ q i := by exact_mod_cast e
       nlinarith
-  refine ⟨M1, d, C₁, mem, rows, ⟨?_, ?_, ?_⟩, fun a4 => ⟨hN, by simp only [M1]; omega, hY, ?_, ?_, ?_, ?_, ?_, ?_, a4⟩⟩
+  have inj : Function.Injective fun i => mv (w i) (d i) := fun i j h => by
+    by_contra ij
+    obtain ⟨x, -, hx⟩ := (ok i).hole
+    have a := hx (d i)
+    have b := dis i j ij x x (d i) a.le
+    have h : mv (w i) (d i) = mv (w j) (d j) := h
+    rw [← h] at b
+    exact lt_asymm a b
+  have crd : C₁.card = Nat.card κ := by rw [Nat.card_eq_fintype_card, Finset.card_image_of_injective _ inj, Finset.card_univ]
+  refine ⟨M1, d, C₁, mem, crd, rows, ⟨?_, ?_, ?_⟩, fun a4 => ⟨hN, by simp only [M1]; omega, hY, ?_, ?_, ?_, ?_, ?_, ?_, a4⟩⟩
   · intro v hv v' hv' ne
     obtain ⟨i, rfl⟩ := (mem v).1 hv
     obtain ⟨j, rfl⟩ := (mem v').1 hv'

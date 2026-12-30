@@ -3,7 +3,7 @@ Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import UniquePolytopes.Remarks.FlexOrder
-import Library.LocalStructure.NoPyramid
+import Library.LocalSystems.PolytopeOfZero
 
 /-! # Local structure near a realization
 
@@ -19,20 +19,20 @@ open PT4.G (Cls cl base)
 /-- **MULTIPLICITY m, AND FLEXES OF EXACT ORDER m - 1.**
 Printed words: "For all m ≥ 1 and N there is a projectively unique 4-polytope with more than N vertices, not a pyramid, whose normalized systems at p are locally isomorphic to the equation y^m = 0 at 0." And: "Let k ≥ 1. A polytope as in (a) with m = k + 1 has a
 nontrivial first-order flex that extends up to order k, and none of its nontrivial first-order flexes extends up to order k + 1."
-HAND PROOF. The classes of realizations of the polytope of `pow_poly` over all local ℝ-algebras with residue field ℝ are the solutions of y^m = 0. By `norm_iso` they are also the solutions of the normalized system with the residue p.
-So the two systems are locally isomorphic (`locIso_of`: apply the correspondence to the local rings themselves). The flexes are `flex_order`. The polytope is not a pyramid by `not_pyramid`, for more than 12 vertices.
+HAND PROOF. This is the printed proof. Take the polytope P(C) of `germ_zero` for the one equation y^m = 0 and c = 0. Its columns are rational, so it has a realization P' with rational vertices, and P' is projectively isomorphic to P(C) (`power_polytope`).
+The classes of realizations of P' over all local ℝ-algebras with residue field ℝ are the solutions of y^m = 0. By `norm_iso` they are also the solutions of the normalized system with the residue p.
+So the two systems are locally isomorphic (`locIso_of`: apply the correspondence to the local rings themselves). The flexes are `flex_order`.
 FIDELITY. Forms a are any supporting forms, one for each facet (`Supp`); b and T are any five vertices and any spanning tree. `Fam v a k x α`: polynomials x_i(t), a_F(t) with the values x_i, a_F at t = 0 and
 a_F(t)(x_i(t)) ≡ 0 modulo t^(k+1) for i ∈ F. `Triv` is the definition of a trivial flex. The theorem says more than the first printed sentence: the vertices are rational. The second sentence is here for the polytope
-of the first; `flex_order` is the general form. -/
+of the first; `flex_order` is the general form. The polytope is a realization over ℚ of P(C) for the printed set of caps, as in print. -/
 theorem germ_pow (m : ℕ) (hm : 1 ≤ m) (N : ℕ) : ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ ProjectivelyUnique v ∧ ¬ PT4FlagP.IsPyramid v ∧
     (∀ i k, ∃ q : ℚ, v i k = q) ∧ PowRep v m ∧ (∀ a, Supp v a → ∃ b T, Norm v a b T) ∧
     (∀ a b T, Norm v a b T → LocIso (nsys v a b T) (npt v a) (fun _ : Unit => (X () : MvPolynomial Unit ℝ) ^ m) fun _ => 0) ∧
     ∀ k, 1 ≤ k → m = k + 1 → ∀ a, Supp v a → (∃ x α, Fam v a k x α ∧ ¬ Triv v a (fun i j => (x i j).coeff 1) fun Z j => (α Z j).coeff 1) ∧
       ∀ x α, Fam v a (k + 1) x α → Triv v a (fun i j => (x i j).coeff 1) fun Z j => (α Z j).coeff 1 := by
-  obtain ⟨V, fV, v, h1, hv, hu, h4, f, f1, f2⟩ := pow_poly m hm (max N 12)
-  have hnp := not_pyramid hv hu ((le_max_right N 12).trans_lt h1)
+  obtain ⟨V, fV, v, h1, hv, hu, hnp, h4, f, f1, f2⟩ := PT4.LocSys.power_polytope m hm N
   have hm0 : m ≠ 0 := by omega
-  refine ⟨V, fV, v, (le_max_left N 12).trans_lt h1, hv, hu, hnp, h4, ⟨f, f1, f2⟩, fun a ha => exists_norm hv hnp ha, fun a b T Nm => ?_, fun k hk e a ha => flex_order hv hnp hk (by rw [← e]; exact ⟨f, f1, f2⟩) ha⟩
+  refine ⟨V, fV, v, h1, hv, hu, hnp, h4, ⟨f, f1, f2⟩, fun a ha => exists_norm hv hnp ha, fun a b T Nm => ?_, fun k hk e a ha => flex_order hv hnp hk (by rw [← e]; exact ⟨f, f1, f2⟩) ha⟩
   -- the solutions of y^m = 0 with residue 0
   let H : Unit → MvPolynomial Unit ℝ := fun _ => X () ^ m
   have hH : ∀ {A : Type} [CommRing A] [Algebra ℝ A] (y : Unit → A) (k : Unit), aeval y (H k) = y () ^ m := fun y k => by simp [H]
@@ -48,15 +48,16 @@ theorem germ_pow (m : ℕ) (hm : 1 ≤ m) (N : ℕ) : ∃ (V : Type) (_ : Fintyp
 /-- **(a) EVERY ISOLATED REAL ZERO OVER ℚ OCCURS.**
 Printed words: "Let g_1, ..., g_r be polynomials in n unknowns with rational coefficients, and let c ∈ ℝ^n be an isolated point of the set of their real common zeros. For each N there is a projectively unique 4-polytope with more than N vertices, not a pyramid, such that
 for each choice of the five vertices and of the tree the normalized system at p is locally isomorphic to the system g_1 = ... = g_r = 0 at c."
-HAND PROOF. As for `germ_pow`, with the polytope of `algS`.
-FIDELITY. `pev g x` is the value of g at x; `IsoZ g c`: g(c) = 0 and some ε > 0 is such that c is the only real zero with all coordinates at a distance less than ε. The number c is any real point (it is then algebraic). -/
+HAND PROOF. This is the printed proof. Take the polytope P(C) for the arithmetic system of the zero, with N₁ > N (`polytope_of_zero`; it joins the lemmas on the facets with four vertices, the four functions, the normal form of the equations, the named rim cells and the arithmetic with lifted caps, and the two propositions on the families).
+It is projectively unique, has more than N vertices and is not a pyramid, and its classes of A-realizations are the zeros of g over A with the residue c. By `norm_iso` the classes are also the solutions of the normalized system with the residue p. So the two systems are locally isomorphic (`locIso_of`).
+FIDELITY. The polytope is P(C) for the printed set C₀ and the caps C₁ of the arithmetic system; `PT4.LocSys.polytope_of_zero` has this in its statement. `pev g x` is the value of g at x; `IsoZ g c`: g(c) = 0 and some ε > 0 is such that c is the only real zero with all coordinates at a distance less than ε. The number c is any real point (it is then algebraic). -/
 theorem germ_zero {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : IsoZ g c) (N : ℕ) : ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), N < Fintype.card V ∧ IsPolytope v ∧
     ProjectivelyUnique v ∧ ¬ PT4FlagP.IsPyramid v ∧ (∀ a, Supp v a → ∃ b T, Norm v a b T) ∧
     ∀ a b T, Norm v a b T → LocIso (nsys v a b T) (npt v a) (fun j => map (algebraMap ℚ ℝ) (g j)) c := by
-  obtain ⟨V, fV, v, h1, hv, hu, f, f1, f2⟩ := algS g c hc.1 hc.2 (max N 12)
-  have hnp := not_pyramid hv hu ((le_max_right N 12).trans_lt h1)
-  exact ⟨V, fV, v, (le_max_left N 12).trans_lt h1, hv, hu, hnp, fun a ha => exists_norm hv hnp ha, fun a b T Nm =>
-    iso_norm hv (H := fun j => map (algebraMap ℚ ℝ) (g j)) (q := c) (fun k => hc.1 k) (fun A _ _ L y => f A L y) (fun A _ _ L => f1 A L) (fun A B _ _ _ _ LA LB φ hφ y => f2 A B LA LB φ hφ y) Nm⟩
+  obtain ⟨N1, M1, Y, C₁, C, v, -, -, -, -, hp, h1, hu, hnp, -, f, f1, f2⟩ := PT4.LocSys.polytope_of_zero g c hc N
+  have hv := hp.poly
+  exact ⟨_, inferInstance, v, h1, hv, hu, hnp, fun a ha => exists_norm hv hnp ha, fun a b T Nm =>
+    iso_norm hv (H := fun j => map (algebraMap ℚ ℝ) (g j)) (q := c) (fun k => hc.1 k) (fun A _ _ L y => f A L y) (fun A _ _ L => f1 A L) (fun A B _ _ _ _ LA LB φ hφ y => (f2 A B LA LB φ hφ y).symm) Nm⟩
 
 /-- **(b) NOTHING ELSE OCCURS.**
 Printed words: "Conversely, let P be a projectively unique 4-polytope that is not a pyramid. Each normalized system of P at p is locally isomorphic to a system of polynomials with rational coefficients at an isolated point of its set of real zeros."

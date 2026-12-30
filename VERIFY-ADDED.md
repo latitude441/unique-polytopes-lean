@@ -1,6 +1,6 @@
 # Verification guide, continued: the statements that version 2 of the paper adds
 
-This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.2`. It has the last rows of `CLAIMS.tsv`, in the same form as [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md). "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
+This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.3`. It has the last rows of `CLAIMS.tsv`, in the same form as [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md). "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
 
 ### 11.8, proposition
 
@@ -637,7 +637,7 @@ theorem PT4.Ger.germ_conv {V : Type} [Fintype V] {v : V → Fin 4 → ℝ} (hv :
 
 - Statement reader: (a) SAME. (b) STRONGER: one rational system serves all choices of the forms, of the five vertices and of the tree.
 - `Norm v a b T` is a choice of the forms, of the five vertices and of the tree. `germ_zero` says also that such a choice exists for each choice of the forms. In `germ_conv` "not a pyramid" is used only for this existence, so it is not a hypothesis.
-- The proof of `germ_zero` in Lean uses the systems and the polytopes that this repository uses for Theorem 1.4. The printed proof makes the systems in a different way, and each facet that is not the facet of an open cell has four vertices there. The steps of the printed proof have Lean proofs of their own: Lemmas 12.17, 12.18, 12.20, 12.21 and 12.22 and Propositions 12.19 and 12.23; see their entries below.
+- The proof of `germ_zero` in Lean is the printed one: Lemma 12.20, Proposition 12.23, the polytope $P(\mathcal C)$ of Theorem 10.2 for the printed set $\mathcal C_0$, and Proposition 12.19. See the entries of these results and of the polytope of an isolated zero below.
 
 ### text of Section 1: the theorem on local structure as stated there, and the example after it
 
@@ -989,7 +989,7 @@ theorem PT4.LocSys.exists_union {N1 M1 : ℕ} {Y : Finset ℝ} {C₁ : Finset PT
 
 - Second reading: SAME.
 - The set $\mathcal C_0$ is the printed one, `PT4.PapForm.C0`. The hypothesis `hC` says that `C` is its union with $\mathcal C_1$; `exists_union` shows that this finite set exists. There is no condition on $Y$.
-- `four_vertices_numbers` (file `Library/LocalSystems/FourVerticesSystem.lean`) is the same statement for the set `PT4.PapLay.C0`, in which the rows of the caps $D'_x$ depend on the number of the column $x$. The polytope of an isolated zero below uses that set.
+- `four_vertices_numbers` (file `Library/LocalSystems/FourVerticesSystem.lean`) is the same statement for the set `PT4.PapLay.C0`, in which the rows of the caps $D'_x$ depend on the number of the column $x$. No other entry of Section 12 uses that set.
 - `System` is the definition of an arithmetic system, and `A5` is (A5).
 
 ### 12.19, proposition
@@ -1058,7 +1058,7 @@ theorem PT4.LocSys.exists_polytope {N1 M1 : ℕ} {Y : Finset ℝ} {C₁ C : Fins
 
 - Second reading: SAME: the set $\mathcal C_0$, the families, the condition (12.14), the classes, "bijective" and "natural" agree.
 - The set $\mathcal C_0$ is the printed one, `PT4.PapForm.C0`. The hypothesis `hC` says that `C` is its union with $\mathcal C_1$; `exists_union` in `Library/LocalSystems/PrintedCaps.lean` shows that this finite set exists, and `exists_polytope` that the polytope $P(\mathcal C)$ exists. There is no condition on $Y$.
-- `local_correspondence_numbers` (file `Library/LocalSystems/LocalCorrespondence.lean`) is the same statement for the set `PT4.PapLay.C0`, in which the rows of the caps $D'_x$ depend on the number of the column $x$. The polytope of an isolated zero below uses that set.
+- `local_correspondence_numbers` (file `Library/LocalSystems/LocalCorrespondence.lean`) is the same statement for the set `PT4.PapLay.C0`, in which the rows of the caps $D'_x$ depend on the number of the column $x$. No other entry of Section 12 uses that set.
 - One step of the proof differs from the print: that the points depend only on the class. Lean compares the values at four rows and at four pairs of neighbouring integer columns.
 - `Fam N1 M1 Y C₁ L` is the set of the families with (12.14), `Def L p` is the set of the classes of A-realizations. The bijection goes from the families to the classes.
 
@@ -1511,12 +1511,56 @@ theorem PT4.LocSys.arithmetic_system {n r : ℕ} (g : Fin r → MvPolynomial (Fi
 - Conditions of the statement itself:
   - `PT4.LocSco.IsoZ g c` (named `hc`)
 
-**Definitions of the project:** [`PT4.LocSco.IsoZ`](VERIFY-DEFINITIONS.md#def-pt4-locsco-isoz), [`PT4.Arith.Ell`](VERIFY-DEFINITIONS.md#def-pt4-arith-ell), [`PT4.PapLay.System`](VERIFY-DEFINITIONS.md#def-pt4-paplay-system), [`PT4.LocSys.A5`](VERIFY-DEFINITIONS.md#def-pt4-locsys-a5), [`PT4.LocSch.Loc`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc), [`PT4.LocShp.Zr`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zr), [`PT4.LocSys.Fam`](VERIFY-DEFINITIONS.md#def-pt4-locsys-fam), [`PT4.LocShp.zrMap`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zrmap), [`PT4.LocSys.famMap`](VERIFY-DEFINITIONS.md#def-pt4-locsys-fammap).
+**Lean theorem** `PT4.LocSys.arithmetic_system_counted` (file `Library/LocalSystems/ArithmeticSystem.lean`):
+
+```lean
+theorem PT4.LocSys.arithmetic_system_counted {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ)
+  (hc : PT4.LocSco.IsoZ g c) (N : ℕ) :
+  ∃ (I : Type) (K : Type) (x : Fintype I) (x_1 : Fintype K) (G : PT4.LocSys.NSys I K) (ζ : PT4.LocSys.Zt G → ℝ) (l :
+    K → List (Bool × PT4.LocSys.Zt G)) (J : ℕ) (Kn : ℕ) (N1 : ℕ) (M1 : ℕ) (Y : Finset ℝ) (C₁ : Finset PT4.Arith.Ell),
+    ((G.Sol (fun (a : I) ↦ ζ (Sum.inl a)) fun (a : ↥G.S) ↦ ζ (Sum.inr a)) ∧
+        (∀ (e : K) (z : PT4.LocSys.Zt G → ℝ),
+            PT4.LocSys.ls (l e) z = ∑ a : I, ↑(G.cp e a) * z (Sum.inl a) + ∑ a : ↥G.S, ↑(G.cr e a) * z (Sum.inr a)) ∧
+          2 ≤ J ∧
+            1 ≤ Kn ∧
+              (∃ (T : ℤ) (W : ℤ × ℤ) (t : PT4.LocSys.Nm G J Kn l → ℤ), PT4.LocSys.Lay T W t ζ N1 M1 Y C₁) ∧
+                C₁.card =
+                  3 * (Fintype.card I + G.S.card + 1) +
+                          4 * (G.S.card + (J - 1) + Fintype.card I * Kn + ∑ e : K, ((l e).length - 1)) +
+                        1 +
+                      {e : K | 2 ≤ (l e).length}.card +
+                    G.S.card) ∧
+      N ≤ N1 ∧
+        PT4.PapLay.System N1 M1 Y C₁ ∧
+          PT4.LocSys.A5 N1 M1 Y C₁ ∧
+            (∀ (S : Subfield ℝ), (∀ (i : Fin n), c i ∈ S) → ∀ y ∈ Y, y ∈ S) ∧
+              ∃ (F :
+                (A : Type) →
+                  [inst : CommRing A] →
+                    [inst_1 : Algebra ℝ A] →
+                      (L : PT4.LocSch.Loc A) → PT4.LocShp.Zr g c L → PT4.LocSys.Fam N1 M1 Y C₁ L),
+                (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A),
+                    Function.Bijective (F A L)) ∧
+                  ∀ (A B : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] [inst_2 : CommRing B]
+                    [inst_3 : Algebra ℝ B] (LA : PT4.LocSch.Loc A) (LB : PT4.LocSch.Loc B) (φ : A →ₐ[ℝ] B)
+                    (hφ : ∀ (a : A), LB.π (φ a) = LA.π a) (x : PT4.LocShp.Zr g c LA),
+                    F B LB (PT4.LocShp.zrMap g c φ hφ x) = PT4.LocSys.famMap φ hφ (F A LA x)
+```
+
+```text
+'PT4.LocSys.arithmetic_system_counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PT4.LocSco.IsoZ g c` (named `hc`)
+
+**Definitions of the project:** [`PT4.LocSco.IsoZ`](VERIFY-DEFINITIONS.md#def-pt4-locsco-isoz), [`PT4.Arith.Ell`](VERIFY-DEFINITIONS.md#def-pt4-arith-ell), [`PT4.PapLay.System`](VERIFY-DEFINITIONS.md#def-pt4-paplay-system), [`PT4.LocSys.A5`](VERIFY-DEFINITIONS.md#def-pt4-locsys-a5), [`PT4.LocSch.Loc`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc), [`PT4.LocShp.Zr`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zr), [`PT4.LocSys.Fam`](VERIFY-DEFINITIONS.md#def-pt4-locsys-fam), [`PT4.LocShp.zrMap`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zrmap), [`PT4.LocSys.famMap`](VERIFY-DEFINITIONS.md#def-pt4-locsys-fammap), [`PT4.LocSys.NSys.Sol`](VERIFY-DEFINITIONS.md#def-pt4-locsys-nsys-sol), [`PT4.LocSys.Nm`](VERIFY-DEFINITIONS.md#def-pt4-locsys-nm), [`PT4.LocSys.NSys`](VERIFY-DEFINITIONS.md#def-pt4-locsys-nsys), [`PT4.LocSys.Zt`](VERIFY-DEFINITIONS.md#def-pt4-locsys-zt), [`PT4.LocSys.Lay`](VERIFY-DEFINITIONS.md#def-pt4-locsys-lay), [`PT4.LocSys.ls`](VERIFY-DEFINITIONS.md#def-pt4-locsys-ls), [`PT4.LocShp.pev`](VERIFY-DEFINITIONS.md#def-pt4-locshp-pev), [`PT4.Arith.mm`](VERIFY-DEFINITIONS.md#def-pt4-arith-mm), [`PT4.PapLay.A4`](VERIFY-DEFINITIONS.md#def-pt4-paplay-a4), [`PT4.PapLay.IsCap`](VERIFY-DEFINITIONS.md#def-pt4-paplay-iscap), [`PT4.Arith.col`](VERIFY-DEFINITIONS.md#def-pt4-arith-col), [`PT4.PapLay.Rigid`](VERIFY-DEFINITIONS.md#def-pt4-paplay-rigid), [`PT4.Arith.Ell.F`](VERIFY-DEFINITIONS.md#def-pt4-arith-ell-f), [`PT4.Arith.nn`](VERIFY-DEFINITIONS.md#def-pt4-arith-nn), [`PT4.PapLay.row`](VERIFY-DEFINITIONS.md#def-pt4-paplay-row), [`PT4.PapLay.ConvexPolygon`](VERIFY-DEFINITIONS.md#def-pt4-paplay-convexpolygon), [`PT4.PapLay.Fits`](VERIFY-DEFINITIONS.md#def-pt4-paplay-fits), [`PT4.Arith.aff`](VERIFY-DEFINITIONS.md#def-pt4-arith-aff), [`PT4.Arith.colSet`](VERIFY-DEFINITIONS.md#def-pt4-arith-colset), [`PT4.PapLay.ev`](VERIFY-DEFINITIONS.md#def-pt4-paplay-ev), [`PT4.LocSys.FamP`](VERIFY-DEFINITIONS.md#def-pt4-locsys-famp), [`PT4.LocSys.ColS`](VERIFY-DEFINITIONS.md#def-pt4-locsys-cols), [`PT4.LocSys.ext`](VERIFY-DEFINITIONS.md#def-pt4-locsys-ext), [`PT4.LocSys.Lifts`](VERIFY-DEFINITIONS.md#def-pt4-locsys-lifts), [`PT4.LocSys.RowS`](VERIFY-DEFINITIONS.md#def-pt4-locsys-rows), [`PT4.LocSch.ptA`](VERIFY-DEFINITIONS.md#def-pt4-locsch-pta), [`PT4.Arith.Ell.vec`](VERIFY-DEFINITIONS.md#def-pt4-arith-ell-vec), [`PT4.LocSch.Loc.pv`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc-pv), [`PT4.LocSys.evA`](VERIFY-DEFINITIONS.md#def-pt4-locsys-eva), [`PT4.LocSys.Cl'`](VERIFY-DEFINITIONS.md#def-pt4-locsys-cl), [`PT4.LocSys.Cd`](VERIFY-DEFINITIONS.md#def-pt4-locsys-cd), [`PT4.LocSys.rc`](VERIFY-DEFINITIONS.md#def-pt4-locsys-rc), [`PT4.LocSys.Pc`](VERIFY-DEFINITIONS.md#def-pt4-locsys-pc), [`PT4.LocSys.Qd`](VERIFY-DEFINITIONS.md#def-pt4-locsys-qd), [`PT4.LocSys.SqP`](VERIFY-DEFINITIONS.md#def-pt4-locsys-sqp), [`PT4.LocSys.Val`](VERIFY-DEFINITIONS.md#def-pt4-locsys-val), [`PT4.LocSys.ChP`](VERIFY-DEFINITIONS.md#def-pt4-locsys-chp), [`PT4.LocSys.Cr4`](VERIFY-DEFINITIONS.md#def-pt4-locsys-cr4), [`PT4.LocSys.pq`](VERIFY-DEFINITIONS.md#def-pt4-locsys-pq), [`PT4.LocSys.Snd`](VERIFY-DEFINITIONS.md#def-pt4-locsys-snd), [`PT4.LocSys.cv`](VERIFY-DEFINITIONS.md#def-pt4-locsys-cv), [`PT4.LocSys.Sol'`](VERIFY-DEFINITIONS.md#def-pt4-locsys-sol), [`PT4.LocSys.nv`](VERIFY-DEFINITIONS.md#def-pt4-locsys-nv), [`PT4.LocSys.Cn`](VERIFY-DEFINITIONS.md#def-pt4-locsys-cn), [`PT4.LocSys.Sq4`](VERIFY-DEFINITIONS.md#def-pt4-locsys-sq4), [`PT4.LocSys.Crs`](VERIFY-DEFINITIONS.md#def-pt4-locsys-crs), [`PT4.LocSys.Mult`](VERIFY-DEFINITIONS.md#def-pt4-locsys-mult), [`PT4.LocSys.ResP`](VERIFY-DEFINITIONS.md#def-pt4-locsys-resp), [`PT4.LocSys.nmc`](VERIFY-DEFINITIONS.md#def-pt4-locsys-nmc), [`PT4.LocSys.fm`](VERIFY-DEFINITIONS.md#def-pt4-locsys-fm), [`PT4.LocSys.fq`](VERIFY-DEFINITIONS.md#def-pt4-locsys-fq), [`PT4.LocSys.eqq`](VERIFY-DEFINITIONS.md#def-pt4-locsys-eqq), [`PT4.LocSys.nz`](VERIFY-DEFINITIONS.md#def-pt4-locsys-nz), [`PT4.LocSys.Fm`](VERIFY-DEFINITIONS.md#def-pt4-locsys-fm-type), [`PT4.LocSys.sgf`](VERIFY-DEFINITIONS.md#def-pt4-locsys-sgf), [`PT4.LocSys.sj`](VERIFY-DEFINITIONS.md#def-pt4-locsys-sj), [`PT4.LocSys.sg`](VERIFY-DEFINITIONS.md#def-pt4-locsys-sg), [`PT4.LocSys.fmap`](VERIFY-DEFINITIONS.md#def-pt4-locsys-fmap).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - Second reading: STRONGER, by the additional conclusion in the last note.
-- The Lean construction has the printed names, columns and square caps. It takes a chord cap for all four columns whose equation holds at all solutions, in place of the printed list of chords, and the partial sums of a linear equation run to its end.
+- The Lean construction has the printed names, columns and caps. `arithmetic_system_counted` has the list and the number of the caps in its statement: `Lay` says that `C₁` consists of one cap for each printed chord (`Pc`, `pq`) and one square cap for each $a\in S$. For $m$ unknowns $p_a$ and equations with $q_e$ terms the number is $3(m+|S|+1)+4(|S|+(J-1)+mK+\sum_e(q_e-1))+1+\#\{e:q_e\ge2\}+|S|$. The paper does not print this number. No separate reader compared this statement with the print.
 - The theorem has one more conclusion: each field that contains the coordinates of c contains Y.
 
 ### text of the proof of Theorem 12.13 (a): the polytope of the system
@@ -1534,22 +1578,28 @@ theorem PT4.LocSys.arithmetic_system {n r : ℕ} (g : Fin r → MvPolynomial (Fi
 ```lean
 theorem PT4.LocSys.polytope_of_zero {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : PT4.LocSco.IsoZ g c)
   (N : ℕ) :
-  ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ),
-    N < Fintype.card V ∧
-      PU6.IsPolytope v ∧
-        PU6.ProjectivelyUnique v ∧
-          ¬PT4FlagP.IsPyramid v ∧
-            (∀ (S : Subfield ℝ), (∀ (i : Fin n), c i ∈ S) → ∀ (i : V) (k : Fin 4), v i k ∈ S) ∧
-              ∃ (F :
-                (A : Type) →
-                  [inst : CommRing A] →
-                    [inst_1 : Algebra ℝ A] → (L : PT4.LocSch.Loc A) → PT4.LocShp.Zr g c L → PT4.LocSch.Def L v),
-                (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A),
-                    Function.Bijective (F A L)) ∧
-                  ∀ (A B : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] [inst_2 : CommRing B]
-                    [inst_3 : Algebra ℝ B] (LA : PT4.LocSch.Loc A) (LB : PT4.LocSch.Loc B) (φ : A →ₐ[ℝ] B)
-                    (hφ : ∀ (a : A), LB.π (φ a) = LA.π a) (x : PT4.LocShp.Zr g c LA),
-                    F B LB (PT4.LocShp.zrMap g c φ hφ x) = PT4.LocSch.dmap φ hφ v (F A LA x)
+  ∃ (N1 : ℕ) (M1 : ℕ) (Y : Finset ℝ) (C₁ : Finset PT4.Arith.Ell) (C : Finset PT4.Arith.Ell) (p :
+    PT4.PapLay.Name (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) C → Fin 4 → ℝ),
+    N < N1 ∧
+      PT4.PapLay.System N1 M1 Y C₁ ∧
+        PT4.LocSys.A5 N1 M1 Y C₁ ∧
+          (∀ (w : PT4.Arith.Ell), w ∈ C ↔ w ∈ PT4.PapForm.C0 N1 M1 Y ∨ w ∈ C₁) ∧
+            PT4.PapLay.IsP (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row C p ∧
+              N < Fintype.card (PT4.PapLay.Name (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) C) ∧
+                PU6.ProjectivelyUnique p ∧
+                  ¬PT4FlagP.IsPyramid p ∧
+                    (∀ (S : Subfield ℝ), (∀ (i : Fin n), c i ∈ S) → ∀ y ∈ Y, y ∈ S) ∧
+                      ∃ (F :
+                        (A : Type) →
+                          [inst : CommRing A] →
+                            [inst_1 : Algebra ℝ A] →
+                              (L : PT4.LocSch.Loc A) → PT4.LocShp.Zr g c L → PT4.LocSch.Def L p),
+                        (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A),
+                            Function.Bijective (F A L)) ∧
+                          ∀ (A B : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] [inst_2 : CommRing B]
+                            [inst_3 : Algebra ℝ B] (LA : PT4.LocSch.Loc A) (LB : PT4.LocSch.Loc B) (φ : A →ₐ[ℝ] B)
+                            (hφ : ∀ (a : A), LB.π (φ a) = LA.π a) (x : PT4.LocShp.Zr g c LA),
+                            F B LB (PT4.LocShp.zrMap g c φ hφ x) = PT4.LocSch.dmap φ hφ p (F A LA x)
 ```
 
 ```text
@@ -1560,12 +1610,13 @@ theorem PT4.LocSys.polytope_of_zero {n r : ℕ} (g : Fin r → MvPolynomial (Fin
 - Conditions of the statement itself:
   - `PT4.LocSco.IsoZ g c` (named `hc`)
 
-**Definitions of the project:** [`PT4.LocSco.IsoZ`](VERIFY-DEFINITIONS.md#def-pt4-locsco-isoz), [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PT4FlagP.IsPyramid`](VERIFY-DEFINITIONS.md#def-pt4flagp-ispyramid), [`PT4.LocSch.Loc`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc), [`PT4.LocShp.Zr`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zr), [`PT4.LocSch.Def`](VERIFY-DEFINITIONS.md#def-pt4-locsch-def), [`PT4.LocShp.zrMap`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zrmap), [`PT4.LocSch.dmap`](VERIFY-DEFINITIONS.md#def-pt4-locsch-dmap).
+**Definitions of the project:** [`PT4.PapLay.Name`](VERIFY-DEFINITIONS.md#def-pt4-paplay-name), [`PT4.Arith.mm`](VERIFY-DEFINITIONS.md#def-pt4-arith-mm), [`PT4.LocSco.IsoZ`](VERIFY-DEFINITIONS.md#def-pt4-locsco-isoz), [`PT4.LocSch.Loc`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc), [`PT4.LocSch.Def`](VERIFY-DEFINITIONS.md#def-pt4-locsch-def), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PT4FlagP.IsPyramid`](VERIFY-DEFINITIONS.md#def-pt4flagp-ispyramid), [`PT4.PapLay.System`](VERIFY-DEFINITIONS.md#def-pt4-paplay-system), [`PT4.LocSch.dmap`](VERIFY-DEFINITIONS.md#def-pt4-locsch-dmap), [`PT4.Arith.col`](VERIFY-DEFINITIONS.md#def-pt4-arith-col), [`PT4.LocShp.Zr`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zr), [`PT4.LocSys.A5`](VERIFY-DEFINITIONS.md#def-pt4-locsys-a5), [`PT4.PapLay.IsP`](VERIFY-DEFINITIONS.md#def-pt4-paplay-isp), [`PT4.Arith.nn`](VERIFY-DEFINITIONS.md#def-pt4-arith-nn), [`PT4.Arith.Ell`](VERIFY-DEFINITIONS.md#def-pt4-arith-ell), [`PT4.LocShp.zrMap`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zrmap), [`PT4.PapForm.C0`](VERIFY-DEFINITIONS.md#def-pt4-papform-c0), [`PT4.PapLay.row`](VERIFY-DEFINITIONS.md#def-pt4-paplay-row), [`PT4.LocShp.pev`](VERIFY-DEFINITIONS.md#def-pt4-locshp-pev), [`PT4.LocSch.AReal`](VERIFY-DEFINITIONS.md#def-pt4-locsch-areal), [`PT4.LocSch.setoid`](VERIFY-DEFINITIONS.md#def-pt4-locsch-setoid), [`PT4Fin.IsFacet`](VERIFY-DEFINITIONS.md#def-pt4fin-isfacet), [`PT4.LocSch.Loc.pv`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc-pv), [`PT4.LocSch.hz`](VERIFY-DEFINITIONS.md#def-pt4-locsch-hz), [`PU6.IsFace`](VERIFY-DEFINITIONS.md#def-pu6-isface), [`PT4.LocSch.Eqv`](VERIFY-DEFINITIONS.md#def-pt4-locsch-eqv), [`PU6.IsCombIso`](VERIFY-DEFINITIONS.md#def-pu6-iscombiso), [`PU6.IsProjIso`](VERIFY-DEFINITIONS.md#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PT4.PapLay.A4`](VERIFY-DEFINITIONS.md#def-pt4-paplay-a4), [`PT4.PapLay.IsCap`](VERIFY-DEFINITIONS.md#def-pt4-paplay-iscap), [`PT4.PapLay.Rigid`](VERIFY-DEFINITIONS.md#def-pt4-paplay-rigid), [`PT4.Arith.Ell.F`](VERIFY-DEFINITIONS.md#def-pt4-arith-ell-f), [`PT4.PapLay.ConvexPolygon`](VERIFY-DEFINITIONS.md#def-pt4-paplay-convexpolygon), [`PT4.PapLay.Fits`](VERIFY-DEFINITIONS.md#def-pt4-paplay-fits), [`PT4.Arith.aff`](VERIFY-DEFINITIONS.md#def-pt4-arith-aff), [`PT4.PapLay.ev`](VERIFY-DEFINITIONS.md#def-pt4-paplay-ev), [`PT4.Arith.colSet`](VERIFY-DEFINITIONS.md#def-pt4-arith-colset), [`PT4.PapLay.fun_`](VERIFY-DEFINITIONS.md#def-pt4-paplay-fun), [`PT4.PapLay.IsFacet`](VERIFY-DEFINITIONS.md#def-pt4-paplay-isfacet), [`PT4.PapLay.Opn`](VERIFY-DEFINITIONS.md#def-pt4-paplay-opn), [`PT4.PapLay.vfun`](VERIFY-DEFINITIONS.md#def-pt4-paplay-vfun), [`PT4.PapForm.qx`](VERIFY-DEFINITIONS.md#def-pt4-papform-qx), [`PT4.Arith.eD`](VERIFY-DEFINITIONS.md#def-pt4-arith-ed), [`PT4.PapForm.pj`](VERIFY-DEFINITIONS.md#def-pt4-papform-pj), [`PT4.Arith.eX`](VERIFY-DEFINITIONS.md#def-pt4-arith-ex), [`PT4.Arith.eX'`](VERIFY-DEFINITIONS.md#def-pt4-arith-ex), [`PT4.Arith.eD'`](VERIFY-DEFINITIONS.md#def-pt4-arith-ed), [`PT4.PapForm.Dcol`](VERIFY-DEFINITIONS.md#def-pt4-papform-dcol), [`PT4.Arith.eC`](VERIFY-DEFINITIONS.md#def-pt4-arith-ec).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- The polytope in Lean is the one for the set `PT4.PapLay.C0`; the entry of Theorem 10.2 says how this set differs from the printed one.
-- The vertices of the polytope in Lean are in each field that contains the coordinates of c. For c = 0 they are rational, so for this polytope no projective image is needed.
+- The polytope in Lean is the printed one: $P(\mathcal C)$ for the printed set $\mathcal C_0$ (`PT4.PapForm.C0`) and the system of Proposition 12.23. `polytope_of_zero` names the system, the set of caps and the polytope in its statement.
+- `polytope_of_zero_over` gives the polytope $P'$ of the proof of Corollary 12.14: a projective image with vertices in a field that contains the coordinates of $c$. `power_polytope` is the case of the equation $y^m=0$, with rational vertices.
+- No separate reader compared the present form of these statements with the print.
 
 ### text of the proof of Corollary 12.14: rational vertices, and the classes of a projective image
 
@@ -1577,17 +1628,17 @@ theorem PT4.LocSys.polytope_of_zero {n r : ℕ} (g : Fin r → MvPolynomial (Fin
 
 **Status:** proved.
 
-**Lean theorem** `PT4.LocSys.polytope_of_zero` (file `Library/LocalSystems/PolytopeOfZero.lean`):
+**Lean theorem** `PT4.LocSys.polytope_of_zero_over` (file `Library/LocalSystems/PolytopeOfZero.lean`):
 
 ```lean
-theorem PT4.LocSys.polytope_of_zero {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : PT4.LocSco.IsoZ g c)
-  (N : ℕ) :
+theorem PT4.LocSys.polytope_of_zero_over {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ)
+  (hc : PT4.LocSco.IsoZ g c) (N : ℕ) (S : Subfield ℝ) (hS : ∀ (i : Fin n), c i ∈ S) :
   ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ),
     N < Fintype.card V ∧
       PU6.IsPolytope v ∧
         PU6.ProjectivelyUnique v ∧
           ¬PT4FlagP.IsPyramid v ∧
-            (∀ (S : Subfield ℝ), (∀ (i : Fin n), c i ∈ S) → ∀ (i : V) (k : Fin 4), v i k ∈ S) ∧
+            (∀ (i : V) (k : Fin 4), v i k ∈ S) ∧
               ∃ (F :
                 (A : Type) →
                   [inst : CommRing A] →
@@ -1601,12 +1652,43 @@ theorem PT4.LocSys.polytope_of_zero {n r : ℕ} (g : Fin r → MvPolynomial (Fin
 ```
 
 ```text
-'PT4.LocSys.polytope_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PT4.LocSys.polytope_of_zero_over' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
   - `PT4.LocSco.IsoZ g c` (named `hc`)
+  - `∀ (i : Fin n), c i ∈ S` (named `hS`)
+
+**Lean theorem** `PT4.LocSys.power_polytope` (file `Library/LocalSystems/PolytopeOfZero.lean`):
+
+```lean
+theorem PT4.LocSys.power_polytope (m : ℕ) (hm : 1 ≤ m) (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ),
+    N < Fintype.card V ∧
+      PU6.IsPolytope v ∧
+        PU6.ProjectivelyUnique v ∧
+          ¬PT4FlagP.IsPyramid v ∧
+            (∀ (i : V) (k : Fin 4), ∃ (q : ℚ), v i k = ↑q) ∧
+              ∃ (f :
+                (A : Type) →
+                  [inst : CommRing A] →
+                    [inst_1 : Algebra ℝ A] → (L : PT4.LocSch.Loc A) → { y : A // y ^ m = 0 } → PT4.LocSch.Def L v),
+                (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A),
+                    Function.Bijective (f A L)) ∧
+                  ∀ (A B : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] [inst_2 : CommRing B]
+                    [inst_3 : Algebra ℝ B] (LA : PT4.LocSch.Loc A) (LB : PT4.LocSch.Loc B) (φ : A →ₐ[ℝ] B)
+                    (hφ : ∀ (a : A), LB.π (φ a) = LA.π a) (y : { y : A // y ^ m = 0 }),
+                    PT4.LocSch.dmap φ hφ v (f A LA y) = f B LB (PT4.LocSb.powMap m φ y)
+```
+
+```text
+'PT4.LocSys.power_polytope' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `1 ≤ m` (named `hm`)
 
 **Lean theorem** `PT4.LocSys.classes_proj` (file `Library/LocalSystems/PolytopeOfZero.lean`):
 
@@ -1631,12 +1713,13 @@ theorem PT4.LocSys.classes_proj {V W : Type} {d : ℕ} {v : V → Fin d → ℝ}
 - Conditions of the statement itself:
   - `PU6.IsProjIso v w σ` (named `h`)
 
-**Definitions of the project:** [`PT4.LocSco.IsoZ`](VERIFY-DEFINITIONS.md#def-pt4-locsco-isoz), [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PT4FlagP.IsPyramid`](VERIFY-DEFINITIONS.md#def-pt4flagp-ispyramid), [`PT4.LocSch.Loc`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc), [`PT4.LocShp.Zr`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zr), [`PT4.LocSch.Def`](VERIFY-DEFINITIONS.md#def-pt4-locsch-def), [`PT4.LocShp.zrMap`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zrmap), [`PT4.LocSch.dmap`](VERIFY-DEFINITIONS.md#def-pt4-locsch-dmap), [`PU6.IsProjIso`](VERIFY-DEFINITIONS.md#def-pu6-isprojiso).
+**Definitions of the project:** [`PT4.LocSco.IsoZ`](VERIFY-DEFINITIONS.md#def-pt4-locsco-isoz), [`PT4.LocSch.Loc`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc), [`PT4.LocSch.Def`](VERIFY-DEFINITIONS.md#def-pt4-locsch-def), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PT4FlagP.IsPyramid`](VERIFY-DEFINITIONS.md#def-pt4flagp-ispyramid), [`PT4.LocSch.dmap`](VERIFY-DEFINITIONS.md#def-pt4-locsch-dmap), [`PT4.LocShp.Zr`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zr), [`PT4.LocShp.zrMap`](VERIFY-DEFINITIONS.md#def-pt4-locshp-zrmap), [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PT4.LocShp.pev`](VERIFY-DEFINITIONS.md#def-pt4-locshp-pev), [`PT4.LocSch.AReal`](VERIFY-DEFINITIONS.md#def-pt4-locsch-areal), [`PT4.LocSch.setoid`](VERIFY-DEFINITIONS.md#def-pt4-locsch-setoid), [`PT4Fin.IsFacet`](VERIFY-DEFINITIONS.md#def-pt4fin-isfacet), [`PT4.LocSch.Loc.pv`](VERIFY-DEFINITIONS.md#def-pt4-locsch-loc-pv), [`PT4.LocSch.hz`](VERIFY-DEFINITIONS.md#def-pt4-locsch-hz), [`PU6.IsFace`](VERIFY-DEFINITIONS.md#def-pu6-isface), [`PT4.LocSch.Eqv`](VERIFY-DEFINITIONS.md#def-pt4-locsch-eqv), [`PU6.IsCombIso`](VERIFY-DEFINITIONS.md#def-pu6-iscombiso), [`PU6.IsProjIso`](VERIFY-DEFINITIONS.md#def-pu6-isprojiso), [`PT4.LocSb.powMap`](VERIFY-DEFINITIONS.md#def-pt4-locsb-powmap).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- The polytope in Lean is the one for the set `PT4.PapLay.C0`; the entry of Theorem 10.2 says how this set differs from the printed one.
-- The vertices of the polytope in Lean are in each field that contains the coordinates of c. For c = 0 they are rational, so for this polytope no projective image is needed.
+- The polytope in Lean is the printed one: $P(\mathcal C)$ for the printed set $\mathcal C_0$ (`PT4.PapForm.C0`) and the system of Proposition 12.23. `polytope_of_zero` names the system, the set of caps and the polytope in its statement.
+- `polytope_of_zero_over` gives the polytope $P'$ of the proof of Corollary 12.14: a projective image with vertices in a field that contains the coordinates of $c$. `power_polytope` is the case of the equation $y^m=0$, with rational vertices.
+- No separate reader compared the present form of these statements with the print.
 
 ### 12.24, lemma
 
@@ -1830,6 +1913,62 @@ theorem UniquePolytopes.UsualForms.slack_infinitely_many (m : ℕ) (hm : 2 ≤ m
 
 **Status:** proved.
 
+**Lean theorem** `PT4.Ger.one_solution_printed` (file `UniquePolytopes/Remarks/OneSolution.lean`):
+
+```lean
+theorem PT4.Ger.one_solution_printed :
+  ∃ (c : ℕ),
+    ∀ (P : PT4.Sz.Prog),
+      ∀ x ∈ P.Sol,
+        (∀ y ∈ P.Sol, y = x) →
+          ∃ (V : Type) (x_1 : Fintype V) (v : V → Fin 4 → ℝ),
+            Fintype.card V ≤ c * (P.size + 1) ∧
+              PU6.IsPolytope v ∧
+                PU6.ProjectivelyUnique v ∧
+                  ¬PT4FlagP.IsPyramid v ∧
+                    ∀ (L : Subfield ℝ),
+                      (∃ (κ : Type) (x : Fintype κ) (w : κ → Fin 4 → ℝ) (σ : V ≃ κ),
+                          PU6.IsPolytope w ∧ PU6.IsCombIso v w σ ∧ ∀ (i : κ) (l : Fin 4), w i l ∈ L) ↔
+                        Subfield.closure (Set.range x) ≤ L
+```
+
+```text
+'PT4.Ger.one_solution_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `PT4.OneSol.printed_length` (file `Library/LinearSize/PrintedLength.lean`):
+
+```lean
+theorem PT4.OneSol.printed_length (P : PT4.Sz.Prog) (x : Fin P.n → ℝ) (hx : x ∈ P.Sol) (h1 : ∀ y ∈ P.Sol, y = x) :
+  ∃ (N1 : ℕ) (M1 : ℕ) (Y : Finset ℝ) (C₁ : Finset PT4.Arith.Ell) (C : Finset PT4.Arith.Ell) (p :
+    PT4.PapLay.Name (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) C → Fin 4 → ℝ),
+    N1 ≤ 2723 ∧
+      M1 ≤ 10 ^ 8 * (P.size + 1) ∧
+        PT4.PapLay.System N1 M1 Y C₁ ∧
+          (∀ (w : PT4.Arith.Ell), w ∈ C ↔ w ∈ PT4.PapForm.C0 N1 M1 Y ∨ w ∈ C₁) ∧
+            PT4.PapLay.IsP (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row C p ∧
+              Fintype.card (PT4.PapLay.Name (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) C) ≤ 6 * 10 ^ 8 * (P.size + 1) ∧
+                PU6.IsPolytope p ∧
+                  PU6.ProjectivelyUnique p ∧
+                    ¬PT4FlagP.IsPyramid p ∧
+                      ∀ (L : Subfield ℝ),
+                        (∃ (κ : Type) (x : Fintype κ) (w : κ → Fin 4 → ℝ),
+                            PU6.IsPolytope w ∧ PU6.CombEquiv p w ∧ ∀ (i : κ) (j : Fin 4), w i j ∈ L) ↔
+                          Subfield.closure (Set.range x) ≤ L
+```
+
+```text
+'PT4.OneSol.printed_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `x ∈ P.Sol` (named `hx`)
+  - `∀ y ∈ P.Sol, y = x` (named `h1`)
+
 **Lean theorem** `PT4.Ger.one_solution` (file `UniquePolytopes/Remarks/OneSolution.lean`):
 
 ```lean
@@ -1854,13 +1993,14 @@ theorem PT4.Ger.one_solution (P : PT4.Sz.Prog) (x : Fin P.n → ℝ) (hx : x ∈
   - `x ∈ P.Sol` (named `hx`)
   - `∀ y ∈ P.Sol, y = x` (named `h1`)
 
-**Definitions of the project:** [`PT4.Sz.Prog`](VERIFY-DEFINITIONS.md#def-pt4-sz-prog), [`PT4.Sz.Prog.Sol`](VERIFY-DEFINITIONS.md#def-pt4-sz-prog-sol), [`PT4.Sz.Prog.size`](VERIFY-DEFINITIONS.md#def-pt4-sz-prog-size), [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PT4FlagP.IsPyramid`](VERIFY-DEFINITIONS.md#def-pt4flagp-ispyramid), [`PU6.IsCombIso`](VERIFY-DEFINITIONS.md#def-pu6-iscombiso).
+**Definitions of the project:** [`PT4.Sz.Prog`](VERIFY-DEFINITIONS.md#def-pt4-sz-prog), [`PT4.Sz.Prog.Sol`](VERIFY-DEFINITIONS.md#def-pt4-sz-prog-sol), [`PT4.Sz.Prog.size`](VERIFY-DEFINITIONS.md#def-pt4-sz-prog-size), [`PU6.IsPolytope`](VERIFY-DEFINITIONS.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](VERIFY-DEFINITIONS.md#def-pu6-projectivelyunique), [`PT4FlagP.IsPyramid`](VERIFY-DEFINITIONS.md#def-pt4flagp-ispyramid), [`PU6.IsCombIso`](VERIFY-DEFINITIONS.md#def-pu6-iscombiso), [`PU6.IsFace`](VERIFY-DEFINITIONS.md#def-pu6-isface), [`PU6.IsProjIso`](VERIFY-DEFINITIONS.md#def-pu6-isprojiso), [`PT4Fin.IsFacet`](VERIFY-DEFINITIONS.md#def-pt4fin-isfacet), [`PT4.PapLay.Name`](VERIFY-DEFINITIONS.md#def-pt4-paplay-name), [`PT4.Arith.mm`](VERIFY-DEFINITIONS.md#def-pt4-arith-mm), [`PU6.CombEquiv`](VERIFY-DEFINITIONS.md#def-pu6-combequiv), [`PT4.PapLay.System`](VERIFY-DEFINITIONS.md#def-pt4-paplay-system), [`PT4.Arith.col`](VERIFY-DEFINITIONS.md#def-pt4-arith-col), [`PT4.PapLay.IsP`](VERIFY-DEFINITIONS.md#def-pt4-paplay-isp), [`PT4.Arith.nn`](VERIFY-DEFINITIONS.md#def-pt4-arith-nn), [`PT4.Arith.Ell`](VERIFY-DEFINITIONS.md#def-pt4-arith-ell), [`PT4.PapForm.C0`](VERIFY-DEFINITIONS.md#def-pt4-papform-c0), [`PT4.PapLay.row`](VERIFY-DEFINITIONS.md#def-pt4-paplay-row), [`PT4.PapLay.A4`](VERIFY-DEFINITIONS.md#def-pt4-paplay-a4), [`PT4.PapLay.IsCap`](VERIFY-DEFINITIONS.md#def-pt4-paplay-iscap), [`PT4.PapLay.Rigid`](VERIFY-DEFINITIONS.md#def-pt4-paplay-rigid), [`PT4.Arith.Ell.F`](VERIFY-DEFINITIONS.md#def-pt4-arith-ell-f), [`PT4.PapLay.ConvexPolygon`](VERIFY-DEFINITIONS.md#def-pt4-paplay-convexpolygon), [`PT4.PapLay.Fits`](VERIFY-DEFINITIONS.md#def-pt4-paplay-fits), [`PT4.Arith.aff`](VERIFY-DEFINITIONS.md#def-pt4-arith-aff), [`PT4.PapLay.ev`](VERIFY-DEFINITIONS.md#def-pt4-paplay-ev), [`PT4.Arith.colSet`](VERIFY-DEFINITIONS.md#def-pt4-arith-colset), [`PT4.PapLay.fun_`](VERIFY-DEFINITIONS.md#def-pt4-paplay-fun), [`PT4.PapLay.IsFacet`](VERIFY-DEFINITIONS.md#def-pt4-paplay-isfacet), [`PT4.PapLay.Opn`](VERIFY-DEFINITIONS.md#def-pt4-paplay-opn), [`PT4.PapLay.vfun`](VERIFY-DEFINITIONS.md#def-pt4-paplay-vfun), [`PT4.PapForm.qx`](VERIFY-DEFINITIONS.md#def-pt4-papform-qx), [`PT4.Arith.eD`](VERIFY-DEFINITIONS.md#def-pt4-arith-ed), [`PT4.PapForm.pj`](VERIFY-DEFINITIONS.md#def-pt4-papform-pj), [`PT4.Arith.eX`](VERIFY-DEFINITIONS.md#def-pt4-arith-ex), [`PT4.Arith.eX'`](VERIFY-DEFINITIONS.md#def-pt4-arith-ex), [`PT4.Arith.eD'`](VERIFY-DEFINITIONS.md#def-pt4-arith-ed), [`PT4.PapForm.Dcol`](VERIFY-DEFINITIONS.md#def-pt4-papform-dcol), [`PT4.Arith.eC`](VERIFY-DEFINITIONS.md#def-pt4-arith-ec).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Statement reader: STRONGER. The constant is explicit: at most $53785B+111373$ vertices.
+- `one_solution_printed` is the printed statement with the printed proof. No separate reader compared this statement with the print.
+- `printed_length` says more about its polytope: it is $P(\mathcal C)$ for the printed set $\mathcal C_0$ and an arithmetic system with $N_1\le2723$ and $M_1\le10^8(B+1)$. The constant is $6\cdot10^8$; the paper gives no number. In Lean a name that is used several times is formed again each time, so the constant is larger than necessary.
+- `one_solution` is a second theorem with another polytope and a better constant: at most $53785B+111373$ vertices. Statement reader for this theorem: STRONGER.
 - `P.size` counts the unknowns and the conditions of the system `P`, and `P.Sol` is the set of its real solutions.
-- The polytope in Lean is not the one of the printed proof: that proof makes the polytope from another list of caps. Both have the properties in the statement.
 
 ### 12.26, proposition
 
@@ -2432,7 +2572,7 @@ def UniquePolytopes.Challenge.Theorem_1_1_version_1 : Prop :=
 - `col` and `row` say that `S` meets each column and each row. The paper derives this from (S1) and (S2); in Lean it is a part of the definition.
 - If `Adm m n O S` holds, then (S1), (S2) and (S3) hold for $S(\mathcal K)$, because $S\subseteq S(\mathcal K)$. This is `of_adm` in `AsPrinted.lean`.
 - A site `(x, z)` is the vector `site (x, z)` $=(1,x,x^2,z,z^2)$, and a function $c_0+c_1x+c_2x^2+c_3z+c_4z^2$ is the vector of its five coefficients. `pts m n S` is the set $E(\mathcal K)$ (for `S` in place of $S(\mathcal K)$), and `sel m n O` is the set of the basic functions.
-- `Section14.Admissible` in `AsPrinted.lean` is the printed definition, for the full set $S(\mathcal K)$ (`Section14.S`). `adm_of` and `of_adm` there show that it gives `Adm` for this set, and that `Adm` for any set of sites gives it. An AI system wrote this definition from the print. No separate reader has compared the two definitions with the print.
+- `Section14.Admissible` in `AsPrinted.lean` is the printed definition, for the full set $S(\mathcal K)$ (`Section14.S`). `adm_of` and `of_adm` there show that it gives `Adm` for this set, and that `Adm` for any set of sites gives it. An AI system wrote this definition from the print. Separate AI readers of two model families compared `Section14.Admissible` with the print, without its name and without the proofs, among altered statements. Both said that it is the printed one. They did not read `Adm`.
 
 ### 14.2, lemma
 
@@ -2502,7 +2642,7 @@ theorem RatPU.B0_adm (m n : ℤ) (O : Finset (ℤ × ℤ)) (S : Set (ℤ × ℤ)
 - `H` is the set of the basic functions. In `DualData X F H` the fields `nonneg`, `pos` and `rank` say that each function in `H` is extreme: it is non-negative at the forms in `X`, positive at one of them, and the forms at which it is $0$ have the common kernel spanned by it. `indep` says that no two functions in `H` are proportional, and `span` says that they span the space.
 - The theorem also has the number $m+n+10+|\mathcal K|$ of the basic functions, which the paper counts in the text before the lemma.
 - The set of sites can be smaller than $S(\mathcal K)$; see Definition 14.1.
-- `Section14.lemma_14_2` in `AsPrinted.lean` is the printed lemma, and `Section14.count` is the number of the basic functions. An AI system wrote this statement from the print, and Lean proved it from the theorems of `Library/Rational/`. No separate reader has compared it with the print.
+- `Section14.lemma_14_2` in `AsPrinted.lean` is the printed lemma, and `Section14.count` is the number of the basic functions. An AI system wrote this statement from the print, and Lean proved it from the theorems of `Library/Rational/`. Separate AI readers of two model families compared this statement with the print, without its name and without the proofs, among altered statements. Both said that it is the printed one.
 
 ### 14.3, theorem
 
@@ -2584,7 +2724,7 @@ theorem RatPU.partB_dual_proved (X F : Set RatPU.Z5) (H : Finset RatPU.Z5) (hR :
 - The set of sites can be smaller than $S(\mathcal K)$; see Definition 14.1.
 - A separate AI reader compared `partA_proved` with the statement in words in its comment: FAITHFUL. The comment was made more exact after this reading; the Lean statement did not change.
 - Credit: the integer grid, the functions with a centre, the five special functions and the main steps of the reconstruction are due to A. S. Ziegler, *Infinitely many projectively unique polytopes in every dimension at least four*, preprint, version 1, 27 December 2026, doi:10.5281/zenodo.25697872, Sections 2 and 3. Here the roles of vertices and facets are exchanged, as in Section 14 of the paper.
-- `Section14.theorem_14_3` in `AsPrinted.lean` is the whole printed theorem: rational coefficients, the linear bijection, the positive multiples, the number of the vertices, rational coordinates and projective uniqueness. An AI system wrote this statement from the print, and Lean proved it from the theorems of `Library/Rational/`. No separate reader has compared it with the print.
+- `Section14.theorem_14_3` in `AsPrinted.lean` is the whole printed theorem: rational coefficients, the linear bijection, the positive multiples, the number of the vertices, rational coordinates and projective uniqueness. An AI system wrote this statement from the print, and Lean proved it from the theorems of `Library/Rational/`. Separate AI readers of two model families compared this statement with the print, without its name and without the proofs, among altered statements. Both said that it is the printed one.
 
 ### 14.4, lemma
 
@@ -2623,7 +2763,7 @@ def UniquePolytopes.AsPrinted.Section14.Lemma_14_4 : Prop :=
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - The four contacts are those of `Section14.contacts`, in the order of Table 14.1. In `Library/Rational/` these identities are a step inside the proof of `partA_proved`.
-- An AI system wrote this statement from the print, and Lean proved it from the theorems of `Library/Rational/`. No separate reader has compared it with the print.
+- An AI system wrote this statement from the print, and Lean proved it from the theorems of `Library/Rational/`. Separate AI readers of two model families compared this statement with the print, without its name and without the proofs, among altered statements. Both said that it is the printed one.
 
 ### 14.5, proposition
 
@@ -2936,7 +3076,7 @@ theorem RatPU.Os_card {m : ℤ} (hm : 71 ≤ m) {j : ℕ} (hj : j ≤ 2) : ↑(R
 - A script outside this repository compared the tables: the centres and the further functions of `Library/Rational/Tables.lean` and the first $132$ values $b(a)$ of `Library/Rational/LargeNumbers.lean` are those of Tables 14.2 to 14.4, in the same order, and `R25` and `R32` are the full sets $S(\mathcal K_{25})$ and $S(\mathcal K_{32})$, with $286$ and $546$ sites. `AsPrinted.lean` now has these equalities in Lean.
 - Part (c) is `fam_adm` and `Os_card`: the set `Os m j` is admissible and has $2m-5+j$ centres. With `B0_adm` it has $m+58+10+2m-5+j=3m+63+j$ basic functions.
 - `Has N` says that there are such an admissible set and a set of $N$ functions as in Theorem 14.3. `partB_finite_proved` and `partB_family_proved` have the conclusion that the proof of Theorem 1.1 uses: `Has N` for $105\le N\le275$ and for $N\ge276$.
-- `Section14.prop_14_5_a`, `prop_14_5_b` and `prop_14_5_c` in `AsPrinted.lean` are the three printed parts with the printed tables. Lean checks there that the centres and the functions are those of `Library/Rational/Tables.lean`, and that the listed sites are the full sets $S(\mathcal K_{25})$ and $S(\mathcal K_{32})$. `b58_exists` says that there is a function $b(a)$ as in the last row of Table 14.2. An AI system wrote these statements; the numbers of the tables came from the source of the paper by a script. No separate reader has compared them with the print.
+- `Section14.prop_14_5_a`, `prop_14_5_b` and `prop_14_5_c` in `AsPrinted.lean` are the three printed parts with the printed tables. Lean checks there that the centres and the functions are those of `Library/Rational/Tables.lean`, and that the listed sites are the full sets $S(\mathcal K_{25})$ and $S(\mathcal K_{32})$. `b58_exists` says that there is a function $b(a)$ as in the last row of Table 14.2. An AI system wrote these statements; the numbers of the tables came from the source of the paper by a script. Separate AI readers of two model families compared these statements with the print, without their names and without the proofs, among altered statements. Both said that they are the printed ones.
 
 ### Section 14: formulas and Table 14.1, formulas (14.1), (14.3), (14.5), (14.9), (14.10) and Table 14.1
 
@@ -2991,6 +3131,27 @@ def UniquePolytopes.AsPrinted.Section14.Eq_14_3 : Prop :=
 
 ```text
 'UniquePolytopes.AsPrinted.Section14.eq_14_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.AsPrinted.Section14.eq_14_3_real` (file `UniquePolytopes/AsPrintedForms.lean`):
+
+```lean
+theorem UniquePolytopes.AsPrinted.Section14.eq_14_3_real : UniquePolytopes.AsPrinted.Section14.Eq_14_3_real
+
+def UniquePolytopes.AsPrinted.Section14.Eq_14_3_real : Prop :=
+∀ (m n : ℤ) (a b A B L : ℝ) (F : UniquePolytopes.AsPrinted.Section14.Fn),
+  (∀ (x z : ℝ), UniquePolytopes.AsPrinted.Section14.ev F x z = A * (2 * x - a) ^ 2 + B * (2 * z - b) ^ 2 - L) →
+    UniquePolytopes.AsPrinted.Section14.rhoM F = 4 * A * (1 + a) ∧
+      UniquePolytopes.AsPrinted.Section14.rhoP m F = 4 * A * (2 * ↑m + 1 - a) ∧
+        UniquePolytopes.AsPrinted.Section14.sigM F = 4 * B * (1 + b) ∧
+          UniquePolytopes.AsPrinted.Section14.sigP n F = 4 * B * (2 * ↑n + 1 - b)
+```
+
+```text
+'UniquePolytopes.AsPrinted.Section14.eq_14_3_real' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
@@ -3094,12 +3255,127 @@ def UniquePolytopes.AsPrinted.Section14.Table_14_1 : Prop :=
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`UniquePolytopes.AsPrinted.Section14.Eq_14_1`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-1), [`UniquePolytopes.AsPrinted.Section14.sigP`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-sigp), [`UniquePolytopes.AsPrinted.Section14.rhoP`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-rhop), [`UniquePolytopes.AsPrinted.Section14.Fn`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.ev`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-ev), [`UniquePolytopes.AsPrinted.Section14.sigM`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-sigm), [`UniquePolytopes.AsPrinted.Section14.rhoM`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-rhom), [`UniquePolytopes.AsPrinted.Section14.Eq_14_3`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-3), [`UniquePolytopes.AsPrinted.Section14.q`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-q), [`UniquePolytopes.AsPrinted.Section14.Eq_14_5`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-5), [`UniquePolytopes.AsPrinted.Section14.w`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-w), [`UniquePolytopes.AsPrinted.Section14.r`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-r), [`UniquePolytopes.AsPrinted.Section14.Dl`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-dl), [`UniquePolytopes.AsPrinted.Section14.R`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-r-capital), [`UniquePolytopes.AsPrinted.Section14.Eq_14_9`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-9), [`UniquePolytopes.AsPrinted.Section14.ws`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-ws), [`UniquePolytopes.AsPrinted.Section14.Eq_14_10`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-10), [`UniquePolytopes.AsPrinted.Section14.Table_14_1`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-table-14-1), [`UniquePolytopes.AsPrinted.Section14.contacts`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-contacts).
+**Definitions of the project:** [`UniquePolytopes.AsPrinted.Section14.Eq_14_1`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-1), [`UniquePolytopes.AsPrinted.Section14.sigP`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-sigp), [`UniquePolytopes.AsPrinted.Section14.rhoP`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-rhop), [`UniquePolytopes.AsPrinted.Section14.Fn`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.ev`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-ev), [`UniquePolytopes.AsPrinted.Section14.sigM`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-sigm), [`UniquePolytopes.AsPrinted.Section14.rhoM`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-rhom), [`UniquePolytopes.AsPrinted.Section14.Eq_14_3`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-3), [`UniquePolytopes.AsPrinted.Section14.q`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-q), [`UniquePolytopes.AsPrinted.Section14.Eq_14_3_real`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-3-real), [`UniquePolytopes.AsPrinted.Section14.Eq_14_5`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-5), [`UniquePolytopes.AsPrinted.Section14.w`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-w), [`UniquePolytopes.AsPrinted.Section14.r`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-r), [`UniquePolytopes.AsPrinted.Section14.Dl`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-dl), [`UniquePolytopes.AsPrinted.Section14.R`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-r-capital), [`UniquePolytopes.AsPrinted.Section14.Eq_14_9`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-9), [`UniquePolytopes.AsPrinted.Section14.ws`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-ws), [`UniquePolytopes.AsPrinted.Section14.Eq_14_10`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-10), [`UniquePolytopes.AsPrinted.Section14.Table_14_1`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-table-14-1), [`UniquePolytopes.AsPrinted.Section14.contacts`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-contacts).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - The formulas are named by their printed numbers. (14.1) has the end forms and also their form as differences. Formulas (14.2) and (14.4) are part of the definitions `Section14.basic` and `Section14.w`.
+- Formula (14.3) has two statements. `eq_14_3_real` is the printed formula: the numbers $a,b,A,B,L$ are any real numbers, because the print puts no condition on them. `eq_14_3` is the case of integers, which the proof of `table_14_1` uses.
 - `table_14_1` says that each of the five functions is $0$ at its four contacts and at the end forms that the table lists, and positive at the other end forms (the quoted sentence).
 - (14.9) and (14.10) are for $n=58$ and $m\ge71$, as in the proof of Proposition 14.5 (c).
-- Not stated: the formulas (14.6), (14.7) and (14.8), which are steps in the proof of Theorem 14.3.
-- An AI system wrote these statements from the print, and Lean proved them from the theorems of `Library/Rational/`. No separate reader has compared them with the print.
+- The next entry has the formulas (14.6), (14.7) and (14.8).
+- An AI system wrote these statements from the print, and Lean proved them from the theorems of `Library/Rational/`. Separate AI readers of two model families compared these statements with the print, without their names and without the proofs, among altered statements. Both said that they are the printed ones, with one exception: one family found that `eq_14_3` is formula (14.3) for integers $a,b,A,B,L$ only, and the print does not restrict these numbers. `eq_14_3_real` was written after this finding. No separate reader has compared it with the print.
+
+### Section 14: formulas (14.6), (14.7) and (14.8), steps in the proof of Theorem 14.3
+
+**Informal statement** (printed text):
+
+> For $F\in\mathcal G$ let $F'\in\mathbb R^5$ be the vector of the corresponding vertex of $Q$. [...] So there is a linear form $\varepsilon'$ on $\mathbb R^5$ that defines the corresponding face of $Q$. This means that
+> $\varepsilon'(F')=0$ if $\varepsilon(F)=0$, $\quad\varepsilon'(F')>0$ if $\varepsilon(F)>0\quad(F\in\mathcal G)$. (14.6)
+>
+> There is a linear bijection $g$ from the space $\mathcal F^*$ of linear forms on $\mathcal F$ to $W$ such that $\varepsilon'$ is a positive multiple of $g(\varepsilon)$ for each $\varepsilon\in E$. (14.7)
+>
+> Thus there is one number $\kappa$ with $e_{i-1}+e_{i+1}=\kappa e_i\ (1\le i\le m-2)$, $\ e_{i-2}+e_{i+2}=(\kappa^2-2)e_i\ (2\le i\le m-3)$. (14.8)
+> We have $\kappa\ne-1$. For the rows we get (14.8) for the $f_i$, with a number $\kappa'\ne-1$.
+
+**Status:** proved.
+
+**Lean theorem** `UniquePolytopes.AsPrinted.Section14.eq_14_6` (file `UniquePolytopes/AsPrintedForms.lean`):
+
+```lean
+theorem UniquePolytopes.AsPrinted.Section14.eq_14_6 : UniquePolytopes.AsPrinted.Section14.Eq_14_6
+
+def UniquePolytopes.AsPrinted.Section14.Eq_14_6 : Prop :=
+∀ (m n : ℤ) (K : Finset (ℤ × ℤ)),
+  UniquePolytopes.AsPrinted.Section14.Admissible m n K →
+    ∀ (G : Finset UniquePolytopes.AsPrinted.Section14.Fn),
+      UniquePolytopes.AsPrinted.Section14.Choice m n K G →
+        ∀ (e : UniquePolytopes.AsPrinted.Section14.Fn ≃ₗ[ℝ] Fin 5 → ℝ) (P : Set (Fin 4 → ℝ))
+          (p : UniquePolytopes.AsPrinted.Section14.Fn → Fin 4 → ℝ),
+          UniquePolytopes.AsPrinted.Section14.IsPG G e P p →
+            ∀ (Q : Set (Fin 4 → ℝ)),
+              UniquePolytopes.AsPrinted.IsPolytope Q →
+                ∀ (φ : UniquePolytopes.AsPrinted.FaceLattice P ≃o UniquePolytopes.AsPrinted.FaceLattice Q),
+                  ∃ (q : UniquePolytopes.AsPrinted.Section14.Fn → Fin 4 → ℝ),
+                    Set.BijOn q (↑G) (UniquePolytopes.AsPrinted.Vertices Q) ∧
+                      (∀ F ∈ G, ∃ (A : UniquePolytopes.AsPrinted.FaceLattice P), ↑A = {p F} ∧ ↑(φ A) = {q F}) ∧
+                        ∃ (ε' : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn → Module.Dual ℝ (Fin 5 → ℝ)),
+                          UniquePolytopes.AsPrinted.Section14.Signs m n K (↑G)
+                              (fun (F : UniquePolytopes.AsPrinted.Section14.Fn) ↦
+                                UniquePolytopes.AsPrinted.lift (q F))
+                              ε' ∧
+                            ∀ (ε : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn),
+                              ⇑ε ∈ UniquePolytopes.AsPrinted.Section14.E m n K →
+                                (∀ y ∈ Q, 0 ≤ (ε' ε) (UniquePolytopes.AsPrinted.lift y)) ∧
+                                  ∃ (A : UniquePolytopes.AsPrinted.FaceLattice P),
+                                    ↑A = {x : Fin 4 → ℝ | x ∈ P ∧ ε (e.symm (UniquePolytopes.AsPrinted.lift x)) = 0} ∧
+                                      ↑(φ A) = {y : Fin 4 → ℝ | y ∈ Q ∧ (ε' ε) (UniquePolytopes.AsPrinted.lift y) = 0}
+```
+
+```text
+'UniquePolytopes.AsPrinted.Section14.eq_14_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.AsPrinted.Section14.eq_14_7` (file `UniquePolytopes/AsPrintedForms.lean`):
+
+```lean
+theorem UniquePolytopes.AsPrinted.Section14.eq_14_7 : UniquePolytopes.AsPrinted.Section14.Eq_14_7
+
+def UniquePolytopes.AsPrinted.Section14.Eq_14_7 : Prop :=
+∀ (m n : ℤ) (K : Finset (ℤ × ℤ)),
+  UniquePolytopes.AsPrinted.Section14.Admissible m n K →
+    ∀ (F' : UniquePolytopes.AsPrinted.Section14.Fn → Fin 5 → ℝ)
+      (ε' : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn → Module.Dual ℝ (Fin 5 → ℝ)),
+      UniquePolytopes.AsPrinted.Section14.Signs m n K (UniquePolytopes.AsPrinted.Section14.basic m n K) F' ε' →
+        ∃ (g : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn ≃ₗ[ℝ] Module.Dual ℝ (Fin 5 → ℝ)),
+          ∀ (ε : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn),
+            ⇑ε ∈ UniquePolytopes.AsPrinted.Section14.E m n K → ∃ (c : ℝ), 0 < c ∧ ε' ε = c • g ε
+```
+
+```text
+'UniquePolytopes.AsPrinted.Section14.eq_14_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `UniquePolytopes.AsPrinted.Section14.eq_14_8` (file `UniquePolytopes/AsPrintedForms.lean`):
+
+```lean
+theorem UniquePolytopes.AsPrinted.Section14.eq_14_8 : UniquePolytopes.AsPrinted.Section14.Eq_14_8
+
+def UniquePolytopes.AsPrinted.Section14.Eq_14_8 : Prop :=
+∀ (m n : ℤ) (K : Finset (ℤ × ℤ)),
+  UniquePolytopes.AsPrinted.Section14.Admissible m n K →
+    ∀ (F' : UniquePolytopes.AsPrinted.Section14.Fn → Fin 5 → ℝ)
+      (ε' : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn → Module.Dual ℝ (Fin 5 → ℝ)),
+      UniquePolytopes.AsPrinted.Section14.Signs m n K (UniquePolytopes.AsPrinted.Section14.basic m n K) F' ε' →
+        ∀ s₀ ∈ UniquePolytopes.AsPrinted.Section14.S m n K,
+          (∃ (p : ℤ → Module.Dual ℝ (Fin 5 → ℝ)) (q : ℤ → Module.Dual ℝ (Fin 5 → ℝ)),
+              UniquePolytopes.AsPrinted.Section14.Split m n K F' ε' s₀ p q) ∧
+            ∀ (p q : ℤ → Module.Dual ℝ (Fin 5 → ℝ)),
+              UniquePolytopes.AsPrinted.Section14.Split m n K F' ε' s₀ p q →
+                (∃ (κ : ℝ), κ ≠ -1 ∧ UniquePolytopes.AsPrinted.Section14.Recurrence m p κ) ∧
+                  ∃ (κ' : ℝ), κ' ≠ -1 ∧ UniquePolytopes.AsPrinted.Section14.Recurrence n q κ'
+```
+
+```text
+'UniquePolytopes.AsPrinted.Section14.eq_14_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Definitions of the project:** [`UniquePolytopes.AsPrinted.Section14.Eq_14_6`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-6), [`UniquePolytopes.AsPrinted.Section14.Admissible`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-admissible), [`UniquePolytopes.AsPrinted.FaceLattice`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-facelattice), [`UniquePolytopes.AsPrinted.lift`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-lift), [`UniquePolytopes.AsPrinted.Section14.Signs`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-signs), [`UniquePolytopes.AsPrinted.Section14.IsPG`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-ispg), [`UniquePolytopes.AsPrinted.Section14.Choice`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-choice), [`UniquePolytopes.AsPrinted.Section14.Fn`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.E`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-e), [`UniquePolytopes.AsPrinted.IsFace`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-isface), [`UniquePolytopes.AsPrinted.IsPolytope`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-ispolytope), [`UniquePolytopes.AsPrinted.Vertices`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-vertices), [`UniquePolytopes.AsPrinted.Section14.R`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-r-capital), [`UniquePolytopes.AsPrinted.Section14.ThreeCorners`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-threecorners), [`UniquePolytopes.AsPrinted.Section14.contacts`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-contacts), [`UniquePolytopes.AsPrinted.Section14.S`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-s), [`UniquePolytopes.AsPrinted.Section14.r`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-r), [`UniquePolytopes.AsPrinted.Section14.IsCentre`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-iscentre), [`UniquePolytopes.AsPrinted.Section14.w`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-w), [`UniquePolytopes.AsPrinted.Section14.ws`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-ws), [`UniquePolytopes.AsPrinted.Section14.Dl`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-dl), [`UniquePolytopes.AsPrinted.Section14.q`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-q), [`UniquePolytopes.AsPrinted.Section14.basic`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-basic), [`UniquePolytopes.AsPrinted.Section14.NoTwoProportional`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-notwoproportional), [`UniquePolytopes.AsPrinted.Section14.Extreme`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-extreme), [`UniquePolytopes.AsPrinted.Section14.ev`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-ev), [`UniquePolytopes.AsPrinted.Section14.Proportional`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-proportional), [`UniquePolytopes.AsPrinted.Section14.sigP`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-sigp), [`UniquePolytopes.AsPrinted.Section14.rhoP`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-rhop), [`UniquePolytopes.AsPrinted.Section14.sigM`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-sigm), [`UniquePolytopes.AsPrinted.Section14.rhoM`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-rhom), [`UniquePolytopes.AsPrinted.Section14.Eq_14_7`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-7), [`UniquePolytopes.AsPrinted.Section14.Eq_14_8`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-eq-14-8), [`UniquePolytopes.AsPrinted.Section14.Recurrence`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-recurrence), [`UniquePolytopes.AsPrinted.Section14.Split`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-split), [`UniquePolytopes.AsPrinted.Section14.rhoMForm`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-rhomform), [`UniquePolytopes.AsPrinted.Section14.normSite`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-normsite), [`UniquePolytopes.AsPrinted.Section14.sigMForm`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-sigmform), [`UniquePolytopes.AsPrinted.Section14.rhoPForm`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-rhopform), [`UniquePolytopes.AsPrinted.Section14.sigPForm`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-sigpform), [`UniquePolytopes.AsPrinted.Section14.siteForm`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-siteform), [`UniquePolytopes.AsPrinted.Section14.oneFn`](VERIFY-DEFINITIONS.md#def-uniquepolytopes-asprinted-section14-onefn).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `Eq_14_6` is for each polytope $P(\mathcal G)$ with the two bijections of Theorem 14.3 (`IsPG`). The printed one, the convex hull of the points $F/\Lambda(F)$, is one of them, and `pg_exists` says that there is one. The form $\varepsilon'$ is non-negative on $Q$ and is $0$ on exactly the face of $Q$ that corresponds to the face of $P(\mathcal G)$ at which $\varepsilon$ is $0$.
+- `Eq_14_7` and `Eq_14_8` are for all vectors $F'$ and forms $\varepsilon'$ that satisfy (14.6) for the basic functions. The paper has them for the vectors of a polytope $Q$ and says that the proof uses (14.6) only for the basic functions. So the Lean statements say more.
+- In `Eq_14_8` the vectors $p_x\in R$ and $q_z\in T$ are given by the properties that Step 3 of the printed proof has for them (`Split`): they exist, and the formula holds for each choice of them. The numbers $\kappa$ and $\kappa'$ are not $-1$.
+- `E_linear` says that each element of $E(\mathcal K)$ is a linear form, so "for each linear form in $E(\mathcal K)$" leaves out nothing.
+- The Lean proofs take another order than the print. (14.7) comes from `RatPU.partA_proved`, whose proof follows the printed steps, and (14.8) then comes from (14.7), with $\kappa=\kappa'=2$. The printed order, first an unknown number and then the value $2$, is in `RatPU.chain` and `RatPU.two` (`Library/Rational/OnePlane.lean`).
+- An AI system wrote these statements from the print, and the same system wrote the proofs. It then made 10 planted changes, each in one definition or statement, and with each of them a proof failed. Separate AI readers of two model families compared these statements with the print, without their names and without the proofs, among altered statements. Both said that they are the printed ones.

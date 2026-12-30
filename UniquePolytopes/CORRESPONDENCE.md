@@ -3,7 +3,7 @@
 Paper: *Projectively unique polytopes in every dimension at least four: their number and their fields of realization*. The numbers are the printed ones.
 
 For each numbered statement: the printed text, the Lean statement, and every difference between them. The full files are `Statements.lean`
-(the numbered statements), the folder `Remarks/` (Propositions 7.1, 11.3 to 11.6 and 12.10, Corollaries 12.11 and 12.12, parts of Propositions 12.7 and 12.8, the remarks, the printed form of the definitions, and claims in the text), `Separate.lean` (Theorem 1.2 and Proposition 11.6), `PrintedCompletion.lean` (Theorem 10.2 for the printed set of caps), `UsualForms.lean` (the definitions in their usual form), `RationalVertexNumbers.lean` (Theorem 1.1), `AsPrinted.lean` (Theorem 1.1 and Section 14 in the words of the paper) and `Challenge.lean` (the main theorems, stated from Mathlib definitions only).
+(the numbered statements), the folder `Remarks/` (Propositions 7.1, 11.3 to 11.6 and 12.10, Corollaries 12.11 and 12.12, parts of Propositions 12.7 and 12.8, the remarks, the printed form of the definitions, and claims in the text), `Separate.lean` (Theorem 1.2 and Proposition 11.6), `PrintedCompletion.lean` (Theorem 10.2 for the printed set of caps), `UsualForms.lean` (the definitions in their usual form), `RationalVertexNumbers.lean` (Theorem 1.1), `AsPrinted.lean` (Theorem 1.1 and Section 14 in the words of the paper), `AsPrintedForms.lean` (formulas (14.6) to (14.8), and (14.3) for real coefficients) and `Challenge.lean` (the main theorems, stated from Mathlib definitions only).
 `CLAIMS.tsv` is the same list as a table. "Proved" means that the theorem compiles without `sorry` and uses the axioms `propext`, `Classical.choice` and
 `Quot.sound` only; see `AXIOMS.txt`. These statements have published theorems as hypotheses, and no other statement of the folder uses them:
 
@@ -3512,7 +3512,7 @@ Notes:
 
 - Statement reader: (a) SAME. (b) STRONGER: one rational system serves all choices of the forms, of the five vertices and of the tree.
 - `Norm v a b T` is a choice of the forms, of the five vertices and of the tree. `germ_zero` says also that such a choice exists for each choice of the forms. In `germ_conv` "not a pyramid" is used only for this existence, so it is not a hypothesis.
-- The proof of `germ_zero` in Lean uses the systems and the polytopes that this repository uses for Theorem 1.4. The printed proof makes the systems in a different way, and each facet that is not the facet of an open cell has four vertices there. The steps of the printed proof have Lean proofs of their own: Lemmas 12.17, 12.18, 12.20, 12.21 and 12.22 and Propositions 12.19 and 12.23; see their entries below.
+- The proof of `germ_zero` in Lean is the printed one: Lemma 12.20, Proposition 12.23, the polytope $P(\mathcal C)$ of Theorem 10.2 for the printed set $\mathcal C_0$, and Proposition 12.19. See the entries of these results and of the polytope of an isolated zero below.
 
 ### Section 1: the theorem on local structure, and the example after it
 
@@ -3634,7 +3634,7 @@ Notes:
 
 - Second reading: SAME.
 - The set $\mathcal C_0$ is the printed one, `PT4.PapForm.C0`. The hypothesis `hC` says that `C` is its union with $\mathcal C_1$; `exists_union` shows that this finite set exists. There is no condition on $Y$.
-- `four_vertices_numbers` (file `Library/LocalSystems/FourVerticesSystem.lean`) is the same statement for the set `PT4.PapLay.C0`, in which the rows of the caps $D'_x$ depend on the number of the column $x$. The polytope of an isolated zero below uses that set.
+- `four_vertices_numbers` (file `Library/LocalSystems/FourVerticesSystem.lean`) is the same statement for the set `PT4.PapLay.C0`, in which the rows of the caps $D'_x$ depend on the number of the column $x$. No other entry of Section 12 uses that set.
 - `System` is the definition of an arithmetic system, and `A5` is (A5).
 
 ### Proposition 12.19 (`prop:local`): classes of realizations and families of points
@@ -3664,7 +3664,7 @@ Notes:
 
 - Second reading: SAME: the set $\mathcal C_0$, the families, the condition (12.14), the classes, "bijective" and "natural" agree.
 - The set $\mathcal C_0$ is the printed one, `PT4.PapForm.C0`. The hypothesis `hC` says that `C` is its union with $\mathcal C_1$; `exists_union` in `Library/LocalSystems/PrintedCaps.lean` shows that this finite set exists, and `exists_polytope` that the polytope $P(\mathcal C)$ exists. There is no condition on $Y$.
-- `local_correspondence_numbers` (file `Library/LocalSystems/LocalCorrespondence.lean`) is the same statement for the set `PT4.PapLay.C0`, in which the rows of the caps $D'_x$ depend on the number of the column $x$. The polytope of an isolated zero below uses that set.
+- `local_correspondence_numbers` (file `Library/LocalSystems/LocalCorrespondence.lean`) is the same statement for the set `PT4.PapLay.C0`, in which the rows of the caps $D'_x$ depend on the number of the column $x$. No other entry of Section 12 uses that set.
 - One step of the proof differs from the print: that the points depend only on the class. Lean compares the values at four rows and at four pairs of neighbouring integer columns.
 - `Fam N1 M1 Y C₁ L` is the set of the families with (12.14), `Def L p` is the set of the classes of A-realizations. The bijection goes from the families to the classes.
 
@@ -3800,7 +3800,7 @@ Printed text:
 
 > For $g_1,\dots,g_r$ and $c$ as in Theorem 12.13 (a) there are arithmetic systems with (A5) and with $N_1$ as large as we want, for which the families (12.14) correspond bijectively and naturally to the solutions of $g_1=\dots=g_r=0$ over $A$ with the residue $c$.
 
-Status: proved. Lean: `PT4.LocSys.arithmetic_system` (folder `Library/LocalSystems/`).
+Status: proved. Lean: `PT4.LocSys.arithmetic_system`, `PT4.LocSys.arithmetic_system_counted` (folder `Library/LocalSystems/`).
 
 Formal text:
 
@@ -3811,12 +3811,22 @@ theorem arithmetic_system {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (
         (∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Function.Bijective (F A L)) ∧
         ∀ (A B : Type) [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (LA : Loc A) (LB : Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ a, LB.π (φ a) = LA.π a) (x : Zr g c LA),
           F B LB (zrMap g c φ hφ x) = famMap φ hφ (F A LA x)
+theorem arithmetic_system_counted {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : IsoZ g c) (N : ℕ) :
+    ∃ (I K : Type) (_ : Fintype I) (_ : Fintype K) (G : NSys I K) (ζ : Zt G → ℝ) (l : K → List (Bool × Zt G)) (J Kn N1 M1 : ℕ) (Y : Finset ℝ) (C₁ : Finset Ell),
+      (G.Sol (fun a => ζ (.inl a)) (fun a => ζ (.inr a)) ∧ (∀ e, ∀ z : Zt G → ℝ, ls (l e) z = ∑ a, (G.cp e a : ℝ) * z (.inl a) + ∑ a, (G.cr e a : ℝ) * z (.inr a)) ∧ 2 ≤ J ∧ 1 ≤ Kn ∧
+        (∃ (T : ℤ) (W : ℤ × ℤ) (t : Nm G J Kn l → ℤ), Lay T W t ζ N1 M1 Y C₁) ∧
+        C₁.card = 3 * (Fintype.card I + G.S.card + 1) + 4 * (G.S.card + (J - 1) + Fintype.card I * Kn + ∑ e, ((l e).length - 1)) + 1 + (Finset.univ.filter fun e : K => 2 ≤ (l e).length).card + G.S.card) ∧
+      N ≤ N1 ∧ System N1 M1 Y C₁ ∧ A5 N1 M1 Y C₁ ∧ (∀ S : Subfield ℝ, (∀ i, c i ∈ S) → ∀ y ∈ Y, y ∈ S) ∧
+      ∃ F : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Zr g c L → Fam N1 M1 Y C₁ L,
+        (∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Function.Bijective (F A L)) ∧
+        ∀ (A B : Type) [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (LA : Loc A) (LB : Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ a, LB.π (φ a) = LA.π a) (x : Zr g c LA),
+          F B LB (zrMap g c φ hφ x) = famMap φ hφ (F A LA x)
 ```
 
 Notes:
 
 - Second reading: STRONGER, by the additional conclusion in the last note.
-- The Lean construction has the printed names, columns and square caps. It takes a chord cap for all four columns whose equation holds at all solutions, in place of the printed list of chords, and the partial sums of a linear equation run to its end.
+- The Lean construction has the printed names, columns and caps. `arithmetic_system_counted` has the list and the number of the caps in its statement: `Lay` says that `C₁` consists of one cap for each printed chord (`Pc`, `pq`) and one square cap for each $a\in S$. For $m$ unknowns $p_a$ and equations with $q_e$ terms the number is $3(m+|S|+1)+4(|S|+(J-1)+mK+\sum_e(q_e-1))+1+\#\{e:q_e\ge2\}+|S|$. The paper does not print this number. No separate reader compared this statement with the print.
 - The theorem has one more conclusion: each field that contains the coordinates of c contains Y.
 
 ### The polytope of an isolated zero (in the proofs of Theorem 12.13 (a) and Corollary 12.14)
@@ -3827,18 +3837,31 @@ Printed text:
 >
 > [...] Then $(X_i)\mapsto(g(X_i))$ is a natural bijection from the classes of $A$-realizations of $P(\mathcal C)$ to those of $P'$.
 
-Status: proved. Lean: `PT4.LocSys.polytope_of_zero`, `PT4.LocSys.classes_proj` (folder `Library/LocalSystems/`).
+Status: proved. Lean: `PT4.LocSys.polytope_of_zero`, `PT4.LocSys.polytope_of_zero_over`, `PT4.LocSys.power_polytope`, `PT4.LocSys.classes_proj` (folder `Library/LocalSystems/`).
 
 Formal text:
 
 ```lean
 theorem polytope_of_zero {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : IsoZ g c) (N : ℕ) :
-    ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), N < Fintype.card V ∧ PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v ∧ ¬ PT4FlagP.IsPyramid v ∧
-      (∀ S : Subfield ℝ, (∀ i, c i ∈ S) → ∀ i k, v i k ∈ S) ∧
+    ∃ (N1 M1 : ℕ) (Y : Finset ℝ) (C₁ C : Finset Ell) (p : Name (nn N1 Y) (mm M1) C → Fin 4 → ℝ), N < N1 ∧ System N1 M1 Y C₁ ∧ A5 N1 M1 Y C₁ ∧ (∀ w, w ∈ C ↔ w ∈ PT4.PapForm.C0 N1 M1 Y ∨ w ∈ C₁) ∧
+      IsP (nn N1 Y) (mm M1) (col N1 Y) row C p ∧ N < Fintype.card (Name (nn N1 Y) (mm M1) C) ∧ PU6.ProjectivelyUnique p ∧ ¬ PT4FlagP.IsPyramid p ∧
+      (∀ S : Subfield ℝ, (∀ i, c i ∈ S) → ∀ y ∈ Y, y ∈ S) ∧
+      ∃ F : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Zr g c L → Def L p,
+        (∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Function.Bijective (F A L)) ∧
+        ∀ (A B : Type) [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (LA : Loc A) (LB : Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ a, LB.π (φ a) = LA.π a) (x : Zr g c LA),
+          F B LB (zrMap g c φ hφ x) = dmap φ hφ p (F A LA x)
+theorem polytope_of_zero_over {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : IsoZ g c) (N : ℕ) (S : Subfield ℝ) (hS : ∀ i, c i ∈ S) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), N < Fintype.card V ∧ PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v ∧ ¬ PT4FlagP.IsPyramid v ∧ (∀ i k, v i k ∈ S) ∧
       ∃ F : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Zr g c L → Def L v,
         (∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Function.Bijective (F A L)) ∧
         ∀ (A B : Type) [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (LA : Loc A) (LB : Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ a, LB.π (φ a) = LA.π a) (x : Zr g c LA),
           F B LB (zrMap g c φ hφ x) = dmap φ hφ v (F A LA x)
+theorem power_polytope (m : ℕ) (hm : 1 ≤ m) (N : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), N < Fintype.card V ∧ PU6.IsPolytope v ∧ PU6.ProjectivelyUnique v ∧ ¬ PT4FlagP.IsPyramid v ∧ (∀ i k, ∃ q : ℚ, v i k = q) ∧
+      ∃ f : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), {y : A // y ^ m = 0} → Def L v,
+        (∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Function.Bijective (f A L)) ∧
+        ∀ (A B : Type) [CommRing A] [Algebra ℝ A] [CommRing B] [Algebra ℝ B] (LA : Loc A) (LB : Loc B) (φ : A →ₐ[ℝ] B) (hφ : ∀ a, LB.π (φ a) = LA.π a) (y : {y : A // y ^ m = 0}),
+          dmap φ hφ v (f A LA y) = f B LB (PT4.LocSb.powMap m φ y)
 theorem classes_proj {V W : Type} {d : ℕ} {v : V → Fin d → ℝ} {w : W → Fin d → ℝ} {σ : V ≃ W} (h : PU6.IsProjIso v w σ) :
     ∃ F : ∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Def L w → Def L v,
       (∀ (A : Type) [CommRing A] [Algebra ℝ A] (L : Loc A), Function.Bijective (F A L)) ∧
@@ -3848,8 +3871,9 @@ theorem classes_proj {V W : Type} {d : ℕ} {v : V → Fin d → ℝ} {w : W →
 
 Notes:
 
-- The polytope in Lean is the one for the set `PT4.PapLay.C0`; the entry of Theorem 10.2 says how this set differs from the printed one.
-- The vertices of the polytope in Lean are in each field that contains the coordinates of c. For c = 0 they are rational, so for this polytope no projective image is needed.
+- The polytope in Lean is the printed one: $P(\mathcal C)$ for the printed set $\mathcal C_0$ (`PT4.PapForm.C0`) and the system of Proposition 12.23. `polytope_of_zero` names the system, the set of caps and the polytope in its statement.
+- `polytope_of_zero_over` gives the polytope $P'$ of the proof of Corollary 12.14: a projective image with vertices in a field that contains the coordinates of $c$. `power_polytope` is the case of the equation $y^m=0$, with rational vertices.
+- No separate reader compared the present form of these statements with the print.
 
 ### Not a pyramid (in the proof of Theorem 12.13 (a))
 
@@ -3952,11 +3976,19 @@ Printed text:
 > \]
 > and let it have exactly one real solution $x$. Then there is a projectively unique $4$-polytope, not a pyramid, with at most $C(B+1)$ vertices and with the least field of realization $\mathbb Q(x)$, the field that the coordinates of $x$ generate.
 
-Status: proved. Lean: `PT4.Ger.one_solution` (file `Remarks/OneSolution.lean`).
+Status: proved. Lean: `PT4.Ger.one_solution_printed` (file `Remarks/OneSolution.lean`), `PT4.OneSol.printed_length` (file `Library/LinearSize/PrintedLength.lean`), `PT4.Ger.one_solution` (file `Remarks/OneSolution.lean`).
 
 Formal text:
 
 ```lean
+theorem one_solution_printed : ∃ c : ℕ, ∀ (P : Prog) (x : Fin P.n → ℝ), x ∈ P.Sol → (∀ y ∈ P.Sol, y = x) →
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), Fintype.card V ≤ c * (P.size + 1) ∧ IsPolytope v ∧ ProjectivelyUnique v ∧ ¬ PT4FlagP.IsPyramid v ∧
+      ∀ L : Subfield ℝ, (∃ (κ : Type) (_ : Fintype κ) (w : κ → Fin 4 → ℝ) (σ : V ≃ κ), IsPolytope w ∧ IsCombIso v w σ ∧ ∀ i l, w i l ∈ L) ↔ Subfield.closure (Set.range x) ≤ L
+theorem printed_length (P : Prog) (x : Fin P.n → ℝ) (hx : x ∈ P.Sol) (h1 : ∀ y ∈ P.Sol, y = x) :
+    ∃ (N1 M1 : ℕ) (Y : Finset ℝ) (C₁ C : Finset PT4.Arith.Ell) (p : Name (nn N1 Y) (mm M1) C → Fin 4 → ℝ), N1 ≤ 2723 ∧ M1 ≤ 10 ^ 8 * (P.size + 1) ∧ System N1 M1 Y C₁ ∧
+      (∀ w, w ∈ C ↔ w ∈ PT4.PapForm.C0 N1 M1 Y ∨ w ∈ C₁) ∧ IsP (nn N1 Y) (mm M1) (col N1 Y) PT4.PapLay.row C p ∧ Fintype.card (Name (nn N1 Y) (mm M1) C) ≤ 6 * 10 ^ 8 * (P.size + 1) ∧
+      PU6.IsPolytope p ∧ PU6.ProjectivelyUnique p ∧ ¬ PT4FlagP.IsPyramid p ∧
+      ∀ L : Subfield ℝ, (∃ (κ : Type) (_ : Fintype κ) (w : κ → Fin 4 → ℝ), PU6.IsPolytope w ∧ PU6.CombEquiv p w ∧ ∀ i j, w i j ∈ L) ↔ Subfield.closure (Set.range x) ≤ L
 theorem one_solution (P : Prog) (x : Fin P.n → ℝ) (hx : x ∈ P.Sol) (h1 : ∀ y ∈ P.Sol, y = x) :
     ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), Fintype.card V ≤ 53785 * P.size + 111373 ∧ IsPolytope v ∧ ProjectivelyUnique v ∧ ¬ PT4FlagP.IsPyramid v ∧
       ∀ L : Subfield ℝ, (∃ (κ : Type) (_ : Fintype κ) (w : κ → Fin 4 → ℝ) (σ : V ≃ κ), IsPolytope w ∧ IsCombIso v w σ ∧ ∀ i l, w i l ∈ L) ↔ Subfield.closure (Set.range x) ≤ L
@@ -3964,9 +3996,10 @@ theorem one_solution (P : Prog) (x : Fin P.n → ℝ) (hx : x ∈ P.Sol) (h1 : �
 
 Notes:
 
-- Statement reader: STRONGER. The constant is explicit: at most $53785B+111373$ vertices.
+- `one_solution_printed` is the printed statement with the printed proof. No separate reader compared this statement with the print.
+- `printed_length` says more about its polytope: it is $P(\mathcal C)$ for the printed set $\mathcal C_0$ and an arithmetic system with $N_1\le2723$ and $M_1\le10^8(B+1)$. The constant is $6\cdot10^8$; the paper gives no number. In Lean a name that is used several times is formed again each time, so the constant is larger than necessary.
+- `one_solution` is a second theorem with another polytope and a better constant: at most $53785B+111373$ vertices. Statement reader for this theorem: STRONGER.
 - `P.size` counts the unknowns and the conditions of the system `P`, and `P.Sol` is the set of its real solutions.
-- The polytope in Lean is not the one of the printed proof: that proof makes the polytope from another list of caps. Both have the properties in the statement.
 
 ### Proposition 12.26 (`prop:pabgerm`): all complex solutions near $P(a,b)$
 
@@ -4141,7 +4174,7 @@ Notes:
 - `col` and `row` say that `S` meets each column and each row. The paper derives this from (S1) and (S2); in Lean it is a part of the definition.
 - If `Adm m n O S` holds, then (S1), (S2) and (S3) hold for $S(\mathcal K)$, because $S\subseteq S(\mathcal K)$. This is `of_adm` in `AsPrinted.lean`.
 - A site `(x, z)` is the vector `site (x, z)` $=(1,x,x^2,z,z^2)$, and a function $c_0+c_1x+c_2x^2+c_3z+c_4z^2$ is the vector of its five coefficients. `pts m n S` is the set $E(\mathcal K)$ (for `S` in place of $S(\mathcal K)$), and `sel m n O` is the set of the basic functions.
-- `Section14.Admissible` in `AsPrinted.lean` is the printed definition, for the full set $S(\mathcal K)$ (`Section14.S`). `adm_of` and `of_adm` there show that it gives `Adm` for this set, and that `Adm` for any set of sites gives it. An AI system wrote this definition from the print. No separate reader has compared the two definitions with the print.
+- `Section14.Admissible` in `AsPrinted.lean` is the printed definition, for the full set $S(\mathcal K)$ (`Section14.S`). `adm_of` and `of_adm` there show that it gives `Adm` for this set, and that `Adm` for any set of sites gives it. An AI system wrote this definition from the print. Separate AI readers of two model families compared `Section14.Admissible` with the print, without its name and without the proofs, among altered statements. Both said that it is the printed one. They did not read `Adm`.
 
 ### Lemma 14.2 (`lem:basic`)
 
@@ -4166,7 +4199,7 @@ Notes:
 - `H` is the set of the basic functions. In `DualData X F H` the fields `nonneg`, `pos` and `rank` say that each function in `H` is extreme: it is non-negative at the forms in `X`, positive at one of them, and the forms at which it is $0$ have the common kernel spanned by it. `indep` says that no two functions in `H` are proportional, and `span` says that they span the space.
 - The theorem also has the number $m+n+10+|\mathcal K|$ of the basic functions, which the paper counts in the text before the lemma.
 - The set of sites can be smaller than $S(\mathcal K)$; see Definition 14.1.
-- `Section14.lemma_14_2` in `AsPrinted.lean` is the printed lemma, and `Section14.count` is the number of the basic functions. An AI system wrote this statement from the print, and Lean proved it from the theorems of `Library/Rational/`. No separate reader has compared it with the print.
+- `Section14.lemma_14_2` in `AsPrinted.lean` is the printed lemma, and `Section14.count` is the number of the basic functions. An AI system wrote this statement from the print, and Lean proved it from the theorems of `Library/Rational/`. Separate AI readers of two model families compared this statement with the print, without its name and without the proofs, among altered statements. Both said that it is the printed one.
 
 ### Theorem 14.3 (`thm:rational`)
 
@@ -4197,7 +4230,7 @@ Notes:
 - The set of sites can be smaller than $S(\mathcal K)$; see Definition 14.1.
 - A separate AI reader compared `partA_proved` with the statement in words in its comment: FAITHFUL. The comment was made more exact after this reading; the Lean statement did not change.
 - Credit: the integer grid, the functions with a centre, the five special functions and the main steps of the reconstruction are due to A. S. Ziegler, *Infinitely many projectively unique polytopes in every dimension at least four*, preprint, version 1, 27 December 2026, doi:10.5281/zenodo.25697872, Sections 2 and 3. Here the roles of vertices and facets are exchanged, as in Section 14 of the paper.
-- `Section14.theorem_14_3` in `AsPrinted.lean` is the whole printed theorem: rational coefficients, the linear bijection, the positive multiples, the number of the vertices, rational coordinates and projective uniqueness. An AI system wrote this statement from the print, and Lean proved it from the theorems of `Library/Rational/`. No separate reader has compared it with the print.
+- `Section14.theorem_14_3` in `AsPrinted.lean` is the whole printed theorem: rational coefficients, the linear bijection, the positive multiples, the number of the vertices, rational coordinates and projective uniqueness. An AI system wrote this statement from the print, and Lean proved it from the theorems of `Library/Rational/`. Separate AI readers of two model families compared this statement with the print, without its name and without the proofs, among altered statements. Both said that it is the printed one.
 
 ### Lemma 14.4 (`lem:endid`)
 
@@ -4219,7 +4252,7 @@ def Lemma_14_4 : Prop := ∀ (m n : ℤ) (F : Fn), let v := fun i j => ev F (con
 Notes:
 
 - The four contacts are those of `Section14.contacts`, in the order of Table 14.1. In `Library/Rational/` these identities are a step inside the proof of `partA_proved`.
-- An AI system wrote this statement from the print, and Lean proved it from the theorems of `Library/Rational/`. No separate reader has compared it with the print.
+- An AI system wrote this statement from the print, and Lean proved it from the theorems of `Library/Rational/`. Separate AI readers of two model families compared this statement with the print, without its name and without the proofs, among altered statements. Both said that it is the printed one.
 
 ### Proposition 14.5 (`prop:sets`)
 
@@ -4266,7 +4299,7 @@ Notes:
 - A script outside this repository compared the tables: the centres and the further functions of `Library/Rational/Tables.lean` and the first $132$ values $b(a)$ of `Library/Rational/LargeNumbers.lean` are those of Tables 14.2 to 14.4, in the same order, and `R25` and `R32` are the full sets $S(\mathcal K_{25})$ and $S(\mathcal K_{32})$, with $286$ and $546$ sites. `AsPrinted.lean` now has these equalities in Lean.
 - Part (c) is `fam_adm` and `Os_card`: the set `Os m j` is admissible and has $2m-5+j$ centres. With `B0_adm` it has $m+58+10+2m-5+j=3m+63+j$ basic functions.
 - `Has N` says that there are such an admissible set and a set of $N$ functions as in Theorem 14.3. `partB_finite_proved` and `partB_family_proved` have the conclusion that the proof of Theorem 1.1 uses: `Has N` for $105\le N\le275$ and for $N\ge276$.
-- `Section14.prop_14_5_a`, `prop_14_5_b` and `prop_14_5_c` in `AsPrinted.lean` are the three printed parts with the printed tables. Lean checks there that the centres and the functions are those of `Library/Rational/Tables.lean`, and that the listed sites are the full sets $S(\mathcal K_{25})$ and $S(\mathcal K_{32})$. `b58_exists` says that there is a function $b(a)$ as in the last row of Table 14.2. An AI system wrote these statements; the numbers of the tables came from the source of the paper by a script. No separate reader has compared them with the print.
+- `Section14.prop_14_5_a`, `prop_14_5_b` and `prop_14_5_c` in `AsPrinted.lean` are the three printed parts with the printed tables. Lean checks there that the centres and the functions are those of `Library/Rational/Tables.lean`, and that the listed sites are the full sets $S(\mathcal K_{25})$ and $S(\mathcal K_{32})$. `b58_exists` says that there is a function $b(a)$ as in the last row of Table 14.2. An AI system wrote these statements; the numbers of the tables came from the source of the paper by a script. Separate AI readers of two model families compared these statements with the print, without their names and without the proofs, among altered statements. Both said that they are the printed ones.
 
 ### Section 14: formulas and Table 14.1
 
@@ -4274,7 +4307,7 @@ Printed text:
 
 > At the other end forms the functions are positive.
 
-Status: proved. Lean: `UniquePolytopes.AsPrinted.Section14.eq_14_1`, `UniquePolytopes.AsPrinted.Section14.eq_14_3`, `UniquePolytopes.AsPrinted.Section14.eq_14_5`, `UniquePolytopes.AsPrinted.Section14.eq_14_9`, `UniquePolytopes.AsPrinted.Section14.eq_14_10`, `UniquePolytopes.AsPrinted.Section14.table_14_1` (file `UniquePolytopes/AsPrinted.lean`).
+Status: proved. Lean: `UniquePolytopes.AsPrinted.Section14.eq_14_1`, `UniquePolytopes.AsPrinted.Section14.eq_14_3`, `UniquePolytopes.AsPrinted.Section14.eq_14_5`, `UniquePolytopes.AsPrinted.Section14.eq_14_9`, `UniquePolytopes.AsPrinted.Section14.eq_14_10`, `UniquePolytopes.AsPrinted.Section14.table_14_1` (file `UniquePolytopes/AsPrinted.lean`), `UniquePolytopes.AsPrinted.Section14.eq_14_3_real` (file `UniquePolytopes/AsPrintedForms.lean`).
 
 Formal text:
 
@@ -4282,6 +4315,8 @@ Formal text:
 def Eq_14_1 : Prop := ∀ (m n : ℤ) (F : Fn), (rhoM F = F 2 - F 1 ∧ rhoP m F = (2 * m + 1) * F 2 + F 1 ∧ sigM F = F 4 - F 3 ∧ sigP n F = (2 * n + 1) * F 4 + F 3) ∧
   ∀ t : ℝ, rhoM F = ev F (-1) t - ev F 0 t ∧ rhoP m F = ev F (m + 1) t - ev F m t ∧ sigM F = ev F t (-1) - ev F t 0 ∧ sigP n F = ev F t (n + 1) - ev F t n
 def Eq_14_3 : Prop := ∀ (m n a b A B L : ℤ) (F : Fn), (∀ x z, ev F x z = q a b A B L x z) →
+  rhoM F = 4 * A * (1 + a) ∧ rhoP m F = 4 * A * (2 * m + 1 - a) ∧ sigM F = 4 * B * (1 + b) ∧ sigP n F = 4 * B * (2 * n + 1 - b)
+def Eq_14_3_real : Prop := ∀ (m n : ℤ) (a b A B L : ℝ) (F : Fn), (∀ x z : ℝ, ev F x z = A * (2 * x - a) ^ 2 + B * (2 * z - b) ^ 2 - L) →
   rhoM F = 4 * A * (1 + a) ∧ rhoP m F = 4 * A * (2 * m + 1 - a) ∧ sigM F = 4 * B * (1 + b) ∧ sigP n F = 4 * B * (2 * n + 1 - b)
 def Eq_14_5 : Prop := ∀ (c : ℤ × ℤ) (x z : ℤ), 5 ≤ |2 * x - c.1| ∨ 5 ≤ |2 * z - c.2| → 0 < w c x z
 def Eq_14_9 : Prop := ∀ (m x z : ℤ), 71 ≤ m → 0 ≤ x → x ≤ m → 0 ≤ z → z ≤ 58 → 6 ≤ x → 0 ≤ ws m 58 0 x z ∧ 0 ≤ ws m 58 2 x z ∧ 0 ≤ ws m 58 3 x z
@@ -4295,7 +4330,73 @@ def Table_14_1 : Prop := ∀ m n : ℤ, 11 ≤ m → 11 ≤ n → (∀ i j, ws m
 Notes:
 
 - The formulas are named by their printed numbers. (14.1) has the end forms and also their form as differences. Formulas (14.2) and (14.4) are part of the definitions `Section14.basic` and `Section14.w`.
+- Formula (14.3) has two statements. `eq_14_3_real` is the printed formula: the numbers $a,b,A,B,L$ are any real numbers, because the print puts no condition on them. `eq_14_3` is the case of integers, which the proof of `table_14_1` uses.
 - `table_14_1` says that each of the five functions is $0$ at its four contacts and at the end forms that the table lists, and positive at the other end forms (the quoted sentence).
 - (14.9) and (14.10) are for $n=58$ and $m\ge71$, as in the proof of Proposition 14.5 (c).
-- Not stated: the formulas (14.6), (14.7) and (14.8), which are steps in the proof of Theorem 14.3.
-- An AI system wrote these statements from the print, and Lean proved them from the theorems of `Library/Rational/`. No separate reader has compared them with the print.
+- The next entry has the formulas (14.6), (14.7) and (14.8).
+- An AI system wrote these statements from the print, and Lean proved them from the theorems of `Library/Rational/`. Separate AI readers of two model families compared these statements with the print, without their names and without the proofs, among altered statements. Both said that they are the printed ones, with one exception: one family found that `eq_14_3` is formula (14.3) for integers $a,b,A,B,L$ only, and the print does not restrict these numbers. `eq_14_3_real` was written after this finding. No separate reader has compared it with the print.
+
+### Section 14: formulas (14.6), (14.7) and (14.8)
+
+Printed text:
+
+> For $F\in\mathcal G$ let $F'\in\mathbb R^5$ be the vector of the corresponding vertex of $Q$. [...] So there is a linear form $\varepsilon'$ on $\mathbb R^5$ that defines the corresponding face of $Q$. This means that
+> $\varepsilon'(F')=0$ if $\varepsilon(F)=0$, $\quad\varepsilon'(F')>0$ if $\varepsilon(F)>0\quad(F\in\mathcal G)$. (14.6)
+>
+> There is a linear bijection $g$ from the space $\mathcal F^*$ of linear forms on $\mathcal F$ to $W$ such that $\varepsilon'$ is a positive multiple of $g(\varepsilon)$ for each $\varepsilon\in E$. (14.7)
+>
+> Thus there is one number $\kappa$ with $e_{i-1}+e_{i+1}=\kappa e_i\ (1\le i\le m-2)$, $\ e_{i-2}+e_{i+2}=(\kappa^2-2)e_i\ (2\le i\le m-3)$. (14.8)
+> We have $\kappa\ne-1$. For the rows we get (14.8) for the $f_i$, with a number $\kappa'\ne-1$.
+
+Status: proved. Lean: `UniquePolytopes.AsPrinted.Section14.eq_14_6`, `UniquePolytopes.AsPrinted.Section14.eq_14_7`, `UniquePolytopes.AsPrinted.Section14.eq_14_8`, `UniquePolytopes.AsPrinted.Section14.pg_exists`, `UniquePolytopes.AsPrinted.Section14.E_linear` (file `UniquePolytopes/AsPrintedForms.lean`).
+
+Formal text:
+
+```lean
+structure Choice (m n : ℤ) (K : Finset (ℤ × ℤ)) (G : Finset Fn) : Prop where
+  rational : ∀ F ∈ G, ∀ i, ∃ t : ℚ, F i = (t : ℝ)
+  basic_sub : basic m n K ⊆ G
+  extreme : ∀ F ∈ G, Extreme m n K F
+  noTwo : NoTwoProportional (G : Set Fn)
+structure IsPG (G : Finset Fn) (e : Fn ≃ₗ[ℝ] (Fin 5 → ℝ)) (P : Set (Fin 4 → ℝ)) (p : Fn → Fin 4 → ℝ) : Prop where
+  polytope : IsPolytope P
+  vertices : Set.BijOn p G (Vertices P)
+  multiple : ∀ F ∈ G, ∃ c : ℝ, 0 < c ∧ e F = c • lift (p F)
+def Signs (m n : ℤ) (K : Finset (ℤ × ℤ)) (A : Set Fn) (F' : Fn → Fin 5 → ℝ) (ε' : Dual ℝ Fn → Dual ℝ (Fin 5 → ℝ)) : Prop :=
+  ∀ ε : Dual ℝ Fn, (ε : Fn → ℝ) ∈ E m n K → ∀ F ∈ A, (ε F = 0 → ε' ε (F' F) = 0) ∧ (0 < ε F → 0 < ε' ε (F' F))
+def Eq_14_6 : Prop := ∀ (m n : ℤ) (K : Finset (ℤ × ℤ)), Admissible m n K → ∀ G : Finset Fn, Choice m n K G →
+  ∀ (e : Fn ≃ₗ[ℝ] (Fin 5 → ℝ)) (P : Set (Fin 4 → ℝ)) (p : Fn → Fin 4 → ℝ), IsPG G e P p →
+  ∀ Q : Set (Fin 4 → ℝ), IsPolytope Q → ∀ φ : FaceLattice P ≃o FaceLattice Q,
+  ∃ q : Fn → Fin 4 → ℝ, Set.BijOn q G (Vertices Q) ∧
+    (∀ F ∈ G, ∃ A : FaceLattice P, (A : Set (Fin 4 → ℝ)) = {p F} ∧ (φ A : Set (Fin 4 → ℝ)) = {q F}) ∧
+    ∃ ε' : Dual ℝ Fn → Dual ℝ (Fin 5 → ℝ), Signs m n K G (fun F => lift (q F)) ε' ∧
+      ∀ ε : Dual ℝ Fn, (ε : Fn → ℝ) ∈ E m n K → (∀ y ∈ Q, 0 ≤ ε' ε (lift y)) ∧
+        ∃ A : FaceLattice P, (A : Set (Fin 4 → ℝ)) = {x | x ∈ P ∧ ε (e.symm (lift x)) = 0} ∧
+          (φ A : Set (Fin 4 → ℝ)) = {y | y ∈ Q ∧ ε' ε (lift y) = 0}
+def Eq_14_7 : Prop := ∀ (m n : ℤ) (K : Finset (ℤ × ℤ)), Admissible m n K →
+  ∀ (F' : Fn → Fin 5 → ℝ) (ε' : Dual ℝ Fn → Dual ℝ (Fin 5 → ℝ)), Signs m n K (basic m n K) F' ε' →
+  ∃ g : Dual ℝ Fn ≃ₗ[ℝ] Dual ℝ (Fin 5 → ℝ), ∀ ε : Dual ℝ Fn, (ε : Fn → ℝ) ∈ E m n K → ∃ c : ℝ, 0 < c ∧ ε' ε = c • g ε
+noncomputable def normSite (F' : Fn → Fin 5 → ℝ) (ε' : Dual ℝ Fn → Dual ℝ (Fin 5 → ℝ)) (s : ℤ × ℤ) : Dual ℝ (Fin 5 → ℝ) :=
+  (ε' (siteForm s) (F' oneFn))⁻¹ • ε' (siteForm s)
+structure Split (m n : ℤ) (K : Finset (ℤ × ℤ)) (F' : Fn → Fin 5 → ℝ) (ε' : Dual ℝ Fn → Dual ℝ (Fin 5 → ℝ)) (s₀ : ℤ × ℤ)
+    (p q : ℤ → Dual ℝ (Fin 5 → ℝ)) : Prop where
+  inR : ∀ x, 0 ≤ x → x ≤ m → p x ∈ Submodule.span ℝ {ε' rhoMForm, ε' (rhoPForm m)}
+  inT : ∀ z, 0 ≤ z → z ≤ n → q z ∈ Submodule.span ℝ {ε' sigMForm, ε' (sigPForm n)}
+  site : ∀ s ∈ S m n K, normSite F' ε' s = normSite F' ε' s₀ + p s.1 + q s.2
+def Recurrence (m : ℤ) (p : ℤ → Dual ℝ (Fin 5 → ℝ)) (κ : ℝ) : Prop :=
+  let e := fun i => p (i + 1) - p i
+  (∀ i, 1 ≤ i → i ≤ m - 2 → e (i - 1) + e (i + 1) = κ • e i) ∧ ∀ i, 2 ≤ i → i ≤ m - 3 → e (i - 2) + e (i + 2) = (κ ^ 2 - 2) • e i
+def Eq_14_8 : Prop := ∀ (m n : ℤ) (K : Finset (ℤ × ℤ)), Admissible m n K →
+  ∀ (F' : Fn → Fin 5 → ℝ) (ε' : Dual ℝ Fn → Dual ℝ (Fin 5 → ℝ)), Signs m n K (basic m n K) F' ε' → ∀ s₀ ∈ S m n K,
+  (∃ p q, Split m n K F' ε' s₀ p q) ∧ ∀ p q, Split m n K F' ε' s₀ p q →
+    (∃ κ : ℝ, κ ≠ -1 ∧ Recurrence m p κ) ∧ ∃ κ' : ℝ, κ' ≠ -1 ∧ Recurrence n q κ'
+```
+
+Notes:
+
+- `Eq_14_6` is for each polytope $P(\mathcal G)$ with the two bijections of Theorem 14.3 (`IsPG`). The printed one, the convex hull of the points $F/\Lambda(F)$, is one of them, and `pg_exists` says that there is one. The form $\varepsilon'$ is non-negative on $Q$ and is $0$ on exactly the face of $Q$ that corresponds to the face of $P(\mathcal G)$ at which $\varepsilon$ is $0$.
+- `Eq_14_7` and `Eq_14_8` are for all vectors $F'$ and forms $\varepsilon'$ that satisfy (14.6) for the basic functions. The paper has them for the vectors of a polytope $Q$ and says that the proof uses (14.6) only for the basic functions. So the Lean statements say more.
+- In `Eq_14_8` the vectors $p_x\in R$ and $q_z\in T$ are given by the properties that Step 3 of the printed proof has for them (`Split`): they exist, and the formula holds for each choice of them. The numbers $\kappa$ and $\kappa'$ are not $-1$.
+- `E_linear` says that each element of $E(\mathcal K)$ is a linear form, so "for each linear form in $E(\mathcal K)$" leaves out nothing.
+- The Lean proofs take another order than the print. (14.7) comes from `RatPU.partA_proved`, whose proof follows the printed steps, and (14.8) then comes from (14.7), with $\kappa=\kappa'=2$. The printed order, first an unknown number and then the value $2$, is in `RatPU.chain` and `RatPU.two` (`Library/Rational/OnePlane.lean`).
+- An AI system wrote these statements from the print, and the same system wrote the proofs. It then made 10 planted changes, each in one definition or statement, and with each of them a proof failed. Separate AI readers of two model families compared these statements with the print, without their names and without the proofs, among altered statements. Both said that they are the printed ones.

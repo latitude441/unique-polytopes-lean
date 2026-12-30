@@ -1,6 +1,6 @@
 # Verification guide, third part: the other definitions
 
-This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.2`.
+This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.3`.
 
 The definitions of the project that only the statements in `VERIFY-STATEMENTS.md` and `VERIFY-ADDED.md` use, by file. The text is what Lean prints for the compiled definition. `SpecificationAudit.md` compares the main ones with the literature and gives examples on which you can test them.
 
@@ -2608,6 +2608,174 @@ constructor:
 
 Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PapLay.row`](#def-pt4-paplay-row).
 
+### File `Library/LocalSystems/Layout.lean`
+
+<a id="def-pt4-locsys-cd"></a>
+**`PT4.LocSys.Cd`** (line 25). four columns with a chord cap.
+
+```lean
+structure PT4.LocSys.Cd {I K : Type} [Fintype I] {G : PT4.LocSys.NSys I K} {J Kn : ℕ}
+  {l : K → List (Bool × PT4.LocSys.Zt G)} (W : ℤ × ℤ) (t : PT4.LocSys.Nm G J Kn l → ℤ) (ζ : PT4.LocSys.Zt G → ℝ)
+  (c₁ c₂ c₃ c₄ : PT4.LocSys.Cl' G J Kn l) : Prop
+number of parameters: 14
+fields:
+  PT4.LocSys.Cd.v₁ : PT4.LocSys.Val W c₁
+  PT4.LocSys.Cd.v₂ : PT4.LocSys.Val W c₂
+  PT4.LocSys.Cd.v₃ : PT4.LocSys.Val W c₃
+  PT4.LocSys.Cd.v₄ : PT4.LocSys.Val W c₄
+  PT4.LocSys.Cd.h13 : PT4.LocSys.rc t ζ c₁ < PT4.LocSys.rc t ζ c₃
+  PT4.LocSys.Cd.h34 : PT4.LocSys.rc t ζ c₃ < PT4.LocSys.rc t ζ c₄
+  PT4.LocSys.Cd.hs : PT4.LocSys.rc t ζ c₁ + PT4.LocSys.rc t ζ c₂ = PT4.LocSys.rc t ζ c₃ + PT4.LocSys.rc t ζ c₄
+  PT4.LocSys.Cd.sn : PT4.LocSys.Snd t c₁ c₂ c₃ c₄
+constructor:
+  PT4.LocSys.Cd.mk {I K : Type} [Fintype I] {G : PT4.LocSys.NSys I K} {J Kn : ℕ} {l : K → List (Bool × PT4.LocSys.Zt G)}
+    {W : ℤ × ℤ} {t : PT4.LocSys.Nm G J Kn l → ℤ} {ζ : PT4.LocSys.Zt G → ℝ} {c₁ c₂ c₃ c₄ : PT4.LocSys.Cl' G J Kn l}
+    (v₁ : PT4.LocSys.Val W c₁) (v₂ : PT4.LocSys.Val W c₂) (v₃ : PT4.LocSys.Val W c₃) (v₄ : PT4.LocSys.Val W c₄)
+    (h13 : PT4.LocSys.rc t ζ c₁ < PT4.LocSys.rc t ζ c₃) (h34 : PT4.LocSys.rc t ζ c₃ < PT4.LocSys.rc t ζ c₄)
+    (hs : PT4.LocSys.rc t ζ c₁ + PT4.LocSys.rc t ζ c₂ = PT4.LocSys.rc t ζ c₃ + PT4.LocSys.rc t ζ c₄)
+    (sn : PT4.LocSys.Snd t c₁ c₂ c₃ c₄) : PT4.LocSys.Cd W t ζ c₁ c₂ c₃ c₄
+```
+
+Uses: [`PT4.LocSys.Cl'`](#def-pt4-locsys-cl), [`PT4.LocSys.rc`](#def-pt4-locsys-rc), [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.Val`](#def-pt4-locsys-val), [`PT4.LocSys.Snd`](#def-pt4-locsys-snd), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-chp"></a>
+**`PT4.LocSys.ChP`** (line 59). what the chord cap does.
+
+```lean
+def PT4.LocSys.ChP : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} →
+      {l : K → List (Bool × PT4.LocSys.Zt G)} →
+        ℕ →
+          ℕ →
+            Finset ℝ →
+              (PT4.LocSys.Nm G J Kn l → ℤ) →
+                (PT4.LocSys.Zt G → ℝ) →
+                  PT4.LocSys.Cl' G J Kn l →
+                    PT4.LocSys.Cl' G J Kn l →
+                      PT4.LocSys.Cl' G J Kn l → PT4.LocSys.Cl' G J Kn l → PT4.Arith.Ell → Prop :=
+fun {I K : Type} {G : PT4.LocSys.NSys I K} {J Kn : ℕ} {l : K → List (Bool × PT4.LocSys.Zt G)} (N1 M1 : ℕ) (Y : Finset ℝ)
+    (t : PT4.LocSys.Nm G J Kn l → ℤ) (ζ : PT4.LocSys.Zt G → ℝ) (c₁ c₂ c₃ c₄ : PT4.LocSys.Cl' G J Kn l)
+    (w : PT4.Arith.Ell) ↦
+  (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A) (α : ℝ → A × A),
+      (∀ (x : ℝ), PT4.LocSys.ResP L α x) →
+        (PT4.LocSys.Lifts L (PT4.LocSys.ColS N1 Y) (PT4.LocSys.RowS M1) α w ↔
+          PT4.LocSys.Mult (α (PT4.LocSys.rc t ζ c₂) - α (PT4.LocSys.rc t ζ c₁))
+            (α (PT4.LocSys.rc t ζ c₄) - α (PT4.LocSys.rc t ζ c₃)))) ∧
+    ∀ (α : ℝ → ℝ × ℝ),
+      PT4.PapLay.Fits (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row α w →
+        PT4.LocSys.Crs (α (PT4.LocSys.rc t ζ c₁)) (α (PT4.LocSys.rc t ζ c₂)) (α (PT4.LocSys.rc t ζ c₃))
+          (α (PT4.LocSys.rc t ζ c₄))
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.LocSys.Crs`](#def-pt4-locsys-crs), [`PT4.LocSys.ColS`](#def-pt4-locsys-cols), [`PT4.LocSys.Cl'`](#def-pt4-locsys-cl), [`PT4.LocSys.rc`](#def-pt4-locsys-rc), [`PT4.LocSys.Lifts`](#def-pt4-locsys-lifts), [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.Mult`](#def-pt4-locsys-mult), [`PT4.PapLay.Fits`](#def-pt4-paplay-fits), [`PT4.LocSys.ResP`](#def-pt4-locsys-resp), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSch.Loc`](#def-pt4-locsch-loc), [`PT4.LocSys.RowS`](#def-pt4-locsys-rows), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PapLay.row`](#def-pt4-paplay-row).
+
+<a id="def-pt4-locsys-sq4"></a>
+**`PT4.LocSys.Sq4`** (line 65). the four columns of the square cap are good.
+
+```lean
+def PT4.LocSys.Sq4 : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} →
+      {l : K → List (Bool × PT4.LocSys.Zt G)} →
+        {A : Type} →
+          [CommRing A] → (PT4.LocSys.Nm G J Kn l → ℤ) → (PT4.LocSys.Zt G → ℝ) → (ℝ → A × A) → ↥G.S → A → A → Prop :=
+fun {I K : Type} {G : PT4.LocSys.NSys I K} {J Kn : ℕ} {l : K → List (Bool × PT4.LocSys.Zt G)} {A : Type} [CommRing A]
+    (t : PT4.LocSys.Nm G J Kn l → ℤ) (ζ : PT4.LocSys.Zt G → ℝ) (α : ℝ → A × A) (a : ↥G.S) (p' r' : A) ↦
+  α (PT4.LocSys.rc t ζ (Sum.inr (t (PT4.LocSys.Nm.neg a) - 2))) =
+      (↑(t (PT4.LocSys.Nm.neg a)) - 2, (↑(t (PT4.LocSys.Nm.neg a)) - 2) ^ 2) ∧
+    α (PT4.LocSys.rc t ζ (Sum.inl (PT4.LocSys.Nm.z (Sum.inr a), 0))) =
+        (r' + ↑(t (PT4.LocSys.Nm.neg a)), (r' + ↑(t (PT4.LocSys.Nm.neg a))) ^ 2) ∧
+      α (PT4.LocSys.rc t ζ (Sum.inl (PT4.LocSys.Nm.z (Sum.inl ↑a), 0))) =
+          (p' + ↑(t (PT4.LocSys.Nm.neg a)), (p' + ↑(t (PT4.LocSys.Nm.neg a))) ^ 2) ∧
+        α (PT4.LocSys.rc t ζ (Sum.inl (PT4.LocSys.Nm.neg a, 0))) =
+          (-p' + ↑(t (PT4.LocSys.Nm.neg a)), (-p' + ↑(t (PT4.LocSys.Nm.neg a))) ^ 2)
+```
+
+Uses: [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.rc`](#def-pt4-locsys-rc), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-sqp"></a>
+**`PT4.LocSys.SqP`** (line 70). what the square cap does.
+
+```lean
+def PT4.LocSys.SqP : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} →
+      {l : K → List (Bool × PT4.LocSys.Zt G)} →
+        ℕ → ℕ → Finset ℝ → (PT4.LocSys.Nm G J Kn l → ℤ) → (PT4.LocSys.Zt G → ℝ) → ↥G.S → PT4.Arith.Ell → Prop :=
+fun {I K : Type} {G : PT4.LocSys.NSys I K} {J Kn : ℕ} {l : K → List (Bool × PT4.LocSys.Zt G)} (N1 M1 : ℕ) (Y : Finset ℝ)
+    (t : PT4.LocSys.Nm G J Kn l → ℤ) (ζ : PT4.LocSys.Zt G → ℝ) (a : ↥G.S) (w : PT4.Arith.Ell) ↦
+  (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℝ A] (L : PT4.LocSch.Loc A) (α : ℝ → A × A) (p' r' : A),
+      L.π p' = ζ (Sum.inl ↑a) →
+        L.π r' = ζ (Sum.inr a) →
+          PT4.LocSys.Sq4 t ζ α a p' r' →
+            (PT4.LocSys.Lifts L (PT4.LocSys.ColS N1 Y) (PT4.LocSys.RowS M1) α w ↔
+              r' = (algebraMap ℝ A) (1 / 2) * p' ^ 2)) ∧
+    ∀ (α : ℝ → ℝ × ℝ) (p' r' : ℝ),
+      PT4.LocSys.Sq4 t ζ α a p' r' →
+        r' + 2 ≠ 0 →
+          PT4.PapLay.Fits (PT4.Arith.nn N1 Y) (PT4.Arith.mm M1) (PT4.Arith.col N1 Y) PT4.PapLay.row α w →
+            r' = 1 / 2 * p' ^ 2
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.LocSys.ColS`](#def-pt4-locsys-cols), [`PT4.LocSch.Loc`](#def-pt4-locsch-loc), [`PT4.LocSys.Lifts`](#def-pt4-locsys-lifts), [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.PapLay.Fits`](#def-pt4-paplay-fits), [`PT4.LocSys.Sq4`](#def-pt4-locsys-sq4), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.RowS`](#def-pt4-locsys-rows), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PapLay.row`](#def-pt4-paplay-row).
+
+<a id="def-pt4-locsys-lay"></a>
+**`PT4.LocSys.Lay`** (line 76). the layout: the extra columns, one chord cap for each printed chord, one square cap for each a in S, and no other caps.
+
+```lean
+structure PT4.LocSys.Lay {I K : Type} [Fintype I] {G : PT4.LocSys.NSys I K} {J Kn : ℕ}
+  {l : K → List (Bool × PT4.LocSys.Zt G)} (T : ℤ) (W : ℤ × ℤ) (t : PT4.LocSys.Nm G J Kn l → ℤ) (ζ : PT4.LocSys.Zt G → ℝ)
+  (N1 M1 : ℕ) (Y : Finset ℝ) (C₁ : Finset PT4.Arith.Ell) : Prop
+number of parameters: 15
+fields:
+  PT4.LocSys.Lay.hY : ∀ y ∈ Y, 0 < y ∧ y < ↑N1 ∧ ∀ (k : ℤ), y ≠ ↑k
+  PT4.LocSys.Lay.memY : ∀ (y : ℝ),
+      y ∈ Y ↔ ∃ (i : PT4.LocSys.Nm G J Kn l), ∃ e ≤ 1, PT4.LocSys.rc t ζ (Sum.inl (i, e)) = y
+  PT4.LocSys.Lay.win : ∀ (n : ℤ), W.1 ≤ n → n ≤ W.2 → 0 ≤ n ∧ n ≤ ↑N1
+  PT4.LocSys.Lay.cl : ∀ (c : PT4.LocSys.Cl' G J Kn l), PT4.LocSys.Val W c → PT4.LocSys.rc t ζ c ∈ PT4.LocSys.ColS N1 Y
+  PT4.LocSys.Lay.ch : ∀ (q : PT4.LocSys.Pc G J Kn l),
+      ∃ (q' : PT4.LocSys.Qd G J Kn l),
+        PT4.LocSys.Cd W t ζ q'.1 q'.2.1 q'.2.2.1 q'.2.2.2 ∧
+          (∀ (A : Type) [inst : CommRing A] (α : ℝ → A × A),
+              PT4.LocSys.Cr4 t ζ α q' → PT4.LocSys.Cr4 t ζ α (PT4.LocSys.pq t T q)) ∧
+            ∃ w ∈ C₁, PT4.LocSys.ChP N1 M1 Y t ζ q'.1 q'.2.1 q'.2.2.1 q'.2.2.2 w
+  PT4.LocSys.Lay.sq : ∀ (a : ↥G.S), ∃ w ∈ C₁, PT4.LocSys.SqP N1 M1 Y t ζ a w
+  PT4.LocSys.Lay.all : ∀ w ∈ C₁,
+      (∃ (c₁ : PT4.LocSys.Cl' G J Kn l) (c₂ : PT4.LocSys.Cl' G J Kn l) (c₃ : PT4.LocSys.Cl' G J Kn l) (c₄ :
+          PT4.LocSys.Cl' G J Kn l), PT4.LocSys.Cd W t ζ c₁ c₂ c₃ c₄ ∧ PT4.LocSys.ChP N1 M1 Y t ζ c₁ c₂ c₃ c₄ w) ∨
+        ∃ (a : ↥G.S), PT4.LocSys.SqP N1 M1 Y t ζ a w
+  PT4.LocSys.Lay.num : C₁.card = Nat.card (PT4.LocSys.Pc G J Kn l) + G.S.card
+  PT4.LocSys.Lay.sys : PT4.PapLay.A4 N1 M1 Y C₁ → PT4.PapLay.System N1 M1 Y C₁
+  PT4.LocSys.Lay.a5 : PT4.LocSys.A5 N1 M1 Y C₁
+constructor:
+  PT4.LocSys.Lay.mk {I K : Type} [Fintype I] {G : PT4.LocSys.NSys I K} {J Kn : ℕ}
+    {l : K → List (Bool × PT4.LocSys.Zt G)} {T : ℤ} {W : ℤ × ℤ} {t : PT4.LocSys.Nm G J Kn l → ℤ}
+    {ζ : PT4.LocSys.Zt G → ℝ} {N1 M1 : ℕ} {Y : Finset ℝ} {C₁ : Finset PT4.Arith.Ell}
+    (hY : ∀ y ∈ Y, 0 < y ∧ y < ↑N1 ∧ ∀ (k : ℤ), y ≠ ↑k)
+    (memY : ∀ (y : ℝ), y ∈ Y ↔ ∃ (i : PT4.LocSys.Nm G J Kn l), ∃ e ≤ 1, PT4.LocSys.rc t ζ (Sum.inl (i, e)) = y)
+    (win : ∀ (n : ℤ), W.1 ≤ n → n ≤ W.2 → 0 ≤ n ∧ n ≤ ↑N1)
+    (cl : ∀ (c : PT4.LocSys.Cl' G J Kn l), PT4.LocSys.Val W c → PT4.LocSys.rc t ζ c ∈ PT4.LocSys.ColS N1 Y)
+    (ch :
+      ∀ (q : PT4.LocSys.Pc G J Kn l),
+        ∃ (q' : PT4.LocSys.Qd G J Kn l),
+          PT4.LocSys.Cd W t ζ q'.1 q'.2.1 q'.2.2.1 q'.2.2.2 ∧
+            (∀ (A : Type) [inst : CommRing A] (α : ℝ → A × A),
+                PT4.LocSys.Cr4 t ζ α q' → PT4.LocSys.Cr4 t ζ α (PT4.LocSys.pq t T q)) ∧
+              ∃ w ∈ C₁, PT4.LocSys.ChP N1 M1 Y t ζ q'.1 q'.2.1 q'.2.2.1 q'.2.2.2 w)
+    (sq : ∀ (a : ↥G.S), ∃ w ∈ C₁, PT4.LocSys.SqP N1 M1 Y t ζ a w)
+    (all :
+      ∀ w ∈ C₁,
+        (∃ (c₁ : PT4.LocSys.Cl' G J Kn l) (c₂ : PT4.LocSys.Cl' G J Kn l) (c₃ : PT4.LocSys.Cl' G J Kn l) (c₄ :
+            PT4.LocSys.Cl' G J Kn l), PT4.LocSys.Cd W t ζ c₁ c₂ c₃ c₄ ∧ PT4.LocSys.ChP N1 M1 Y t ζ c₁ c₂ c₃ c₄ w) ∨
+          ∃ (a : ↥G.S), PT4.LocSys.SqP N1 M1 Y t ζ a w)
+    (num : C₁.card = Nat.card (PT4.LocSys.Pc G J Kn l) + G.S.card)
+    (sys : PT4.PapLay.A4 N1 M1 Y C₁ → PT4.PapLay.System N1 M1 Y C₁) (a5 : PT4.LocSys.A5 N1 M1 Y C₁) :
+    PT4.LocSys.Lay T W t ζ N1 M1 Y C₁
+```
+
+Uses: [`PT4.LocSys.ColS`](#def-pt4-locsys-cols), [`PT4.PapLay.A4`](#def-pt4-paplay-a4), [`PT4.LocSys.Cl'`](#def-pt4-locsys-cl), [`PT4.LocSys.Cd`](#def-pt4-locsys-cd), [`PT4.LocSys.rc`](#def-pt4-locsys-rc), [`PT4.LocSys.Pc`](#def-pt4-locsys-pc), [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.Qd`](#def-pt4-locsys-qd), [`PT4.LocSys.SqP`](#def-pt4-locsys-sqp), [`PT4.LocSys.Val`](#def-pt4-locsys-val), [`PT4.PapLay.System`](#def-pt4-paplay-system), [`PT4.LocSys.ChP`](#def-pt4-locsys-chp), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys), [`PT4.LocSys.Cr4`](#def-pt4-locsys-cr4), [`PT4.LocSys.A5`](#def-pt4-locsys-a5), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.LocSys.pq`](#def-pt4-locsys-pq).
+
 ### File `Library/LocalSystems/LiftedCaps.lean`
 
 <a id="def-pt4-locsys-eva"></a>
@@ -2739,6 +2907,427 @@ fun {A : Type} [CommRing A] [Algebra ℝ A] (N1 M1 : ℕ) (Y : Finset ℝ) (C₁
 ```
 
 Uses: [`PT4.LocSys.FamP`](#def-pt4-locsys-famp), [`PT4.LocSch.Loc`](#def-pt4-locsch-loc), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+### File `Library/LocalSystems/Names.lean`
+
+<a id="def-pt4-locsys-crs"></a>
+**`PT4.LocSys.Crs`** (line 29). the vectors a - b and c - d are parallel.
+
+```lean
+def PT4.LocSys.Crs : {A : Type} → [CommRing A] → A × A → A × A → A × A → A × A → Prop :=
+fun {A : Type} [CommRing A] (a b c d : A × A) ↦ (b.1 - a.1) * (d.2 - c.2) = (b.2 - a.2) * (d.1 - c.1)
+```
+
+<a id="def-pt4-locsys-sg"></a>
+**`PT4.LocSys.sg`** (line 69). the sign.
+
+```lean
+def PT4.LocSys.sg : {A : Type} → [CommRing A] → Bool → A :=
+fun {A : Type} [CommRing A] (b : Bool) ↦ if b = true then 1 else -1
+```
+
+<a id="def-pt4-locsys-ls"></a>
+**`PT4.LocSys.ls`** (line 72). the value of a list of signed unknowns.
+
+```lean
+def PT4.LocSys.ls : {A : Type} → [CommRing A] → {U : Type} → List (Bool × U) → (U → A) → A :=
+fun {A : Type} [CommRing A] {U : Type} (l : List (Bool × U)) (z : U → A) ↦
+  (List.map (fun (q : Bool × U) ↦ PT4.LocSys.sg q.1 * z q.2) l).sum
+```
+
+Uses: [`PT4.LocSys.sg`](#def-pt4-locsys-sg).
+
+<a id="def-pt4-locsys-zt"></a>
+**`PT4.LocSys.Zt`** (line 101). the unknowns.
+
+```lean
+@[reducible] def PT4.LocSys.Zt : {I K : Type} → PT4.LocSys.NSys I K → Type :=
+fun {I K : Type} (G : PT4.LocSys.NSys I K) ↦ I ⊕ ↥G.S
+```
+
+Uses: [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-cn"></a>
+**`PT4.LocSys.Cn`** (line 106). the names that are not unknowns and not κ: -p_a for a in S, κ_(j+1) for j < J - 1, κ + (m+1) p_a for m < K, and s_(j+1) for j < q - 1.
+
+```lean
+@[reducible] def PT4.LocSys.Cn : {I K : Type} →
+  (G : PT4.LocSys.NSys I K) → ℕ → ℕ → (K → List (Bool × PT4.LocSys.Zt G)) → Type :=
+fun {I K : Type} (G : PT4.LocSys.NSys I K) (J Kn : ℕ) (l : K → List (Bool × PT4.LocSys.Zt G)) ↦
+  ↥G.S ⊕ Fin (J - 1) ⊕ I × Fin Kn ⊕ (e : K) × Fin ((l e).length - 1)
+```
+
+Uses: [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-nm"></a>
+**`PT4.LocSys.Nm`** (line 109). the names.
+
+```lean
+inductive PT4.LocSys.Nm : {I K : Type} → (G : PT4.LocSys.NSys I K) → ℕ → ℕ → (K → List (Bool × PT4.LocSys.Zt G)) → Type
+number of parameters: 6
+constructors:
+PT4.LocSys.Nm.z : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} → {l : K → List (Bool × PT4.LocSys.Zt G)} → PT4.LocSys.Zt G → PT4.LocSys.Nm G J Kn l
+PT4.LocSys.Nm.kap : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} → {J Kn : ℕ} → {l : K → List (Bool × PT4.LocSys.Zt G)} → PT4.LocSys.Nm G J Kn l
+PT4.LocSys.Nm.neg : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} → {J Kn : ℕ} → {l : K → List (Bool × PT4.LocSys.Zt G)} → ↥G.S → PT4.LocSys.Nm G J Kn l
+PT4.LocSys.Nm.kj : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} → {l : K → List (Bool × PT4.LocSys.Zt G)} → Fin (J - 1) → PT4.LocSys.Nm G J Kn l
+PT4.LocSys.Nm.kp : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} → {J Kn : ℕ} → {l : K → List (Bool × PT4.LocSys.Zt G)} → I → Fin Kn → PT4.LocSys.Nm G J Kn l
+PT4.LocSys.Nm.ps : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} → {l : K → List (Bool × PT4.LocSys.Zt G)} → (e : K) → Fin ((l e).length - 1) → PT4.LocSys.Nm G J Kn l
+```
+
+Uses: [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-nz"></a>
+**`PT4.LocSys.nz`** (line 120). the unknowns and κ as names.
+
+```lean
+def PT4.LocSys.nz : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} → {l : K → List (Bool × PT4.LocSys.Zt G)} → Option (PT4.LocSys.Zt G) → PT4.LocSys.Nm G J Kn l :=
+fun {I K : Type} {G : PT4.LocSys.NSys I K} {J Kn : ℕ} {l : K → List (Bool × PT4.LocSys.Zt G)}
+    (x : Option (PT4.LocSys.Zt G)) ↦
+  match x with
+  | none => PT4.LocSys.Nm.kap
+  | some i => PT4.LocSys.Nm.z i
+```
+
+Uses: [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-nmc"></a>
+**`PT4.LocSys.nmc`** (line 125). the other names.
+
+```lean
+def PT4.LocSys.nmc : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} → {l : K → List (Bool × PT4.LocSys.Zt G)} → PT4.LocSys.Cn G J Kn l → PT4.LocSys.Nm G J Kn l :=
+fun {I K : Type} {G : PT4.LocSys.NSys I K} {J Kn : ℕ} {l : K → List (Bool × PT4.LocSys.Zt G)}
+    (x : PT4.LocSys.Cn G J Kn l) ↦
+  match x with
+  | Sum.inl a => PT4.LocSys.Nm.neg a
+  | Sum.inr (Sum.inl j) => PT4.LocSys.Nm.kj j
+  | Sum.inr (Sum.inr (Sum.inl q)) => PT4.LocSys.Nm.kp q.1 q.2
+  | Sum.inr (Sum.inr (Sum.inr q)) => PT4.LocSys.Nm.ps q.fst q.snd
+```
+
+Uses: [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys), [`PT4.LocSys.Cn`](#def-pt4-locsys-cn).
+
+<a id="def-pt4-locsys-nv"></a>
+**`PT4.LocSys.nv`** (line 147). the value of a name.
+
+```lean
+def PT4.LocSys.nv : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} →
+      {l : K → List (Bool × PT4.LocSys.Zt G)} →
+        {A : Type} → [CommRing A] → A → (PT4.LocSys.Zt G → A) → PT4.LocSys.Nm G J Kn l → A :=
+fun {I K : Type} {G : PT4.LocSys.NSys I K} {J Kn : ℕ} {l : K → List (Bool × PT4.LocSys.Zt G)} {A : Type} [CommRing A]
+    (k : A) (z : PT4.LocSys.Zt G → A) (x : PT4.LocSys.Nm G J Kn l) ↦
+  match x with
+  | PT4.LocSys.Nm.z i => z i
+  | PT4.LocSys.Nm.kap => k
+  | PT4.LocSys.Nm.neg a => -z (Sum.inl ↑a)
+  | PT4.LocSys.Nm.kj j => (↑↑j + 1) * k
+  | PT4.LocSys.Nm.kp a m => k + (↑↑m + 1) * z (Sum.inl a)
+  | PT4.LocSys.Nm.ps e j => k + PT4.LocSys.ls (List.take (↑j + 1) (l e)) z
+```
+
+Uses: [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys), [`PT4.LocSys.ls`](#def-pt4-locsys-ls).
+
+<a id="def-pt4-locsys-fm-type"></a>
+**`PT4.LocSys.Fm`** (line 156). how a name is formed: u + v, u - v, u + 0, 0 - v.
+
+```lean
+inductive PT4.LocSys.Fm : {I K : Type} → (G : PT4.LocSys.NSys I K) → ℕ → ℕ → (K → List (Bool × PT4.LocSys.Zt G)) → Type
+number of parameters: 6
+constructors:
+PT4.LocSys.Fm.add : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} →
+      {l : K → List (Bool × PT4.LocSys.Zt G)} → PT4.LocSys.Nm G J Kn l → PT4.LocSys.Nm G J Kn l → PT4.LocSys.Fm G J Kn l
+PT4.LocSys.Fm.sub : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} →
+      {l : K → List (Bool × PT4.LocSys.Zt G)} → PT4.LocSys.Nm G J Kn l → PT4.LocSys.Nm G J Kn l → PT4.LocSys.Fm G J Kn l
+PT4.LocSys.Fm.copy : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} → {l : K → List (Bool × PT4.LocSys.Zt G)} → PT4.LocSys.Nm G J Kn l → PT4.LocSys.Fm G J Kn l
+PT4.LocSys.Fm.neg : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} → {l : K → List (Bool × PT4.LocSys.Zt G)} → PT4.LocSys.Nm G J Kn l → PT4.LocSys.Fm G J Kn l
+```
+
+Uses: [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-sj"></a>
+**`PT4.LocSys.sj`** (line 163). the name s_j; s_0 = κ.
+
+```lean
+def PT4.LocSys.sj : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} →
+      {l : K → List (Bool × PT4.LocSys.Zt G)} → (e : K) → (j : ℕ) → j < (l e).length → PT4.LocSys.Nm G J Kn l :=
+fun {I K : Type} {G : PT4.LocSys.NSys I K} {J Kn : ℕ} {l : K → List (Bool × PT4.LocSys.Zt G)} (e : K) (x : ℕ)
+    (x_1 : x < (l e).length) ↦
+  match x, x_1 with
+  | 0, x => PT4.LocSys.Nm.kap
+  | j.succ, h => PT4.LocSys.Nm.ps e ⟨j, PT4.LocSys.sj._proof_1 e j h⟩
+```
+
+Uses: [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-sgf"></a>
+**`PT4.LocSys.sgf`** (line 168). s_j + ε z or s_j - z, by the sign.
+
+```lean
+def PT4.LocSys.sgf : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} →
+      {l : K → List (Bool × PT4.LocSys.Zt G)} →
+        Bool → PT4.LocSys.Nm G J Kn l → PT4.LocSys.Nm G J Kn l → PT4.LocSys.Fm G J Kn l :=
+fun {I K : Type} {G : PT4.LocSys.NSys I K} {J Kn : ℕ} {l : K → List (Bool × PT4.LocSys.Zt G)} (b : Bool)
+    (u v : PT4.LocSys.Nm G J Kn l) ↦
+  if b = true then PT4.LocSys.Fm.add u v else PT4.LocSys.Fm.sub u v
+```
+
+Uses: [`PT4.LocSys.Fm`](#def-pt4-locsys-fm-type), [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-fm"></a>
+**`PT4.LocSys.fm`** (line 171). the printed list: -p_a = 0 - p_a, κ_1 = κ + 0, κ_(j+1) = κ_j + κ, κ + p_a = κ + p_a, κ + (m+1)p_a = (κ + m p_a) + p_a, s_(j+1) = s_j ± z.
+
+```lean
+def PT4.LocSys.fm : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} → {l : K → List (Bool × PT4.LocSys.Zt G)} → PT4.LocSys.Cn G J Kn l → PT4.LocSys.Fm G J Kn l :=
+fun {I K : Type} {G : PT4.LocSys.NSys I K} {J Kn : ℕ} {l : K → List (Bool × PT4.LocSys.Zt G)}
+    (x : PT4.LocSys.Cn G J Kn l) ↦
+  match x with
+  | Sum.inl a => PT4.LocSys.Fm.neg (PT4.LocSys.Nm.z (Sum.inl ↑a))
+  | Sum.inr (Sum.inl ⟨0, isLt⟩) => PT4.LocSys.Fm.copy PT4.LocSys.Nm.kap
+  | Sum.inr (Sum.inl ⟨n.succ, h⟩) =>
+    PT4.LocSys.Fm.add (PT4.LocSys.Nm.kj ⟨n, PT4.LocSys.fm._proof_1 n h⟩) PT4.LocSys.Nm.kap
+  | Sum.inr (Sum.inr (Sum.inl (a, ⟨0, isLt⟩))) => PT4.LocSys.Fm.add PT4.LocSys.Nm.kap (PT4.LocSys.Nm.z (Sum.inl a))
+  | Sum.inr (Sum.inr (Sum.inl (a, ⟨n.succ, h⟩))) =>
+    PT4.LocSys.Fm.add (PT4.LocSys.Nm.kp a ⟨n, PT4.LocSys.fm._proof_2 n h⟩) (PT4.LocSys.Nm.z (Sum.inl a))
+  | Sum.inr (Sum.inr (Sum.inr ⟨e, j⟩)) =>
+    PT4.LocSys.sgf (l e)[↑j].1 (PT4.LocSys.sj e (↑j) (PT4.LocSys.fm._proof_6 e j)) (PT4.LocSys.Nm.z (l e)[↑j].2)
+```
+
+Uses: [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.Fm`](#def-pt4-locsys-fm-type), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys), [`PT4.LocSys.Cn`](#def-pt4-locsys-cn), [`PT4.LocSys.sgf`](#def-pt4-locsys-sgf), [`PT4.LocSys.sj`](#def-pt4-locsys-sj).
+
+<a id="def-pt4-locsys-cl"></a>
+**`PT4.LocSys.Cl'`** (line 219). the columns: two for each name, and the integers.
+
+```lean
+@[reducible] def PT4.LocSys.Cl' : {I K : Type} →
+  (G : PT4.LocSys.NSys I K) → ℕ → ℕ → (K → List (Bool × PT4.LocSys.Zt G)) → Type :=
+fun {I K : Type} (G : PT4.LocSys.NSys I K) (J Kn : ℕ) (l : K → List (Bool × PT4.LocSys.Zt G)) ↦
+  PT4.LocSys.Nm G J Kn l × ℕ ⊕ ℤ
+```
+
+Uses: [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-qd"></a>
+**`PT4.LocSys.Qd`** (line 222). four columns {c₁, c₂}, {c₃, c₄}.
+
+```lean
+@[reducible] def PT4.LocSys.Qd : {I K : Type} →
+  (G : PT4.LocSys.NSys I K) → ℕ → ℕ → (K → List (Bool × PT4.LocSys.Zt G)) → Type :=
+fun {I K : Type} (G : PT4.LocSys.NSys I K) (J Kn : ℕ) (l : K → List (Bool × PT4.LocSys.Zt G)) ↦
+  PT4.LocSys.Cl' G J Kn l × PT4.LocSys.Cl' G J Kn l × PT4.LocSys.Cl' G J Kn l × PT4.LocSys.Cl' G J Kn l
+```
+
+Uses: [`PT4.LocSys.Cl'`](#def-pt4-locsys-cl), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-pc"></a>
+**`PT4.LocSys.Pc`** (line 225). THE PRINTED LIST OF THE CHORDS: three for each unknown and for κ (none), four for each other name, one for κ_(J-1) and κ, and one for each linear equation with at least two terms.
+
+```lean
+@[reducible] def PT4.LocSys.Pc : {I K : Type} →
+  (G : PT4.LocSys.NSys I K) → ℕ → ℕ → (K → List (Bool × PT4.LocSys.Zt G)) → Type :=
+fun {I K : Type} (G : PT4.LocSys.NSys I K) (J Kn : ℕ) (l : K → List (Bool × PT4.LocSys.Zt G)) ↦
+  Option (PT4.LocSys.Zt G) × Fin 3 ⊕
+    PT4.LocSys.Cn G J Kn l × Fin 2 × Fin 2 ⊕ { _u : Unit // 2 ≤ J } ⊕ { e : K // 2 ≤ (l e).length }
+```
+
+Uses: [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.Cn`](#def-pt4-locsys-cn), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-fq"></a>
+**`PT4.LocSys.fq`** (line 230). the four chords of a name i that is formed by f, for ε, δ in {0, 1}: for a sum {i°+ε, n+δ-ε}, {u°, v°+δ} with n = u°+v°-i°; for a difference {i°+ε, v°+δ}, {u°, n+ε+δ} with n = i°+v°-u°. For κ + 0 the integer T is v°, and for 0 - p_a it is u°.
+
+```lean
+def PT4.LocSys.fq : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} →
+      {l : K → List (Bool × PT4.LocSys.Zt G)} →
+        (PT4.LocSys.Nm G J Kn l → ℤ) →
+          ℤ → PT4.LocSys.Nm G J Kn l → ℕ → ℕ → PT4.LocSys.Fm G J Kn l → PT4.LocSys.Qd G J Kn l :=
+fun {I K : Type} {G : PT4.LocSys.NSys I K} {J Kn : ℕ} {l : K → List (Bool × PT4.LocSys.Zt G)}
+    (t : PT4.LocSys.Nm G J Kn l → ℤ) (T : ℤ) (i : PT4.LocSys.Nm G J Kn l) (ε δ : ℕ) (x : PT4.LocSys.Fm G J Kn l) ↦
+  match x with
+  | PT4.LocSys.Fm.add u v => (Sum.inl (i, ε), Sum.inr (t u + t v - t i + ↑δ - ↑ε), Sum.inl (u, 0), Sum.inl (v, δ))
+  | PT4.LocSys.Fm.sub u v => (Sum.inl (i, ε), Sum.inl (v, δ), Sum.inl (u, 0), Sum.inr (t i + t v - t u + ↑δ + ↑ε))
+  | PT4.LocSys.Fm.copy u => (Sum.inl (i, ε), Sum.inr (t u + T - t i + ↑δ - ↑ε), Sum.inl (u, 0), Sum.inr (T + ↑δ))
+  | PT4.LocSys.Fm.neg v => (Sum.inl (i, ε), Sum.inl (v, δ), Sum.inr T, Sum.inr (t i + t v - T + ↑δ + ↑ε))
+```
+
+Uses: [`PT4.LocSys.Cl'`](#def-pt4-locsys-cl), [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.Qd`](#def-pt4-locsys-qd), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys), [`PT4.LocSys.Fm`](#def-pt4-locsys-fm-type).
+
+<a id="def-pt4-locsys-eqq"></a>
+**`PT4.LocSys.eqq`** (line 238). the chord of an equation with the sign b of the last term, u = s_(q-1) and the last unknown v: {κ°, n}, {u°, v°} for the sign +, and {κ°, v°}, {u°, n} for the sign -.
+
+```lean
+def PT4.LocSys.eqq : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} →
+      {l : K → List (Bool × PT4.LocSys.Zt G)} →
+        (PT4.LocSys.Nm G J Kn l → ℤ) →
+          ℤ → Bool → PT4.LocSys.Nm G J Kn l → PT4.LocSys.Nm G J Kn l → PT4.LocSys.Qd G J Kn l :=
+fun {I K : Type} {G : PT4.LocSys.NSys I K} {J Kn : ℕ} {l : K → List (Bool × PT4.LocSys.Zt G)}
+    (t : PT4.LocSys.Nm G J Kn l → ℤ) (n0 : ℤ) (b : Bool) (u v : PT4.LocSys.Nm G J Kn l) ↦
+  if b = true then
+    (Sum.inl (PT4.LocSys.Nm.kap, 0), Sum.inr (t u + t v - t PT4.LocSys.Nm.kap + n0), Sum.inl (u, 0), Sum.inl (v, 0))
+  else (Sum.inl (PT4.LocSys.Nm.kap, 0), Sum.inl (v, 0), Sum.inl (u, 0), Sum.inr (t PT4.LocSys.Nm.kap + t v - t u - n0))
+```
+
+Uses: [`PT4.LocSys.Cl'`](#def-pt4-locsys-cl), [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.Qd`](#def-pt4-locsys-qd), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-pq"></a>
+**`PT4.LocSys.pq`** (line 242). THE FOUR COLUMNS OF EACH PRINTED CHORD.
+
+```lean
+def PT4.LocSys.pq : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} →
+      {l : K → List (Bool × PT4.LocSys.Zt G)} →
+        (PT4.LocSys.Nm G J Kn l → ℤ) → ℤ → PT4.LocSys.Pc G J Kn l → PT4.LocSys.Qd G J Kn l :=
+fun {I K : Type} {G : PT4.LocSys.NSys I K} {J Kn : ℕ} {l : K → List (Bool × PT4.LocSys.Zt G)}
+    (t : PT4.LocSys.Nm G J Kn l → ℤ) (T : ℤ) (x : PT4.LocSys.Pc G J Kn l) ↦
+  match x with
+  | Sum.inl (i, j) =>
+    (Sum.inr (T + ↑↑j), Sum.inl (PT4.LocSys.nz i, 1), Sum.inr (T + ↑↑j + 1), Sum.inl (PT4.LocSys.nz i, 0))
+  | Sum.inr (Sum.inl (i, ε, δ)) => PT4.LocSys.fq t T (PT4.LocSys.nmc i) (↑ε) (↑δ) (PT4.LocSys.fm i)
+  | Sum.inr (Sum.inr (Sum.inl h)) =>
+    (Sum.inl (PT4.LocSys.Nm.kj ⟨J - 2, PT4.LocSys.pq._proof_1 h⟩, 0), Sum.inl (PT4.LocSys.Nm.kap, 0), Sum.inr T,
+      Sum.inr (t (PT4.LocSys.Nm.kj ⟨J - 2, PT4.LocSys.pq._proof_1 h⟩) + t PT4.LocSys.Nm.kap + 1 - T))
+  | Sum.inr (Sum.inr (Sum.inr e)) =>
+    PT4.LocSys.eqq t (G.n0 ↑e) (l ↑e)[(l ↑e).length - 1].1
+      (PT4.LocSys.Nm.ps ↑e ⟨(l ↑e).length - 2, PT4.LocSys.pq._proof_6 e⟩) (PT4.LocSys.Nm.z (l ↑e)[(l ↑e).length - 1].2)
+```
+
+Uses: [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.Cl'`](#def-pt4-locsys-cl), [`PT4.LocSys.nmc`](#def-pt4-locsys-nmc), [`PT4.LocSys.Pc`](#def-pt4-locsys-pc), [`PT4.LocSys.Qd`](#def-pt4-locsys-qd), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.fm`](#def-pt4-locsys-fm), [`PT4.LocSys.fq`](#def-pt4-locsys-fq), [`PT4.LocSys.eqq`](#def-pt4-locsys-eqq), [`PT4.LocSys.Cn`](#def-pt4-locsys-cn), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys), [`PT4.LocSys.nz`](#def-pt4-locsys-nz).
+
+<a id="def-pt4-locsys-cv"></a>
+**`PT4.LocSys.cv`** (line 249). the value of a column.
+
+```lean
+def PT4.LocSys.cv : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} →
+      {l : K → List (Bool × PT4.LocSys.Zt G)} →
+        {A : Type} →
+          [CommRing A] → (PT4.LocSys.Nm G J Kn l → ℤ) → A → (PT4.LocSys.Zt G → A) → PT4.LocSys.Cl' G J Kn l → A :=
+fun {I K : Type} {G : PT4.LocSys.NSys I K} {J Kn : ℕ} {l : K → List (Bool × PT4.LocSys.Zt G)} {A : Type} [CommRing A]
+    (t : PT4.LocSys.Nm G J Kn l → ℤ) (k : A) (z : PT4.LocSys.Zt G → A) (x : PT4.LocSys.Cl' G J Kn l) ↦
+  match x with
+  | Sum.inl (i, e) => PT4.LocSys.nv k z i + ↑(t i) + ↑e
+  | Sum.inr n => ↑n
+```
+
+Uses: [`PT4.LocSys.Cl'`](#def-pt4-locsys-cl), [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.nv`](#def-pt4-locsys-nv), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-sol"></a>
+**`PT4.LocSys.Sol'`** (line 254). a solution, with κ = 1/J.
+
+```lean
+def PT4.LocSys.Sol' : {I K : Type} →
+  (G : PT4.LocSys.NSys I K) →
+    [Fintype I] → ℕ → {A : Type} → [inst : CommRing A] → [Algebra ℝ A] → A → (PT4.LocSys.Zt G → A) → Prop :=
+fun {I K : Type} (G : PT4.LocSys.NSys I K) [Fintype I] (J : ℕ) {A : Type} [CommRing A] [Algebra ℝ A] (k : A)
+    (z : PT4.LocSys.Zt G → A) ↦
+  k = (algebraMap ℝ A) (1 / ↑J) ∧ G.Sol (fun (a : I) ↦ z (Sum.inl a)) fun (a : ↥G.S) ↦ z (Sum.inr a)
+```
+
+Uses: [`PT4.LocSys.NSys.Sol`](#def-pt4-locsys-nsys-sol), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-snd"></a>
+**`PT4.LocSys.Snd`** (line 257). c₁ + c₂ = c₃ + c₄ holds for the values at each solution.
+
+```lean
+def PT4.LocSys.Snd : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} →
+      {l : K → List (Bool × PT4.LocSys.Zt G)} →
+        [Fintype I] →
+          (PT4.LocSys.Nm G J Kn l → ℤ) →
+            PT4.LocSys.Cl' G J Kn l →
+              PT4.LocSys.Cl' G J Kn l → PT4.LocSys.Cl' G J Kn l → PT4.LocSys.Cl' G J Kn l → Prop :=
+fun {I K : Type} {G : PT4.LocSys.NSys I K} {J Kn : ℕ} {l : K → List (Bool × PT4.LocSys.Zt G)} [Fintype I]
+    (t : PT4.LocSys.Nm G J Kn l → ℤ) (c₁ c₂ c₃ c₄ : PT4.LocSys.Cl' G J Kn l) ↦
+  ∀ (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra ℝ A] (k : A) (z : PT4.LocSys.Zt G → A),
+    PT4.LocSys.Sol' G J k z →
+      PT4.LocSys.cv t k z c₁ + PT4.LocSys.cv t k z c₂ = PT4.LocSys.cv t k z c₃ + PT4.LocSys.cv t k z c₄
+```
+
+Uses: [`PT4.LocSys.Cl'`](#def-pt4-locsys-cl), [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.cv`](#def-pt4-locsys-cv), [`PT4.LocSys.Sol'`](#def-pt4-locsys-sol), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-val"></a>
+**`PT4.LocSys.Val`** (line 261). the columns that are used: the second number is 0 or 1, and the integers are between W.1 and W.2.
+
+```lean
+def PT4.LocSys.Val : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} → {l : K → List (Bool × PT4.LocSys.Zt G)} → ℤ × ℤ → PT4.LocSys.Cl' G J Kn l → Prop :=
+fun {I K : Type} {G : PT4.LocSys.NSys I K} {J Kn : ℕ} {l : K → List (Bool × PT4.LocSys.Zt G)} (W : ℤ × ℤ)
+    (x : PT4.LocSys.Cl' G J Kn l) ↦
+  match x with
+  | Sum.inl (fst, e) => e ≤ 1
+  | Sum.inr n => W.1 ≤ n ∧ n ≤ W.2
+```
+
+Uses: [`PT4.LocSys.Cl'`](#def-pt4-locsys-cl), [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-rc"></a>
+**`PT4.LocSys.rc`** (line 287). the number of a column.
+
+```lean
+@[reducible] def PT4.LocSys.rc : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} →
+      {l : K → List (Bool × PT4.LocSys.Zt G)} →
+        (PT4.LocSys.Nm G J Kn l → ℤ) → (PT4.LocSys.Zt G → ℝ) → PT4.LocSys.Cl' G J Kn l → ℝ :=
+fun {I K : Type} {G : PT4.LocSys.NSys I K} {J Kn : ℕ} {l : K → List (Bool × PT4.LocSys.Zt G)}
+    (t : PT4.LocSys.Nm G J Kn l → ℤ) (ζ : PT4.LocSys.Zt G → ℝ) ↦
+  PT4.LocSys.cv t (1 / ↑J) ζ
+```
+
+Uses: [`PT4.LocSys.Cl'`](#def-pt4-locsys-cl), [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.cv`](#def-pt4-locsys-cv), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
+
+<a id="def-pt4-locsys-cr4"></a>
+**`PT4.LocSys.Cr4`** (line 290). the two vectors of the four columns are parallel.
+
+```lean
+def PT4.LocSys.Cr4 : {I K : Type} →
+  {G : PT4.LocSys.NSys I K} →
+    {J Kn : ℕ} →
+      {l : K → List (Bool × PT4.LocSys.Zt G)} →
+        (PT4.LocSys.Nm G J Kn l → ℤ) →
+          (PT4.LocSys.Zt G → ℝ) → {A : Type} → [CommRing A] → (ℝ → A × A) → PT4.LocSys.Qd G J Kn l → Prop :=
+fun {I K : Type} {G : PT4.LocSys.NSys I K} {J Kn : ℕ} {l : K → List (Bool × PT4.LocSys.Zt G)}
+    (t : PT4.LocSys.Nm G J Kn l → ℤ) (ζ : PT4.LocSys.Zt G → ℝ) {A : Type} [CommRing A] (α : ℝ → A × A)
+    (q : PT4.LocSys.Qd G J Kn l) ↦
+  PT4.LocSys.Crs (α (PT4.LocSys.rc t ζ q.1)) (α (PT4.LocSys.rc t ζ q.2.1)) (α (PT4.LocSys.rc t ζ q.2.2.1))
+    (α (PT4.LocSys.rc t ζ q.2.2.2))
+```
+
+Uses: [`PT4.LocSys.Crs`](#def-pt4-locsys-crs), [`PT4.LocSys.Cl'`](#def-pt4-locsys-cl), [`PT4.LocSys.rc`](#def-pt4-locsys-rc), [`PT4.LocSys.Nm`](#def-pt4-locsys-nm), [`PT4.LocSys.Qd`](#def-pt4-locsys-qd), [`PT4.LocSys.Zt`](#def-pt4-locsys-zt), [`PT4.LocSys.NSys`](#def-pt4-locsys-nsys).
 
 ### File `Library/LocalSystems/PointsOfClass.lean`
 
@@ -5714,6 +6303,317 @@ def UniquePolytopes.AsPrinted.Section14.Table_14_1 : Prop :=
 ```
 
 Uses: [`UniquePolytopes.AsPrinted.Section14.sigP`](#def-uniquepolytopes-asprinted-section14-sigp), [`UniquePolytopes.AsPrinted.Section14.rhoP`](#def-uniquepolytopes-asprinted-section14-rhop), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.ev`](#def-uniquepolytopes-asprinted-section14-ev), [`UniquePolytopes.AsPrinted.Section14.contacts`](#def-uniquepolytopes-asprinted-section14-contacts), [`UniquePolytopes.AsPrinted.Section14.sigM`](#def-uniquepolytopes-asprinted-section14-sigm), [`UniquePolytopes.AsPrinted.Section14.ws`](#def-uniquepolytopes-asprinted-section14-ws), [`UniquePolytopes.AsPrinted.Section14.rhoM`](#def-uniquepolytopes-asprinted-section14-rhom).
+
+### File `UniquePolytopes/AsPrintedForms.lean`
+
+<a id="def-uniquepolytopes-asprinted-section14-choice"></a>
+**`UniquePolytopes.AsPrinted.Section14.Choice`** (line 35). what Theorem 14.3 asks of the finite set `𝓖`
+
+```lean
+structure UniquePolytopes.AsPrinted.Section14.Choice (m n : ℤ) (K : Finset (ℤ × ℤ))
+  (G : Finset UniquePolytopes.AsPrinted.Section14.Fn) : Prop
+number of parameters: 4
+fields:
+  UniquePolytopes.AsPrinted.Section14.Choice.rational : ∀ F ∈ G, ∀ (i : Fin 5), ∃ (t : ℚ), F i = ↑t
+  UniquePolytopes.AsPrinted.Section14.Choice.basic_sub : UniquePolytopes.AsPrinted.Section14.basic m n K ⊆ ↑G
+  UniquePolytopes.AsPrinted.Section14.Choice.extreme : ∀ F ∈ G, UniquePolytopes.AsPrinted.Section14.Extreme m n K F
+  UniquePolytopes.AsPrinted.Section14.Choice.noTwo : UniquePolytopes.AsPrinted.Section14.NoTwoProportional ↑G
+constructor:
+  UniquePolytopes.AsPrinted.Section14.Choice.mk {m n : ℤ} {K : Finset (ℤ × ℤ)}
+    {G : Finset UniquePolytopes.AsPrinted.Section14.Fn} (rational : ∀ F ∈ G, ∀ (i : Fin 5), ∃ (t : ℚ), F i = ↑t)
+    (basic_sub : UniquePolytopes.AsPrinted.Section14.basic m n K ⊆ ↑G)
+    (extreme : ∀ F ∈ G, UniquePolytopes.AsPrinted.Section14.Extreme m n K F)
+    (noTwo : UniquePolytopes.AsPrinted.Section14.NoTwoProportional ↑G) :
+    UniquePolytopes.AsPrinted.Section14.Choice m n K G
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.basic`](#def-uniquepolytopes-asprinted-section14-basic), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.NoTwoProportional`](#def-uniquepolytopes-asprinted-section14-notwoproportional), [`UniquePolytopes.AsPrinted.Section14.Extreme`](#def-uniquepolytopes-asprinted-section14-extreme).
+
+<a id="def-uniquepolytopes-asprinted-section14-ispg"></a>
+**`UniquePolytopes.AsPrinted.Section14.IsPG`** (line 42). `P` is the polytope `P(𝓖)`: the linear bijection `e` from `𝓕` to `ℝ⁵` maps each function `F` in `𝓖` to a positive multiple
+of the vector `(1, p F)`, and `p` is a bijection from `𝓖` to the vertices of `P`
+
+```lean
+structure UniquePolytopes.AsPrinted.Section14.IsPG (G : Finset UniquePolytopes.AsPrinted.Section14.Fn)
+  (e : UniquePolytopes.AsPrinted.Section14.Fn ≃ₗ[ℝ] Fin 5 → ℝ) (P : Set (Fin 4 → ℝ))
+  (p : UniquePolytopes.AsPrinted.Section14.Fn → Fin 4 → ℝ) : Prop
+number of parameters: 4
+fields:
+  UniquePolytopes.AsPrinted.Section14.IsPG.polytope : UniquePolytopes.AsPrinted.IsPolytope P
+  UniquePolytopes.AsPrinted.Section14.IsPG.vertices : Set.BijOn p (↑G) (UniquePolytopes.AsPrinted.Vertices P)
+  UniquePolytopes.AsPrinted.Section14.IsPG.multiple : ∀ F ∈ G,
+      ∃ (c : ℝ), 0 < c ∧ e F = c • UniquePolytopes.AsPrinted.lift (p F)
+constructor:
+  UniquePolytopes.AsPrinted.Section14.IsPG.mk {G : Finset UniquePolytopes.AsPrinted.Section14.Fn}
+    {e : UniquePolytopes.AsPrinted.Section14.Fn ≃ₗ[ℝ] Fin 5 → ℝ} {P : Set (Fin 4 → ℝ)}
+    {p : UniquePolytopes.AsPrinted.Section14.Fn → Fin 4 → ℝ} (polytope : UniquePolytopes.AsPrinted.IsPolytope P)
+    (vertices : Set.BijOn p (↑G) (UniquePolytopes.AsPrinted.Vertices P))
+    (multiple : ∀ F ∈ G, ∃ (c : ℝ), 0 < c ∧ e F = c • UniquePolytopes.AsPrinted.lift (p F)) :
+    UniquePolytopes.AsPrinted.Section14.IsPG G e P p
+```
+
+Uses: [`UniquePolytopes.AsPrinted.lift`](#def-uniquepolytopes-asprinted-lift), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.IsPolytope`](#def-uniquepolytopes-asprinted-ispolytope), [`UniquePolytopes.AsPrinted.Vertices`](#def-uniquepolytopes-asprinted-vertices).
+
+<a id="def-uniquepolytopes-asprinted-section14-signs"></a>
+**`UniquePolytopes.AsPrinted.Section14.Signs`** (line 49). (14.6) for the functions `F` in the set `A`, with a vector `F'` in `ℝ⁵` for each `F` and a linear form `ε'` on `ℝ⁵` for each form `ε` in `E(𝓚)`
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Signs : ℤ →
+  ℤ →
+    Finset (ℤ × ℤ) →
+      Set UniquePolytopes.AsPrinted.Section14.Fn →
+        (UniquePolytopes.AsPrinted.Section14.Fn → Fin 5 → ℝ) →
+          (Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn → Module.Dual ℝ (Fin 5 → ℝ)) → Prop :=
+fun (m n : ℤ) (K : Finset (ℤ × ℤ)) (A : Set UniquePolytopes.AsPrinted.Section14.Fn)
+    (F' : UniquePolytopes.AsPrinted.Section14.Fn → Fin 5 → ℝ)
+    (ε' : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn → Module.Dual ℝ (Fin 5 → ℝ)) ↦
+  ∀ (ε : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn),
+    ⇑ε ∈ UniquePolytopes.AsPrinted.Section14.E m n K →
+      ∀ F ∈ A, (ε F = 0 → (ε' ε) (F' F) = 0) ∧ (0 < ε F → 0 < (ε' ε) (F' F))
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.E`](#def-uniquepolytopes-asprinted-section14-e).
+
+<a id="def-uniquepolytopes-asprinted-section14-eq-14-6"></a>
+**`UniquePolytopes.AsPrinted.Section14.Eq_14_6`** (line 53). Formula (14.6) with the sentences before it. `Q` is a polytope and `φ` an isomorphism from the face lattice of `P(𝓖)` to that of `Q`.
+The point `q F` is the vertex of `Q` that corresponds to the vertex `p F`, and `F'` is its vector `(1, q F)`. The form `ε'` is non-negative on `Q`, and it
+defines the face of `Q` that corresponds to the face of `P(𝓖)` at which `ε` is `0`.
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Eq_14_6 : Prop :=
+∀ (m n : ℤ) (K : Finset (ℤ × ℤ)),
+  UniquePolytopes.AsPrinted.Section14.Admissible m n K →
+    ∀ (G : Finset UniquePolytopes.AsPrinted.Section14.Fn),
+      UniquePolytopes.AsPrinted.Section14.Choice m n K G →
+        ∀ (e : UniquePolytopes.AsPrinted.Section14.Fn ≃ₗ[ℝ] Fin 5 → ℝ) (P : Set (Fin 4 → ℝ))
+          (p : UniquePolytopes.AsPrinted.Section14.Fn → Fin 4 → ℝ),
+          UniquePolytopes.AsPrinted.Section14.IsPG G e P p →
+            ∀ (Q : Set (Fin 4 → ℝ)),
+              UniquePolytopes.AsPrinted.IsPolytope Q →
+                ∀ (φ : UniquePolytopes.AsPrinted.FaceLattice P ≃o UniquePolytopes.AsPrinted.FaceLattice Q),
+                  ∃ (q : UniquePolytopes.AsPrinted.Section14.Fn → Fin 4 → ℝ),
+                    Set.BijOn q (↑G) (UniquePolytopes.AsPrinted.Vertices Q) ∧
+                      (∀ F ∈ G, ∃ (A : UniquePolytopes.AsPrinted.FaceLattice P), ↑A = {p F} ∧ ↑(φ A) = {q F}) ∧
+                        ∃ (ε' : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn → Module.Dual ℝ (Fin 5 → ℝ)),
+                          UniquePolytopes.AsPrinted.Section14.Signs m n K (↑G)
+                              (fun (F : UniquePolytopes.AsPrinted.Section14.Fn) ↦ UniquePolytopes.AsPrinted.lift (q F))
+                              ε' ∧
+                            ∀ (ε : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn),
+                              ⇑ε ∈ UniquePolytopes.AsPrinted.Section14.E m n K →
+                                (∀ y ∈ Q, 0 ≤ (ε' ε) (UniquePolytopes.AsPrinted.lift y)) ∧
+                                  ∃ (A : UniquePolytopes.AsPrinted.FaceLattice P),
+                                    ↑A = {x : Fin 4 → ℝ | x ∈ P ∧ ε (e.symm (UniquePolytopes.AsPrinted.lift x)) = 0} ∧
+                                      ↑(φ A) = {y : Fin 4 → ℝ | y ∈ Q ∧ (ε' ε) (UniquePolytopes.AsPrinted.lift y) = 0}
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Admissible`](#def-uniquepolytopes-asprinted-section14-admissible), [`UniquePolytopes.AsPrinted.FaceLattice`](#def-uniquepolytopes-asprinted-facelattice), [`UniquePolytopes.AsPrinted.lift`](#def-uniquepolytopes-asprinted-lift), [`UniquePolytopes.AsPrinted.Section14.Signs`](#def-uniquepolytopes-asprinted-section14-signs), [`UniquePolytopes.AsPrinted.Section14.IsPG`](#def-uniquepolytopes-asprinted-section14-ispg), [`UniquePolytopes.AsPrinted.Section14.Choice`](#def-uniquepolytopes-asprinted-section14-choice), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.E`](#def-uniquepolytopes-asprinted-section14-e), [`UniquePolytopes.AsPrinted.IsFace`](#def-uniquepolytopes-asprinted-isface), [`UniquePolytopes.AsPrinted.IsPolytope`](#def-uniquepolytopes-asprinted-ispolytope), [`UniquePolytopes.AsPrinted.Vertices`](#def-uniquepolytopes-asprinted-vertices).
+
+<a id="def-uniquepolytopes-asprinted-section14-eq-14-7"></a>
+**`UniquePolytopes.AsPrinted.Section14.Eq_14_7`** (line 66). Formula (14.7). The vectors `F'` and the forms `ε'` are any that satisfy (14.6) for the basic functions. There is a linear bijection `g` from the space of
+linear forms on `𝓕` to the space `W` of linear forms on `ℝ⁵` such that `ε'` is a positive multiple of `g ε` for each `ε` in `E(𝓚)`.
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Eq_14_7 : Prop :=
+∀ (m n : ℤ) (K : Finset (ℤ × ℤ)),
+  UniquePolytopes.AsPrinted.Section14.Admissible m n K →
+    ∀ (F' : UniquePolytopes.AsPrinted.Section14.Fn → Fin 5 → ℝ)
+      (ε' : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn → Module.Dual ℝ (Fin 5 → ℝ)),
+      UniquePolytopes.AsPrinted.Section14.Signs m n K (UniquePolytopes.AsPrinted.Section14.basic m n K) F' ε' →
+        ∃ (g : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn ≃ₗ[ℝ] Module.Dual ℝ (Fin 5 → ℝ)),
+          ∀ (ε : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn),
+            ⇑ε ∈ UniquePolytopes.AsPrinted.Section14.E m n K → ∃ (c : ℝ), 0 < c ∧ ε' ε = c • g ε
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Admissible`](#def-uniquepolytopes-asprinted-section14-admissible), [`UniquePolytopes.AsPrinted.Section14.Signs`](#def-uniquepolytopes-asprinted-section14-signs), [`UniquePolytopes.AsPrinted.Section14.basic`](#def-uniquepolytopes-asprinted-section14-basic), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.E`](#def-uniquepolytopes-asprinted-section14-e).
+
+<a id="def-uniquepolytopes-asprinted-section14-siteform"></a>
+**`UniquePolytopes.AsPrinted.Section14.siteForm`** (line 72). the evaluation at a site, as a linear form on `𝓕`
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.siteForm : ℤ × ℤ → Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn :=
+fun (s : ℤ × ℤ) ↦
+  { toFun := fun (F : UniquePolytopes.AsPrinted.Section14.Fn) ↦ UniquePolytopes.AsPrinted.Section14.ev F ↑s.1 ↑s.2,
+    map_add' := UniquePolytopes.AsPrinted.Section14.siteForm._proof_1 s,
+    map_smul' := UniquePolytopes.AsPrinted.Section14.siteForm._proof_2 s }
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.ev`](#def-uniquepolytopes-asprinted-section14-ev).
+
+<a id="def-uniquepolytopes-asprinted-section14-rhomform"></a>
+**`UniquePolytopes.AsPrinted.Section14.rhoMForm`** (line 77). the end forms as linear forms on `𝓕`
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.rhoMForm : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn :=
+{ toFun := UniquePolytopes.AsPrinted.Section14.rhoM, map_add' := UniquePolytopes.AsPrinted.Section14.rhoMForm._proof_1,
+  map_smul' := UniquePolytopes.AsPrinted.Section14.rhoMForm._proof_2 }
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.rhoM`](#def-uniquepolytopes-asprinted-section14-rhom).
+
+<a id="def-uniquepolytopes-asprinted-section14-rhopform"></a>
+**`UniquePolytopes.AsPrinted.Section14.rhoPForm`** (line 82). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.rhoPForm : ℤ → Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn :=
+fun (m : ℤ) ↦
+  { toFun := UniquePolytopes.AsPrinted.Section14.rhoP m,
+    map_add' := UniquePolytopes.AsPrinted.Section14.rhoPForm._proof_1 m,
+    map_smul' := UniquePolytopes.AsPrinted.Section14.rhoPForm._proof_2 m }
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.rhoP`](#def-uniquepolytopes-asprinted-section14-rhop), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital).
+
+<a id="def-uniquepolytopes-asprinted-section14-sigmform"></a>
+**`UniquePolytopes.AsPrinted.Section14.sigMForm`** (line 86). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.sigMForm : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn :=
+{ toFun := UniquePolytopes.AsPrinted.Section14.sigM, map_add' := UniquePolytopes.AsPrinted.Section14.sigMForm._proof_1,
+  map_smul' := UniquePolytopes.AsPrinted.Section14.sigMForm._proof_2 }
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.sigM`](#def-uniquepolytopes-asprinted-section14-sigm).
+
+<a id="def-uniquepolytopes-asprinted-section14-sigpform"></a>
+**`UniquePolytopes.AsPrinted.Section14.sigPForm`** (line 90). 
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.sigPForm : ℤ → Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn :=
+fun (n : ℤ) ↦
+  { toFun := UniquePolytopes.AsPrinted.Section14.sigP n,
+    map_add' := UniquePolytopes.AsPrinted.Section14.sigPForm._proof_1 n,
+    map_smul' := UniquePolytopes.AsPrinted.Section14.sigPForm._proof_2 n }
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.sigP`](#def-uniquepolytopes-asprinted-section14-sigp), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital).
+
+<a id="def-uniquepolytopes-asprinted-section14-onefn"></a>
+**`UniquePolytopes.AsPrinted.Section14.oneFn`** (line 94). the constant function `1`
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.oneFn : UniquePolytopes.AsPrinted.Section14.Fn :=
+![1, 0, 0, 0, 0]
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital).
+
+<a id="def-uniquepolytopes-asprinted-section14-normsite"></a>
+**`UniquePolytopes.AsPrinted.Section14.normSite`** (line 97). `ε'_s`: the form of the site `s`, with the factor for which its value at the vector `1'` is `1`
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.normSite : (UniquePolytopes.AsPrinted.Section14.Fn → Fin 5 → ℝ) →
+  (Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn → Module.Dual ℝ (Fin 5 → ℝ)) →
+    ℤ × ℤ → Module.Dual ℝ (Fin 5 → ℝ) :=
+fun (F' : UniquePolytopes.AsPrinted.Section14.Fn → Fin 5 → ℝ)
+    (ε' : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn → Module.Dual ℝ (Fin 5 → ℝ)) (s : ℤ × ℤ) ↦
+  ((ε' (UniquePolytopes.AsPrinted.Section14.siteForm s)) (F' UniquePolytopes.AsPrinted.Section14.oneFn))⁻¹ •
+    ε' (UniquePolytopes.AsPrinted.Section14.siteForm s)
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.siteForm`](#def-uniquepolytopes-asprinted-section14-siteform), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.oneFn`](#def-uniquepolytopes-asprinted-section14-onefn).
+
+<a id="def-uniquepolytopes-asprinted-section14-split"></a>
+**`UniquePolytopes.AsPrinted.Section14.Split`** (line 101). The vectors `p_x` and `q_z` of Step 3 of the proof of Theorem 14.3: `ω` is the form `ε'_{s₀}` of a fixed site, `p_x` is in `R = ⟨ρ₋', ρ₊'⟩`, `q_z` is in
+`T = ⟨σ₋', σ₊'⟩`, and `ε'_s = ω + p_x + q_z` for each site `s = (x, z)` in `S(𝓚)`.
+
+```lean
+structure UniquePolytopes.AsPrinted.Section14.Split (m n : ℤ) (K : Finset (ℤ × ℤ))
+  (F' : UniquePolytopes.AsPrinted.Section14.Fn → Fin 5 → ℝ)
+  (ε' : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn → Module.Dual ℝ (Fin 5 → ℝ)) (s₀ : ℤ × ℤ)
+  (p q : ℤ → Module.Dual ℝ (Fin 5 → ℝ)) : Prop
+number of parameters: 8
+fields:
+  UniquePolytopes.AsPrinted.Section14.Split.inR : ∀ (x : ℤ),
+      0 ≤ x →
+        x ≤ m →
+          p x ∈
+            Submodule.span ℝ
+              {ε' UniquePolytopes.AsPrinted.Section14.rhoMForm, ε' (UniquePolytopes.AsPrinted.Section14.rhoPForm m)}
+  UniquePolytopes.AsPrinted.Section14.Split.inT : ∀ (z : ℤ),
+      0 ≤ z →
+        z ≤ n →
+          q z ∈
+            Submodule.span ℝ
+              {ε' UniquePolytopes.AsPrinted.Section14.sigMForm, ε' (UniquePolytopes.AsPrinted.Section14.sigPForm n)}
+  UniquePolytopes.AsPrinted.Section14.Split.site : ∀ s ∈ UniquePolytopes.AsPrinted.Section14.S m n K,
+      UniquePolytopes.AsPrinted.Section14.normSite F' ε' s =
+        UniquePolytopes.AsPrinted.Section14.normSite F' ε' s₀ + p s.1 + q s.2
+constructor:
+  UniquePolytopes.AsPrinted.Section14.Split.mk {m n : ℤ} {K : Finset (ℤ × ℤ)}
+    {F' : UniquePolytopes.AsPrinted.Section14.Fn → Fin 5 → ℝ}
+    {ε' : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn → Module.Dual ℝ (Fin 5 → ℝ)} {s₀ : ℤ × ℤ}
+    {p q : ℤ → Module.Dual ℝ (Fin 5 → ℝ)}
+    (inR :
+      ∀ (x : ℤ),
+        0 ≤ x →
+          x ≤ m →
+            p x ∈
+              Submodule.span ℝ
+                {ε' UniquePolytopes.AsPrinted.Section14.rhoMForm, ε' (UniquePolytopes.AsPrinted.Section14.rhoPForm m)})
+    (inT :
+      ∀ (z : ℤ),
+        0 ≤ z →
+          z ≤ n →
+            q z ∈
+              Submodule.span ℝ
+                {ε' UniquePolytopes.AsPrinted.Section14.sigMForm, ε' (UniquePolytopes.AsPrinted.Section14.sigPForm n)})
+    (site :
+      ∀ s ∈ UniquePolytopes.AsPrinted.Section14.S m n K,
+        UniquePolytopes.AsPrinted.Section14.normSite F' ε' s =
+          UniquePolytopes.AsPrinted.Section14.normSite F' ε' s₀ + p s.1 + q s.2) :
+    UniquePolytopes.AsPrinted.Section14.Split m n K F' ε' s₀ p q
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.rhoMForm`](#def-uniquepolytopes-asprinted-section14-rhomform), [`UniquePolytopes.AsPrinted.Section14.normSite`](#def-uniquepolytopes-asprinted-section14-normsite), [`UniquePolytopes.AsPrinted.Section14.sigMForm`](#def-uniquepolytopes-asprinted-section14-sigmform), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.rhoPForm`](#def-uniquepolytopes-asprinted-section14-rhopform), [`UniquePolytopes.AsPrinted.Section14.S`](#def-uniquepolytopes-asprinted-section14-s), [`UniquePolytopes.AsPrinted.Section14.sigPForm`](#def-uniquepolytopes-asprinted-section14-sigpform).
+
+<a id="def-uniquepolytopes-asprinted-section14-recurrence"></a>
+**`UniquePolytopes.AsPrinted.Section14.Recurrence`** (line 109). (14.8) for vectors `p_0, …, p_m` with the number `κ`; here `e_i = p_{i+1} - p_i`
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Recurrence : ℤ → (ℤ → Module.Dual ℝ (Fin 5 → ℝ)) → ℝ → Prop :=
+fun (m : ℤ) (p : ℤ → Module.Dual ℝ (Fin 5 → ℝ)) (κ : ℝ) ↦
+  have e := fun (i : ℤ) ↦ p (i + 1) - p i;
+  (∀ (i : ℤ), 1 ≤ i → i ≤ m - 2 → e (i - 1) + e (i + 1) = κ • e i) ∧
+    ∀ (i : ℤ), 2 ≤ i → i ≤ m - 3 → e (i - 2) + e (i + 2) = (κ ^ 2 - 2) • e i
+```
+
+<a id="def-uniquepolytopes-asprinted-section14-eq-14-8"></a>
+**`UniquePolytopes.AsPrinted.Section14.Eq_14_8`** (line 114). Formula (14.8) for the columns and for the rows, with the sentences `κ ≠ -1` and `κ' ≠ -1` after it. The vectors `p_x, q_z` of Step 3 exist, and
+the formula holds for each choice of them.
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Eq_14_8 : Prop :=
+∀ (m n : ℤ) (K : Finset (ℤ × ℤ)),
+  UniquePolytopes.AsPrinted.Section14.Admissible m n K →
+    ∀ (F' : UniquePolytopes.AsPrinted.Section14.Fn → Fin 5 → ℝ)
+      (ε' : Module.Dual ℝ UniquePolytopes.AsPrinted.Section14.Fn → Module.Dual ℝ (Fin 5 → ℝ)),
+      UniquePolytopes.AsPrinted.Section14.Signs m n K (UniquePolytopes.AsPrinted.Section14.basic m n K) F' ε' →
+        ∀ s₀ ∈ UniquePolytopes.AsPrinted.Section14.S m n K,
+          (∃ (p : ℤ → Module.Dual ℝ (Fin 5 → ℝ)) (q : ℤ → Module.Dual ℝ (Fin 5 → ℝ)),
+              UniquePolytopes.AsPrinted.Section14.Split m n K F' ε' s₀ p q) ∧
+            ∀ (p q : ℤ → Module.Dual ℝ (Fin 5 → ℝ)),
+              UniquePolytopes.AsPrinted.Section14.Split m n K F' ε' s₀ p q →
+                (∃ (κ : ℝ), κ ≠ -1 ∧ UniquePolytopes.AsPrinted.Section14.Recurrence m p κ) ∧
+                  ∃ (κ' : ℝ), κ' ≠ -1 ∧ UniquePolytopes.AsPrinted.Section14.Recurrence n q κ'
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.Admissible`](#def-uniquepolytopes-asprinted-section14-admissible), [`UniquePolytopes.AsPrinted.Section14.Signs`](#def-uniquepolytopes-asprinted-section14-signs), [`UniquePolytopes.AsPrinted.Section14.basic`](#def-uniquepolytopes-asprinted-section14-basic), [`UniquePolytopes.AsPrinted.Section14.Recurrence`](#def-uniquepolytopes-asprinted-section14-recurrence), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.S`](#def-uniquepolytopes-asprinted-section14-s), [`UniquePolytopes.AsPrinted.Section14.Split`](#def-uniquepolytopes-asprinted-section14-split).
+
+<a id="def-uniquepolytopes-asprinted-section14-eq-14-3-real"></a>
+**`UniquePolytopes.AsPrinted.Section14.Eq_14_3_real`** (line 424). Formula (14.3) with real numbers `a, b, A, B, L`. If `F` is the function `A(2x-a)² + B(2z-b)² - L`, then the values of `F` at the end forms `ρ₋, ρ₊, σ₋, σ₊` are
+`4A(1+a)`, `4A(2m+1-a)`, `4B(1+b)`, `4B(2n+1-b)`.
+
+```lean
+def UniquePolytopes.AsPrinted.Section14.Eq_14_3_real : Prop :=
+∀ (m n : ℤ) (a b A B L : ℝ) (F : UniquePolytopes.AsPrinted.Section14.Fn),
+  (∀ (x z : ℝ), UniquePolytopes.AsPrinted.Section14.ev F x z = A * (2 * x - a) ^ 2 + B * (2 * z - b) ^ 2 - L) →
+    UniquePolytopes.AsPrinted.Section14.rhoM F = 4 * A * (1 + a) ∧
+      UniquePolytopes.AsPrinted.Section14.rhoP m F = 4 * A * (2 * ↑m + 1 - a) ∧
+        UniquePolytopes.AsPrinted.Section14.sigM F = 4 * B * (1 + b) ∧
+          UniquePolytopes.AsPrinted.Section14.sigP n F = 4 * B * (2 * ↑n + 1 - b)
+```
+
+Uses: [`UniquePolytopes.AsPrinted.Section14.sigP`](#def-uniquepolytopes-asprinted-section14-sigp), [`UniquePolytopes.AsPrinted.Section14.rhoP`](#def-uniquepolytopes-asprinted-section14-rhop), [`UniquePolytopes.AsPrinted.Section14.Fn`](#def-uniquepolytopes-asprinted-section14-fn-capital), [`UniquePolytopes.AsPrinted.Section14.ev`](#def-uniquepolytopes-asprinted-section14-ev), [`UniquePolytopes.AsPrinted.Section14.sigM`](#def-uniquepolytopes-asprinted-section14-sigm), [`UniquePolytopes.AsPrinted.Section14.rhoM`](#def-uniquepolytopes-asprinted-section14-rhom).
 
 ### File `UniquePolytopes/Challenge.lean`
 

@@ -1,6 +1,6 @@
 # Specification: the definitions and the main theorems
 
-Paper: "Projectively unique polytopes in every dimension at least four: their number and their fields of realization". Release: `unique-polytopes-v2.2`, for version 2 of the paper.
+Paper: "Projectively unique polytopes in every dimension at least four: their number and their fields of realization". Release: `unique-polytopes-v2.3`, for version 2 of the paper.
 
 Section 1 has the 14 notions that the main theorems use, Section 2 has the statements, and Section 3 has the axioms. If these definitions and statements are right, then the proofs need no reading: Lean checks them. Each Lean block is copied from the named file by a script; comments and section headers are left out. `v : ι → Fin d → ℝ` is a list of points of `ℝ^d` with the names `ι`. Items 1 to 10 are in the namespace `UniquePolytopes.Challenge`, and their file imports Mathlib only. The library uses the same definitions under other names; `UniquePolytopes/DefinitionsAgree.lean` proves this by `rfl` for items 1 to 5, 10 and the flag numbers, and `isPyramid_iff` in `UniquePolytopes/Solution.lean` proves it for the pyramid of a polytope. `UniquePolytopes/UsualForms.lean` proves that items 3, 4 and 12 are the usual notions for convex hulls and ideals.
 
@@ -194,7 +194,7 @@ def Theorem_1_5_b : Prop :=
     (f03 v : ℝ) ≥ 4 * (f0 v + f3 v) - 24
 ```
 
-**Theorem 12.13 (a), (b), local structure.** Declaration: `PT4.Ger.germ_zero`, `PT4.Ger.germ_conv`. Source: `UniquePolytopes/Remarks/LocalStructure.lean`, lines 53, 66
+**Theorem 12.13 (a), (b), local structure.** Declaration: `PT4.Ger.germ_zero`, `PT4.Ger.germ_conv`. Source: `UniquePolytopes/Remarks/LocalStructure.lean`, lines 54, 67
 
 ```lean
 theorem germ_zero {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ) (hc : IsoZ g c) (N : ℕ) : ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), N < Fintype.card V ∧ IsPolytope v ∧

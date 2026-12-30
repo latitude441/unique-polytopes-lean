@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use these Lean proofs, please cite the paper and this release."
 type: software
 title: "Lean proofs for \"Projectively unique polytopes in every dimension at least four: their number and their fields of realization\""
-version: unique-polytopes-v2.2
+version: unique-polytopes-v2.3
 license: Apache-2.0
 repository-code: "https://github.com/latitude441/unique-polytopes-lean"
 authors:
