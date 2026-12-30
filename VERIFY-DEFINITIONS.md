@@ -1,6 +1,6 @@
 # Verification guide, third part: the other definitions
 
-This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.3`.
+This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.4`.
 
 The definitions of the project that only the statements in `VERIFY-STATEMENTS.md` and `VERIFY-ADDED.md` use, by file. The text is what Lean prints for the compiled definition. `SpecificationAudit.md` compares the main ones with the literature and gives examples on which you can test them.
 

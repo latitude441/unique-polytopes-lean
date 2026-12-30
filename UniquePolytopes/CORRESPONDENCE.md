@@ -89,7 +89,7 @@ Differences and notes:
 
 Printed text:
 
-> The first one starts from two regular polygons (Sections 3 to 6). For $d=4$ it gives every number of vertices from $384$ on, [...]
+> The first one starts from two regular $n$-gons (Sections 3 to 6). For $d=4$ it gives every number of vertices from $384$ on; Section 3 explains this number. [...]
 
 Status: proved. Lean: `UniquePolytopes.thm_main`; in `Challenge.lean`: `Theorem_1_1_version_1`. That Theorem 1.1 of the present version implies it: `UniquePolytopes.RationalVertexNumbers.first_version`.
 
@@ -140,20 +140,26 @@ Differences and notes:
 
 Printed text:
 
-> The following bounds are [CU, Theorems 1.2 and 1.1], in this order, and the proofs there do not use the present paper. Here we prove only the case $d=4$ of part (b), which is the case $d=4$ of Theorem 1.2, and none of our proofs uses any other case of the two bounds. Let $d\ge4$.
+> The following bounds are [CU, Theorems 1.2 and 1.1], in this order. The proofs there do not use the present paper. Here we prove only the case $d=4$ of part (b), which is the case $d=4$ of Theorem 1.2. None of our proofs uses any other case of the two bounds. Let $d\ge4$.
 >
-> **(a)** For each $N\ge d+17$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge21$.
+> **(a)** For each $N\ge d+15$ there is a projectively unique $d$-polytope with exactly $N$ vertices. For $d=4$ this is each $N\ge19$.
 >
 > **(b)** Let $\varepsilon>0$. For all sufficiently large $N$ there are at least $N^{(d(\lfloor d/2\rfloor-1)-\varepsilon)N}$ projectively unique $d$-polytopes with exactly $N$ vertices, no two of them combinatorially equivalent.
 >
-> We do not claim that the constant $d(\lfloor d/2\rfloor-1)$ in (b) is the best possible. The bound $d+17$ in (a) is not; see question (1) in Section 13.
+> We do not claim that the constant $d(\lfloor d/2\rfloor-1)$ in (b) is the best possible. The bound $d+15$ in (a) is not the best possible for $d\ge8$: then each $N\ge d+1$ occurs [CU, Proposition 7.3]. For $d=4$ see question (1) in Section 13.
 >
 > For $d=4$ we compare the bound $N^{(4-\varepsilon)N}$ of Theorem 1.2 with a published lower bound for the number of all $4$-polytopes. There are at least $(N!)^{2-o(1)}$ labelled types of $4$-polytopes with $N$ vertices [Padrol, Philippe and Santos 2024, Theorem 1.1].
 > Each type has at most $N!$ labellings, so this gives at least $N^{(1-\varepsilon)N}$ types without labels for all sufficiently large $N$. Our types are counted without labels too. So for $d=4$ the exponent $4$ in Theorem 1.2 is larger than the exponent $1$ of this bound for all types. These are comparisons of lower bounds. They do not say that the projectively unique types are a positive proportion of all types.
 
-Status: proved. Lean: `UniquePolytopes.thm_strong_hub`, `UniquePolytopes.thm_strong_dim`, `UniquePolytopes.Remark13.remark_1_3_a` (file `Remarks/S1_3b.lean`); in `Challenge.lean`: `Remark_1_3_a`, `Remark_1_3_b`.
+Status: proved. Lean, for part (a) with the printed bound: `UniquePolytopes.VertexNumbers.every_number` (file `VertexNumbers.lean`); for part (b): `UniquePolytopes.thm_strong_dim`, and `Remark_1_3_b` in `Challenge.lean`. Lean, for part (a) with the bound $N\ge d+17$ of an earlier text of the paper: `UniquePolytopes.thm_strong_hub`, `UniquePolytopes.Remark13.remark_1_3_a` (file `Remarks/S1_3b.lean`), and `Remark_1_3_a` in `Challenge.lean`.
 
-In `Challenge.lean`:
+In `VertexNumbers.lean`, part (a) as it is printed:
+
+```lean
+theorem every_number (d : ℕ) (hd : 4 ≤ d) (N : ℕ) (hN : d + 15 ≤ N) : ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v
+```
+
+In `Challenge.lean`, part (a) with the earlier bound:
 
 ```lean
 def Remark_1_3_a : Prop :=
@@ -171,10 +177,10 @@ def Remark_1_3_b : Prop :=
 
 Differences and notes:
 
-- Statement reader, for `Remark_1_3_a` and `Remark_1_3_b` in `Challenge.lean` (proved in `Solution.lean`): SAME for parts (a) and (b).
+- Statement reader, for `Remark_1_3_a` and `Remark_1_3_b` in `Challenge.lean` (proved in `Solution.lean`): SAME for parts (a) and (b). The reader saw an earlier text, with the bound $N\ge d+17$ in (a). The present text has $N\ge d+15$, so `Remark_1_3_a` says less than the print: the numbers $d+15$ and $d+16$ are missing. `every_number` has them. For the reading of `every_number` see the entry "Section 13, question (1)".
 - The paper cites [CU] for the two parts and does not print a proof. The Lean proofs are in this repository.
-- The sentence "For d=4 this is each N ≥ 21" is the case `d = 4` of the first theorem. `remark_1_3_a` states part (a) with this sentence; reader: SAME.
-- The sentence on the constant in (b) says what is not claimed. That the bound $d+17$ in (a) is not the best possible is `UniquePolytopes.VertexNumbers.every_number`: each $N\ge d+15$ is possible. See the entry "Section 13, question (1)".
+- The sentence "For d=4 this is each N ≥ 19" is the case `d = 4` of `every_number`. `remark_1_3_a` states part (a) of the earlier text, with the sentence "For d=4 this is each N ≥ 21"; reader: SAME as that text.
+- The sentence on the constant in (b) says what is not claimed. The sentence that each $N\ge d+1$ occurs for $d\ge8$ is cited from [CU] and has no Lean statement in this repository. The repository of [CU], https://github.com/latitude441/counting-polytopes-lean, has it: `CountingPolytopes.FromEight.all_from_eight`.
 
 ## Remark 1.3 (comparison with published bounds)
 
@@ -244,9 +250,9 @@ theorem comparison_dim_four (pps : PadrolPhilippeSantos_Theorem_1_1) (ε : ℝ) 
 
 Differences and notes:
 
-- Statement reader: `remark_1_3_comparison` WEAKER. Missing: part (a) and the step on the N! labellings; `remark_1_3_a` and `labellings_le` have them. Its lower bound for the number of all types also has the hypothesis Alon_Theorem_5_1, which the print does not use. `lower_bound_all_types` and `comparison_dim_four` have the printed comparison without this hypothesis.
+- Statement reader: `remark_1_3_comparison` WEAKER. Missing: part (a) and the step on the N! labellings; `VertexNumbers.every_number` and `labellings_le` have them. Its lower bound for the number of all types also has the hypothesis Alon_Theorem_5_1, which the print does not use. `lower_bound_all_types` and `comparison_dim_four` have the printed comparison without this hypothesis.
 - Reader: `comparison_dim_four` SAME as the printed comparison for `d = 4`. `lower_bound_all_types` STRONGER: each `d ≥ 4`. Both have the cited theorem as a hypothesis, so they do not give part (b), which is printed without a condition.
-- Reader: `remark_1_3_comparison` WEAKER than the whole remark, missing part (a) and the step on the `N!` labellings; these are `remark_1_3_a` (SAME) and `labellings_le` (STRONGER). No reading compared all of them together with the print.
+- Reader: `remark_1_3_comparison` WEAKER than the whole remark, missing part (a) and the step on the `N!` labellings; these are `VertexNumbers.every_number` and `labellings_le` (STRONGER). No reading compared all of them together with the print.
 - The print compares the bounds for `d = 4`, where the exponents are 4 and 1. The theorem has this for each `d ≥ 4`, with the exponents `d(⌊d/2⌋ - 1)` and `d - 3`.
 - "So for $d=4$ the exponent $4$ in Theorem 1.2 is larger" is `comparison_dim_four`, which has the two exponents `1 - ε` and `4 - ε`. The last two sentences of the remark say what the comparison does not claim.
 - The upper bound `N^((d^2+ε)N)` and the values of the constant for `d = 5, .., 9` are not in the print. The hypothesis `Alon_Theorem_5_1` serves the upper bound only.
@@ -1634,7 +1640,7 @@ Differences and notes:
 
 Printed text after the proof:
 
-> By Theorem 1.1 there are infinitely many types of projectively unique $4$-polytopes with more than $32$ vertices. The proof of Proposition 12.9 (b) excludes such a number of vertices for a toric slack ideal. So their slack ideals are not toric.
+> By Theorem 1.1 there are infinitely many types of projectively unique $4$-polytopes with more than $32$ vertices. The proof of Proposition 12.9 (b) excludes a toric slack ideal for a polytope with so many vertices. So their slack ideals are not toric.
 
 Status of this text: proved. Lean: `UniquePolytopes.Remarks.infinitely_many_not_toric`, `UniquePolytopes.Remarks.slack_not_toric_of_many` (file `Remarks/ManyVertices.lean`).
 
@@ -1843,7 +1849,7 @@ Printed text:
 >
 > To fill the gaps in the progression, we first need small polytopes with all excesses below its difference. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$.
 >
-> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge100$. This argument does not give rational coordinates. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
+> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge100$. This argument does not give rational coordinates. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 7].
 
 Status: proved, for each sentence on polytopes that is not a citation, from published theorems as hypotheses where the notes say so. Lean, for the two conclusions on the numbers of vertices: `UniquePolytopes.Text.large_dimension`, `UniquePolytopes.Text.every_number_of_published` (file `Remarks/LargeDimension.lean`). Lean, for the steps: `UniquePolytopes.RemarkForms.product_two_simplices`, `UniquePolytopes.RemarkForms.pyramid_excess`, `UniquePolytopes.RemarkForms.vertex_sum_excess`, `UniquePolytopes.RemarkForms.excess_69`, `UniquePolytopes.RemarkForms.gaps_filled_unique`, `UniquePolytopes.RemarkForms.every_excess` (file `Remarks/Constructions.lean`); with the numbers only: `UniquePolytopes.Text.Occurs.pyramid`, `UniquePolytopes.Text.Occurs.product`, `UniquePolytopes.Text.Occurs.sum`, `UniquePolytopes.Text.small` (file `Remarks/LargeDimension.lean`).
 
@@ -1941,7 +1947,7 @@ Notes:
 
 Printed text:
 
-> If $P$ is projectively unique and not a pyramid, then the dimension of its realization space is $24$, the dimension of the group of projective transformations of $\mathbb R^4$. Indeed, the transformations that are defined on a given realization form an open part of this group. So the group acts on the realization space only in this partial sense, and this action is free if $P$ is not a join of two proper faces [Adiprasito and Ziegler, Section 1]. A $4$-polytope that is such a join is a pyramid, so here the action is free. All realizations are images of one of them, and so the realization space has the dimension of the group. If $P$ is a projectively unique pyramid, then the dimension is smaller, because a family of projective maps with one real parameter fixes the apex and all points of the base.
+> If $P$ is projectively unique and not a pyramid, then the dimension of its realization space is $24$, the dimension of the group of projective transformations of $\mathbb R^4$. Indeed, all realizations are images of one of them, and it remains to compare the images with the transformations. The transformations that are defined on a given realization form an open part of this group. So the group acts on the realization space only in this partial sense. This action is free if $P$ is not a join of two proper faces [Adiprasito and Ziegler, Section 1]. In other words, a transformation that fixes each vertex of a realization is then the identity. A $4$-polytope that is such a join is a pyramid, so here the action is free. Hence the realization space has the dimension of the group. If $P$ is a projectively unique pyramid, then the dimension is smaller, because a family of projective maps with one real parameter fixes the apex and all points of the base.
 
 Status: proved. Lean: `UniquePolytopes.Text.dimension_24`, `UniquePolytopes.Text.projective_maps_free`, `UniquePolytopes.Text.join_is_pyramid`, `UniquePolytopes.Text.dimension_pyramid` (files `Remarks/RealizationDimension.lean`, `Remarks/Introduction.lean`).
 
@@ -2077,7 +2083,7 @@ Notes:
 
 Printed text:
 
-> So a polytope can be projectively unique although the normalized complex solutions near it have positive dimension, and this limits how one can prove this property. The linearized equations always have solutions that come from projective maps and from the factors of the vectors and forms. These solutions are called trivial. If the normalized complex solutions near $P$ have positive dimension, then the linearized equations have other solutions too.
+> This limits how one can prove that a polytope is projectively unique: the normalized complex solutions near it can still have positive dimension. The linearized equations always have solutions that come from projective maps and from the factors of the vectors and forms. These solutions are called trivial. If the normalized complex solutions near $P$ have positive dimension, then the linearized equations have other solutions too.
 
 Status: proved. Lean: `UniquePolytopes.Tangent.flex_of_positive_dimension` (file `Remarks/TangentFlex.lean`).
 
@@ -2173,9 +2179,9 @@ Notes:
 
 Printed text:
 
-> The regular polygon and the parabola are two cases of one recurrence. In both cases there are vectors $e_i$, the steps from one point to the next, and the dominoes make the chord $e_{i-1}+e_i+e_{i+1}$ parallel to $e_i$. So $e_{i-1}+e_{i+1}$ is a multiple of $e_i$. The crosses show that the factor is the same for all $i$, so $e_{i-1}+e_{i+1}=\kappa e_i$ with one number $\kappa$.
+> The regular polygon and the parabola are two cases of one recurrence. In both cases there are vectors $e_i$, the steps from one point to the next, and the dominoes make the chord $e_{i-1}+e_i+e_{i+1}$ parallel to $e_i$. So $e_{i-1}+e_{i+1}$ is a multiple of $e_i$. The crosses make the longer chord $e_{i-2}+e_{i-1}+e_i+e_{i+1}$ parallel to $e_{i-1}+e_i$. Since $e_{i-1}$ and $e_i$ are independent, this shows that the factor is the same for all $i$, so $e_{i-1}+e_{i+1}=\kappa e_i$ with one number $\kappa$.
 >
-> In the first case the $e_i$ are the edge vectors of the polar polygon, and in the second case they are the differences of the points for consecutive integers $x$. The regular polygon closes up after $n$ steps, and this forces $\kappa=2\cos(2\pi/n)$. On the parabola there is only an open chain of points, and further caps force $\kappa=2$.
+> In the first case the $e_i$ are the edge vectors of the polar polygon, and in the second case they are the differences of the points for consecutive integers $x$. The regular polygon closes up after $n$ steps and is convex, and this forces $\kappa=2\cos(2\pi/n)$. On the parabola there is only an open chain of points, and further caps force $\kappa=2$.
 
 Status: proved. Lean: `UniquePolytopes.Recurrence.parallels_give_recurrence`, `UniquePolytopes.Recurrence.closed_recurrence`, `UniquePolytopes.Recurrence.chain_recurrence` (file `Remarks/RealizationRecurrence.lean`), `UniquePolytopes.Conics.recurrence_parabola_polygon` (file `Remarks/ConicRecurrence.lean`), `UniquePolytopes.KappaForced.closed_polygon`, `UniquePolytopes.KappaForced.caps_force_two` (file `Remarks/KappaForced.lean`), and `PT4.PapForm.prop_8_2_a` (file `Library/GridForms/Reduction.lean`).
 
@@ -2256,17 +2262,17 @@ theorem chain_recurrence (hn : 5 ≤ n) (hm : 5 ≤ m) (hx : ∀ a b, a < b → 
 Notes:
 
 - Reader: `recurrence_parabola_polygon` WEAKER. The theorem has the recurrence and both values of `κ` for the two model sequences.
-- Reader: `closed_polygon` SAME, for "the polygon closes up after `n` steps, and this forces `κ = 2cos(2π/n)`". It is for each `n ≥ 3` and each strictly convex `n`-gon with the recurrence. Convexity is the printed context (the polar polygon); without it the statement is false, because of the regular star polygons. The recurrence is a hypothesis, as in the sentence.
+- Reader: `closed_polygon` SAME, for "the polygon closes up after `n` steps, and this forces `κ = 2cos(2π/n)`". It is for each `n ≥ 3` and each strictly convex `n`-gon with the recurrence. Convexity is the printed context (the polar polygon); without it the statement is false, because of the regular star polygons. The recurrence is a hypothesis, as in the sentence. Note of 30 December 2026: the reader saw an earlier wording of the sentence. The present one says that the polygon "closes up after $n$ steps and is convex", so it names the condition itself.
 - Reader: `caps_force_two` WEAKER by itself, for "further caps force `κ = 2`". Missing part: that the facet forms `ψ`, the common point `o` and the points `α`, `β` exist for each polytope `Q` of the type; they are hypotheses. The library theorem `prop_8_2_a`, a part of Proposition 8.2, says that they exist for each such `Q`. The two theorems together give the printed clause. All caps, rims and ranges are those of Proposition 9.1.
 - `caps_force_two` is derived from Proposition 9.1 (`prop_integer`), not from the equation `κ² = κ + 2` of the printed proof. It says that the recurrence holds with the number `κ` if and only if `κ = 2`, for the columns and for the rows.
-- "The parallel chords give the recurrence with one number `κ`": `parallels_give_recurrence` is this step for any points with the two families of parallel chords and with independent consecutive edge vectors. `closed_recurrence` is the closed polygon for each polytope `Q` with the face lattice of `P_{n,T}`: the polar points exist, and for all such points the recurrence holds with `κ` if and only if `κ = 2cos(2π/n)`. Its proof uses Lemma 5.2. `chain_recurrence` is the open chain for each `Q`: the data of Proposition 8.2 exist, and the recurrence holds with `κ` if and only if `κ = 2`.
+- The step from the two families of parallel chords to the recurrence with one number `κ`: `parallels_give_recurrence` is this step for any points with the two families of parallel chords and with independent consecutive edge vectors. `closed_recurrence` is the closed polygon for each polytope `Q` with the face lattice of `P_{n,T}`: the polar points exist, and for all such points the recurrence holds with `κ` if and only if `κ = 2cos(2π/n)`. Its proof uses Lemma 5.2. `chain_recurrence` is the open chain for each `Q`: the data of Proposition 8.2 exist, and the recurrence holds with `κ` if and only if `κ = 2`.
 - Reader: `parallels_give_recurrence` SAME; the independence of consecutive edge vectors is a hypothesis, which the paper has from convexity. `closed_recurrence` SAME, for the closed polygon. `chain_recurrence` SAME, for the open chain; that the polytopes of the paper meet its hypotheses on the caps is not a part of it.
 
 ### Section 1, the idea, and Section 13, Question 5: the conics
 
 Printed text:
 
-> In general, if two consecutive edge vectors are independent, the points of such a sequence lie on an ellipse if $|\kappa|<2$, on a parabola if $\kappa=2$, and on a hyperbola if $\kappa>2$.
+> In general, if two consecutive edge vectors are independent, the points of such a sequence lie on an ellipse if $|\kappa|<2$, on a parabola if $\kappa=2$, and on a hyperbola if $\kappa>2$ [...].
 
 Status: proved. Lean: `UniquePolytopes.Conics.recurrence_conic` (file `Remarks/ConicRecurrence.lean`).
 
@@ -2626,7 +2632,7 @@ Notes:
 
 Printed text:
 
-> If (G1) and (G2) hold and all caps in $\mathcal C$ are rigid, then we can take for $S$ the values at the open cells. Two caps with disjoint holes that are not empty are not proportional. In this case we write $P(\mathcal C)$ for the polytope. Its type is determined by the columns, the rows and $\mathcal C$.
+> If (G1) and (G2) hold and all caps in $\mathcal C$ are rigid, then we can take for $S$ the values at the open cells. Two caps with disjoint holes that are not empty are not proportional, since the factor would be positive and the holes would be equal. In this case we write $P(\mathcal C)$ for the polytope. Its type is determined by the columns, the rows and $\mathcal C$.
 
 Status: proved. Lean: `UniquePolytopes.Text.grid_polytope`, `UniquePolytopes.Text.disjoint_holes_not_proportional`, `UniquePolytopes.Text.not_proportional` (files `Remarks/GridPolytope.lean`, `Remarks/DisjointHoles.lean`).
 
@@ -2670,7 +2676,7 @@ Printed text:
 >
 > $$f(\alpha_t)+g(\beta_r)=0\ \text{at the open rim cells of }w,\qquad f(\alpha_t)+g(\beta_r)>0\ \text{at the other open cells}. \qquad (8.4)$$
 >
-> There is an open cell of the second kind. Indeed, the function of the cap is not $0$, and the values at the open cells have the common kernel $0$. So in $P$, and hence in $Q$, some facet of an open cell does not contain this vertex.
+> There is an open cell of the second kind. Indeed, the function of the cap is not $0$, and by (G2) the values at the open cells have the common kernel $0$; see the beginning of the proof of Lemma 8.1. So in $P$, and hence in $Q$, some facet of an open cell does not contain this vertex.
 >
 > [...] if the rim of a cap has open cells in three different rows and in three different columns, then its functions $f$ and $g$ are not constant. (8.5)
 
@@ -2803,7 +2809,7 @@ Notes:
 
 Printed text:
 
-> At the end we translate all columns and all caps by one integer $a$, so that the first column is $0$. Then we replace the points $\alpha_x$ by their images under the affine map $(x,y)\mapsto(x+a,\,y+2ax+a^2)$, which maps $(k,k^2)$ to $(k+a,(k+a)^2)$. Holes, rims, rigid caps and the condition (A4) are preserved.
+> At the end of each construction we translate all columns and all caps by one integer $a$, so that the first column is $0$. Then we replace the points $\alpha_x$ by their images under the affine map $(x,y)\mapsto(x+a,\,y+2ax+a^2)$, which maps $(k,k^2)$ to $(k+a,(k+a)^2)$. Holes, rims, rigid caps and the condition (A4) are preserved.
 
 Status: proved. Lean: `UniquePolytopes.Text.translation` (file `Remarks/Translation.lean`).
 
@@ -2904,7 +2910,7 @@ Notes:
 
 Printed text:
 
-> *Example.* We want a system with $\mathbb{Q}(Y)=K$ for a given real number field $K$. For $K=\mathbb{Q}(\sqrt2)$ the construction is short, and it shows the idea of the general proof. Let $p=2\sqrt2$. Then $p>2$ and $\frac12p^2=4$. We use the columns $p$, $p+1$, $1-p$ and integer columns. The three caps of Lemma 11.1(b) for $s=p$ and $j=0,1,2$ give a real number $p'$ such that $p$ and $p+1$ are good with the values $p'$ and $p'+1$. The chord caps for $\{1-p,p\},\{0,1\}$ and for $\{1-p,p+1\},\{0,2\}$ make $1-p$ good with the value $1-p'$, by Lemma 11.1(c); Figure 11.2 shows this step. The column $\frac12p^2+1=5$ is an integer, so it is good with the value $5$. Hence the square cap for $p$ gives $4=\frac12p'^2$ by Lemma 11.1(d). So $p'=2\sqrt2$ or $p'=-2\sqrt2$. The column $p$ lies between the columns $2$ and $3$, and the cyclic order of the vertices of the convex polygon gives $2<p'<3$. So $p'=p$. After a translation by an integer, these six caps, with disjoint sets of rows, and the three columns in $Y$ are an arithmetic system with $\mathbb{Q}(Y)=\mathbb{Q}(\sqrt2)$.
+> *Example.* We want a system with $\mathbb{Q}(Y)=K$ for a given real number field $K$. For $K=\mathbb{Q}(\sqrt2)$ the construction is short, and it shows the idea of the general proof. Let $p=2\sqrt2$. Then $p>2$ and $\frac12p^2=4$. We use the columns $p$, $p+1$, $1-p$ and integer columns. The three caps of Lemma 11.1(b) for $s=p$ and $j=0,1,2$ give a real number $p'$ such that $p$ and $p+1$ are good with the values $p'$ and $p'+1$. The chord caps for $\{1-p,p\},\{0,1\}$ and for $\{1-p,p+1\},\{0,2\}$ make $1-p$ good with the value $1-p'$, by Lemma 11.1(c); Figure 11.2 shows this step. The column $\frac12p^2+1=5$ is an integer, so it is good with the value $5$. Hence the square cap for $p$ gives $4=\frac12p'^2$ by Lemma 11.1(d). So $p'=2\sqrt2$ or $p'=-2\sqrt2$. The column $p$ lies between the columns $2$ and $3$. By the cyclic order of the vertices of the convex polygon, the points of the columns $2,p,3$ have the same orientation as those of three increasing integer columns. They are the points $(k,k^2)$ for $k=2,p',3$, so $(p'-2)(3-p')>0$, that is, $2<p'<3$. So $p'=p$. After a translation by an integer, these six caps, with disjoint sets of rows, and the three columns in $Y$ are an arithmetic system with $\mathbb{Q}(Y)=\mathbb{Q}(\sqrt2)$.
 
 Status: proved. Lean: `UniquePolytopes.SqrtTwo.sqrt_two_system` (file `Remarks/SqrtTwoSystem.lean`).
 
@@ -2994,15 +3000,15 @@ Notes:
 
 Printed text:
 
-> Completing squares puts all six centres inside the box, and the least value of a cap on the four boundary lines is $59/4$. [...] The least of the minima of the ten functions in (e) is $16539/2404$.
+> Completing squares puts all six centres inside the box, and the least value of a cap on the four boundary lines is $59/4$. [...] The least of the minima of the ten functions in (e) is $16539/2404$. [...]
 >
 > Substitution on the $224$ enclosed integer cells gives the listed rims. The least values of the six caps on the set of all listed rim cells and the two cells $(-3,1),(4,1)$ are $0,0,0,0,120,36$, in the order of the table. [...] Evaluating $(1,x,z,z^2)$ at each cap's first four listed zeros (rim cells for $R_i$, the first four points of its list in (c) for $W_i$) gives determinants
 >
 > $$102,\quad-38,\quad-42,\quad144,\quad108/5,\quad-168/5$$
 >
-> in table order.
+> in table order. [...]
 >
-> For the other six pairs we consider the $478$ grid edges $pq$ with at least one end among the $224$ cells. We count the edges on which both caps of the pair change sign, and we compare the parameters $F(p)/(F(p)-F(q))$ of their zeros. The result is
+> [...] For the other six pairs we consider the $478$ grid edges $pq$ with at least one end among the $224$ cells. We count the edges on which both caps of the pair change sign, and we compare the parameters $F(p)/(F(p)-F(q))$ of their zeros. The result is
 >
 > |  | $R_1R_2$ | $R_1W_2$ | $R_2W_2$ | $R_3W_1$ | $R_4W_1$ | $W_1W_2$ |
 > |---|---|---|---|---|---|---|
@@ -4102,7 +4108,7 @@ Notes:
 
 Printed text:
 
-> For which $N$ with $10\le N\le18$ is there a projectively unique $4$-polytope with $N$ vertices? The types in the list of Shephard have at most nine vertices [Adiprasito and Ziegler, Table A.1], and there is an example for each $N\ge19$. For $N\ge21$ this is Remark 1.3 (a), which is proved in [CU, Theorem 1.2]. For $N=19$ and $N=20$ there are formal proofs in Lean, and we do not print a proof; [...]. With pyramids one gets a projectively unique $d$-polytope with $N$ vertices for all $d\ge4$ and $N\ge d+15$. These examples need not be rational. For which $N$ with $10\le N\le104$ is there a projectively unique $4$-polytope with $N$ vertices that all have rational coordinates?
+> For which $N$ with $10\le N\le18$ is there a projectively unique $4$-polytope with $N$ vertices? The types in the list of Shephard have at most nine vertices [Adiprasito and Ziegler, Table A.1], and there is an example for each $N\ge19$ by Remark 1.3 (a), which is proved in [CU, Theorem 1.2]. These examples need not be rational. For which $N$ with $10\le N\le104$ is there a projectively unique $4$-polytope with $N$ vertices that all have rational coordinates?
 
 Status: proved. Lean: `UniquePolytopes.VertexNumbers.nineteen`, `UniquePolytopes.VertexNumbers.nineteen_facets`, `UniquePolytopes.VertexNumbers.twenty`, `UniquePolytopes.VertexNumbers.every_number` (file `VertexNumbers.lean`; the proofs are in `Library/Nineteen/` and `Library/Twenty/`).
 
@@ -4120,7 +4126,7 @@ Notes:
 
 - **The paper prints no proof of this.** The proofs in words are in the comments of the Lean files. The numbers of formulas and the names of sections in the lines "SOURCE" of `Library/Nineteen/` and `Library/Twenty/` are those of longer proofs in words that this repository does not have.
 - Two separate AI readers, one for 19 and one for 20 vertices, read the library theorems (`PT4.R19.r19`, `PT4.R19.projectively_unique_19`, `PT4.R19.projectively_unique_all_dim`, `PT4.R20.projectively_unique_20`, `PT4.R20.projectively_unique_all_dim`, `PT4.R20.every_vertex_number`, `PT4.R20.every_vertex_number_all_dim`) without the proofs. They found that each one says what its words say: there is such a polytope with 19 vertices and exactly the 26 listed facets; with 20 vertices; with each number $N\ge d+16$.
-- `nineteen`, `nineteen_facets` and `twenty` are these theorems for the definitions of `Challenge.lean`. `every_number` joins the cases $N=d+15$ and $N\ge d+16$. A separate AI reader compared these four theorems and the definitions of `Challenge.lean` with question (1) and with the note on formal verification at the end of the paper, without the proofs: FAITHFUL for each of the four. `nineteen_facets` says more than the print, which gives no facets; the reader did not have the table `Tab19` and did not check it. `every_number` states the existence only, and not that the polytope is a pyramid.
+- `nineteen`, `nineteen_facets` and `twenty` are these theorems for the definitions of `Challenge.lean`. `every_number` joins the cases $N=d+15$ and $N\ge d+16$. A separate AI reader compared these four theorems and the definitions of `Challenge.lean` with question (1) and with the note on formal verification at the end of the paper, without the proofs: FAITHFUL for each of the four. `nineteen_facets` says more than the print, which gives no facets; the reader did not have the table `Tab19` and did not check it. `every_number` states the existence only, and not that the polytope is a pyramid. The reader saw an earlier text of question (1), which had the sentence on all $d\ge4$ and $N\ge d+15$; in the present text this is Remark 1.3 (a). This repository has no record of a separate reading of `every_number` beside the present text.
 - The proof for 19 vertices uses large computations: a table of integers that the kernel of Lean checks. The table was found by a program that is not in this repository and that the proof does not trust.
 - For rational coordinates, `UniquePolytopes.RationalVertexNumbers.rational_every_number_four` has each $N\ge105$. The last sentence of the print asks a question and has no Lean statement.
 - Not stated: the numbers $N\le18$, the face numbers of the polytopes, and a list of the facets of the polytope with 20 vertices.
@@ -4343,10 +4349,10 @@ Printed text:
 > For $F\in\mathcal G$ let $F'\in\mathbb R^5$ be the vector of the corresponding vertex of $Q$. [...] So there is a linear form $\varepsilon'$ on $\mathbb R^5$ that defines the corresponding face of $Q$. This means that
 > $\varepsilon'(F')=0$ if $\varepsilon(F)=0$, $\quad\varepsilon'(F')>0$ if $\varepsilon(F)>0\quad(F\in\mathcal G)$. (14.6)
 >
-> There is a linear bijection $g$ from the space $\mathcal F^*$ of linear forms on $\mathcal F$ to $W$ such that $\varepsilon'$ is a positive multiple of $g(\varepsilon)$ for each $\varepsilon\in E$. (14.7)
+> [...] There is a linear bijection $g$ from the space $\mathcal F^*$ of linear forms on $\mathcal F$ to $W$ such that $\varepsilon'$ is a positive multiple of $g(\varepsilon)$ for each $\varepsilon\in E$. (14.7)
 >
-> Thus there is one number $\kappa$ with $e_{i-1}+e_{i+1}=\kappa e_i\ (1\le i\le m-2)$, $\ e_{i-2}+e_{i+2}=(\kappa^2-2)e_i\ (2\le i\le m-3)$. (14.8)
-> We have $\kappa\ne-1$. For the rows we get (14.8) for the $f_i$, with a number $\kappa'\ne-1$.
+> [...] Thus there is one number $\kappa$ with $e_{i-1}+e_{i+1}=\kappa e_i\ (1\le i\le m-2)$, $\ e_{i-2}+e_{i+2}=(\kappa^2-2)e_i\ (2\le i\le m-3)$. (14.8)
+> [...] We have $\kappa\ne-1$. [...] For the rows we get (14.8) for the $f_i$, with a number $\kappa'\ne-1$.
 
 Status: proved. Lean: `UniquePolytopes.AsPrinted.Section14.eq_14_6`, `UniquePolytopes.AsPrinted.Section14.eq_14_7`, `UniquePolytopes.AsPrinted.Section14.eq_14_8`, `UniquePolytopes.AsPrinted.Section14.pg_exists`, `UniquePolytopes.AsPrinted.Section14.E_linear` (file `UniquePolytopes/AsPrintedForms.lean`).
 

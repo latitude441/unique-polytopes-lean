@@ -1,6 +1,6 @@
 # Verification guide, continued: the statements that version 2 of the paper adds
 
-This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.3`. It has the last rows of `CLAIMS.tsv`, in the same form as [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md). "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
+This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.4`. It has the last rows of `CLAIMS.tsv`, in the same form as [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md). "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
 
 ### 11.8, proposition
 
@@ -2431,7 +2431,7 @@ theorem PT4.LinB.T3_simplicial {ι : Type} [Fintype ι] (v : ι → Fin 4 → �
 
 **Informal statement** (printed text):
 
-> For which $N$ with $10\le N\le18$ is there a projectively unique $4$-polytope with $N$ vertices? The types in the list of Shephard have at most nine vertices [Adiprasito and Ziegler, Table A.1], and there is an example for each $N\ge19$. For $N\ge21$ this is Remark 1.3 (a), which is proved in [CU, Theorem 1.2]. For $N=19$ and $N=20$ there are formal proofs in Lean, and we do not print a proof; [...]. With pyramids one gets a projectively unique $d$-polytope with $N$ vertices for all $d\ge4$ and $N\ge d+15$. These examples need not be rational. For which $N$ with $10\le N\le104$ is there a projectively unique $4$-polytope with $N$ vertices that all have rational coordinates?
+> For which $N$ with $10\le N\le18$ is there a projectively unique $4$-polytope with $N$ vertices? The types in the list of Shephard have at most nine vertices [Adiprasito and Ziegler, Table A.1], and there is an example for each $N\ge19$ by Remark 1.3 (a), which is proved in [CU, Theorem 1.2]. These examples need not be rational. For which $N$ with $10\le N\le104$ is there a projectively unique $4$-polytope with $N$ vertices that all have rational coordinates?
 
 **Status:** proved.
 
@@ -2504,7 +2504,7 @@ theorem UniquePolytopes.VertexNumbers.every_number (d : ℕ) (hd : 4 ≤ d) (N :
 
 - **The paper prints no proof of this.** The proofs in words are in the comments of the Lean files. The numbers of formulas and the names of sections in the lines "SOURCE" of `Library/Nineteen/` and `Library/Twenty/` are those of longer proofs in words that this repository does not have.
 - Two separate AI readers, one for 19 and one for 20 vertices, read the library theorems (`PT4.R19.r19`, `PT4.R19.projectively_unique_19`, `PT4.R19.projectively_unique_all_dim`, `PT4.R20.projectively_unique_20`, `PT4.R20.projectively_unique_all_dim`, `PT4.R20.every_vertex_number`, `PT4.R20.every_vertex_number_all_dim`) without the proofs. They found that each one says what its words say: there is such a polytope with 19 vertices and exactly the 26 listed facets; with 20 vertices; with each number $N\ge d+16$.
-- `nineteen`, `nineteen_facets` and `twenty` are these theorems for the definitions of `Challenge.lean`. `every_number` joins the cases $N=d+15$ and $N\ge d+16$. A separate AI reader compared these four theorems and the definitions of `Challenge.lean` with question (1) and with the note on formal verification at the end of the paper, without the proofs: FAITHFUL for each of the four. `nineteen_facets` says more than the print, which gives no facets; the reader did not have the table `Tab19` and did not check it. `every_number` states the existence only, and not that the polytope is a pyramid.
+- `nineteen`, `nineteen_facets` and `twenty` are these theorems for the definitions of `Challenge.lean`. `every_number` joins the cases $N=d+15$ and $N\ge d+16$. A separate AI reader compared these four theorems and the definitions of `Challenge.lean` with question (1) and with the note on formal verification at the end of the paper, without the proofs: FAITHFUL for each of the four. `nineteen_facets` says more than the print, which gives no facets; the reader did not have the table `Tab19` and did not check it. `every_number` states the existence only, and not that the polytope is a pyramid. The reader saw an earlier text of question (1), which had the sentence on all $d\ge4$ and $N\ge d+15$; in the present text this is Remark 1.3 (a). This repository has no record of a separate reading of `every_number` beside the present text.
 - The proof for 19 vertices uses large computations: a table of integers that the kernel of Lean checks. The table was found by a program that is not in this repository and that the proof does not trust.
 - For rational coordinates, `UniquePolytopes.RationalVertexNumbers.rational_every_number_four` has each $N\ge105$. The last sentence of the print asks a question and has no Lean statement.
 - Not stated: the numbers $N\le18$, the face numbers of the polytopes, and a list of the facets of the polytope with 20 vertices.
@@ -3273,10 +3273,10 @@ def UniquePolytopes.AsPrinted.Section14.Table_14_1 : Prop :=
 > For $F\in\mathcal G$ let $F'\in\mathbb R^5$ be the vector of the corresponding vertex of $Q$. [...] So there is a linear form $\varepsilon'$ on $\mathbb R^5$ that defines the corresponding face of $Q$. This means that
 > $\varepsilon'(F')=0$ if $\varepsilon(F)=0$, $\quad\varepsilon'(F')>0$ if $\varepsilon(F)>0\quad(F\in\mathcal G)$. (14.6)
 >
-> There is a linear bijection $g$ from the space $\mathcal F^*$ of linear forms on $\mathcal F$ to $W$ such that $\varepsilon'$ is a positive multiple of $g(\varepsilon)$ for each $\varepsilon\in E$. (14.7)
+> [...] There is a linear bijection $g$ from the space $\mathcal F^*$ of linear forms on $\mathcal F$ to $W$ such that $\varepsilon'$ is a positive multiple of $g(\varepsilon)$ for each $\varepsilon\in E$. (14.7)
 >
-> Thus there is one number $\kappa$ with $e_{i-1}+e_{i+1}=\kappa e_i\ (1\le i\le m-2)$, $\ e_{i-2}+e_{i+2}=(\kappa^2-2)e_i\ (2\le i\le m-3)$. (14.8)
-> We have $\kappa\ne-1$. For the rows we get (14.8) for the $f_i$, with a number $\kappa'\ne-1$.
+> [...] Thus there is one number $\kappa$ with $e_{i-1}+e_{i+1}=\kappa e_i\ (1\le i\le m-2)$, $\ e_{i-2}+e_{i+2}=(\kappa^2-2)e_i\ (2\le i\le m-3)$. (14.8)
+> [...] We have $\kappa\ne-1$. [...] For the rows we get (14.8) for the $f_i$, with a number $\kappa'\ne-1$.
 
 **Status:** proved.
 

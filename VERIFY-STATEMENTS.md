@@ -1,6 +1,6 @@
 # Verification guide, second part: the other statements
 
-This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.3`. "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
+This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.4`. "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
 
 One entry for each row of `CLAIMS.tsv` that Section 1 does not cover, in the order of that table. The printed text is quoted from `CORRESPONDENCE.md`. In a quotation the keys [CU], [AZ] and [McM] stand for references of the paper; the first part of `CORRESPONDENCE.md` says which, and it explains the words of the readers (SAME, STRONGER, WEAKER). Commit and toolchain: Section 4. Reproduction: Section 5.
 
@@ -66,9 +66,9 @@ theorem UniquePolytopes.Remark13.comparison_dim_four (pps : UniquePolytopes.Rema
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Statement reader: `remark_1_3_comparison` WEAKER. Missing: part (a) and the step on the N! labellings; `remark_1_3_a` and `labellings_le` have them. Its lower bound for the number of all types also has the hypothesis Alon_Theorem_5_1, which the print does not use. `lower_bound_all_types` and `comparison_dim_four` have the printed comparison without this hypothesis.
+- Statement reader: `remark_1_3_comparison` WEAKER. Missing: part (a) and the step on the N! labellings; `VertexNumbers.every_number` and `labellings_le` have them. Its lower bound for the number of all types also has the hypothesis Alon_Theorem_5_1, which the print does not use. `lower_bound_all_types` and `comparison_dim_four` have the printed comparison without this hypothesis.
 - Reader: `comparison_dim_four` SAME as the printed comparison for `d = 4`. `lower_bound_all_types` STRONGER: each `d ≥ 4`. Both have the cited theorem as a hypothesis, so they do not give part (b), which is printed without a condition.
-- Reader: `remark_1_3_comparison` WEAKER than the whole remark, missing part (a) and the step on the `N!` labellings; these are `remark_1_3_a` (SAME) and `labellings_le` (STRONGER). No reading compared all of them together with the print.
+- Reader: `remark_1_3_comparison` WEAKER than the whole remark, missing part (a) and the step on the `N!` labellings; these are `VertexNumbers.every_number` and `labellings_le` (STRONGER). No reading compared all of them together with the print.
 - The print compares the bounds for `d = 4`, where the exponents are 4 and 1. The theorem has this for each `d ≥ 4`, with the exponents `d(⌊d/2⌋ - 1)` and `d - 3`.
 - "So for $d=4$ the exponent $4$ in Theorem 1.2 is larger" is `comparison_dim_four`, which has the two exponents `1 - ε` and `4 - ε`. The last two sentences of the remark say what the comparison does not claim.
 - The upper bound `N^((d^2+ε)N)` and the values of the constant for `d = 5, .., 9` are not in the print. The hypothesis `Alon_Theorem_5_1` serves the upper bound only.
@@ -138,9 +138,9 @@ theorem UniquePolytopes.Remark13.labellings_le (N d : ℕ) :
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Statement reader: `remark_1_3_comparison` WEAKER. Missing: part (a) and the step on the N! labellings; `remark_1_3_a` and `labellings_le` have them. Its lower bound for the number of all types also has the hypothesis Alon_Theorem_5_1, which the print does not use. `lower_bound_all_types` and `comparison_dim_four` have the printed comparison without this hypothesis.
+- Statement reader: `remark_1_3_comparison` WEAKER. Missing: part (a) and the step on the N! labellings; `VertexNumbers.every_number` and `labellings_le` have them. Its lower bound for the number of all types also has the hypothesis Alon_Theorem_5_1, which the print does not use. `lower_bound_all_types` and `comparison_dim_four` have the printed comparison without this hypothesis.
 - Reader: `comparison_dim_four` SAME as the printed comparison for `d = 4`. `lower_bound_all_types` STRONGER: each `d ≥ 4`. Both have the cited theorem as a hypothesis, so they do not give part (b), which is printed without a condition.
-- Reader: `remark_1_3_comparison` WEAKER than the whole remark, missing part (a) and the step on the `N!` labellings; these are `remark_1_3_a` (SAME) and `labellings_le` (STRONGER). No reading compared all of them together with the print.
+- Reader: `remark_1_3_comparison` WEAKER than the whole remark, missing part (a) and the step on the `N!` labellings; these are `VertexNumbers.every_number` and `labellings_le` (STRONGER). No reading compared all of them together with the print.
 - The print compares the bounds for `d = 4`, where the exponents are 4 and 1. The theorem has this for each `d ≥ 4`, with the exponents `d(⌊d/2⌋ - 1)` and `d - 3`.
 - "So for $d=4$ the exponent $4$ in Theorem 1.2 is larger" is `comparison_dim_four`, which has the two exponents `1 - ε` and `4 - ε`. The last two sentences of the remark say what the comparison does not claim.
 - The upper bound `N^((d^2+ε)N)` and the values of the constant for `d = 5, .., 9` are not in the print. The hypothesis `Alon_Theorem_5_1` serves the upper bound only.
@@ -3202,7 +3202,7 @@ theorem ShortProofs.Slack.toric_vertices_le {ι : Type} [Fintype ι] {v : ι →
 
 Printed text after the proof:
 
-> By Theorem 1.1 there are infinitely many types of projectively unique $4$-polytopes with more than $32$ vertices. The proof of Proposition 12.9 (b) excludes such a number of vertices for a toric slack ideal. So their slack ideals are not toric.
+> By Theorem 1.1 there are infinitely many types of projectively unique $4$-polytopes with more than $32$ vertices. The proof of Proposition 12.9 (b) excludes a toric slack ideal for a polytope with so many vertices. So their slack ideals are not toric.
 
 **Status:** proved.
 
@@ -3565,7 +3565,7 @@ theorem UniquePolytopes.Text.no_finite_list {k : ℕ} (V : Fin k → Type) (w : 
 >
 > To fill the gaps in the progression, we first need small polytopes with all excesses below its difference. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$.
 >
-> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge100$. This argument does not give rational coordinates. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
+> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge100$. This argument does not give rational coordinates. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 7].
 
 **Status:** proved relative to a cited hypothesis.
 
@@ -3633,7 +3633,7 @@ theorem UniquePolytopes.Text.every_number_of_published (AZ : UniquePolytopes.Tex
 >
 > To fill the gaps in the progression, we first need small polytopes with all excesses below its difference. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$.
 >
-> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge100$. This argument does not give rational coordinates. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
+> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge100$. This argument does not give rational coordinates. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 7].
 
 **Status:** proved relative to a cited hypothesis.
 
@@ -3677,7 +3677,7 @@ theorem UniquePolytopes.Text.small (M6 : UniquePolytopes.Text.McMullen_Section_6
 >
 > To fill the gaps in the progression, we first need small polytopes with all excesses below its difference. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$.
 >
-> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge100$. This argument does not give rational coordinates. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
+> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge100$. This argument does not give rational coordinates. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 7].
 
 **Status:** proved relative to a cited hypothesis.
 
@@ -3816,7 +3816,7 @@ theorem UniquePolytopes.RemarkForms.vertex_sum_excess (M : UniquePolytopes.Text.
 >
 > To fill the gaps in the progression, we first need small polytopes with all excesses below its difference. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$.
 >
-> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge100$. This argument does not give rational coordinates. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
+> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge100$. This argument does not give rational coordinates. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 7].
 
 **Status:** proved relative to a cited hypothesis.
 
@@ -3859,7 +3859,7 @@ theorem UniquePolytopes.RemarkForms.excess_69 (AZ : UniquePolytopes.Text.Adipras
 >
 > To fill the gaps in the progression, we first need small polytopes with all excesses below its difference. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$.
 >
-> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge100$. This argument does not give rational coordinates. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
+> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge100$. This argument does not give rational coordinates. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 7].
 
 **Status:** proved relative to a cited hypothesis.
 
@@ -3918,7 +3918,7 @@ theorem UniquePolytopes.RemarkForms.gaps_filled_unique (AZ : UniquePolytopes.Tex
 >
 > To fill the gaps in the progression, we first need small polytopes with all excesses below its difference. A simplex has excess $0$. The product of two simplices of dimensions $a,b\ge1$ is projectively unique, and it has dimension $a+b$ and excess $ab$. For $a,b\ge2$ there is also a projectively unique $(a+b)$-polytope with excess $ab-1$. So each excess from $0$ to $11$ occurs in a dimension at most $7$.
 >
-> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge100$. This argument does not give rational coordinates. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 2].
+> Pyramids and vertex sums of projectively unique polytopes are projectively unique. A pyramid has the same excess as its base, and in a vertex sum both the dimensions and the excesses add. So a vertex sum of a polytope of the progression with one of these small polytopes gives each excess $\ge83$ in a dimension at most $69+7=76$, and pyramids give it in each dimension $d\ge76$. Theorem 1.1 needs only the excesses $\ge100$. This argument does not give rational coordinates. Remark 1.3 (a) follows for $d\ge76$ in a similar way, with vertex sums of the small polytopes for the smaller excesses; see [CU, Section 7].
 
 **Status:** proved relative to a cited hypothesis.
 
@@ -3991,7 +3991,7 @@ theorem UniquePolytopes.Text.three_fields :
 
 **Informal statement** (printed text):
 
-> If $P$ is projectively unique and not a pyramid, then the dimension of its realization space is $24$, the dimension of the group of projective transformations of $\mathbb R^4$. Indeed, the transformations that are defined on a given realization form an open part of this group. So the group acts on the realization space only in this partial sense, and this action is free if $P$ is not a join of two proper faces [Adiprasito and Ziegler, Section 1]. A $4$-polytope that is such a join is a pyramid, so here the action is free. All realizations are images of one of them, and so the realization space has the dimension of the group. If $P$ is a projectively unique pyramid, then the dimension is smaller, because a family of projective maps with one real parameter fixes the apex and all points of the base.
+> If $P$ is projectively unique and not a pyramid, then the dimension of its realization space is $24$, the dimension of the group of projective transformations of $\mathbb R^4$. Indeed, all realizations are images of one of them, and it remains to compare the images with the transformations. The transformations that are defined on a given realization form an open part of this group. So the group acts on the realization space only in this partial sense. This action is free if $P$ is not a join of two proper faces [Adiprasito and Ziegler, Section 1]. In other words, a transformation that fixes each vertex of a realization is then the identity. A $4$-polytope that is such a join is a pyramid, so here the action is free. Hence the realization space has the dimension of the group. If $P$ is a projectively unique pyramid, then the dimension is smaller, because a family of projective maps with one real parameter fixes the apex and all points of the base.
 
 **Status:** proved.
 
@@ -4204,7 +4204,7 @@ theorem UniquePolytopes.Model.sum_of_squares :
 
 **Informal statement** (printed text):
 
-> So a polytope can be projectively unique although the normalized complex solutions near it have positive dimension, and this limits how one can prove this property. The linearized equations always have solutions that come from projective maps and from the factors of the vectors and forms. These solutions are called trivial. If the normalized complex solutions near $P$ have positive dimension, then the linearized equations have other solutions too.
+> This limits how one can prove that a polytope is projectively unique: the normalized complex solutions near it can still have positive dimension. The linearized equations always have solutions that come from projective maps and from the factors of the vectors and forms. These solutions are called trivial. If the normalized complex solutions near $P$ have positive dimension, then the linearized equations have other solutions too.
 
 **Status:** proved.
 
@@ -4359,9 +4359,9 @@ theorem UniquePolytopes.Text.free_sum_facets {n : ℕ} [NeZero n] (hn : 7 ≤ n)
 
 **Informal statement** (printed text):
 
-> The regular polygon and the parabola are two cases of one recurrence. In both cases there are vectors $e_i$, the steps from one point to the next, and the dominoes make the chord $e_{i-1}+e_i+e_{i+1}$ parallel to $e_i$. So $e_{i-1}+e_{i+1}$ is a multiple of $e_i$. The crosses show that the factor is the same for all $i$, so $e_{i-1}+e_{i+1}=\kappa e_i$ with one number $\kappa$.
+> The regular polygon and the parabola are two cases of one recurrence. In both cases there are vectors $e_i$, the steps from one point to the next, and the dominoes make the chord $e_{i-1}+e_i+e_{i+1}$ parallel to $e_i$. So $e_{i-1}+e_{i+1}$ is a multiple of $e_i$. The crosses make the longer chord $e_{i-2}+e_{i-1}+e_i+e_{i+1}$ parallel to $e_{i-1}+e_i$. Since $e_{i-1}$ and $e_i$ are independent, this shows that the factor is the same for all $i$, so $e_{i-1}+e_{i+1}=\kappa e_i$ with one number $\kappa$.
 >
-> In the first case the $e_i$ are the edge vectors of the polar polygon, and in the second case they are the differences of the points for consecutive integers $x$. The regular polygon closes up after $n$ steps, and this forces $\kappa=2\cos(2\pi/n)$. On the parabola there is only an open chain of points, and further caps force $\kappa=2$.
+> In the first case the $e_i$ are the edge vectors of the polar polygon, and in the second case they are the differences of the points for consecutive integers $x$. The regular polygon closes up after $n$ steps and is convex, and this forces $\kappa=2\cos(2\pi/n)$. On the parabola there is only an open chain of points, and further caps force $\kappa=2$.
 
 **Status:** proved.
 
@@ -4648,17 +4648,17 @@ theorem PT4.PapForm.prop_8_2_a {n m : ℕ} [NeZero n] [NeZero m] {x z : ℕ → 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - Reader: `recurrence_parabola_polygon` WEAKER. The theorem has the recurrence and both values of `κ` for the two model sequences.
-- Reader: `closed_polygon` SAME, for "the polygon closes up after `n` steps, and this forces `κ = 2cos(2π/n)`". It is for each `n ≥ 3` and each strictly convex `n`-gon with the recurrence. Convexity is the printed context (the polar polygon); without it the statement is false, because of the regular star polygons. The recurrence is a hypothesis, as in the sentence.
+- Reader: `closed_polygon` SAME, for "the polygon closes up after `n` steps, and this forces `κ = 2cos(2π/n)`". It is for each `n ≥ 3` and each strictly convex `n`-gon with the recurrence. Convexity is the printed context (the polar polygon); without it the statement is false, because of the regular star polygons. The recurrence is a hypothesis, as in the sentence. Note of 30 December 2026: the reader saw an earlier wording of the sentence. The present one says that the polygon "closes up after $n$ steps and is convex", so it names the condition itself.
 - Reader: `caps_force_two` WEAKER by itself, for "further caps force `κ = 2`". Missing part: that the facet forms `ψ`, the common point `o` and the points `α`, `β` exist for each polytope `Q` of the type; they are hypotheses. The library theorem `prop_8_2_a`, a part of Proposition 8.2, says that they exist for each such `Q`. The two theorems together give the printed clause. All caps, rims and ranges are those of Proposition 9.1.
 - `caps_force_two` is derived from Proposition 9.1 (`prop_integer`), not from the equation `κ² = κ + 2` of the printed proof. It says that the recurrence holds with the number `κ` if and only if `κ = 2`, for the columns and for the rows.
-- "The parallel chords give the recurrence with one number `κ`": `parallels_give_recurrence` is this step for any points with the two families of parallel chords and with independent consecutive edge vectors. `closed_recurrence` is the closed polygon for each polytope `Q` with the face lattice of `P_{n,T}`: the polar points exist, and for all such points the recurrence holds with `κ` if and only if `κ = 2cos(2π/n)`. Its proof uses Lemma 5.2. `chain_recurrence` is the open chain for each `Q`: the data of Proposition 8.2 exist, and the recurrence holds with `κ` if and only if `κ = 2`.
+- The step from the two families of parallel chords to the recurrence with one number `κ`: `parallels_give_recurrence` is this step for any points with the two families of parallel chords and with independent consecutive edge vectors. `closed_recurrence` is the closed polygon for each polytope `Q` with the face lattice of `P_{n,T}`: the polar points exist, and for all such points the recurrence holds with `κ` if and only if `κ = 2cos(2π/n)`. Its proof uses Lemma 5.2. `chain_recurrence` is the open chain for each `Q`: the data of Proposition 8.2 exist, and the recurrence holds with `κ` if and only if `κ = 2`.
 - Reader: `parallels_give_recurrence` SAME; the independence of consecutive edge vectors is a hypothesis, which the paper has from convexity. `closed_recurrence` SAME, for the closed polygon. `chain_recurrence` SAME, for the open chain; that the polytopes of the paper meet its hypotheses on the caps is not a part of it.
 
 ### text of Section 1, the idea, and Section 13, Question 5: the conics
 
 **Informal statement** (printed text):
 
-> In general, if two consecutive edge vectors are independent, the points of such a sequence lie on an ellipse if $|\kappa|<2$, on a parabola if $\kappa=2$, and on a hyperbola if $\kappa>2$.
+> In general, if two consecutive edge vectors are independent, the points of such a sequence lie on an ellipse if $|\kappa|<2$, on a parabola if $\kappa=2$, and on a hyperbola if $\kappa>2$ [...].
 
 **Status:** proved.
 
@@ -5363,7 +5363,7 @@ theorem PT4.PapForm.rigid_crit {n m : ℕ} {x z : ℕ → ℝ} {w : PT4.Arith.El
 
 **Informal statement** (printed text):
 
-> If (G1) and (G2) hold and all caps in $\mathcal C$ are rigid, then we can take for $S$ the values at the open cells. Two caps with disjoint holes that are not empty are not proportional. In this case we write $P(\mathcal C)$ for the polytope. Its type is determined by the columns, the rows and $\mathcal C$.
+> If (G1) and (G2) hold and all caps in $\mathcal C$ are rigid, then we can take for $S$ the values at the open cells. Two caps with disjoint holes that are not empty are not proportional, since the factor would be positive and the holes would be equal. In this case we write $P(\mathcal C)$ for the polytope. Its type is determined by the columns, the rows and $\mathcal C$.
 
 **Status:** proved.
 
@@ -5469,7 +5469,7 @@ theorem UniquePolytopes.Text.not_proportional {n m : ℕ} [NeZero n] [NeZero m] 
 >
 > $$f(\alpha_t)+g(\beta_r)=0\ \text{at the open rim cells of }w,\qquad f(\alpha_t)+g(\beta_r)>0\ \text{at the other open cells}. \qquad (8.4)$$
 >
-> There is an open cell of the second kind. Indeed, the function of the cap is not $0$, and the values at the open cells have the common kernel $0$. So in $P$, and hence in $Q$, some facet of an open cell does not contain this vertex.
+> There is an open cell of the second kind. Indeed, the function of the cap is not $0$, and by (G2) the values at the open cells have the common kernel $0$; see the beginning of the proof of Lemma 8.1. So in $P$, and hence in $Q$, some facet of an open cell does not contain this vertex.
 >
 > [...] if the rim of a cap has open cells in three different rows and in three different columns, then its functions $f$ and $g$ are not constant. (8.5)
 
@@ -5735,7 +5735,7 @@ theorem UniquePolytopes.Text.C0_services {N1 M1 : ℕ} {Y : Finset ℝ} :
 
 **Informal statement** (printed text):
 
-> At the end we translate all columns and all caps by one integer $a$, so that the first column is $0$. Then we replace the points $\alpha_x$ by their images under the affine map $(x,y)\mapsto(x+a,\,y+2ax+a^2)$, which maps $(k,k^2)$ to $(k+a,(k+a)^2)$. Holes, rims, rigid caps and the condition (A4) are preserved.
+> At the end of each construction we translate all columns and all caps by one integer $a$, so that the first column is $0$. Then we replace the points $\alpha_x$ by their images under the affine map $(x,y)\mapsto(x+a,\,y+2ax+a^2)$, which maps $(k,k^2)$ to $(k+a,(k+a)^2)$. Holes, rims, rigid caps and the condition (A4) are preserved.
 
 **Status:** proved.
 
@@ -5896,7 +5896,7 @@ theorem UniquePolytopes.Text.square_cap_rigid {n m : ℕ} {x z : ℕ → ℝ} {p
 
 **Informal statement** (printed text):
 
-> *Example.* We want a system with $\mathbb{Q}(Y)=K$ for a given real number field $K$. For $K=\mathbb{Q}(\sqrt2)$ the construction is short, and it shows the idea of the general proof. Let $p=2\sqrt2$. Then $p>2$ and $\frac12p^2=4$. We use the columns $p$, $p+1$, $1-p$ and integer columns. The three caps of Lemma 11.1(b) for $s=p$ and $j=0,1,2$ give a real number $p'$ such that $p$ and $p+1$ are good with the values $p'$ and $p'+1$. The chord caps for $\{1-p,p\},\{0,1\}$ and for $\{1-p,p+1\},\{0,2\}$ make $1-p$ good with the value $1-p'$, by Lemma 11.1(c); Figure 11.2 shows this step. The column $\frac12p^2+1=5$ is an integer, so it is good with the value $5$. Hence the square cap for $p$ gives $4=\frac12p'^2$ by Lemma 11.1(d). So $p'=2\sqrt2$ or $p'=-2\sqrt2$. The column $p$ lies between the columns $2$ and $3$, and the cyclic order of the vertices of the convex polygon gives $2<p'<3$. So $p'=p$. After a translation by an integer, these six caps, with disjoint sets of rows, and the three columns in $Y$ are an arithmetic system with $\mathbb{Q}(Y)=\mathbb{Q}(\sqrt2)$.
+> *Example.* We want a system with $\mathbb{Q}(Y)=K$ for a given real number field $K$. For $K=\mathbb{Q}(\sqrt2)$ the construction is short, and it shows the idea of the general proof. Let $p=2\sqrt2$. Then $p>2$ and $\frac12p^2=4$. We use the columns $p$, $p+1$, $1-p$ and integer columns. The three caps of Lemma 11.1(b) for $s=p$ and $j=0,1,2$ give a real number $p'$ such that $p$ and $p+1$ are good with the values $p'$ and $p'+1$. The chord caps for $\{1-p,p\},\{0,1\}$ and for $\{1-p,p+1\},\{0,2\}$ make $1-p$ good with the value $1-p'$, by Lemma 11.1(c); Figure 11.2 shows this step. The column $\frac12p^2+1=5$ is an integer, so it is good with the value $5$. Hence the square cap for $p$ gives $4=\frac12p'^2$ by Lemma 11.1(d). So $p'=2\sqrt2$ or $p'=-2\sqrt2$. The column $p$ lies between the columns $2$ and $3$. By the cyclic order of the vertices of the convex polygon, the points of the columns $2,p,3$ have the same orientation as those of three increasing integer columns. They are the points $(k,k^2)$ for $k=2,p',3$, so $(p'-2)(3-p')>0$, that is, $2<p'<3$. So $p'=p$. After a translation by an integer, these six caps, with disjoint sets of rows, and the three columns in $Y$ are an arithmetic system with $\mathbb{Q}(Y)=\mathbb{Q}(\sqrt2)$.
 
 **Status:** proved.
 
@@ -6127,15 +6127,15 @@ theorem UniquePolytopes.Text.figure_12_1 :
 
 **Informal statement** (printed text):
 
-> Completing squares puts all six centres inside the box, and the least value of a cap on the four boundary lines is $59/4$. [...] The least of the minima of the ten functions in (e) is $16539/2404$.
+> Completing squares puts all six centres inside the box, and the least value of a cap on the four boundary lines is $59/4$. [...] The least of the minima of the ten functions in (e) is $16539/2404$. [...]
 >
 > Substitution on the $224$ enclosed integer cells gives the listed rims. The least values of the six caps on the set of all listed rim cells and the two cells $(-3,1),(4,1)$ are $0,0,0,0,120,36$, in the order of the table. [...] Evaluating $(1,x,z,z^2)$ at each cap's first four listed zeros (rim cells for $R_i$, the first four points of its list in (c) for $W_i$) gives determinants
 >
 > $$102,\quad-38,\quad-42,\quad144,\quad108/5,\quad-168/5$$
 >
-> in table order.
+> in table order. [...]
 >
-> For the other six pairs we consider the $478$ grid edges $pq$ with at least one end among the $224$ cells. We count the edges on which both caps of the pair change sign, and we compare the parameters $F(p)/(F(p)-F(q))$ of their zeros. The result is
+> [...] For the other six pairs we consider the $478$ grid edges $pq$ with at least one end among the $224$ cells. We count the edges on which both caps of the pair change sign, and we compare the parameters $F(p)/(F(p)-F(q))$ of their zeros. The result is
 >
 > |  | $R_1R_2$ | $R_1W_2$ | $R_2W_2$ | $R_3W_1$ | $R_4W_1$ | $W_1W_2$ |
 > |---|---|---|---|---|---|---|
