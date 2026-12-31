@@ -2,7 +2,7 @@
 
 Lean 4 proofs of the theorems of the paper *Projectively unique polytopes in every dimension at least four: their number and their fields of realization* by W. J. Cahill. The statements are in `UniquePolytopes/`. The proofs use `Library/`, which holds only the 339 files that this paper and the results on 19 and 20 vertices need.
 
-**Paper.** W. J. Cahill, *Projectively unique polytopes in every dimension at least four: their number and their fields of realization*, December 2026. [10.5281/zenodo.25703393](https://doi.org/10.5281/zenodo.25703393) is the DOI of all versions; it leads to the newest one that is published. It is the first of three papers on prescribed realizations of polytopes. **Release:** `unique-polytopes-v2.5`, for version 2 of the paper. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**Paper.** W. J. Cahill, *Projectively unique polytopes in every dimension at least four: their number and their fields of realization*, December 2026. [10.5281/zenodo.25703393](https://doi.org/10.5281/zenodo.25703393) is the DOI of all versions; it leads to the newest one that is published. **Release:** `unique-polytopes-v2.5`, for version 2 of the paper. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **New in `unique-polytopes-v2.5`:** `Challenge.lean`, the file of the main statements, says more.
 
@@ -86,7 +86,7 @@ The build compiles 446 Lean files.
 
 Stronger checks are in Section 5 of `VERIFY.md`: the kernel of Lean runs again on the compiled files, and a program compares `Solution.lean` with `Challenge.lean`.
 
-The index quotes a second paper of the author, [CU], *Projective uniqueness and the number of convex polytopes*. Its DOI, 10.5281/zenodo.25704680, answers "not found" until that paper is published. The DOI of this paper leads to version 1 until version 2 is published.
+The index quotes a manuscript of the author that is not yet public, [CU], *Projective uniqueness and the number of convex polytopes*. Its DOI, 10.5281/zenodo.25704680, answers "not found" until it is published. The DOI of this paper leads to version 1 until version 2 is published.
 
 ## Files
 
