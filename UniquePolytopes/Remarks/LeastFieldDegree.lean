@@ -343,7 +343,8 @@ theorem isolated_degree (he : 1 ≤ e) (g : MvPolynomial σ ℚ) (hg : g.totalDe
 end lemmaA
 
 section partB
-open Module PT4Fin PL.F2 UniquePolytopes.Challenge
+open Module PL.F2 UniquePolytopes.Challenge
+open PT4Fin (Eh Fct face_iff finrank_Eh form_unique hom span_of_affine zero_on_span)
 
 /-- independent linear forms take given values at one vector -/
 theorem solve {V κ : Type} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V] {ψ : κ → Dual ℝ V} (h : LinearIndependent ℝ ψ) (b : κ → ℝ) : ∃ x : V, ∀ k, ψ k x = b k := by

@@ -2,7 +2,14 @@
 
 Lean 4 proofs of the theorems of the paper *Projectively unique polytopes in every dimension at least four: their number and their fields of realization* by W. J. Cahill. The statements are in `UniquePolytopes/`. The proofs use `Library/`, which holds only the 339 files that this paper and the results on 19 and 20 vertices need.
 
-**Paper.** W. J. Cahill, *Projectively unique polytopes in every dimension at least four: their number and their fields of realization*, December 2026. [10.5281/zenodo.25703393](https://doi.org/10.5281/zenodo.25703393) is the DOI of all versions; it leads to the newest one that is published. It is the first of three papers on prescribed realizations of polytopes. **Release:** `unique-polytopes-v2.4`, for version 2 of the paper. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**Paper.** W. J. Cahill, *Projectively unique polytopes in every dimension at least four: their number and their fields of realization*, December 2026. [10.5281/zenodo.25703393](https://doi.org/10.5281/zenodo.25703393) is the DOI of all versions; it leads to the newest one that is published. It is the first of three papers on prescribed realizations of polytopes. **Release:** `unique-polytopes-v2.5`, for version 2 of the paper. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+
+**New in `unique-polytopes-v2.5`:** `Challenge.lean`, the file of the main statements, says more.
+
+- `Remark_1_3_a` has the printed bound `N ≥ d + 15`; before, it had the bound `N ≥ d + 17` of an earlier text.
+- Theorem 12.13 on local equations (`Theorem_12_13_a`, `Theorem_12_13_b`) and Proposition 12.25 on slack ideals (`Proposition_12_25`) are now in it, with all their definitions. `Solution.lean` proves them from the theorems that the repository had before.
+
+Four Lean files changed: `Challenge.lean`, `Solution.lean`, `DefinitionsAgree.lean`, and one `open` line of `Remarks/LeastFieldDegree.lean`. `Library/`, the settings and the check script are those of `unique-polytopes-v2.4`, byte for byte.
 
 **New in `unique-polytopes-v2.4`:** corrections of the text pages only. Remark 1.3 and question (1) of Section 13 are quoted from the present text of the paper, with the bound `N ≥ d + 15`, and the pages name the Lean theorem with this bound. The quotations in ten other entries of `CORRESPONDENCE.md` and in the `VERIFY` pages now have the present wording, and in three entries the omissions are now marked with `[...]`. All Lean files, the settings and the check script are those of `unique-polytopes-v2.3`, byte for byte.
 
@@ -23,7 +30,7 @@ Of the Lean statements of `unique-polytopes-v2.2` that `CLAIMS.tsv` names, only 
 
 The integer grid, the quadratic functions with a centre, the five special functions and the main steps of the reconstruction in Section 14 and in `Library/Rational/` are due to A. S. Ziegler, *Infinitely many projectively unique polytopes in every dimension at least four*, preprint, version 1, 27 December 2026, [doi:10.5281/zenodo.25697872](https://doi.org/10.5281/zenodo.25697872). Here the roles of vertices and facets are exchanged.
 
-**What is proved.** Every theorem, proposition, corollary and lemma of the paper has a Lean proof with no published theorem as a hypothesis. Two families of AI readers compared the Lean statements of Section 14 with the print, among altered statements. No separate reader has compared the Lean statements of the present Theorem 1.1, of formula (14.3) for real coefficients (`eq_14_3_real`) and of the new form of Proposition 11.9 (`one_solution_printed`) with the print; Section 6 of `VERIFY.md` says what was done. Remark 1.3 (a) and (b) are proved here too, with no hypothesis (`UniquePolytopes.VertexNumbers.every_number` in `VertexNumbers.lean` for (a), and `UniquePolytopes.thm_strong_dim` in `Statements.lean`, which is `Remark_1_3_b` in `Challenge.lean`, for (b)). `Remark_1_3_a` in `Challenge.lean` has the bound `N ≥ d + 17` of an earlier text of the paper; the printed bound is `N ≥ d + 15`. The paper does not print a proof of them, except of (b) for `d = 4`, which is a case of Theorem 1.2. Theorem 12.13 on local equations (`PT4.Ger.germ_zero` and `PT4.Ger.germ_conv`) and Proposition 12.25 on slack ideals (`PT4.Slk.slack_nilpotent` and three more) are not in `Challenge.lean`; their statements are in `VERIFY-ADDED.md`, and the definitions for them are in `VERIFY-DEFINITIONS.md`. Also covered, with the limits that `CLAIMS.tsv` and `CORRESPONDENCE.md` state: remarks, tables, captions and claims in the text without a number.
+**What is proved.** Every theorem, proposition, corollary and lemma of the paper has a Lean proof with no published theorem as a hypothesis. Two families of AI readers compared the Lean statements of Section 14 with the print, among altered statements. No separate reader has compared the Lean statements of the present Theorem 1.1, of formula (14.3) for real coefficients (`eq_14_3_real`), of the new form of Proposition 11.9 (`one_solution_printed`), and of Theorem 12.13 and Proposition 12.25 in the form of `Challenge.lean` with the print; Section 6 of `VERIFY.md` says what was done. Remark 1.3 (a) and (b) are proved here too, with no hypothesis (`Remark_1_3_a` and `Remark_1_3_b` in `Challenge.lean`; the proofs are `UniquePolytopes.VertexNumbers.every_number` in `VertexNumbers.lean` and `UniquePolytopes.thm_strong_dim` in `Statements.lean`). The paper does not print a proof of them, except of (b) for `d = 4`, which is a case of Theorem 1.2. Theorem 12.13 on local equations and Proposition 12.25 on slack ideals are in `Challenge.lean` too; the theorems that prove them are `PT4.Ger.germ_zero`, `PT4.Ger.germ_conv` and `PT4.Slk.slack_nilpotent`, with their statements in `VERIFY-ADDED.md`. Also covered, with the limits that `CLAIMS.tsv` and `CORRESPONDENCE.md` state: remarks, tables, captions and claims in the text without a number.
 
 **What is not proved here:**
 
@@ -47,8 +54,8 @@ curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y   # only if you 
 . "$HOME/.elan/env"                                                # puts lake on the PATH of this shell
 git clone https://github.com/latitude441/unique-polytopes-lean
 cd unique-polytopes-lean
-git checkout unique-polytopes-v2.4    # the tag of this release
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library UniquePolytopes; do echo "$(git rev-parse "unique-polytopes-v2.4:$f")  $f"; done
+git checkout unique-polytopes-v2.5    # the tag of this release
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library UniquePolytopes; do echo "$(git rev-parse "unique-polytopes-v2.5:$f")  $f"; done
                                       # these lines must be those of Section 4 of VERIFY.md
 lake exe cache get                    # compiled Mathlib, for the commit in lake-manifest.json
 LEAN_NUM_THREADS=8 bash check.sh UniquePolytopes    # for 64 GB of memory; with 32 GB put 2 in place of 8
@@ -94,7 +101,7 @@ In `UniquePolytopes/`:
 | `SpecificationAudit.md` | for each definition: the Lean text in words, and the comparison with the definition in the literature |
 | `Challenge.lean` | the main theorems as propositions, with Theorem 1.1 also in the form of version 1; the file imports Mathlib only and writes out every other definition |
 | `Solution.lean` | a proof of each proposition of `Challenge.lean` |
-| `DefinitionsAgree.lean` | twelve definitions of `Challenge.lean` are the same as definitions of `Library/`; Lean checks each pair by unfolding. The two definitions of a pyramid agree for polytopes (`isPyramid_iff` in `Solution.lean`) |
+| `DefinitionsAgree.lean` | fourteen definitions of `Challenge.lean` are the same as definitions of `Library/`; Lean checks each pair by unfolding. The two definitions of a facet and those of a pyramid agree for polytopes (`facet_eq` and `isPyramid_iff` in `Solution.lean`) |
 | `PrintedCompletion.lean` | Theorem 10.2 for the set of caps that the paper describes |
 | `UsualForms.lean` | the definitions of projective map, combinatorial type and slack ideal are the usual ones for convex hulls and ideals; the last sentence of Proposition 12.25 as printed |
 | `Specification.md` | the definitions and the main theorems on a few pages, copied from the Lean files |
@@ -121,7 +128,7 @@ Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `defini
 
 - Lean: `lean-toolchain`
 - Mathlib and its dependencies: `lake-manifest.json` (exact commits)
-- This repository: the tag `unique-polytopes-v2.4`. `git rev-parse unique-polytopes-v2.4^{commit}` prints its commit.
+- This repository: the tag `unique-polytopes-v2.5`. `git rev-parse unique-polytopes-v2.5^{commit}` prints its commit.
 
 ## Citation
 

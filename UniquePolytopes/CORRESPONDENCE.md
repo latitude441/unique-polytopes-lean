@@ -151,7 +151,7 @@ Printed text:
 > For $d=4$ we compare the bound $N^{(4-\varepsilon)N}$ of Theorem 1.2 with a published lower bound for the number of all $4$-polytopes. There are at least $(N!)^{2-o(1)}$ labelled types of $4$-polytopes with $N$ vertices [Padrol, Philippe and Santos 2024, Theorem 1.1].
 > Each type has at most $N!$ labellings, so this gives at least $N^{(1-\varepsilon)N}$ types without labels for all sufficiently large $N$. Our types are counted without labels too. So for $d=4$ the exponent $4$ in Theorem 1.2 is larger than the exponent $1$ of this bound for all types. These are comparisons of lower bounds. They do not say that the projectively unique types are a positive proportion of all types.
 
-Status: proved. Lean, for part (a) with the printed bound: `UniquePolytopes.VertexNumbers.every_number` (file `VertexNumbers.lean`); for part (b): `UniquePolytopes.thm_strong_dim`, and `Remark_1_3_b` in `Challenge.lean`. Lean, for part (a) with the bound $N\ge d+17$ of an earlier text of the paper: `UniquePolytopes.thm_strong_hub`, `UniquePolytopes.Remark13.remark_1_3_a` (file `Remarks/S1_3b.lean`), and `Remark_1_3_a` in `Challenge.lean`.
+Status: proved. Lean, for part (a): `Remark_1_3_a` in `Challenge.lean`, and `UniquePolytopes.VertexNumbers.every_number` (file `VertexNumbers.lean`), which proves it; for part (b): `UniquePolytopes.thm_strong_dim`, and `Remark_1_3_b` in `Challenge.lean`. Lean, for part (a) with the bound $N\ge d+17$ of an earlier text of the paper: `UniquePolytopes.thm_strong_hub` and `UniquePolytopes.Remark13.remark_1_3_a` (file `Remarks/S1_3b.lean`).
 
 In `VertexNumbers.lean`, part (a) as it is printed:
 
@@ -159,11 +159,11 @@ In `VertexNumbers.lean`, part (a) as it is printed:
 theorem every_number (d : ℕ) (hd : 4 ≤ d) (N : ℕ) (hN : d + 15 ≤ N) : ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v
 ```
 
-In `Challenge.lean`, part (a) with the earlier bound:
+In `Challenge.lean`, part (a):
 
 ```lean
 def Remark_1_3_a : Prop :=
-  ∀ d : ℕ, 4 ≤ d → ∀ N : ℕ, d + 17 ≤ N → ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v
+  ∀ d : ℕ, 4 ≤ d → ∀ N : ℕ, d + 15 ≤ N → ∃ v : Fin N → Fin d → ℝ, IsPolytope v ∧ ProjectivelyUnique v
 ```
 
 In `Challenge.lean`:
@@ -177,9 +177,9 @@ def Remark_1_3_b : Prop :=
 
 Differences and notes:
 
-- Statement reader, for `Remark_1_3_a` and `Remark_1_3_b` in `Challenge.lean` (proved in `Solution.lean`): SAME for parts (a) and (b). The reader saw an earlier text, with the bound $N\ge d+17$ in (a). The present text has $N\ge d+15$, so `Remark_1_3_a` says less than the print: the numbers $d+15$ and $d+16$ are missing. `every_number` has them. For the reading of `every_number` see the entry "Section 13, question (1)".
+- Statement reader, for `Remark_1_3_a` and `Remark_1_3_b` in `Challenge.lean` (proved in `Solution.lean`): SAME for parts (a) and (b). For (a) the reader saw an earlier text and an earlier form of `Remark_1_3_a`, both with the bound $N\ge d+17$. The present text and the present `Remark_1_3_a` have $N\ge d+15$. `every_number` has the same statement as `Remark_1_3_a`. For the reading of `every_number` see the entry "Section 13, question (1)".
 - The paper cites [CU] for the two parts and does not print a proof. The Lean proofs are in this repository.
-- The sentence "For d=4 this is each N ≥ 19" is the case `d = 4` of `every_number`. `remark_1_3_a` states part (a) of the earlier text, with the sentence "For d=4 this is each N ≥ 21"; reader: SAME as that text.
+- The sentence "For d=4 this is each N ≥ 19" is the case `d = 4` of `Remark_1_3_a`. `Remark13.remark_1_3_a` states part (a) of the earlier text, with the sentence "For d=4 this is each N ≥ 21"; reader: SAME as that text.
 - The sentence on the constant in (b) says what is not claimed. The sentence that each $N\ge d+1$ occurs for $d\ge8$ is cited from [CU] and has no Lean statement in this repository. The repository of [CU], https://github.com/latitude441/counting-polytopes-lean, has it: `CountingPolytopes.FromEight.all_from_eight`.
 
 ## Remark 1.3 (comparison with published bounds)
@@ -3502,7 +3502,7 @@ Printed text:
 >
 > (b) Conversely, let $P$ be a projectively unique $4$-polytope that is not a pyramid. Each normalized system of $P$ at $p$ is locally isomorphic to a system of polynomials with rational coefficients at an isolated point of its set of real zeros.
 
-Status: proved. Lean: `PT4.Ger.germ_zero` (file `Remarks/LocalStructure.lean`), `PT4.Ger.germ_conv` (file `Remarks/LocalStructure.lean`). The form of Section 1 is in the next entry.
+Status: proved. Lean: `PT4.Ger.germ_zero` (file `Remarks/LocalStructure.lean`), `PT4.Ger.germ_conv` (file `Remarks/LocalStructure.lean`); and `Theorem_12_13_a`, `Theorem_12_13_b` in `Challenge.lean` (proved in `Solution.lean`). The form of Section 1 is in the next entry.
 
 Formal text:
 
@@ -3514,11 +3514,29 @@ theorem germ_conv {V : Type} [Fintype V] {v : V → Fin 4 → ℝ} (hv : IsPolyt
     ∀ a b T, Norm v a b T → LocIso (nsys v a b T) (npt v a) (fun j => map (algebraMap ℚ ℝ) (g j)) c
 ```
 
+In `Challenge.lean`:
+
+```lean
+def Theorem_12_13_a : Prop :=
+  ∀ (n r : ℕ) (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ), IsIsolatedZero g c → ∀ N : ℕ,
+    ∃ (ι : Type) (_ : Fintype ι) (v : ι → Fin 4 → ℝ), N < Fintype.card ι ∧ IsPolytope v ∧ ProjectivelyUnique v ∧ ¬ IsPyramid v ∧
+      (∀ a, AreFormVectors v a → ∃ b T, IsNormalization v a b T) ∧
+      ∀ a b T, IsNormalization v a b T →
+        LocallyIsomorphic (normalizedSystem v a b T) (basePoint v a) (fun j => MvPolynomial.map (algebraMap ℚ ℝ) (g j)) c
+def Theorem_12_13_b : Prop :=
+  ∀ (ι : Type) [Fintype ι] (v : ι → Fin 4 → ℝ), IsPolytope v → ProjectivelyUnique v → ¬ IsPyramid v →
+    (∀ a, AreFormVectors v a → ∃ b T, IsNormalization v a b T) ∧
+    ∀ a b T, IsNormalization v a b T →
+      ∃ (n r : ℕ) (g : Fin r → MvPolynomial (Fin n) ℚ) (c : Fin n → ℝ), IsIsolatedZero g c ∧
+        LocallyIsomorphic (normalizedSystem v a b T) (basePoint v a) (fun j => MvPolynomial.map (algebraMap ℚ ℝ) (g j)) c
+```
+
 Notes:
 
-- Statement reader: (a) SAME. (b) STRONGER: one rational system serves all choices of the forms, of the five vertices and of the tree.
+- Statement reader, for `germ_zero` and `germ_conv`: (a) SAME. (b) STRONGER: one rational system serves all choices of the forms, of the five vertices and of the tree.
 - `Norm v a b T` is a choice of the forms, of the five vertices and of the tree. `germ_zero` says also that such a choice exists for each choice of the forms. In `germ_conv` "not a pyramid" is used only for this existence, so it is not a hypothesis.
 - The proof of `germ_zero` in Lean is the printed one: Lemma 12.20, Proposition 12.23, the polytope $P(\mathcal C)$ of Theorem 10.2 for the printed set $\mathcal C_0$, and Proposition 12.19. See the entries of these results and of the polytope of an isolated zero below.
+- `Theorem_12_13_a` and `Theorem_12_13_b` have all their definitions in `Challenge.lean`. `AreFormVectors v a`: `a` is a choice of the forms. `IsNormalization v a b T`: a choice of the forms, of the five vertices and of the tree. `normalizedSystem` and `basePoint` are the system and the point $p$. The facets are the faces of dimension 3 there and the maximal proper faces in `germ_zero`; for a polytope they are the same (`facet_eq` in `Solution.lean`). Part (b) has the printed order: for each choice there is a system of rational polynomials. Both parts say also that there is a normalization for each choice of the forms. The paper allows denominators that divide a power of $D$; in Lean the denominator is $D$, and one can take the power in place of $D$. No separate reader has compared these two statements with the print.
 
 ### Section 1: the theorem on local structure, and the example after it
 
@@ -3938,7 +3956,7 @@ Printed text:
 > For all integers $m\ge2$ and $N\ge1$ there are a projectively unique $4$-polytope $P$ with rational vertices and more than $N$ vertices, and a polynomial $h$ in the unknowns $X_{F,i}$, such that
 > $h^m$ is in the slack ideal of $P$ and $h^{m-1}$ is not. In particular, there are infinitely many types of projectively unique $4$-polytopes whose slack ideal is not radical.
 
-Status: proved. Lean: `PT4.Slk.slack_nilpotent` (file `Remarks/SlackNotRadical.lean`), `PT4.Slk.slack_not_radical` (file `Remarks/SlackNotRadical.lean`), `PT4.Slk.slack_of_param` (file `Remarks/SlackNotRadical.lean`), `UniquePolytopes.UsualForms.slack_infinitely_many` (file `UsualForms.lean`).
+Status: proved. Lean: `PT4.Slk.slack_nilpotent` (file `Remarks/SlackNotRadical.lean`), `PT4.Slk.slack_not_radical` (file `Remarks/SlackNotRadical.lean`), `PT4.Slk.slack_of_param` (file `Remarks/SlackNotRadical.lean`), `UniquePolytopes.UsualForms.slack_infinitely_many` (file `UsualForms.lean`); and `Proposition_12_25` in `Challenge.lean` (proved in `Solution.lean`).
 
 Formal text:
 
@@ -3966,11 +3984,27 @@ theorem slack_of_param {V : Type} [Fintype V] {d : ℕ} {v : V → Fin d → ℝ
       (MvPolynomial.map (algebraMap ℝ K) h) ^ m ∈ slackIdeal K v ∧ (MvPolynomial.map (algebraMap ℝ K) h) ^ (m - 1) ∉ slackIdeal K v
 ```
 
+In `Challenge.lean`:
+
+```lean
+noncomputable def slackMatrix {ι : Type} (v : ι → Fin 4 → ℝ) : Matrix (Facet v) ι (MvPolynomial (Nonincident v) ℂ) :=
+  fun F i => if h : i ∈ F.1 then 0 else MvPolynomial.X ⟨(F, i), h⟩
+def slackIdeal {ι : Type} (v : ι → Fin 4 → ℝ) : Set (MvPolynomial (Nonincident v) ℂ) :=
+  {h | ∃ s : Nonincident v →₀ ℕ, MvPolynomial.monomial s (1 : ℂ) * h ∈
+    Ideal.span {g | ∃ (r : Fin 6 → Facet v) (c : Fin 6 → ι), g = ((slackMatrix v).submatrix r c).det}}
+def Proposition_12_25 : Prop :=
+  (∀ m : ℕ, 2 ≤ m → ∀ N : ℕ, 1 ≤ N → ∃ (ι : Type) (_ : Fintype ι) (v : ι → Fin 4 → ℝ), N < Fintype.card ι ∧ IsPolytope v ∧ ProjectivelyUnique v ∧
+      (∀ i k, ∃ q : ℚ, v i k = q) ∧ ∃ h : MvPolynomial (Nonincident v) ℂ, h ^ m ∈ slackIdeal v ∧ h ^ (m - 1) ∉ slackIdeal v) ∧
+    InfinitelyManyTypes (d := 4) fun v => ProjectivelyUnique v ∧
+      ∃ (h : MvPolynomial (Nonincident v) ℂ) (k : ℕ), h ^ k ∈ slackIdeal v ∧ h ∉ slackIdeal v
+```
+
 Notes:
 
 - Statement reader: STRONGER for the three theorems. The polynomial `h` has real coefficients, and the conclusion holds over ℝ and over each field that contains ℝ.
 - `slackIdeal K v` is the set of the polynomials whose product with some monomial is in the ideal of the 6-minors of the symbolic slack matrix (for `d = 4`).
 - "Infinitely many types" is "for each `N` more than `N` vertices" in `slack_nilpotent` and `slack_not_radical`. `slack_infinitely_many` has it as printed, over $\mathbb C$ and for each $m\ge2$. A separate reader compared this last theorem with the print: SAME as the statement in Section 1, and STRONGER than the last sentence of the proposition.
+- `Proposition_12_25` has all its definitions in `Challenge.lean`, over $\mathbb C$. That file contains no proof, so `slackIdeal v` is a set there, and "not radical" is written out: a power of some `h` is in the set and `h` is not. `slackIdeal_isIdeal` in `Solution.lean` shows that the set is an ideal. No separate reader has compared this statement with the print.
 
 ### Proposition 11.9 (`prop:length`): the size of a polytope for a system with one solution
 

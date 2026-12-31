@@ -1,6 +1,6 @@
 # Verification guide, continued: the statements that version 2 of the paper adds
 
-This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.4`. It has the last rows of `CLAIMS.tsv`, in the same form as [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md). "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
+This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.5`. It has the last rows of `CLAIMS.tsv`, in the same form as [VERIFY-STATEMENTS.md](VERIFY-STATEMENTS.md). "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
 
 ### 11.8, proposition
 
@@ -638,6 +638,7 @@ theorem PT4.Ger.germ_conv {V : Type} [Fintype V] {v : V → Fin 4 → ℝ} (hv :
 - Statement reader: (a) SAME. (b) STRONGER: one rational system serves all choices of the forms, of the five vertices and of the tree.
 - `Norm v a b T` is a choice of the forms, of the five vertices and of the tree. `germ_zero` says also that such a choice exists for each choice of the forms. In `germ_conv` "not a pyramid" is used only for this existence, so it is not a hypothesis.
 - The proof of `germ_zero` in Lean is the printed one: Lemma 12.20, Proposition 12.23, the polytope $P(\mathcal C)$ of Theorem 10.2 for the printed set $\mathcal C_0$, and Proposition 12.19. See the entries of these results and of the polytope of an isolated zero below.
+- `Challenge.lean` has this theorem too, with definitions from Mathlib only: `Theorem_12_13_a` and `Theorem_12_13_b`, proved as `theorem_12_13_a` and `theorem_12_13_b` in `Solution.lean`. `VERIFY.md` has the entries.
 
 ### text of Section 1: the theorem on local structure as stated there, and the example after it
 
@@ -1900,6 +1901,7 @@ theorem UniquePolytopes.UsualForms.slack_infinitely_many (m : ℕ) (hm : 2 ≤ m
 - Statement reader: STRONGER for the three theorems. The polynomial `h` has real coefficients, and the conclusion holds over ℝ and over each field that contains ℝ.
 - `slackIdeal K v` is the set of the polynomials whose product with some monomial is in the ideal of the 6-minors of the symbolic slack matrix (for `d = 4`).
 - "Infinitely many types" is "for each `N` more than `N` vertices" in `slack_nilpotent` and `slack_not_radical`. `slack_infinitely_many` has it as printed, over $\mathbb C$ and for each $m\ge2$. A separate reader compared this last theorem with the print: SAME as the statement in Section 1, and STRONGER than the last sentence of the proposition.
+- `Challenge.lean` has this proposition too, with definitions from Mathlib only: `Proposition_12_25`, proved as `proposition_12_25` in `Solution.lean`. `VERIFY.md` has the entry.
 
 ### 11.9, proposition
 

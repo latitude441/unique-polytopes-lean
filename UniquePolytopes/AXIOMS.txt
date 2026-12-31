@@ -5,6 +5,7 @@ UniquePolytopes.AsPrinted.first_sentence: Classical.choice, Quot.sound, propext
 UniquePolytopes.AsPrinted.second_sentence: Classical.choice, Quot.sound, propext
 UniquePolytopes.thm_main: Classical.choice, Quot.sound, propext
 UniquePolytopes.RationalVertexNumbers.first_version: Classical.choice, Quot.sound, propext
+UniquePolytopes.VertexNumbers.every_number: Classical.choice, Quot.sound, propext
 UniquePolytopes.thm_strong_hub: Classical.choice, Quot.sound, propext
 UniquePolytopes.thm_strong_dim: Classical.choice, Quot.sound, propext
 UniquePolytopes.Remark13.remark_1_3_a: Classical.choice, Quot.sound, propext
@@ -265,7 +266,6 @@ PT4.LinB.T3_simplicial: Classical.choice, Quot.sound, propext
 UniquePolytopes.VertexNumbers.nineteen: Classical.choice, Quot.sound, propext
 UniquePolytopes.VertexNumbers.nineteen_facets: Classical.choice, Quot.sound, propext
 UniquePolytopes.VertexNumbers.twenty: Classical.choice, Quot.sound, propext
-UniquePolytopes.VertexNumbers.every_number: Classical.choice, Quot.sound, propext
 UniquePolytopes.AsPrinted.Section14.Admissible: Classical.choice, Quot.sound, propext
 RatPU.Adm: Classical.choice, Quot.sound, propext
 UniquePolytopes.AsPrinted.Section14.count: Classical.choice, Quot.sound, propext
@@ -315,6 +315,15 @@ UniquePolytopes.Solution.theorem_1_4: Classical.choice, Quot.sound, propext
 UniquePolytopes.Solution.theorem_1_5_a: Classical.choice, Quot.sound, propext
 UniquePolytopes.Solution.theorem_1_5_b: Classical.choice, Quot.sound, propext
 UniquePolytopes.Solution.theorem_3_4: Classical.choice, Quot.sound, propext
+UniquePolytopes.Solution.facet_eq: Classical.choice, Quot.sound, propext
+UniquePolytopes.Solution.independent_iff: Classical.choice, Quot.sound, propext
+UniquePolytopes.Solution.local_form: Classical.choice, Quot.sound, propext
+UniquePolytopes.Solution.isolated_iff: Classical.choice, Quot.sound, propext
+UniquePolytopes.Solution.theorem_12_13_a: Classical.choice, Quot.sound, propext
+UniquePolytopes.Solution.theorem_12_13_b: Classical.choice, Quot.sound, propext
+UniquePolytopes.Solution.slackIdeal_isIdeal: Classical.choice, Quot.sound, propext
+UniquePolytopes.Solution.slack_power: Classical.choice, Quot.sound, propext
+UniquePolytopes.Solution.proposition_12_25: Classical.choice, Quot.sound, propext
 UniquePolytopes.field_count_four: Classical.choice, Quot.sound, propext
 UniquePolytopes.count_four: Classical.choice, Quot.sound, propext
 ShortProofs.SameCap.lem_samecap_short: Classical.choice, Quot.sound, propext

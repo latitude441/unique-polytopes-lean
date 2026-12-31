@@ -19,8 +19,8 @@ literature. It is a reading of definitions. It does not check proofs; Lean does 
 | 8 | facet, flag numbers, pyramid | `Facet`, `f0`, `f3`, `f03`, `IsPyramid` | textbook | SAME |
 | 9 | isolated over the complex numbers | `IsolatedOverC` and its parts | the paper, Definition 12.1 | SAME (a notion of the paper, not a textbook notion) |
 | 10 | the polytopes `P_{n,T}` | `points`, `caps`, `Allowed` | the paper, Section 3 and Table 3.2 | SAME for `n ≥ 42`, the range of the theorem |
-| 11 | normalized system, dimension at a point | `sys`, `IsNorm`, `LocDim` | the paper, Section 12 | SAME WITH A CONVENTION (dimension of a local ring) |
-| 12 | slack ideal (two Lean definitions), toric ideal | `PL.F2.slackIdeal`, `PT4.Slk.slackIdeal`, `IsToric` | Gouveia, Macchia, Thomas and Wiebe, Sections 2 and 3 | SAME |
+| 11 | normalized system, dimension at a point | `normalizedSystem`, `IsNormalization`, `sys`, `IsNorm`, `LocDim` | the paper, Section 12 | SAME WITH A CONVENTION (dimension of a local ring) |
+| 12 | slack ideal (three Lean definitions), toric ideal | `PL.F2.slackIdeal`, `PT4.Slk.slackIdeal`, `slackIdeal`, `IsToric` | Gouveia, Macchia, Thomas and Wiebe, Sections 2 and 3 | SAME |
 
 This reading found no hidden hypothesis that makes a printed theorem weaker than its words. Section 5 needs care.
 
@@ -29,7 +29,7 @@ This reading found no hidden hypothesis that makes a printed theorem weaker than
 - `v : ι → Fin d → ℝ` is a list of points of `ℝ^d`. The set `ι` holds the labels, and `v i k` is coordinate `k` of point `i`.
 - `σ : ι ≃ κ` is a bijection between two sets of labels. `Fintype` and `Finite` say that a set is finite. `Prop` means "a statement".
 
-The definitions 1 to 10 are quoted from `Challenge.lean`, which imports Mathlib only. `Library/` has its own copies, and `Solution.lean` proves the theorems for
+The definitions 1 to 10 are quoted from `Challenge.lean`, which imports Mathlib only. That file has the notions of definitions 11 and 12 too, for Theorem 12.13 and Proposition 12.25; the dimension at a point and toric ideals are not in it. `Library/` has its own copies, and `Solution.lean` proves the theorems for
 the definitions of `Challenge.lean`.
 
 ## 3. Polytope, face, combinatorial type (definitions 1, 2, 3)
@@ -332,6 +332,9 @@ vector of each vertex on it; the vectors of the `d + 1` chosen vertices `B` are 
 chosen vertex vectors are independent and that `T` is a spanning tree of the graph of the pairs of a vertex and a facet that does not contain it. `base` is the point of the polytope.
 `LocDim I p` is the Krull dimension of the local ring at `p` of the closed subscheme of the ideal `I`.
 
+**The definitions of `Challenge.lean`.** `normalizedSystem`, `IsNormalization` and `basePoint` are for Theorem 12.13. They have the same unknowns and the same equations, with real coefficients, and the form of a facet is one vector `a F` of length `d + 1`. `IsNormalization` contains the choice of the forms, and there the chosen vectors are
+linearly independent, and `T` is a tree that contains all vertices and all facets and has only edges of the graph `nonincidenceGraph`. `LocallyIsomorphic` and `IsIsolatedZero` are the notions of the paper before Theorem 12.13: the algebras `B` are commutative `ℝ`-algebras in the lowest universe of Lean, and one denominator `D` (or `E`) serves for all quotients, which is no restriction, because one can take a power of `D` in its place.
+
 **The paper, Section 12.** The equations are the same for `d = 4`. The paper uses the largest dimension of a component of the solution set through `p`. For a point `p` of the solution set the two
 numbers agree by standard commutative algebra. This fact is not proved in Lean.
 
@@ -368,6 +371,8 @@ noncomputable def slackIdeal (K : Type*) [CommRing K] {V : Type} {d : ℕ} (v : 
 ```
 
 `UsualForms.lean` proves that this is the same notion: `slack_iff_pow` (the saturation by the product of all unknowns, for each `K`) and `slack_agree` (the two definitions give the same ideal over `ℂ`, up to the names of the facets).
+
+**The definition of `Challenge.lean`.** `slackIdeal` is the second definition for `K = ℂ` and `d = 4`, with the facets as faces of dimension 3. It is a set there, because that file contains no proof; `slackIdeal_isIdeal` in `Solution.lean` shows that it is an ideal.
 
 **In words.** There is one unknown for each pair of a facet and a vertex that is not on it. The matrix has these unknowns at their places and `0` at the other places. The slack ideal is the
 saturation of the ideal of the `(d+2)`-minors by the product of the unknowns, over `ℂ`. A toric ideal is the kernel of a homomorphism that takes each unknown to a Laurent monomial.

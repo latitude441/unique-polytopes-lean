@@ -1,6 +1,6 @@
 # Verification guide, second part: the other statements
 
-This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.4`. "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
+This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.5`. "Section 1", "Section 4" and "Section 5" of the guide are sections of that file. "Section 12" and the like are sections of the paper.
 
 One entry for each row of `CLAIMS.tsv` that Section 1 does not cover, in the order of that table. The printed text is quoted from `CORRESPONDENCE.md`. In a quotation the keys [CU], [AZ] and [McM] stand for references of the paper; the first part of `CORRESPONDENCE.md` says which, and it explains the words of the readers (SAME, STRONGER, WEAKER). Commit and toolchain: Section 4. Reproduction: Section 5.
 

@@ -2,7 +2,7 @@ printed	label	kind	lean	challenge	status	assumptions	second_proof
 1.1	thm:main	theorem	UniquePolytopes.RationalVertexNumbers.theorem_1_1 UniquePolytopes.RationalVertexNumbers.rational_every_number UniquePolytopes.RationalVertexNumbers.rational_every_number_four UniquePolytopes.AsPrinted.first_sentence UniquePolytopes.AsPrinted.second_sentence	UniquePolytopes.Solution.theorem_1_1	proved	none	-
 -	-	text after Theorem 1.1: the first proof, each N >= 384 + (d-4), without rational coordinates (Theorem 1.1 of version 1)	UniquePolytopes.thm_main UniquePolytopes.RationalVertexNumbers.first_version	UniquePolytopes.Solution.theorem_1_1_version_1	proved	none	-
 1.2	thm:count	theorem	UniquePolytopes.count_four	UniquePolytopes.Solution.theorem_1_2	proved	none	-
-1.3	thm:strong	remark, parts (a) and (b); the names here have N >= d + 17 in (a), and the printed N >= d + 15 is VertexNumbers.every_number, in the row of question (1) of Section 13	UniquePolytopes.thm_strong_hub UniquePolytopes.thm_strong_dim UniquePolytopes.Remark13.remark_1_3_a	UniquePolytopes.Solution.remark_1_3_a UniquePolytopes.Solution.remark_1_3_b	proved	none	-
+1.3	thm:strong	remark, parts (a) and (b); VertexNumbers.every_number and Solution.remark_1_3_a have the printed N >= d + 15 in (a), and thm_strong_hub and Remark13.remark_1_3_a have the N >= d + 17 of an earlier text	UniquePolytopes.VertexNumbers.every_number UniquePolytopes.thm_strong_hub UniquePolytopes.thm_strong_dim UniquePolytopes.Remark13.remark_1_3_a	UniquePolytopes.Solution.remark_1_3_a UniquePolytopes.Solution.remark_1_3_b	proved	none	-
 1.3	thm:strong	remark, comparison with the published lower bound	UniquePolytopes.Remark13.lower_bound_all_types UniquePolytopes.Remark13.comparison_dim_four	-	proved relative to a cited hypothesis	Padrol, Philippe and Santos, Math. Ann. 389 (2024), Theorem 1.1, is the named hypothesis PadrolPhilippeSantos_Theorem_1_1.	-
 1.3	thm:strong	remark, comparison with published bounds, with an upper bound	UniquePolytopes.Remark13.remark_1_3_comparison UniquePolytopes.Remark13.labellings_le	-	proved relative to a cited hypothesis	Padrol, Philippe and Santos, Math. Ann. 389 (2024), Theorem 1.1, is the named hypothesis PadrolPhilippeSantos_Theorem_1_1. Alon, Mathematika 33 (1986), Theorem 5.1, is the named hypothesis Alon_Theorem_5_1; it gives an upper bound that the printed remark does not have.	-
 1.4	thm:field	theorem	UniquePolytopes.thm_field	UniquePolytopes.Solution.theorem_1_4	proved	none	-
@@ -103,7 +103,7 @@ printed	label	kind	lean	challenge	status	assumptions	second_proof
 -	-	text after Proposition 11.7: a degree that is exponential in N	UniquePolytopes.PrintedForms.degree_count_floor UniquePolytopes.Strength.degree_count_large UniquePolytopes.Strength.degree_large UniquePolytopes.Strength.degree_count_field	-	proved	none	-
 12.15	lem:normal	lemma	PT4.Ger.norm_iso PT4.LocSys.class_of_vectors	-	proved	none	-
 12.16	lem:yoneda	lemma	PT4.Ger.locIso_of	-	proved	none	-
-12.13	thm:local	theorem	PT4.Ger.germ_zero PT4.Ger.germ_conv	-	proved	none	-
+12.13	thm:local	theorem	PT4.Ger.germ_zero PT4.Ger.germ_conv	UniquePolytopes.Solution.theorem_12_13_a UniquePolytopes.Solution.theorem_12_13_b	proved	none	-
 -	-	text of Section 1: the theorem on local structure as stated there, and the example after it	UniquePolytopes.PrintedForms.local_structure UniquePolytopes.PrintedForms.double_point	-	proved	none	-
 12.14	cor:order	corollary	PT4.Ger.germ_pow PT4.Ger.flex_order_locIso PT4.Ger.flex_order	-	proved	none	-
 -	-	text of the proof of Theorem 12.13 (a): a projectively unique 4-polytope with many vertices is not a pyramid	PT4.Ger.not_pyramid	-	proved	none	-
@@ -117,7 +117,7 @@ printed	label	kind	lean	challenge	status	assumptions	second_proof
 -	-	text of the proof of Theorem 12.13 (a): the polytope of the system	PT4.LocSys.polytope_of_zero	-	proved	none	-
 -	-	text of the proof of Corollary 12.14: rational vertices, and the classes of a projective image	PT4.LocSys.polytope_of_zero_over PT4.LocSys.power_polytope PT4.LocSys.classes_proj	-	proved	none	-
 12.24	lem:slackA	lemma	PT4.Slk.real_of_slack PT4.Slk.scale_of_eqv	-	proved	none	-
-12.25	prop:notradical	proposition	PT4.Slk.slack_nilpotent PT4.Slk.slack_not_radical PT4.Slk.slack_of_param UniquePolytopes.UsualForms.slack_infinitely_many	-	proved	none	-
+12.25	prop:notradical	proposition	PT4.Slk.slack_nilpotent PT4.Slk.slack_not_radical PT4.Slk.slack_of_param UniquePolytopes.UsualForms.slack_infinitely_many	UniquePolytopes.Solution.proposition_12_25	proved	none	-
 11.9	prop:length	proposition	PT4.Ger.one_solution_printed PT4.OneSol.printed_length PT4.Ger.one_solution	-	proved	none	-
 12.26	prop:pabgerm	proposition	UniquePolytopes.Germ.locIso_cubs UniquePolytopes.Germ.germ_nodes UniquePolytopes.Germ.dim_nsys UniquePolytopes.Germ.lin_nsys UniquePolytopes.Germ.flexes_exact	-	proved	none	-
 -	-	text on the choice of the five vertices and of the tree for P(a,b)	UniquePolytopes.Germ.exists_norm_pab	-	proved	none	-

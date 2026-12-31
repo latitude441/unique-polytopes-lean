@@ -1,6 +1,6 @@
 # Verification guide, third part: the other definitions
 
-This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.4`.
+This file belongs to [VERIFY.md](VERIFY.md), release `unique-polytopes-v2.5`.
 
 The definitions of the project that only the statements in `VERIFY-STATEMENTS.md` and `VERIFY-ADDED.md` use, by file. The text is what Lean prints for the compiled definition. `SpecificationAudit.md` compares the main ones with the literature and gives examples on which you can test them.
 
@@ -6618,7 +6618,7 @@ Uses: [`UniquePolytopes.AsPrinted.Section14.sigP`](#def-uniquepolytopes-asprinte
 ### File `UniquePolytopes/Challenge.lean`
 
 <a id="def-uniquepolytopes-challenge-theorem-1-1"></a>
-**`UniquePolytopes.Challenge.Theorem_1_1`** (line 188). **Theorem 1.1.** Let `d ≥ 4`. For each `N ≥ 105 + (d - 4)` there is a projectively unique `d`-polytope with exactly `N` vertices, and all its vertices have rational coordinates.
+**`UniquePolytopes.Challenge.Theorem_1_1`** (line 273). **Theorem 1.1.** Let `d ≥ 4`. For each `N ≥ 105 + (d - 4)` there is a projectively unique `d`-polytope with exactly `N` vertices, and all its vertices have rational coordinates.
 Hence there are infinitely many combinatorial types of projectively unique `d`-polytopes.
 
 ```lean
@@ -6637,7 +6637,7 @@ def UniquePolytopes.Challenge.Theorem_1_1 : Prop :=
 Uses: [`UniquePolytopes.Challenge.IsPolytope`](VERIFY.md#def-uniquepolytopes-challenge-ispolytope), [`UniquePolytopes.Challenge.InfinitelyManyTypes`](VERIFY.md#def-uniquepolytopes-challenge-infinitelymanytypes), [`UniquePolytopes.Challenge.ProjectivelyUnique`](VERIFY.md#def-uniquepolytopes-challenge-projectivelyunique).
 
 <a id="def-uniquepolytopes-challenge-theorem-1-1-version-1"></a>
-**`UniquePolytopes.Challenge.Theorem_1_1_version_1`** (line 242). **Theorem 1.1 of version 1 of the paper.** Let `d ≥ 4`. For each `N ≥ 384 + (d - 4)` there is a projectively unique `d`-polytope with exactly `N` vertices.
+**`UniquePolytopes.Challenge.Theorem_1_1_version_1`** (line 357). **Theorem 1.1 of version 1 of the paper.** Let `d ≥ 4`. For each `N ≥ 384 + (d - 4)` there is a projectively unique `d`-polytope with exactly `N` vertices.
 Hence there are infinitely many combinatorial types of projectively unique `d`-polytopes. Theorem 1.1 of the present version implies it.
 
 ```lean
