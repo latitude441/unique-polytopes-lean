@@ -1,6 +1,6 @@
 # Lean proofs for "Projectively unique polytopes in every dimension at least four"
 
-Lean 4 proofs for the paper *Projectively unique polytopes in every dimension at least four* by W. J. Cahill, version 2, December 2026. Version 1, posted on 28 December 2026, is longer and has a longer title. This is the release `unique-polytopes-v2.7`.
+Lean 4 proofs for the paper *Projectively unique polytopes in every dimension at least four* by W. J. Cahill, version 2, December 2026. Version 1, posted on 28 December 2026, is longer and has a longer title. This is the release `unique-polytopes-v2.9`.
 
 A convex polytope is projectively unique if every isomorphism from its face lattice to that of another polytope is induced by a projective transformation. The paper proves that there are infinitely many combinatorial types of projectively unique `d`-polytopes for each `d ≥ 4`, as G. M. Ziegler conjectured (A. S. Ziegler proved this concurrently). It gives such a polytope with exactly `N` vertices for each `N ≥ 384 + (d - 4)`, a lower bound for the number of types, the least fields of realization in dimension four, and 4-polytopes for which a count of parameters fails.
 
@@ -11,7 +11,7 @@ A convex polytope is projectively unique if every isomorphism from its face latt
 - `Challenge.lean`: the six main statements, with every definition they need, from Mathlib only. The proofs are left as `sorry` there.
 - `Solution.lean`: the same six statements, proved.
 - `UniquePolytopes/ShortPaper/`: the main theorems under the printed numbers of the paper (`Main.lean`), and the pentagon of the introduction (`Pentagon.lean`). `ShortSets.lean` is about a table of an appendix that this version does not print.
-- `UniquePolytopes/` and `Library/`: the proofs. They were written for a longer version of the paper, which is not published. Where they say "version 2" or "the second version", they mean that longer version, and not version 2 of the public record, which is the paper of this release; "version 1" is the first public version. `CLAIMS.tsv`, `CORRESPONDENCE.md`, `PROOF-ROUTES.md`, `Specification.md`, `SpecificationAudit.md` and the comments in these folders use the numbers of that longer version; the table below has the numbers of the paper. These folders also hold results that the paper does not print, for example polytopes with 19 and more vertices (`UniquePolytopes/VertexNumbers.lean`).
+- `UniquePolytopes/` and `Library/`: the proofs. Most proofs of the printed statements were written for version 1 and are in the release `unique-polytopes-v1`; other files were written for a longer version of the paper, which is not published. Where these folders say "version 2" or "the second version", they mean that longer version, and not version 2 of the public record, which is the paper of this release; "version 1" is the first public version. `CLAIMS.tsv`, `CORRESPONDENCE.md`, `PROOF-ROUTES.md`, `Specification.md`, `SpecificationAudit.md` and the comments in these folders use the numbers of that longer version; the table below has the numbers of the paper. These folders also hold results that the paper does not print, for example polytopes with 19 and more vertices (`UniquePolytopes/VertexNumbers.lean`).
 
 ## Printed statements
 
@@ -67,7 +67,7 @@ Use `LEAN_NUM_THREADS` to limit the memory; the largest single file needs about 
 
 ## How it was made
 
-AI systems wrote the Lean statements and proofs under the direction of the author, who chose the questions and is responsible for the work. No person has compared the formal statements with the printed text. AI readers compared earlier forms of most statements with the print of the longer version; `UniquePolytopes/CORRESPONDENCE.md` has their verdicts, with its numbers. On 31 December 2026 an AI reader read the six statements of `Challenge.lean` in their present form, without comments, proofs and the paper, and another AI agent compared this reading with the text of the paper: all six say the same. The statement on the pentagon was read in the same way and compared with a draft of the paper, also with the verdict "the same". For the other statements the comparison has not been repeated with the text of the paper.
+AI systems wrote the Lean statements and proofs under the direction of the author, who chose the questions and is responsible for the work. No person has compared the formal statements with the printed text. For most of the printed statements AI readers compared the formal statement with the print of version 1; `UniquePolytopes/CORRESPONDENCE.md` has their verdicts, with the numbers of the longer version. On 31 December 2026 an AI reader read the six statements of `Challenge.lean` in their present form, without comments, proofs and the paper, and another AI agent compared this reading with the text of the paper: all six say the same. The statement on the pentagon was read in the same way and compared with a draft of the paper, also with the verdict "the same". For the other statements the comparison has not been repeated with the text of the paper.
 
 ## Licence
 

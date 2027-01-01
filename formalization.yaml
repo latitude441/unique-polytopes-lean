@@ -43,4 +43,4 @@ fidelity:
 
 review:
   status: "agent-reviewed"
-  notes: "No person has compared the formal statements with the printed text. AI readers compared earlier forms of most statements with the print of a longer version of the paper (UniquePolytopes/CORRESPONDENCE.md). On 31 December 2026 an AI reader read the six statements of Challenge.lean in their present form, without comments, proofs and the paper, and another AI agent compared this reading with the printed text: all six say the same."
+  notes: "No person has compared the formal statements with the printed text. For most of the printed statements AI readers compared the formal statement with the print of version 1 of the paper (UniquePolytopes/CORRESPONDENCE.md). On 31 December 2026 an AI reader read the six statements of Challenge.lean in their present form, without comments, proofs and the paper, and another AI agent compared this reading with the printed text: all six say the same."

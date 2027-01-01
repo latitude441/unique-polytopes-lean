@@ -1,6 +1,6 @@
 # How to check this release
 
-Lean proofs for the paper *Projectively unique polytopes in every dimension at least four* by W. J. Cahill, version 2 (December 2026). Release `unique-polytopes-v2.7`.
+Lean proofs for the paper *Projectively unique polytopes in every dimension at least four* by W. J. Cahill, version 2 (December 2026). Release `unique-polytopes-v2.9`.
 
 ## 1. What is proved, and what is compared
 
@@ -55,23 +55,19 @@ CHECK PASS: all
 
 If a step fails, the script prints a line that starts with `FAIL:` and stops with an exit code that is not 0. The numbers of jobs can differ a little from one run to the next. The build log has a warning for each `sorry` in `Challenge.lean`; this is correct.
 
-## 4. What was run on these files
+## 4. What was run
 
-| Command | Run on these files | Result |
+The Lean files of this release are those of the release `unique-polytopes-v2.7`, byte for byte, and so are `check.sh`, `comparator.json`, `lakefile.toml`, `lake-manifest.json` and `lean-toolchain`. Only `README.md`, `VERIFY.md`, `CITATION.cff` and `formalization.yaml` differ. When this page was written, `bash check.sh files` was the only command that had been run on this release itself.
+
+| Command | Run on | Result |
 |---|---|---|
-| `lake build` of all four libraries from an empty build folder | yes, 31 December 2026, before the last changes of the documents and of the comments in three Lean files | exit code 0, 19067 jobs, 452 of 452 Lean files compiled, 618 seconds with 12 threads |
-| `bash check.sh` and `bash check.sh UniquePolytopes` directly after that build | yes, 31 December 2026, before the same changes | `CHECK PASS: all`, 231 seconds; `CHECK PASS: UniquePolytopes`, 22 seconds |
-| `bash check.sh files` | yes, 31 December 2026 | pass |
-| `bash check.sh build` | yes, 31 December 2026, before the last change of the release name | pass, 19060 and 18523 jobs |
-| `bash check.sh axioms` | yes, 31 December 2026, before the last change of the release name | pass, 62 names |
-| `bash check.sh compare` | yes, 31 December 2026, before the last change of the release name | pass, the Lean kernel accepts |
-| `bash check.sh UniquePolytopes` | yes, 31 December 2026, before the last change of the release name | pass, 340 theorems |
-| `lake build` | yes, 31 December 2026, before the last change of the release name | exit code 0, 19060 jobs |
-| `lake comparator --config comparator.json` | yes, 31 December 2026, before the last change of the release name | exit code 0, the Lean kernel accepts |
-| the same with the option `--paranoid` | yes, 31 December 2026, before the last changes of the comments and the documents | con-ron, con-leche, NanoDa, lean4lean and the Lean kernel accept |
-| the comparison with a changed `Challenge.lean` (383 in place of 384) | yes, 31 December 2026, before the last changes of the comments and the documents | refused, as it must be |
+| `bash check.sh files` | this release, 1 January 2027 | pass |
+| `bash check.sh`, from an empty build folder | the release `unique-polytopes-v2.7`, 31 December 2026 | `CHECK PASS: all`, 19060 and 18523 jobs, 62 names, the Lean kernel accepts, 700 seconds with 14 threads |
+| `bash check.sh UniquePolytopes`, directly after it | the release `unique-polytopes-v2.7`, 31 December 2026 | `CHECK PASS: UniquePolytopes`, 340 theorems, 21 seconds |
+| `lake comparator --config comparator.json` with the option `--paranoid` | an earlier state of the files, 31 December 2026, before the last changes of the comments and the documents | con-ron, con-leche, NanoDa, lean4lean and the Lean kernel accept |
+| the comparison with a changed `Challenge.lean` (383 in place of 384) | an earlier state of the files, 31 December 2026, before the last changes of the comments and the documents | refused, as it must be |
 
-The machine was a rented Linux server. AI agents started the commands and wrote this page. `lake comparator` ran there through a small wrapper that changes some options of the sandbox program `bwrap`, because the server was itself a container. The build from an empty build folder used the compiled Mathlib that `lake exe cache get` gives; its four libraries are `Library`, `UniquePolytopes`, `Challenge` and `Solution`. After it only comments changed in `Challenge.lean`, `UniquePolytopes/ShortPaper/Main.lean` and `UniquePolytopes/RationalVertexNumbers.lean`. Then all steps of `check.sh` were run again, and this run started from the files that the build had compiled. After it only the release name and the version number of the paper changed: in the text pages, and in one comment line each of `Challenge.lean` and `UniquePolytopes/ShortPaper/Main.lean`. On the final files `bash check.sh files` was run.
+After the two runs on `unique-polytopes-v2.7` all 452 Lean files were compiled. The machine was a rented Linux server. AI agents started the commands and wrote this page. `lake comparator` ran there through a small wrapper that changes some options of the sandbox program `bwrap`, because the server was itself a container. The build used the compiled Mathlib that `lake exe cache get` gives.
 
 ## 5. File hashes
 
@@ -85,17 +81,17 @@ The list has every file and folder of the release except this page.
 
 ```text
 9ca1079da1eb805f0cdf26d0de3f2320e28e2d1cb2dfaf3afad0178aafbabc7b  .gitignore
-12283dc83cfb33d4cb3f46f416960160a44ecc2111dd65344774647aa29681a3  CITATION.cff
+58d9c01e29e5caca6363980032ba621e68475c74ea18536db07f0d5f4f5174ab  CITATION.cff
 bbeb2471c8f87775a3756e9681248a8623672dcb340b2c1c80fda4aaab9fd792  Challenge.lean
 dc149098545d3c9aa61ff6662ea27f39f9d66f7dfc7f14ddf04a61829db38c00  LICENSE
 b51ca1df00abee4c829db3b932abde8ff3dfe007797333d0cc5240ad7f5c6189  LICENSE-TEXT.md
 e73cd6087ee995a680a904640f91bf368d55b619d09d8fd7357bc12b08ea60be  Library/
-194d5ac9ea378e80eee0c7341bda01e3f5559457f0e91f8084a10a97befe1383  README.md
+72b5130a81f06a227fa19984f8ab565bebb145ef24a0da2b20b934e0faf84b0c  README.md
 e45910b341f26654ac34b3477cac42b3dc33c449ea8b15e811053b3a3599c01f  Solution.lean
 dbfdac56601485787552c20163e4c862e67a45b764136816f980c03b3b36e17b  UniquePolytopes/
 e9c3f25b042b20032984f6a14ced4e9cb93a27cfdaf989eecc562947db514bcc  check.sh
 48517ca658231a81f065035c1290c0012bed6526530c4483060118fcd53f5ff1  comparator.json
-000debd1a8e87d78ac3b0bf58d34d260402a37a6197aa393e104bf16d5d187e1  formalization.yaml
+60ef760bf236985a35ad849bf195afd853107df442ff51b76609272bd5642775  formalization.yaml
 19ee467edb27b6162a200eece90dddc4cf2fb0d088aab535293011e6a9724c22  lake-manifest.json
 cfdbe221a3f7ec556ac554e1d288d6ab0e965c0803f13b2f9ebccee85bcfaf58  lakefile.toml
 d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4  lean-toolchain
