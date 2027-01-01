@@ -8,8 +8,6 @@ public import Library.FlagCounterexample.Closure
 public import Library.FlagInequality.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -40,11 +38,11 @@ acn_not_pyramid. Suppose that a facet contains all vertices but one, i0. By poin
 
 === STATEMENTS
 * two_le : For all elements x, y of a type, the set {x,y} has at most 2 elements.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * acn_count : For all natural numbers a, b (0 is allowed): f_03 + ab <= 4*(f_0 + f_3) + 102a + 84b + 1190. Here f_0 is the number of vertices of P(a,b), f_3 is the number of facets, taken as the faces Z (sets of vertices on which a valid affine inequality is an equality) whose vectors (1,v) span a space of dimension 4, and f_03 is the number of pairs of a facet and a vertex in it. The formula for f_0 in terms of a and b is not part of the statement.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * acn_not_pyramid : For all natural numbers a, b the polytope P(a,b) is not a pyramid: there is no vertex i such that the set of all vertices different from i is a facet.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

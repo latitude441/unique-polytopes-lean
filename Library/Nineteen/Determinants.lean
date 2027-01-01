@@ -7,12 +7,10 @@ module
 public import Library.Nineteen.Table
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Determinants: a form that vanishes on four vectors of R^5 and takes values >= 0 on two vectors on strictly different sides of these four is 0; and an interval test for the side.
-SOURCE: a longer proof in words that is not in this repository (the convex hull check of the 26 facets); here as a determinant test in integers.
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it) (the convex hull check of the 26 facets); here as a determinant test in integers.
 HAND PROOF. Let A have rows a, b, c, d, p and let u vanish on a, b, c, d. Then A u = (0, 0, 0, 0, u.p), so det(A) u = (u.p) adj(A) e_5, and the product with q is
 det(a,b,c,d,p) (u.q) = det(a,b,c,d,q) (u.p) (`cram`). If the two determinants have strictly different signs and u.p, u.q >= 0, then u.p = 0, so det(A) u = 0 and u = 0.
 The determinant is written as a sum of products of 2 x 2 minors (`D5`), over any type with +, -, *; for pairs (centre, radius) of integers this is interval arithmetic.

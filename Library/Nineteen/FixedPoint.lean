@@ -10,12 +10,10 @@ public import Mathlib.Topology.MetricSpace.Contracting
 public import Mathlib.Analysis.Normed.Group.Constructions
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.FixedPoint: a zero of a square system of quadratic polynomials with integer coefficients near a rational point, by a contraction; and a sign test near that zero.
-SOURCE: a longer proof in words that is not in this repository, "Existence" (a real zero of the square system near the printed decimals); here with an approximate inverse and the Banach fixed point theorem.
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), "Existence" (a real zero of the square system near the printed decimals); here with an approximate inverse and the Banach fixed point theorem.
 HAND PROOF. Write x = X/P + (M/T) y with a rational matrix M/T near the inverse of the derivative. The map y -> y - F(x(y)) on the ball |y| <= R/P has the derivative part
 I - J M/T of row sums at most 1/4 (`ck1`) and a quadratic part of Lipschitz constant at most 1/4 (`ck2`), and |F(X/P)| <= R/(2P) (`ck3`). So it maps the ball to itself and
 contracts by 1/2. A fixed point is a zero of F.

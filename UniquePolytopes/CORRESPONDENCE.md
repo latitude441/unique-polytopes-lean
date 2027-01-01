@@ -34,7 +34,7 @@ Every numbered statement of the first version of the paper has a Lean proof. The
 
 "Reader" in some entries is a reader who saw the Lean statement without its comments and without the paper; the words SAME, STRONGER and WEAKER are the result of a comparison of that reading with the print.
 "Statement reader" in the other entries is a reader who wrote no proof and no note of this folder and compared the Lean statement and its definitions, without their comments, with the printed statement. The three words have the same meaning: SAME, the Lean statement says what the print says; STRONGER, it says more and implies the print; WEAKER, it says less, and the note says what is missing.
-In the comments of the Lean files "Reader verdict: FAITHFUL" means that the reader compared the Lean statement with the statement in words that stands in the same comment and found that the two say the same.
+In the comments of the Lean files "AI reader verdict: FAITHFUL" means that the reader compared the Lean statement with the statement in words that stands in the same comment and found that the two say the same.
 
 ## Theorem 1.1
 

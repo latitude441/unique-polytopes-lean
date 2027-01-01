@@ -7,8 +7,6 @@ module
 public import Library.GridLayout.FieldSystem
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Names and caps with bounds, for a system of equations with one solution
 

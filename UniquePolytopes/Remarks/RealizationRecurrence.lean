@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Remarks.KappaForced
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 1, the idea: the parallel chords give one recurrence, in each realization
@@ -24,7 +22,7 @@ Lean: `parallels_give_recurrence` is the first sentence for any points `α_0, �
 same face lattice: polar points `α_t`, `β_r` as in Lemma 4.2 exist, and for all such points the recurrence holds with the number `κ` if and only if `κ = 2cos(2π/n)`. Its proof takes Lemma 5.2, which has its own proof from the parallel chords of Lemma 5.1. `chain_recurrence` is the second case, with the hypotheses of Proposition 9.1 on the caps:
 for each polytope `Q` with the same face lattice the polar points exist, and for all such points the recurrence holds on the chain of the integer columns (and of the integer rows) if and only if `κ = 2`. No published theorem enters as a hypothesis.
 
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `parallels_give_recurrence` SAME as the sentence that the parallel chords give one number κ; the independence of consecutive edges is a hypothesis, which the paper has from convexity. `closed_recurrence` SAME, for the closed polygon. `chain_recurrence` SAME, for the open chain; that the polytopes of the paper meet its hypotheses on the caps is not a part of it.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `parallels_give_recurrence` SAME as the sentence that the parallel chords give one number κ; the independence of consecutive edges is a hypothesis, which the paper has from convexity. `closed_recurrence` SAME, for the closed polygon. `chain_recurrence` SAME, for the open chain; that the polytopes of the paper meet its hypotheses on the caps is not a part of it.
 -/
 
 namespace UniquePolytopes.Recurrence

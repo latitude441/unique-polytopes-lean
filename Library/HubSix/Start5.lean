@@ -7,8 +7,6 @@ module
 public import Library.HubSix.Start4
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -39,23 +37,23 @@ step12. The vertex s_14 is on f_8, f_9, f_14 and f_13. With p_2 = (0, -D, H + D,
 
 === STATEMENTS
 * Real.g1 : Let (x, h) be a realization for n, n >= 6, with St1 for the real numbers H, D, s. Then the form h(f_1) is a positive multiple of fm_1(H, D, s).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.g19 : Let (x, h) be a realization for n, n >= 6, with St1 for H, D, s. Then the form h(f_19) is a positive multiple of fm_19(H, D, s).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.vp : Let (x, h) be a realization for n (any natural n), f a facet and v a vertex of the lists for n such that v is not on f. If h_f is a positive multiple of U in R^5 and x_v is a positive multiple of P in R^5, then U . P > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.vz : Let (x, h) be a realization for n (any natural n), f a facet and v a vertex of the lists for n such that v is on f. If h_f is a positive multiple of U in R^5 and x_v is a positive multiple of P in R^5, then U . P = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.step10 : Let (x, h) be a realization for n, n >= 6, with St1 for H, D, s. Then x(s_11) is a positive multiple of pt_11(H, D, s).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.eq1 : Let (x, h) be a realization for n, n >= 6, with St1 for H, D, s. Then E1(H, D, s) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.eq2 : Let (x, h) be a realization for n, n >= 6, with St1 for H, D, s. Then E2(H, D, s) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.step11 : Let (x, h) be a realization for n, n >= 6, with St1 for H, D, s. Then x(s_13) is a positive multiple of pt_13(H, D, s).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.step12 : Let (x, h) be a realization for n, n >= 6, with St1 for H, D, s. Then x(s_14) is a positive multiple of pt_14(H, D, s).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module

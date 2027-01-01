@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -40,91 +38,91 @@ field_system. By the theorem on primitive elements K = Q(al) for some al, and al
 
 === STATEMENTS
 * OK.mono : If OK(w, B) holds for an ellipse w and a set B of real numbers, and B is contained in B', then OK(w, B') holds. (OK(w, B): la, mu, rho > 0, d = 0, F(x, 0) < 0 for some x in B, F(n, 0) > 0 for some integer n in B, and each e in R^5 with e_0 + e_1 x + e_2 x^2 + e_3 m + e_4 m^2 = 0 for all x in B and integers m with F(x, m) = 0 satisfies e_0 + e_1 x + e_2 x^2 + e_3 z + e_4 z^2 = k F(x, z) for some real k and all real x, z.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chord_F : For all real x, y, u, v, s, z: the function of the ellipse chord(x, y, u, v) at (s, z) is (s - (x+y)/2)^2 + (((x-y)^2 - (u-v)^2)/4) z^2 - (x-y)^2/4.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_far : For every ellipse with la > 0 and d = 0 there is an integer n with F(n, 0) > 0 (no condition on mu and rho).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * par_of_form : For real f1, f2, u1, u2, v1, v2 with f1 u1 + f2 u2 = 0, f1 v1 + f2 v2 = 0 and f1, f2 not both 0: u1 v2 = u2 v1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chord_ok : Let x + y = u + v and (u - v)^2 < (x - y)^2, let n be an integer at which chord(x, y, u, v) is positive in the row 0, and let B contain x, y, u, v, n. Then OK(chord(x, y, u, v), B). (u = v is permitted.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chord_par : Let x + y = u + v, let n be an integer with chord(x, y, u, v)(n, 0) > 0, let A contain x, y, u, v, n, and let a: R -> R^2 respect the cap chord(x, y, u, v) on A: there are an affine f and real q, r with f(a_x) + q m + r m^2 = 0 for all x in A and integers m where the cap is 0 and f(a_x) > 0 for all x in A where the cap is positive in the row 0. Then a_y - a_x and a_v - a_u are parallel: (a_y - a_x)_1 (a_v - a_u)_2 = (a_y - a_x)_2 (a_v - a_u)_1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sqc_F : For all real P, s, z the function of sqc(P) at (s, z) is (48/(P(P^2-4))) ((s - P^2/4)^2 - (P^2/4 + 1)^2) + z^2 - 25 (a quotient by 0 has the value 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sqc_rim : For real P > 2 the function of sqc(P) is 0 at (-1, 5), (-1, -5), (P^2/2 + 1, 5), (P + 1, 7), (1 - P, 1), and it is negative at (P + 1, 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sqc_ok : Let P > 2, let n be an integer with sqc(P)(n, 0) > 0, and let B contain -1, P^2/2 + 1, P + 1, 1 - P, n. Then OK(sqc(P), B).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemS : Let X be in R^2 and y, u, v, y2, u2, v2, t real, with pt(s) = (s, s^2). If pt(y) - X is parallel to pt(v) - pt(u) and pt(y2) - X is parallel to pt(v2) - pt(u2) (as equations of 2 x 2 determinants), u is not v, u2 is not v2, y is not y2, and t = u + v - y = u2 + v2 - y2, then X = pt(t).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemC : Let X, Y be in R^2 such that for j = 0, 1, 2 the vectors Y - pt(j-1) and X - pt(j) are parallel (determinant 0). Then X = pt(X_1) and Y = pt(X_1 + 1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Hyp.mono : If Hyp(S', B', A, a) holds, S is contained in S' and B in B', then Hyp(S, B, A, a) holds. (Hyp(S, B, A, a): B is in A, a is injective on A, a_k = pt(k) for each integer k in A, and a respects each cap of S on A.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ev.mono : If Ev(al, S, B, x, psi) holds, S is contained in S' and B in B', then Ev(al, S', B', x, psi) holds. (Ev(al, S, B, x, psi): for all A, a, t with Hyp(S, B, A, a), a_al = pt(t), a_(al+1) = pt(t+1) one has a_x = pt(psi(t)).)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Inv.union : If Inv(S, B) and Inv(S', B') hold for the same K and al, then Inv holds for the union of the two lists of caps and the union of B and B'. (Inv(S, B): B is finite, OK(w, B) for each w in S, and each x in B is in K and has a function psi with psi(al) = x and Ev(al, S, B, x, psi).)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Inv.extend : Let Inv(S, B) hold, let B' be finite, let OK(w, B u B') hold for each cap w of a list S', and let each x in B' be in K and have a function psi with psi(al) = x and Ev(al, S + S', B u B', x, psi). Then Inv(S + S', B u B') holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Inv.nil : Inv holds for the empty list of caps and the empty set of columns, for every K and al.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * DL.nil : The empty list of pairs (x, phi) has the property DL. (DL of a list: there are S, B with Inv(S, B) such that for each pair (x, phi) of the list phi(al) = x, x is in B and Ev(al, S, B, x, phi).)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * DL.cons : If D1(x, phi) holds and a list l has the property DL, then the list with (x, phi) added in front has the property DL. (D1(x, phi): phi(al) = x and there are S, B with Inv(S, B), x in B and Ev(al, S, B, x, phi).)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.congr : If D1(x, phi) holds, x = x' and phi(t) = phi'(t) for all real t, then D1(x', phi') holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ev.int : For every list S of caps, every set B and every integer n in B: Ev(al, S, B, n, psi) holds for the constant function psi = n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * intK : Every integer is in K, for every intermediate field K of R over Q.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.int : For every integer n: D1(n, phi) holds with the constant function phi = n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.base : If al is in K, then D1(al, phi) holds with phi(t) = t.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.chord : Let D1 hold for (y, f_y), (u, f_u), (v, f_v), (y2, f_y2), (u2, f_u2), (v2, f_v2). Let x + y = u + v and x + y2 = u2 + v2, with x different from y, u, v, y2, u2, v2, and with u not v, u2 not v2, y not y2. Let phi(t) = f_u(t) + f_v(t) - f_y(t) = f_u2(t) + f_v2(t) - f_y2(t) for all t. Then D1(x, phi) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * avoid : For all real p, q, r there is an integer n such that each integer m >= n is different from p, q and r.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.shift : If D1(s, phi) holds and k is an integer, then D1(s + k, phi + k) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.add : If D1(u, phi) and D1(v, chi) hold, then D1(u + v, phi + chi) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.neg : If D1(v, phi) holds, then D1(-v, -phi) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.nsmul : If D1(v, phi) holds and n is a natural number, then D1(n v, n phi) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * newpt : Let R be in K. Then there are a list S of caps and a finite set B such that OK(w, B) for each w in S, R and R + 1 are in B, each x in B is in K and is R, R + 1 or an integer, and for all A, a with Hyp(S, B, A, a) there is a real r with a_R = pt(r) and a_(R+1) = pt(r + 1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.half2 : If D1(P, phi) holds and P > 2, then D1(P^2/2, phi^2/2) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.half : If D1(P, phi) holds, then D1(P^2/2, phi^2/2) holds, for every real P.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.mul : If D1(u, phi) and D1(v, chi) hold, then D1(u v, phi chi) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.poly : If al is in K and p is a polynomial with integer coefficients, then D1(p(al), phi) holds with phi(t) = p(t).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * excl_sys : If al is in K and b is a real number different from al, then there are S, B with Inv(S, B) such that for all A, a, t with Hyp(S, B, A, a), a_al = pt(t), a_(al+1) = pt(t+1): t is not b.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * excl_all : If al is in K and T is a finite set of real numbers, then there are S, B with Inv(S, B) such that for all A, a, t with Hyp(S, B, A, a), a_al = pt(t), a_(al+1) = pt(t+1): if t is in T, then t = al.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rigid : Let al be in K and p a non-zero polynomial with integer coefficients and p(al) = 0. Then there are a list S of caps and a finite set B of columns such that OK(w, B) for each w in S, B is contained in K, al is in B, and for all A, a with Hyp(S, B, A, a): a_x = (x, x^2) for each x in B.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * list_bound : For every finite list S of ellipses and every real function g on ellipses there is a natural number N with g(w) <= N for all w in S.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * far_row : Let OK(w, B) hold, let H be a natural number with rho/mu + 1 <= H, and let x, z be real with H^2 <= z^2. Then F(x, z) > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * far_col : Let OK(w, B) hold and let x, z be real with rho/la + 1 <= x - c. Then F(x, z) > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sh_pt : For all real T, t: sh_T(t, t^2) = (t - T, (t - T)^2), where sh_T(p, q) = (p - T, q - 2Tp + T^2).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sh_inj : For every real T the map sh_T from R^2 to R^2 is injective.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * field_system : Let K be a subfield of R that contains Q and has finite dimension over Q, and let N0 be a natural number. Then there are natural numbers N1, M1 >= N0, a number n, a finite set X of real numbers and n ellipses C_i with Q(X) = K that form an arithmetic system without extra rows. This means, with the columns {0, .., N1} and X and the rows 0, .., M1: 0 < x < N1 and x is not an integer for x in X; la, mu, rho > 0 for each C_i; (I1) C_i(x, z) > 0 for all real x, z with x >= N1 or z >= M1; (I2) each C_i is negative at some cell, and at a cell with C_i < 0 all C_j with j not i are positive; (I3) each function e_0 + e_1 x + e_2 x^2 + e_3 z + e_4 z^2 that is 0 at the cells with C_i = 0 is a multiple of C_i; (I4) let a, b be maps from R to R^2, injective on the columns and on the rows, with a(k) = (k, k^2) for 0 <= k <= N1 and b(k) = (k, k^2) for 0 <= k <= M1. If for each i there are affine functions f, g with f(a(x)) + g(b(z)) = 0 at the cells with C_i = 0 and f(a(x)) + g(b(z)) > 0 at the cells with C_i > 0 and all C_j >= 0, then a(x) = (x, x^2) for all x in X. (In (I4) the unknown points are only assumed to be pairwise different, not in convex position.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

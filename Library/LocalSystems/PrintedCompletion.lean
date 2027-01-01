@@ -10,8 +10,6 @@ public import Library.GridLayout.Completion
 public import Library.FinitelyManyFacets.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # The theorem on completion, for the printed set C₀
 

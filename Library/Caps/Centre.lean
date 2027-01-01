@@ -7,8 +7,6 @@ module
 public import Library.Caps.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -48,37 +46,37 @@ centre. Let dim E = 5, and let both factors satisfy Side and the three-term cond
 
 === STATEMENTS
 * small : For natural numbers n >= 10 and a with 0 < a < 10, the class of a in Z/n is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * one_ne : For n >= 10, 1 is not 0 in Z/n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * two_ne : For n >= 10, 2 is not 0 in Z/n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * colok : If V, U, F, ok satisfy the conditions Side (one factor), then for each column t in Z/n there is a row r such that the cell (t,r) is valid.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * vals : Let n >= 10 and let V, U, F, ok satisfy Side. For each valid cell (t,r): F_(t,r)(V_(t-1)) = 0, F_(t,r)(V_t) = 0, F_(t,r)(V_(t+1)) > 0 and F_(t,r)(V_(t-2)) > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * coef : Let n >= 10 and Side hold. Let i be in Z/n and a, b, c real. If F_(t,r)(a V_(i-1) + b V_i + c V_(i+1)) = 0 for every valid cell (t,r), then a = b = c = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * indep3 : Let n >= 10 and Side hold. For i in Z/n and real a, b, c with a V_(i-1) + b V_i + c V_(i+1) = 0: a = b = c = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * off : Let n be a positive natural number and let Side hold (no other bound on n is used). For all i, j in Z/n there is a t with (t,j) valid, t not equal to i and t not equal to i+1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * indep5 : Let n >= 10, let Side hold for (V, U, F, ok) and for the exchanged data (U, V, transposed F, transposed ok), and let (i,j) be the centre of a domino cap. For real a, b, c, x, y with a V_(i-1) + b V_i + c V_(i+1) + x U_j + y U_(j+1) = 0, all five coefficients are 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * gen : Let n >= 10, let E be a real vector space of dimension 5, let Side hold for both factors, and let (i,j) be the centre of a domino cap. Then each v in E is a V_(i-1) + b V_i + c V_(i+1) + x U_j + y U_(j+1) for some real a, b, c, x, y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * three : Let n be a positive natural number, let i be in Z/n and let each V_k be a real combination of V_(i-1), V_i, V_(i+1). Then each vector y of the linear span of all V_k is a real combination of V_(i-1), V_i, V_(i+1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sgn : Let n >= 10, let Side hold, and let every V_k be a combination of V_(i-1), V_i, V_(i+1) for every i. For y in the span of V and each column t there is one sign s in {-1, 0, 1} such that the sign of F_(t,r)(y) is s for every r with (t,r) valid.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * zero : Let n >= 10, let Side hold, and let every V_k be a combination of V_(i-1), V_i, V_(i+1) for every i. If y lies in the span of V and F_(t,r)(y) = 0 for every valid cell (t,r), then y = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * const : Let n be a nonzero natural number and f a function from Z/n to any type with f(r+1) = f(r) for all r. Then f(r) = f(0) for all r.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * one_sign : Let n >= 10, let Side hold for both factors, and let the three-term condition hold for both (each U_k is a combination of U_(j-1), U_j, U_(j+1) for every j, and the same for V). If o lies in the span of V and in the span of U, there is one sign s in {-1, 0, 1} such that the sign of F_(t,r)(o) is s for every valid cell (t,r).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * centre : Let n >= 10, let E be a real vector space of dimension 5, let Side hold for both factors (V, U, F, ok) and (U, V, transposed F, transposed ok), and let the three-term condition hold for U and for V. Then there is a vector o in the span of V and in the span of U with F_(t,r)(o) > 0 for every valid cell (t,r), and each x in E is y + w with y in the span of V and w in the span of U. (The statement does not say that the two spans meet in a line.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

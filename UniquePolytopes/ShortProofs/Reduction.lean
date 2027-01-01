@@ -68,7 +68,7 @@ The Lean statement and all differences:
 - Part (b) is the second to fourth group. Forms of the facets exist. For each choice of these forms there are positive factors, a vector o and forms alpha_t, beta_r with (4.1) (`Centre8`). For each such choice, (5.1) (`ConvexGon`) and (5.2) hold.
 - Part (c) is the last group. The affine bijections are injective affine maps from the plane to the dual space whose image is the full plane E_V or E_U. The conclusion is (8.3), the claim for the vertices v_t and u_r, and the claim for each rigid cap whose rim cells are open.
 - The Lean statement holds for each choice of o and of the forms, so it is not weaker than the printed one.
-- Reader verdict: SAME.
+- AI reader verdict: SAME.
 
 ## Results used
 

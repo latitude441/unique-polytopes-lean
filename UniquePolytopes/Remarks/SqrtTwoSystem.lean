@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Remarks.DegreeGrowth
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The six caps of the example for the field `ℚ(√2)`
@@ -269,4 +267,3 @@ theorem sqrt_two_system : ∃ (Y : Finset ℝ) (C₁ : Finset PT4.Arith.Ell),
 
 end UniquePolytopes.SqrtTwo
 
-#print axioms UniquePolytopes.SqrtTwo.sqrt_two_system

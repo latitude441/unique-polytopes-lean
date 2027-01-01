@@ -7,8 +7,6 @@ module
 public import Library.Twenty.Existence
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Twenty.Table: the table R20 as signs, and five independent vertices.

@@ -8,8 +8,6 @@ public import UniquePolytopes.RationalVertexNumbers
 public import UniquePolytopes.UsualForms
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem 1.1 and Section 14 as they are printed

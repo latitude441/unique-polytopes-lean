@@ -9,8 +9,6 @@ public import Library.Hub.NMain
 public import Library.DimSix.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Twenty.Polytopes: from the uniqueness of the vector configurations with the table R20 to the words of Library.DimSix.Main.

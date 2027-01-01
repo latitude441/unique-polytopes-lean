@@ -9,8 +9,6 @@ public import UniquePolytopes.Statements
 public import UniquePolytopes.Remarks.FlagCountExact
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Complex solutions near P(a,b): the local dimension is at least ab
@@ -533,5 +531,3 @@ end special
 
 end UniquePolytopes.Strength
 
-#print axioms UniquePolytopes.Strength.complex_family
-#print axioms UniquePolytopes.Strength.not_isolated

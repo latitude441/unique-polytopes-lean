@@ -64,7 +64,7 @@ The Lean statement and all differences:
 - The part "the other four are positive" in (c) is stated for the two caps `κ₁`, `κ₂` with the value 0.
 - (d) is stated for both kinds of grid edges. On the vertical ones there is no such point, and the seven points are all on horizontal ones.
 - The numbers 59/4 and 16539/2404 and the count 478 are not a part of the statement. The Lean proof shows that the least values are positive.
-- Reader verdict: SAME.
+- AI reader verdict: SAME.
 
 ## Results used
 

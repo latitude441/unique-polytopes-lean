@@ -8,8 +8,6 @@ public import Library.CapsAllDims.Defs
 public import Library.CapsPyramids.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -27,11 +25,11 @@ many_of_core. CoreP is the hypothesis that a construction exists: for each prime
 
 === STATEMENTS
 * root : Let k >= 2, P >= 2, C >= 1 and n be naturals with C (9600k)^k (P+1) + 200 <= n. There is a natural q >= 1 with 6300 k^2 q <= n, P n + 2 <= (floor(floor(n/16)/(300 k q)))^k, n^(k-1) <= (9600k)^k (P+1) (2q+1)^k and C <= (2q+1)^k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * big : Let E, A, B, a, f, N, M, S, De be naturals and e a real number with 0 < e <= 1, E >= 1, A >= 1, 2BE <= e(A+B), AN <= (A+B)(M+a), N^E <= De S, S >= 1, De >= 1, N >= 2, 4((a+f)E + f + 1) <= e N and 4 log De <= e log N (natural logarithm). Then f <= M and N^((E-e)N) N^(f+1) <= S^(M-f), where the first power has a real exponent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * many_of_core : Let k >= 2, D >= 1, B >= 1, C >= 1, a, f, d be naturals and assume CoreP k D B a f C d: for all naturals n, q, M, S, K with n prime, n >= 200, (D+1)! < n, q >= 1, 6300 k^2 q <= n, C S <= (2q+1)^(Dk), M + 2 <= (floor(floor(n/16)/(300 k q)))^k and K (Bn + a + M S)^f <= S^M, there are K projectively unique d-polytopes with Bn + a + M vertices, pairwise not combinatorially equivalent. Then for every real e > 0 there is N0 such that for all N >= N0 there are K with N^((D(k-1) - e)N) <= K and K projectively unique d-polytopes with exactly N vertices, pairwise not combinatorially equivalent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -321,4 +319,3 @@ theorem many_of_core (k D B a f C d : ℕ) (hk : 2 ≤ k) (hD : 1 ≤ D) (hB : 1
 
 end PT4.Dim
 
-#print axioms PT4.Dim.many_of_core

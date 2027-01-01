@@ -8,8 +8,6 @@ public import Library.CapsAllDims.Many
 public import Library.CapsAllDims.BoxOdd
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -27,7 +25,7 @@ We bound the number of the offset systems with one given value f(e0). By few_odd
 
 === STATEMENTS
 * many_odd : Let n be prime, k >= 1 with (2k+2)! < n, q >= 1 with 6300*k^2*q <= n, and let c be a cell in (Z/n)^k. Then there is a finite set W of vectors w = ((y,h),a) in ((R^2)^k x R) x R with (2q+1)^((2k+1)k) <= Cr*|W|, where Cr = (Cst^k)^(2k+1) and Cst = (5*((2+2k)!)^2)^k, such that every w in W is a general cap for odd dimension with the centre c in the box of q: TT_c(y,h) = -1; 2h + a > 0; a > 0; for every cell t and sign b with TO_(t,b)(w) <= 0 there are integers a_i with |a_i| < 150*k*q and t_i = c_i + a_i modulo n for all i; and every x such that TO_(t,b)(x) = 0 for all (t,b) with TO_(t,b)(w) = 0 is a real multiple of w. The value -1 is taken for the sign false.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -122,4 +120,3 @@ theorem many_odd [Fact n.Prime] (hk : 1 ≤ k) (hn : (2 * k + 2).factorial < n) 
 
 end PT4.Dim
 
-#print axioms PT4.Dim.many_odd

@@ -8,8 +8,6 @@ public import Library.LocalSystems.Caps
 public import Library.LocalStructure.IntegerFaces
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Arithmetic with lifted caps over a local ring
 
@@ -25,7 +23,7 @@ numbers that contain the named ones. "Multiples of each other" is stated with th
 
 namespace PT4.LocSys
 
-open PT4.Arith (Ell) 
+open PT4.Arith (Ell)
 open PT4.LocSch
 
 section

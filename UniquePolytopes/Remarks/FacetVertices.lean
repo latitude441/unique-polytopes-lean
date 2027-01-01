@@ -8,8 +8,6 @@ public import UniquePolytopes.Statements
 public import UniquePolytopes.Remarks.FacetPoints
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 12, (12.7): from a facet of P(a,b) to its point, and the vertices on the facet
@@ -25,7 +23,7 @@ same holds for y', ℬ and the vertices u_r." Lean (`facet_vertices`): `P` is an
 number `F̃(q)` of its function `F` is non-negative, and it is 0 exactly if the vertex is on `Z`. (2) For each such point the numbers of the `v_t` and of the `u_r` on `Z` are 2, 1 or 0 in the three printed cases. The vertices of the polygon `𝒜` are the points `(k,k²)` with `k ≤ N`; "inside a side" is `InsideSide`, the
 open segment between two consecutive vertices or between the first and the last one. The proof uses only that `Z` is a face and does not contain all vertices. `a = b = 0` is allowed. No hypothesis.
 
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `facet_vertices` SAME.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `facet_vertices` SAME.
 -/
 
 namespace UniquePolytopes.Text

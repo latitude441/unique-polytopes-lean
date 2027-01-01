@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 7: "each face goes to a face" and the definition of projective uniqueness
@@ -31,7 +29,7 @@ FIDELITY. Printed (Section 2): "A d-polytope P is projectively unique if each is
 vectors in a space of the same dimension for which each face of `P` is a face again is the image of the vectors under a linear bijection, up to positive factors. Lean (`hpu_iff`): for each `d`-polytope, in every dimension `d`, the two properties are equivalent. The polytope `Q` is a `d`-polytope in `ℝ^d`, as in the definition `ProjectivelyUnique` of the library. `same_faces` is the reason: if two families of the same dimension have the property that each face of the first is a face of the
 second, then they have the same faces. No hypothesis.
 
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `hpu_iff` SAME as the printed definition of projective uniqueness, on its right side; the face condition and the equivalence are not printed. `same_faces` DIFFERENT: the paper does not print this statement; it supports `hpu_iff`, and no printed clause is credited to it.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `hpu_iff` SAME as the printed definition of projective uniqueness, on its right side; the face condition and the equivalence are not printed. `same_faces` DIFFERENT: the paper does not print this statement; it supports `hpu_iff`, and no printed clause is credited to it.
 -/
 
 namespace UniquePolytopes.FaceCondition

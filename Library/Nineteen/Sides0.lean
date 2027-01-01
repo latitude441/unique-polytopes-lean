@@ -7,8 +7,6 @@ module
 public import Library.Nineteen.SideTable
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Sides0: a part of the side test of Library.Nineteen.SideTable (source, hand proof and fidelity: see there); one theorem for each pair a < b. Written by a script.

@@ -8,8 +8,6 @@ public import Library.Hub.Start1
 public import Library.Hub.Points
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -27,9 +25,9 @@ killp. Let f = c*u with c > 0 and u.P > 0. Then f.P = c*(u.P) > 0.
 
 === STATEMENTS
 * kill : For f, u, P in R^5: if f is a positive real multiple of u and u.P = 0, then f.P = 0 (standard scalar product).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * killp : For f, u, P in R^5: if f is a positive real multiple of u and u.P > 0, then f.P > 0 (standard scalar product).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

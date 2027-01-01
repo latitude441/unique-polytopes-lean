@@ -7,8 +7,6 @@ module
 public import Library.Caps.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -34,31 +32,31 @@ far_of. Far u v says that u - v is none of the residues of 0, 1, 2, -1, -2. Supp
 
 === STATEMENTS
 * tab_bd_hole : For all families i and i' in {0,...,7} (i = i' is allowed), for every boundary offset e of the kind of i and every hole offset e' of the kind of i', the integers fc i + rc e and fc i' + rc e' are different. Here rc(a, b) = a - 3 b and fc i is the number of the family i in the list (D,0), (D,5), (D,10), (D',18), (D',23), (D',28), (X,35), (X',45).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tab_hole_hole : For all families i and i' in {0,...,7}, every hole offset e of the kind of i and every hole offset e' of the kind of i': if fc i + rc e = fc i' + rc e' as integers, then i = i' and e = e'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rng_bd : For every family i in {0,...,7} and every boundary offset e of its kind, -3 <= fc i + rc e <= 51.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rng_hole : For every family i in {0,...,7} and every hole offset e of its kind, 0 <= fc i + rc e <= 48.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eq_of_cast : For a natural number n and integers a, b: if a and b have the same residue in Z/n, a - b < n and b - a < n, then a = b.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cls_shift : For a natural number n, a cell c in (Z/n) x (Z/n) and an integer offset e = (a, b): cls(shift c e) = cls(c) + (a - 3 b) in Z/n, where cls(t, r) = t - 3 r and shift c e = (c_1 + a, c_2 + b).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * O_hole : If the integer offset e is in the hole list of the kind O, then e = (0, 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * shift_inj : For a natural number n, cells c, c' in (Z/n) x (Z/n) and one integer offset e: if shift c e = shift c' e, then c = c'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inBd_D : For a natural number n and residues i, j, t, r modulo n: the cell (t, r) is a boundary cell of the cap of kind D with the centre (i, j) if and only if r = j and (t = i - 1 or t = i + 2), or (r = j + 1 or r = j - 1) and (t = i or t = i + 1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inBd_D' : For a natural number n and residues i, j, t, r modulo n: the cell (t, r) is a boundary cell of the cap of kind D' with the centre (i, j) if and only if t = i and (r = j - 1 or r = j + 2), or (t = i + 1 or t = i - 1) and (r = j or r = j + 1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inBd_X : For a natural number n and residues i, j, t, r modulo n: the cell (t, r) is a boundary cell of the cap of kind X with the centre (i, j) if and only if r = j and (t = i - 2 or t = i + 2), or (r = j + 1 or r = j - 1) and (t = i - 1 or t = i + 1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inBd_X' : For a natural number n and residues i, j, t, r modulo n: the cell (t, r) is a boundary cell of the cap of kind X' with the centre (i, j) if and only if t = i and (r = j - 2 or r = j + 2), or (t = i + 1 or t = i - 1) and (r = j - 1 or r = j + 1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * far_of : For a natural number n, residues u, v modulo n and integers m, k: if m (u - v) = k in Z/n, |k| + 2 |m| < n, and k is none of the integers 0, m, 2 m, -m, -2 m, then Far u v holds, that is, u is none of v, v + 1, v + 2 and v is none of u + 1, u + 2 in Z/n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

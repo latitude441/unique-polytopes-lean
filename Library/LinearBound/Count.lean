@@ -9,8 +9,6 @@ public import Library.Polar.Gen
 public import Library.LinearBound.GeneralDirection
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # A solution of the linear system is a line of realizations, and the count of the unknowns

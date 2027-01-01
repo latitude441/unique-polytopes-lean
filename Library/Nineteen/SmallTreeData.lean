@@ -7,12 +7,10 @@ module
 public import Library.Nineteen.Checker
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.SmallTreeData: the relations, the start box, the target box. Written by a script. DATA for `check` (Library.Nineteen.Checker).
-SOURCE: a longer proof in words that is not in this repository, "Exclusion certificate"; the certificate itself is new (interval steps with linear certificates, found by a script).
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), "Exclusion certificate"; the certificate itself is new (interval steps with linear certificates, found by a script).
 HAND PROOF. See Library.Nineteen.Checker: each step of the tree is sound (`check_sound`), a cut leaf refers to a box that an own theorem c_i treats; the kernel evaluates `check`.
 FIDELITY. L: from the small box of A, smaller boxes for all 241 quantities. All numbers are scaled by S = 2^32.
 -/

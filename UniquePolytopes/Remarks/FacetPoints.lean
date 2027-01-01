@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Section 12, statement (12.7): the vertices `v_t`, `u_r` on a facet of `P(a,b)`, from the point `q = (y,y')` of the facet.
@@ -248,4 +246,3 @@ theorem facet_points {N M : ℕ} (hN : 2 ≤ N) (hM : 2 ≤ M) (ψ : Dual ℝ (F
     refine Prod.ext (Prod.ext ?_ ?_) (Prod.ext ?_ ?_) <;> simp only <;> rw [eq_div_iff pos.ne'] <;> linarith
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.facet_points

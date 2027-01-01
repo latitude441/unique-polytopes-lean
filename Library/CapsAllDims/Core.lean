@@ -10,8 +10,6 @@ public import Library.CapsAllDims.Many
 public import Library.CapsAllDims.Pack
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -30,7 +28,7 @@ The argument of core_even_of is this. Place M pairwise disjoint boxes by (3), ta
 
 === STATEMENTS
 * core_even : Let m >= 1, k = m + 1, D = 2k, B = 9m + 1, f = 3k, C = Cr(1,k,2k) and d = 2k (with C = ((5 ((1 + 2k)!)^2)^k)^k raised to the power 2k). Then for every prime n with n >= 200 and (2k+1)! < n, and all natural numbers q, M, S, K with q >= 1, 6300 k^2 q <= n, C S <= (2q+1)^(2k k), M + 2 <= (n/16/(300 k q))^k (divisions of natural numbers, rounded down) and K (B n + M S)^f <= S^M: there are K labelled families of B n + M points in R^d, each family the vertices without repetition of a d-dimensional projectively unique polytope, such that no two different families are combinatorially equivalent. Projectively unique is meant in the labelled sense: each isomorphism of face lattices onto the face lattice of a polytope in R^d is induced by a projective transformation.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -44,4 +42,3 @@ theorem core_even (m : ℕ) (hm : 1 ≤ m) : CoreP (m + 1) (2 * (m + 1)) (9 * m 
 
 end PT4.Dim
 
-#print axioms PT4.Dim.core_even

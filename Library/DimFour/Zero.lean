@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.DimFour.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -48,41 +46,41 @@ pp. If t*a > 0 and t*b > 0, then (t*a)*(t*b) = (a*b)*t^2 is positive, so a*b > 0
 
 === STATEMENTS
 * tri : Let n be a natural number and x_i, f_i (i = 0, ..., n-1) vectors of R^5 with f_i.x_i not 0 for all i and f_i.x_j = 0 for all i < j. Then x_0, ..., x_(n-1) are linearly independent over R.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * li3 : Let a, b, c, p, q be in R^5 with p.a not 0, p.b = 0, p.c = 0, q.b not 0, q.c = 0 and c not 0. Then a, b, c are linearly independent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * li4 : Let a, b, c, d, p, q, r be in R^5 with p.a not 0, p.b = p.c = p.d = 0, q.b not 0, q.c = q.d = 0, r.c not 0, r.d = 0 and d not 0. Then a, b, c, d are linearly independent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * li2 : Let a, b, p be in R^5 with p.a not 0, p.b = 0 and b not 0. Then a, b are linearly independent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * solve : Let n + k = 5, let v_1, ..., v_n be linearly independent in R^5, let f_1, ..., f_k be linearly independent in R^5, and let f_j.v_i = 0 for all j and i. If x in R^5 has f_j.x = 0 for all j, then x is a real linear combination of v_1, ..., v_n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * in_plane : Let a, b, c be linearly independent and f, g linearly independent in R^5, and let f and g both have the dot product 0 with each of a, b, c, x. Then there are real p, q, r with x = p*a + q*b + r*c.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * meet_planes : Let f1, f2, f3, f4 be linearly independent in R^5, and let y and x be non-zero vectors of R^5 with f_i.y = 0 and f_i.x = 0 for i = 1, 2, 3, 4. Then there is a real s, not 0, with x = s*y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dot3 : Let f, a, b, c be in R^5 with f.a = f.b = f.c = 0. Then f.(p*a + q*b + r*c) = 0 for all real p, q, r.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ne_of_dot : If f, x are in R^5 and f.x > 0, then x is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ne_of_dot' : If f, x are in R^5 and f.x > 0, then f is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dot5 : For all f, v in R^5, f.v = f_0*v_0 + f_1*v_1 + f_2*v_2 + f_3*v_3 + f_4*v_4.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * coords : Let b_0, ..., b_4 be linearly independent in R^5. Then for every x in R^5 there are real c_0, ..., c_4 with x = c_0*b_0 + c_1*b_1 + c_2*b_2 + c_3*b_3 + c_4*b_4.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_frame : Let b_0, ..., b_4 be linearly independent in R^5. Then there is a linear bijection g of R^5 onto itself with g(v) = v_0*b_0 + v_1*b_1 + v_2*b_2 + v_3*b_3 + v_4*b_4 for all v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pull_dot : Let g be a linear bijection of R^5 onto itself and f, v in R^5. Then f.g(v) = pull(g,f).v, where pull(g,f) is the vector with the k-th coordinate f.g(e_k) and e_k is the k-th unit vector.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pull_ne : Let g be a linear bijection of R^5 onto itself and f in R^5, not 0. Then pull(g,f) is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pr : For real a, b: if a*b > 0 and a > 0, then b > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pl : For real a, b: if a*b > 0 and b > 0, then a > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pp : For real a, b, t: if t*a > 0 and t*b > 0, then a*b > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

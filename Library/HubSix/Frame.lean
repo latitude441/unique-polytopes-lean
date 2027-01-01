@@ -7,8 +7,6 @@ module
 public import Library.HubSix.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -24,9 +22,9 @@ Real.basis. Scale the vectors of A_0, Z_0, A_1, Z_1, A_2 such that the form f_4 
 
 === STATEMENTS
 * Real.pull : If x and h are a realization of the table for n (all present points and forms have h_f . x_v >= 0, with 0 exactly at the incidences), then for each linear automorphism g of R^5 the points g^(-1) x_v and the forms v -> h_f . g(v) are a realization of the same table.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.basis : Let n >= 6 and let x, h be a realization of the table for n. There is a linear automorphism g of R^5 such that g^(-1) x(A_0), g^(-1) x(Z_0), g^(-1) x(A_1), g^(-1) x(Z_1), g^(-1) x(A_2) are positive multiples of (1,0,0,0,0), (1,1,0,0,0), (1,1,0,1,0), (1,1,1,1,0), (1,1,1,1,1); each vector B that is orthogonal to g^(-1) x(s_2) and g^(-1) x(s_3) has B_1 = B_2 = 0; and each B that is orthogonal to g^(-1) x(s_0) and g^(-1) x(s_1) has B_3 = B_4 = 0 (coordinates are numbered from 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module

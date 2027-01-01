@@ -7,8 +7,6 @@ module
 public import Library.TwentyOne.Closure
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -34,21 +32,21 @@ The five checks zc, c21, c22, wA, AB are finite computations with integers that 
 
 === STATEMENTS
 * zc : For each entry (f, v, D, q) of the list QQ: D is not 0, and D times the polynomial h_f . x_v (the scalar product of the coordinate polynomials of the form FF_f and the point VV_v) is equal, as an integer polynomial, to w q.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c21 : For each facet f in 0, ..., 24 and each vertex v in 0, ..., 20: if v is in the list of f in Tab, then the pair (f, v) is in the list QQ, and if not, the interval test with A, B, S shows that the polynomial h_f . x_v is positive (test value true).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c22 : For each facet f in 0, ..., 24 with f not equal to 21 and each vertex v in 0, ..., 21: if v is in the list of f in Tab22, then the pair (f, v) is in the list QQ, and if not, the interval test with A, B, S shows that the polynomial h_f . x_v is positive (test value true).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * wA : The interval test with the one-point interval [A/S, A/S] shows that -w is positive (test value true).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * AB : 0 < A, A <= B and 0 < S for the integers A = 12068928974248549733252090326520778605594, B = A + 1, S = 10^40.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * root : There is a real number u with A <= S u <= B and w(u) = 0, where w(u) = -1 + 6 u - u^2 - 21 u^3 - 5 u^4 + 23 u^5 + 16 u^6 - 12 u^7 - 9 u^8 + 3 u^10.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * model21 : There are families x and h of vectors of R^5, indexed by the natural numbers, such that for each facet f in 0, ..., 24 and each vertex v in 0, ..., 20: h_f . x_v >= 0, and h_f . x_v = 0 if and only if v is in the list of f in Tab. (Convexity, dimension and projective uniqueness are not part of this statement.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * model22 : There are families x and h of vectors of R^5, indexed by the natural numbers, such that for each facet f in 0, ..., 24 with f not equal to 21 and each vertex v in 0, ..., 21: h_f . x_v >= 0, and h_f . x_v = 0 if and only if v is in the list of f in Tab22. (Convexity, dimension and projective uniqueness are not part of this statement.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4
@@ -130,6 +128,7 @@ theorem ps_sound {A B S : Int} (hA : 0 ≤ A) (hS : 0 < S) {u : ℝ} (h1 : (A : 
 
 namespace Md
 set_option maxRecDepth 1000000
+-- No time limit in this file: the kernel evaluates long certificates of polynomial identities.
 set_option maxHeartbeats 0
 /-- the polynomial of u, and the interval -/
 def w : H := H% ". -1 . 6 . -1 . -21 . -5 . 23 . 16 . -12 . -9 . 0 3"
@@ -415,5 +414,3 @@ theorem model22 : ∃ x h : ℕ → E5, Re Tab22 22 F22 x h := by
 end Md
 end T21
 end PT4
-#print axioms PT4.T21.Md.model21
-#print axioms PT4.T21.Md.model22

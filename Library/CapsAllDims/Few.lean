@@ -8,8 +8,6 @@ public import Library.CapsAllDims.Defs
 public import Library.CapsFour.Few
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,15 +34,15 @@ few_odd. Take g = 2 and a = (1, 0) for the sign false, a = (1, 1) for the sign t
 
 === STATEMENTS
 * chi_sum : Let n be prime. For every finite set s of indices and every function f with values in Z/n, chi(sum over i in s of f(i)) = product over i in s of chi(f(i)), where chi(e) = e^(2 pi i/n) to the power e (the representative 0 <= e < n).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rel : Let n be prime and let R be a finite set with |R|! < n. Let A be an integer matrix and X a matrix over Z/n, both with rows and columns in R, such that the complex matrix with the entries A_(ij)*chi(X_(ij)) has the determinant 0. For a permutation s of R let Ex(s) = sum over c in R of X(s(c), c). Let P be a property of permutations such that Ex(s) = Ex(s') and P(s) imply P(s'). Then the sum over all permutations s with P(s) of sign(s)*(product over c of A(s(c), c))*chi(Ex(s)) is 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * key : Let n be prime, and let g, k be natural numbers with (g+2k)! < n. The column set has g constant columns and two columns for each l in {1, ..., k}; the rows use the same index set. Let z in R^g and y in (R^2)^k, let r0 be an index, and let a_i in Z^g and cells t_i in (Z/n)^k be given for all indices i. Suppose: whenever Lr(a_i,t_i)(z',y') = 0 for all i different from r0, then (z',y') = r*(z,y) for some real r, where Lr(a,t)(z,y) = sum of a_j*z_j - sum over l of (cos(2 pi t_l/n)*y_(l,1) + sin(2 pi t_l/n)*y_(l,2)). Let a0 in Z^g and a cell t0 satisfy Lr(a0,t0)(z,y) = 0 and cos(2 pi t0_l/n)*y_(l,1) + sin(2 pi t0_l/n)*y_(l,2) > 0 for all l. Let D be a finite set of residues that contains 0, such that for each l, if t0_l is in step(D), then t0_l is in D. Here step(D) is the union of D and the set of all e*(e'*x + E1(s') - E1(s)) with x in D, signs e, e' in {1,-1}, and permutations s, s' of the index set, and E1(s) is the sum over the columns c with s(c) not r0 of the exponent of the row t_(s(c)) in the column c (0 for a constant column, t_l and -t_l for the two columns of l). Then t0_m is in D for every m.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * few_even : Let n be prime and k a natural number with (2k+1)! < n. Let w = (y,h) in (R^2)^k x R, and let B be a property of cells t in (Z/n)^k such that B(t) implies cos(2 pi t_i/n)*y_(i,1) + sin(2 pi t_i/n)*y_(i,2) > 0 for all i. Let p_1, ..., p_(2k) be cells with TT_(p_a)(w) = 0 for all a, such that every x with TT_(p_a)(x) = 0 for all a is a real multiple of w. Then there is a set D of residues with at most (5*((1+2k)!)^2)^k elements such that for every cell t with B(t) and TT_t(w) = 0 all coordinates t_i are in D. The set D is the same for all t.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * few_odd : Let n be prime and k a natural number with (2k+2)! < n. Let w = ((y,h),a) in ((R^2)^k x R) x R, and let B be a property of cells t in (Z/n)^k such that B(t) implies cos(2 pi t_i/n)*y_(i,1) + sin(2 pi t_i/n)*y_(i,2) > 0 for all i. Let p_1, ..., p_(2k+1) be pairs (cell, sign) with TO_(p_b)(w) = 0 for all b, such that every x with TO_(p_b)(x) = 0 for all b is a real multiple of w. Here TO_(t,false)(((y,h),a)) = TT_t(y,h) and TO_(t,true)(((y,h),a)) = TT_t(y,h) + a. Then there is a set D of residues with at most (5*((2+2k)!)^2)^k elements such that for every pair (t, sign) with B(t) and TO_(t,sign)(w) = 0 all coordinates t_i are in D.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -560,5 +558,3 @@ theorem few_odd [Fact n.Prime] (hn : (2 * k + 2).factorial < n) (w : Sp k × ℝ
 
 end PT4.Dim
 
-#print axioms PT4.Dim.few_even
-#print axioms PT4.Dim.few_odd

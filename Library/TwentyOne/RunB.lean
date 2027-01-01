@@ -7,8 +7,6 @@ module
 public import Library.TwentyOne.Closure
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -26,15 +24,15 @@ z0. The entries number 29 and 30 of KN are incident in the table, and the dot pr
 
 === STATEMENTS
 * r0 : The check "run" with the object list KN and the factor list NZ accepts the list of steps L0, if it starts with 10 known objects and 7 known factors. This is a finite statement on polynomials with integer coefficients.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * r1 : The check "run" with KN and NZ accepts the list of steps L1, if it starts with 17 known objects and 9 known factors.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * r2 : The check "run" with KN and NZ accepts the list of steps L2, if it starts with 23 known objects and 12 known factors.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * r3 : The check "run" with KN and NZ accepts the list of steps L3, if it starts with 30 known objects and 14 known factors.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * z0 : The check "zerOk" accepts the following data with 31 known objects and 16 known factors: the objects number 29 and 30 of KN are incident in the table, and the dot product of their vectors is, as a polynomial, 1 times the product of the factors of NZ with the numbers 1, 15, 5, 8, 12, 11, 0, 0, 6, 6, 9, 9 times the polynomial Z0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4
@@ -42,6 +40,7 @@ namespace T21
 open H
 namespace Bb
 set_option maxRecDepth 1000000
+-- No time limit in this file: the kernel evaluates long certificates of polynomial identities.
 set_option maxHeartbeats 0
 def KN : List (Nat × HV) := [(0, H% "0", H% "0", H% "0", H% "0", H% "1"),
   (1, H% "1", H% "0", H% "0", H% "0", H% "0"),
@@ -199,4 +198,3 @@ theorem z0 : zerOk KN NZ 31 16 29 30 (1) [1, 15, 5, 8, 12, 11, 0, 0, 6, 6, 9, 9]
 end Bb
 end T21
 end PT4
-#print axioms PT4.T21.Bb.r0

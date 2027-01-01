@@ -8,8 +8,6 @@ public import Library.Caps.Defs
 public import Library.Caps.Polygon
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -46,13 +44,13 @@ VV = span of the V_i. A form of column t kills V_(t-1), V_t, so on VV it is a mu
 
 === STATEMENTS
 * comb3 : Let n be a natural number, E a real vector space, V : Z/n -> E, and i in Z/n. Suppose that for every k in Z/n there are real a, b, c with V_k = a*V_(i-1) + b*V_i + c*V_(i+1). Then for every y in the span of all V_k there are real a, b, c with y = a*V_(i-1) + b*V_i + c*V_(i+1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col_val : Let V : Z/n -> E, let F_(t,r) be linear forms on E for t, r in Z/n, and let valid be a relation on pairs (t,r). Suppose that for all valid (t,r) and all i, F_(t,r)(V_i) >= 0, and F_(t,r)(V_i) = 0 if and only if t = i or t = i+1. If (t,r) is valid and y = a*V_(t-1) + b*V_t + c*V_(t+1) with real a, b, c, then F_(t,r)(y) = c*F_(t,r)(V_(t+1)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col_prop : Let V, F and valid be as in col_val, with the same hypothesis on the signs and zeros of F_(t,r)(V_i). Suppose that for all i and k in Z/n the vector V_k is a real combination of V_(i-1), V_i, V_(i+1). Let o and y be in the span of all V_k, and let (t,r) and (t,r') be valid. Then F_(t,r)(y)*F_(t,r')(o) = F_(t,r')(y)*F_(t,r)(o).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * levels : Let n >= 10, let E be a real vector space of dimension 5, let V, U : Z/n -> E, let F_(t,r) be linear forms on E, and let valid be a relation on pairs (t,r). Suppose that Side holds for (V, U, F, valid) and for the exchanged data (U, V, (r,t) -> F_(t,r), (r,t) -> valid(t,r)). Side is: the sign and zero pattern of the forms of valid cells at the V_i (0 exactly for t = i or t = i+1) and at the U_j (0 exactly for r = j or r = j+1), three dominos in each row j with first coordinates pairwise different and not at distance 1 or 2, a domino with first coordinate i for each i, and a plus with first coordinate i for each i. Suppose that for all j, k the vector U_k is a real combination of U_(j-1), U_j, U_(j+1), and that for all i, k the vector V_k is a real combination of V_(i-1), V_i, V_(i+1). Let o be in the span of the V and in the span of the U with F_(t,r)(o) > 0 for all valid (t,r), and suppose that every x in E is a sum of a vector of the span of the V and a vector of the span of the U. Then for every i there is a real s > 0 such that for all valid (t,r), F_(t,r)(V_i) = F_(t,r)(o)*(s*A(t-i)), where A(k) = cos(pi/n) - cos(2 pi k/n - pi/n) with the representative 0 <= k < n. The conclusion is stated for the V only. The dimension 5 is a hypothesis that the proof does not use.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * third : Three different valid columns in a row: one of them avoids two given columns
 -/
 

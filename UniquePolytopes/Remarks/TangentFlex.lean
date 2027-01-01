@@ -7,8 +7,6 @@ module
 public import Library.ComplexSolutions.NormalizedSystem
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Complex solutions of positive dimension give first-order flexes that are not trivial
@@ -321,5 +319,3 @@ end flex
 
 end UniquePolytopes.Tangent
 
-#print axioms UniquePolytopes.Tangent.locDim_le_zero
-#print axioms UniquePolytopes.Tangent.flex_of_positive_dimension

@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 1: for d ≥ 76 the numbers of vertices follow from published results
@@ -381,6 +379,3 @@ theorem large_dimension (AZ : AdiprasitoZiegler_Theorem_II) (M5 : McMullen_Theor
 
 end UniquePolytopes.Text
 
-#print axioms UniquePolytopes.Text.prodVec_hpu
-#print axioms UniquePolytopes.Text.every_number_of_published
-#print axioms UniquePolytopes.Text.large_dimension

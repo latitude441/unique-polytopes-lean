@@ -10,8 +10,6 @@ public import Library.LocalSystems.LiftedCaps
 public import Library.LocalSystems.FewRimCells
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # The columns and the caps of the arithmetic system of a system of equations
 

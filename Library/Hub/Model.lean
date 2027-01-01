@@ -7,8 +7,6 @@ module
 public import Library.Hub.Table
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -42,57 +40,57 @@ chi9, chi10. Both points have the form (0, -H b + a' s, b + b' s, c' s, e' s) wi
 
 === STATEMENTS
 * all_get : Let n be a natural number and p a function from the natural numbers to {true, false} such that p(i) is true for all members i of the list 0, .., n-1 (as a computed conjunction). Then p(i) is true for every i < n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sgn : Let a be a real number and b a truth value such that a = 0 if b is true and a > 0 if b is false. Then a >= 0, and a = 0 if and only if b is true.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Bx.D0 : If (H, D, s) is in the box, then D > 0. (The box: |H - 1.942419299156577680342141159189528980| <= 10^(-21), |D - 4.204526622318936838237428782330401619| <= 10^(-18), |s - 0.049204835667406831726009447094337453| <= 10^(-17).)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Bx.w0 : If (H, D, s) is in the box, then (H + D) - D - 1 >= 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pS : If (H, D, s) is in the box, i < 21, j < 15, and s_j is not in the list of points s of the form f_i, then f_i . s_j > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pA : If (H, D, s) is in the box, 2 <= i < 21, k is any natural number, and A_k is not in the list of points A of the form f_i, then f_i . A_k > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pZ : If (H, D, s) is in the box, i < 21, i is not 2 and not 3, k is any natural number, and Z_k is not in the list of points Z of the form f_i, then f_i . Z_k > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * y0 : If (H, D, s) is in the box and j < 15, then the coordinate 0 of s_j is >= 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pL : If (H, D, s) is in the box, 2 <= j < 15 and k >= 1, then L_k . s_j > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pM : If (H, D, s) is in the box, j < 15, j is not 2 and not 3, and k >= 3, then M_k . s_j > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Omf_dot : For all real H, D, s, every natural number n and every v in R^5: Om_n . v = (chi . Z_m) v_0 - chi . v with m = floor(n/2).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Wf_dot : For all real H, D, every natural number n and every v in R^5: W_n . v = (cw . A_m) v_0 - cw . v with m = floor(n/2).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Uf_dot : For all real H, D, s, every natural number n and every v in R^5: U_n . v = (cu . Z_m) v_0 - cu . v with m = floor(n/2).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cu_A : For all real H, D, s and every natural number j: cu . A_(j+1) = cu . Z_j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cw_Z : For all real H, D and every natural number j: cw . Z_j = cw . A_j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chi_A : If (H, D, s) is in the box, then chi . A_j < chi . Z_j for every natural number j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chi_A' : If (H, D, s) is in the box, then chi . A_(j+1) < chi . Z_j for every natural number j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cu_mono : If (H, D, s) is in the box, then the sequence j -> cu . Z_j, j = 0, 1, 2, .., is strictly increasing.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chi_mono : If (H, D, s) is in the box, then the sequence j -> chi . Z_j, j = 0, 1, 2, .., is strictly increasing.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cw_mono : If (H, D, s) is in the box, then the sequence j -> cw . A_j, j = 0, 1, 2, .., is strictly increasing.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chi1 : For all real H, D, s: chi . s_1 = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chi2 : For all real H, D, s: chi . s_2 = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chi4 : For all real H, D, s: chi . s_4 = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chi5 : For all real H, D, s: chi . s_5 = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chi9 : For all real H, D, s: chi . s_9 = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chi10 : For all real H, D, s: chi . s_10 = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

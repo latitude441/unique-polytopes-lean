@@ -7,8 +7,6 @@ module
 public import Library.FlagCounterexample.FacA
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -26,11 +24,11 @@ point_of. Let Z be a face of the polytope that is not the set of all vertices. S
 
 === STATEMENTS
 * T_inl : For all p, q in R^2 and each column label i in Z/n, n = N1 + 101 (no further columns, any family of caps): T_(p,q) at the vertex vector of the column i is s_n(i,p), where i is read as a number from 0 to n-1, s_n(t,p) = p2 - (2t+1) p1 + t(t+1) for t + 1 < n, and s_n(t,p) = (n-1) p1 - p2 otherwise.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * T_inr : For all p, q in R^2 and each row label j in Z/m, m = M1 + 101: T_(p,q) at the vertex vector of the row j is s_m(j,q), with the same function s.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * point_of : Let N1, M1 and a family of caps C with a set K of indices satisfy the layout conditions Sys with no further columns: positive coefficients; each cap is > 0 where x >= N1 or z >= M1; no cap is negative at a cell (integers x in 0..N1 and z in 0..M1) at which a cap is 0; each cap with index in K is determined up to a factor by the cells at which it is 0. Let Z be the vertex set of a face of the polytope in R^4, that is, the set of the vertices at which some affine function that is >= 0 at all vertices is 0, and let Z not be the set of all vertices. Then there are p in the polygon PP(N1 + 101) and q in the polygon PP(M1 + 101) such that for every vertex v the form T_(p,q) is >= 0 at the vector of v, and it is 0 there if and only if v lies in Z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module PT4.Red PT4.Arith Topology
@@ -173,4 +171,3 @@ end
 
 end PT4.Acn
 
-#print axioms PT4.Acn.point_of

@@ -7,8 +7,6 @@ module
 public import Library.FlagCounterexample.Closure
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -37,9 +35,9 @@ The theorem gadget of the imported file does this elimination.
 
 === STATEMENTS
 * lem_gadget : The five parts hold together. (a) If one of the six caps is <= 0 at a real point (x,z), then -11 < x < 6 and -11/2 < z < 17/2. (b) For each cap and all integers u, v, the cap is 0 at (u,v) if and only if (u,v) is in the list of its rim (four cells each for R1, ..., R4, no cell for W1 and W2); for R1, ..., R4, each F in FF that is 0 at all integer cells where the cap is 0 is a real multiple of the cap; and at each rim cell of any of the six caps and at the cells (-3,1) and (4,1) all six caps are >= 0. (c) The values of the six caps at the seven points, in the sense (1-t) F(k,l) + t F(k+1,l), are those of the printed table; at each point two different caps have the value 0 and the other four are positive; each F in FF with the value 0 at s1, s2, s3, s4, s5 is a real multiple of W1; and each F in FF with the value 0 at s1, s2, s3, s6, s7 is a real multiple of W2. (d) For two different caps, integers k, l and 0 < t < 1: if both have the value 0 at the point (k+t, l) of the edge (k,l),(k+1,l), then this point is one of s1, ..., s7 (same k, l and t); and they do not both have the value 0 at a point (k, l+t) of an edge (k,l),(k,l+1). (e) At all real (x,z) the ten functions R1+R3, R1+3R4, 4R1+W1, R2+R3, R2+R4, 2R2+W1, R3+R4, 2R3+W2, 3R4+W2, R1+R2+W2 are positive.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lem_acnode : Let 0 < t_i < 1 for i = 1, 2, 3 (the bounds for t_2 are not used in the proof), and let s1*, s2*, s3* be the points (t_1, 0), (-2+t_2, 3), (1+t_3, 4) inside the grid edges of s1, s2, s3. Let w1 and w2 be in FF. Suppose that w1 has the value 0 (in the sense of the edge values) at s1*, s2*, s3*, s4, s5 and is positive at the cells (-3,1) and (4,1), and that w2 has the value 0 at s1*, s2*, s3*, s6, s7 and is positive at the cell (4,1). Then t_1 = 1/10, t_2 = 1/4, t_3 = 2/5, so the three points are s1, s2, s3, and there are real numbers k, k' > 0 with w1 = k W1 and w2 = k' W2 as functions on R^2.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The paper, Lemma 12.2 (lem:gadget) and Lemma 12.3 (lem:acnode)

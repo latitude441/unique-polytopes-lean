@@ -8,8 +8,6 @@ public import UniquePolytopes.Remarks.FirstOrderFlexes
 public import UniquePolytopes.Remarks.ComplexFamily
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # P(a,b) has at least 2ab nontrivial first-order flexes
@@ -489,4 +487,3 @@ end
 
 end UniquePolytopes.Strength
 
-#print axioms UniquePolytopes.Strength.flexes_pab

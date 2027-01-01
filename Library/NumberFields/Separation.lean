@@ -7,8 +7,6 @@ module
 public import Library.NumberFields.Signs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -40,19 +38,19 @@ Notes on the statements. `Hol`, `Non` are the conditions for the names Ix0; `Cl`
 
 === STATEMENTS
 * PR_spec : For all natural numbers N1, M1, z: either M1+57 <= z <= M1+97 and PR(z) = N1+60, or z < M1+57 or M1+97 < z, and PR(z) = N1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PC_spec : For all natural numbers e, M1, t: either e <= t+3 and t <= e+37 and PC(e,t) = M1+60, or t+3 < e or e+37 < t, and PC(e,t) = M1. (Written with t+3, so that no subtraction of natural numbers occurs.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hol_non : For all natural N1, M1, k, all integers t, y, z and each cap name c: if (t,y,z) is in the hole set of c, it is in the near set of c. The names have no range condition.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * non_pl : Let the column condition hold for t and y (t < N1+k and y < 2 N1, or t >= N1+k and y = 2(t-k)). If (t,y,z) is in the near set of the cap c, it is in the place rectangle of c.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sep0 : Let the column condition hold for t and y. If (t,y,z) is in the hole set of the cap c and in the near set of the cap c', then c = c'. So a cell in the hole of one cap is not in the hole or the rim of another cap. The names have no range condition.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * non_out : Let the column condition hold for t and y. If (t,y,z) is in the near set of a cap c, then y >= 2 N1 or z >= M1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hol_out : Let the column condition hold for t and y. If (t,y,z) is in the hole set of a cap c, then y > 2 N1 or z > M1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Hol, Non : If a cell is in the hole list of a cap c of C0 and in the list of hole and rim of a cap c' of C0, then c = c' (sep0). A cell in a list of hole and rim has its column at N1 or later, or its row at M1 or later (non_out); so C0 does not meet the cells of the arithmetic system.
 * same_kind : Offset of the kinds in a block, twice the column (rows: twice the row)
 -/

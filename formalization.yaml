@@ -2,7 +2,7 @@ version: "v0.4"
 
 project:
   name: "Projectively unique polytopes in every dimension at least four"
-  description: "Lean 4 formalization of the main statements of the paper of the same title. A convex polytope is projectively unique if every face-lattice isomorphism to another polytope is induced by a projective transformation. Compared statements: for each d >= 4 and each N >= 384 + (d-4) there is a projectively unique d-polytope with exactly N vertices, so there are infinitely many types (a conjecture of G. M. Ziegler, proved concurrently by A. S. Ziegler); the explicit polytopes P(n,T) behind this; a lower bound N^((1-e)N) for the number of types; the least fields of realization of projectively unique 4-polytopes are exactly the real number fields; and the inequality f03 >= 4(f0+f3) - C fails for infinitely many projectively unique 4-polytopes that are not pyramids, for each C."
+  description: "Lean 4 formalization of the main statements of the paper of the same title. A convex polytope is projectively unique if every isomorphism from its face lattice to that of another polytope is induced by a projective transformation. In dimensions two and three only finitely many combinatorial types have this property; Adiprasito and G. M. Ziegler (2015) found infinitely many in each dimension from 69 on. The compared statements are these. For each d >= 4 and each N >= 384 + (d-4) there is a projectively unique d-polytope with exactly N vertices, so there are infinitely many types in each dimension from four on, as G. M. Ziegler conjectured; A. S. Ziegler proved this concurrently. In dimension four the polytopes come from an explicit family P(n,T) with 8n+|T| vertices. For each e > 0 and all large N there are at least N^((1-e)N) types with N vertices. Each projectively unique polytope has a least field of realization, and it is a real number field; in dimension four each real number field occurs, for infinitely many types. A count of variables and equations suggests the inequality f03 >= 4(f0+f3) - 24 between the numbers of vertex-facet incidences, vertices and facets of projectively unique 4-polytopes that are not pyramids; it fails for infinitely many types, also with any other constant in place of 24."
   authors:
     - "W. J. Cahill"
   license: "Apache-2.0"
@@ -21,11 +21,54 @@ sources:
     type: "paper"
     location: "https://doi.org/10.5281/zenodo.25703393"
     relationship: "formalizes"
-    note: "Version 2, December 2026; same author. The DOI is that of all versions."
+    note: "Version 2, December 2026; same author. The DOI is that of all versions of the record. On 1 January 2027 it opens version 1, posted on 28 December 2026, which is longer and has the title \"Projectively unique polytopes in every dimension at least four: their number and their fields of realization\"; version 2 was not yet public on that day."
     author_endorsement: "participated"
+  - title: "Many projectively unique polytopes"
+    authors:
+      - "K. A. Adiprasito"
+      - "G. M. Ziegler"
+    id: "doi:10.1007/s00222-014-0519-y"
+    type: "paper"
+    location: "https://doi.org/10.1007/s00222-014-0519-y"
+    relationship: "background"
+    note: "The earlier result: infinitely many types for each d >= 69 (Theorem II), and a form of Theorem 1.2 in dimensions that depend on the field (Theorem A.5.1). It also prints the conjecture of McMullen and Shephard that a list of eleven types is complete for d = 4, which Theorem 1.1 disproves. No compared theorem uses it."
+  - title: "Infinitely Many Projectively Unique Polytopes in Every Dimension at Least Four"
+    authors:
+      - "A. S. Ziegler"
+    id: "doi:10.5281/zenodo.25697872"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25697872"
+    relationship: "background"
+    note: "Preprint, 27 December 2026. A concurrent proof, with other polytopes, that there are infinitely many types for each d >= 4. Version 1 of the formalized paper is of 28 December 2026. No compared theorem uses it."
+  - title: "Convex polytopes: examples and counterexamples, problems and conjectures"
+    authors:
+      - "G. M. Ziegler"
+    id: "http://web.archive.org/web/20260909081300/https://www.math.uni-bielefeld.de/geocomb/assets/Slides_Ziegler.pdf"
+    type: "other"
+    location: "http://web.archive.org/web/20260909081300/https://www.math.uni-bielefeld.de/geocomb/assets/Slides_Ziegler.pdf"
+    relationship: "background"
+    note: "Slides of a lecture, Bielefeld, 7 September 2022; Section 4 has the conjecture that there are infinitely many types for each d >= 4."
+  - title: "On the dimensions of the realization spaces of polytopes"
+    authors:
+      - "L. Rastanawi"
+      - "R. Sinn"
+      - "G. M. Ziegler"
+    id: "doi:10.1112/mtk.12075"
+    type: "paper"
+    location: "https://doi.org/10.1112/mtk.12075"
+    relationship: "background"
+    note: "Has the count of variables and equations, 4(f0+f3) - f03, that suggests the inequality which Theorem 1.3 disproves. No compared theorem uses it."
+
+related_formalizations:
+  - id: "doi:10.5281/zenodo.25697872"
+    relationship: "independent"
+    note: "The preprint of Aran S. Ziegler of 27 December 2026 has a Lean 4 archive (Projectively-Unique-Polytopes-Lean4-support.zip). According to its abstract, this archive proves projective uniqueness for a polytope with 394 vertices and for an infinite family in each dimension at least four. The compared theorems of the present repository have other polytopes and other proofs. The folder Library/Rational, which no compared theorem uses, follows the method of that preprint with vertices and facets exchanged, and its comments give the credit."
+  - id: "https://github.com/latitude441/counting-polytopes-lean"
+    relationship: "other"
+    note: "A later repository of the same author that contains copies of some files of this one. It proves a stronger lower bound for the number of types than Proposition 4.1, with the constant d(floor(d/2) - 1) in place of 1."
 
 status:
-  scope: "Compared: Theorems 1.1, 1.2, 1.3 and 3.4 and Propositions 4.1 and 8.3 of the paper. The other numbered statements of the paper are proved elsewhere in the repository (table in README.md) and are not part of the comparison."
+  scope: "Compared: Theorems 1.1, 1.2, 1.3 and 3.4 and Propositions 4.1 and 8.3 of the paper. The other numbered statements of the paper are proved elsewhere in the repository (table in README.md) and are not part of the comparison. The proofs use only the axioms propext, Quot.sound and Classical.choice."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -33,10 +76,10 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Claude 5 models (Anthropic)", "GPT-6 models through Codex (OpenAI)"]
+      models: ["Claude 5 models (Anthropic)", "GPT-6 models through Codex (OpenAI)", "Gemini (Google)", "Grok (xAI)"]
       framework: "Claude Code and Codex"
-      tool_setup: "AI agents wrote the Lean statements and proofs; Lean 4 and Mathlib check the proofs"
-  notes: "AI systems wrote the formal statements, the formal proofs and the proofs in words, under the direction of the author; Gemini (Google) and Grok (xAI) had some use in the same project. The author chose the questions and directed the work. No person has compared the formal statements with the printed text."
+      tool_setup: "AI agents wrote the Lean statements and proofs, chiefly Claude and GPT models, with some use of Gemini and Grok in the project. Lean 4 and Mathlib check the proofs."
+  notes: "Most of the mathematical work, in the paper and in this repository, was done by AI systems under the direction of the author: they searched the literature, found the proofs, wrote the formal statements and the formal proofs, and drafted the text. The author chose the questions, directed the work and takes full responsibility for it. No person has compared the formal statements with the printed text."
 
 fidelity:
   divergences: "A polytope is the family of its vertices. Infinitely many types is a sequence of polytopes of pairwise different types; at least x types is a list of at least x polytopes of pairwise different types. In Theorem 1.3 the sentence on every other constant is stated for each real constant C."
@@ -44,3 +87,32 @@ fidelity:
 review:
   status: "agent-reviewed"
   notes: "No person has compared the formal statements with the printed text. For most of the printed statements AI readers compared the formal statement with the print of version 1 of the paper (UniquePolytopes/CORRESPONDENCE.md). On 31 December 2026 an AI reader read the six statements of Challenge.lean in their present form, without comments, proofs and the paper, and another AI agent compared this reading with the printed text: all six say the same."
+
+alignment:
+  namespace: "Palomar"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "Palomar.theorem_1_1"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1.2"
+      lean: "Palomar.theorem_1_2"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1.3"
+      lean: "Palomar.theorem_1_3"
+      module: "Solution"
+      status: "proved"
+      note: "The sentence on every other constant is stated for each real constant C."
+    - source: "Theorem 3.4"
+      lean: "Palomar.theorem_3_4"
+      module: "Solution"
+      status: "proved"
+    - source: "Proposition 4.1"
+      lean: "Palomar.proposition_4_1"
+      module: "Solution"
+      status: "proved"
+    - source: "Proposition 8.3"
+      lean: "Palomar.proposition_8_3"
+      module: "Solution"
+      status: "proved"

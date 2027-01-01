@@ -7,8 +7,6 @@ module
 public import Library.Rational.Checker
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Rational.Tables

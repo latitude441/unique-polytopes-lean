@@ -7,8 +7,6 @@ module
 public import Library.NumberFields.Columns
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -43,19 +41,19 @@ a^2 >= 4: (x-i)(x-i-1)/2 >= -1/8, so F >= 3 - 1/8 > 0.
 
 === STATEMENTS
 * sD : For real x and integers i, j, z, with F the function of the cap D(i,j) and y = xi(x). If F(x,z) < 0, then z = j and 2i-2 < y < 2i+4, or z = j+1 or j-1 and 2i < y < 2i+2. If F(x,z) <= 0, then the same holds with <= in the place of < in the conditions on y. Only these two implications are stated, not their converses.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sX : For real x and integers i, j, z, with F the function of the cap X(i,j) and y = xi(x). If F(x,z) < 0, then z = j and 2i-4 < y < 2i+4, or z = j+1 or j-1 and 2i-2 < y < 2i+2. If F(x,z) <= 0, then the same holds with <= in the conditions on y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sX' : For real x and integers i, j, z, with F the function of the cap X'(i,j) and y = xi(x). If F(x,z) < 0, then z = j and 2i-4 < y < 2i+4, or z = j+1 or j-1 and 2i-2 < y < 2i+2. If F(x,z) <= 0, then z = j and 2i-4 < y < 2i+4, or z = j+1 or j-1 and 2i-2 <= y <= 2i+2, or z = j+2 or j-2 and y = 2i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sD' : For real x and integers i, j, z, with F the function of the cap D'(i,j) and y = xi(x). If F(x,z) < 0, then z = j or j+1, and 2i-2 < y < 2i+2. If F(x,z) <= 0, then z = j or j+1 and 2i-2 <= y <= 2i+2, or z = j-1 or j+2 and y = 2i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eC_F : Let x0 < y0 < x1 be real. Then for all real s, j, z the domino cap of the column y0 with the neighbours x0, x1 has the value (s-x0)(s-x1)/((y0-x0)(x1-y0)) + (z-j)(z-j-1)/2 at (s,z).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sC : Let f be a function from the natural numbers to the real numbers with f(a) < f(b) for a < b < n. Let 1 <= u, u+1 < n and t < n, and let j, z be integers. Let F be the domino cap of the column f(u) with the neighbours f(u-1), f(u+1). If F(f(t),z) < 0, then t = u and z = j or j+1. If F(f(t),z) <= 0, then t = u and j-1 <= z <= j+2, or t = u+1 or u-1 and z = j or j+1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sL : Let la > 0, mu > 0 and rho be real, let i, j, a, b be integers with a >= 0, b >= 0, rho < la (a+1/2)^2 and rho < mu (b+1)^2. For real x and integer z: if la (x-i)^2 + mu (z-j)^2 - rho <= 0, then 2i-2a-1 <= xi(x) <= 2i+2a+1 and j-b <= z <= j+b.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

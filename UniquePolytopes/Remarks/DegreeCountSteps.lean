@@ -9,8 +9,6 @@ public import UniquePolytopes.ShortProofs.Count
 public import UniquePolytopes.Remarks.CapPool
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Steps for the count over a field of large degree
 

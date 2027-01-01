@@ -55,7 +55,7 @@ The Lean statement and all differences:
 - f_3 is the number of the facets, that is, of the maximal proper faces. f_03 is the number of the pairs of a facet and a vertex on it. The inequality is stated for integers, so that differences are not cut off at 0.
 - Step 4 in Lean is a small variation. The sum of the functions of Φ is non-negative at the cells, and it is linear on the section w~ = 0. It takes its least value on the section at a rim cell, and this value is at most its value 0 at q. So all functions of Φ are 0 at this rim cell. The text says the same with a convex combination.
 - Step 6 in Lean uses boxes with coordinates that are multiples of 1/2.
-- Reader verdict: WEAKER. Missing from Proposition 12.7: the equation in part (a), where this theorem has one inequality, and part (b). `UniquePolytopes.Strength.flag_exact` has the equation, and `UniquePolytopes.Strength.every_integer_rational` has part (b).
+- AI reader verdict: WEAKER. Missing from Proposition 12.7: the equation in part (a), where this theorem has one inequality, and part (b). `UniquePolytopes.Strength.flag_exact` has the equation, and `UniquePolytopes.Strength.every_integer_rational` has part (b).
 
 ## Results used
 

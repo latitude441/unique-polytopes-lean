@@ -7,8 +7,6 @@ module
 public import Library.ComplexSolutions.NormalizedSystem
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Section 1 (real solutions near `P`) and Section 12, around Proposition 12.8 (the point `p` of `Z`).
@@ -199,5 +197,3 @@ theorem equivalent_point_eq [Fintype ι] (hf : FacetForms v b a) (hN : IsNorm v 
   rw [hzp, toC_base, hx', ha']
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.near_real_solutions
-#print axioms UniquePolytopes.Text.equivalent_point_eq

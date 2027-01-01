@@ -8,8 +8,6 @@ public import Library.DimSix.Main
 public import Library.AlgebraicReal.Point
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -54,9 +52,9 @@ If an allowed projective map (a linear bijection of R x R^d that carries each v_
 
 === STATEMENTS
 * form_eq : For every natural number d, every linear form psi : R x R^d -> R and every x in R^d: psi(1, x) = psi(1, 0) + sum over k in {0, .., d-1} of psi(0, e_k) x_k, where e_k is the k-th unit vector.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * proj_polytope : Let V be a finite type, d a natural number and v, w : V -> R^d. If v is a polytope (its points span R^d affinely and are convexly independent) and there are a linear bijection g of R x R^d and numbers k_i with k_i > 0 and g(1, v_i) = k_i (1, w_i) for every i in V, then w is a polytope. The projective isomorphism is along the identity of the labels.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * nonface_cert, not_face_of_cert, cond : So each d-polytope has a realization w of its face lattice with algebraic vertices. Let d be a natural number and let v i (i in a finite set V) be the vertices of a d-polytope in R^d, each listed once. There are points w i of R^d (i in V) with all coordinates algebraic over Q that are the vertices of a d-polytope, such that for each subset Z of V: the points v i, i in Z, are exactly the vertices of a face of v if and only if the points w i, i in Z, are exactly the vertices of a face of w.
 * point_face : In a convex independent finite family each point is a face
 * hat_span : The points v i span R^d affinely exactly if the (1, v i) span R x R^d; the second as a statement on the unit vectors

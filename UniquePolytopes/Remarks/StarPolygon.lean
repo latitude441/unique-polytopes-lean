@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The star polygons satisfy the parallel conditions, but they are not convex
@@ -128,5 +126,3 @@ theorem star_not_convex {n : ℕ} {h : ℤ} (h2 : 2 ≤ h) (hn : h + 2 ≤ n) :
 
 end UniquePolytopes.Star
 
-#print axioms UniquePolytopes.Star.star_parallel
-#print axioms UniquePolytopes.Star.star_not_convex

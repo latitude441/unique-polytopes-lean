@@ -8,8 +8,6 @@ public import UniquePolytopes.Remarks.LeastField
 public import Library.GridLayout.FieldSystem
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The degree of the least field grows exponentially with the number of vertices
@@ -690,4 +688,3 @@ theorem degree_growth : ∃ c : ℕ, ∀ i : ℕ, ∃ (ι : Type) (_ : Fintype �
 
 end UniquePolytopes.Strength
 
-#print axioms UniquePolytopes.Strength.degree_growth

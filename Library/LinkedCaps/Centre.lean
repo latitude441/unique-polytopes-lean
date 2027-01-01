@@ -8,8 +8,6 @@ public import Library.LinkedCaps.Defs
 public import Library.Caps.Centre
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -41,25 +39,25 @@ centre. Take a domino cap at (0, j). By gen each vector of E is a combination of
 
 === STATEMENTS
 * colok : Let n be a natural number and let Side(V, U, F, ok) hold in a real vector space E. Then for each column t there is a row r such that the cell (t, r) is valid.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * vals : Let n >= 10, let Side(V, U, F, ok) hold in a real vector space E, and let (t, r) be a valid cell. Then F_{t,r}(V_{t-1}) = 0, F_{t,r}(V_t) = 0, F_{t,r}(V_{t+1}) > 0 and F_{t,r}(V_{t-2}) > 0 (indices modulo n).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * coef : Let n >= 10, let Side(V, U, F, ok) hold in a real vector space E, let i be a residue and a, b, c real numbers. If F_{t,r}(a*V_{i-1} + b*V_i + c*V_{i+1}) = 0 for all valid cells (t, r), then a = b = c = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * indep3 : Let n >= 10, let Side(V, U, F, ok) hold in a real vector space E, let i be a residue and a, b, c real numbers. If a*V_{i-1} + b*V_i + c*V_{i+1} = 0, then a = b = c = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * indep5 : Let n >= 10, let Side(V, U, F, ok) and the same condition with columns and rows exchanged hold in a real vector space E, let there be a domino cap at (i, j), and let a, b, c, x, y be real. If a*V_{i-1} + b*V_i + c*V_{i+1} + x*U_j + y*U_{j+1} = 0, then a = b = c = x = y = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * gen : Let n >= 10, let E be a real vector space of dimension 5 in which Side(V, U, F, ok) and the same condition with columns and rows exchanged hold, and let there be a domino cap at (i, j). Then each v in E is a*V_{i-1} + b*V_i + c*V_{i+1} + x*U_j + y*U_{j+1} for some real a, b, c, x, y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sgn : Let n >= 10, let Side(V, U, F, ok) hold in a real vector space E, let each V_k be a linear combination of V_{i-1}, V_i, V_{i+1} for every i, and let y be in the span of all V_k. Then for each column t there is a sign s in {-1, 0, 1} with sign F_{t,r}(y) = s for all r for which (t, r) is valid.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * zero : Let n >= 10, let Side(V, U, F, ok) hold in a real vector space E, let each V_k be a linear combination of V_{i-1}, V_i, V_{i+1} for every i, and let y be in the span of all V_k. If F_{t,r}(y) = 0 for all valid cells (t, r), then y = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * one_sign : Let n >= 10 (n not 0), let Side(V, U, F, ok) and the same condition with columns and rows exchanged hold in a real vector space E, let each U_k be a linear combination of U_{j-1}, U_j, U_{j+1} for every j and each V_k one of V_{i-1}, V_i, V_{i+1} for every i, and let o be in the span of the V and in the span of the U. Then there is one sign s in {-1, 0, 1} with sign F_{t,r}(o) = s for all valid cells (t, r).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * centre : Let n >= 10, let E be a real vector space of dimension 5 in which Side(V, U, F, ok) and the same condition with columns and rows exchanged hold, and let each U_k be a linear combination of U_{j-1}, U_j, U_{j+1} for every j and each V_k one of V_{i-1}, V_i, V_{i+1} for every i. Then there is a vector o in the span of the V and in the span of the U with F_{t,r}(o) > 0 for all valid cells (t, r), and each x in E is a sum of a vector of the span of the V and a vector of the span of the U. (The statement does not say that the intersection of the two spans has dimension 1.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Linked caps: centre
@@ -76,7 +74,7 @@ open PT4.Cap.Centre (one_ne two_ne three const)
 
 section Modules
 
-variable {n : ℕ} [NeZero n] 
+variable {n : ℕ} [NeZero n]
 
 namespace Centre
 

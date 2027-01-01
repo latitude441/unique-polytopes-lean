@@ -12,8 +12,6 @@ public import UniquePolytopes.Remarks.LocalStructure
 public import UniquePolytopes.Remarks.SlackNotRadical
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -49,29 +47,29 @@ proposition_12_25. The first part is slack_nilpotent of Remarks/SlackNotRadical.
 
 === STATEMENTS
 * theorem_1_1 : For every natural number d >= 4: for every natural number N >= 105 + (d-4) there is a list of N points in R^d, each coordinate of each point a rational number, which are the vertices of a d-polytope that is projectively unique; and there is a sequence of projectively unique d-polytopes, indexed by the natural numbers, no two of them combinatorially equivalent.
-  Reader verdict: none for this statement. An AI system wrote the printed theorem again in Lean with sets in place of lists, and Lean proved that text from this theorem's sources (`AsPrinted.lean`). No separate reader has compared the two with the print.
+  AI reader verdict: none for this statement. An AI system wrote the printed theorem again in Lean with sets in place of lists, and Lean proved that text from this theorem's sources (`AsPrinted.lean`). No separate reader has compared the two with the print.
 * theorem_1_1_version_1 : For every natural number d >= 4: for every natural number N >= 384 + (d-4) there is a list of N points in R^d which are the vertices of a d-polytope (the points are in convex position and span R^d affinely) that is projectively unique; and there is a sequence of projectively unique d-polytopes, indexed by the natural numbers, no two of them combinatorially equivalent. A polytope is projectively unique if every isomorphism from its face lattice to the face lattice of a d-polytope (a bijection of the vertices that carries faces to faces in both directions) is induced by a projective map: a linear bijection of R x R^d carries each vector (1,v_i) to a positive multiple of (1, image of v_i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * theorem_1_2 : For every natural number d >= 4 and every real e > 0 there is N_0 such that for every natural number N >= N_0 there are a natural number K >= N^((4-e)*N) (real power) and a list of K projectively unique d-polytopes with exactly N vertices each, no two of them combinatorially equivalent. The number N_0 depends on d and e.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * theorem_1_4 : For every subfield K of R of finite degree over Q there is a sequence of projectively unique 4-polytopes, indexed by the natural numbers, no two of them combinatorially equivalent, such that for each polytope P of the sequence and each subfield L of R: P has a realization over L (a 4-polytope with an isomorphic face lattice and with all vertex coordinates in L) if and only if K is contained in L.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * remark_1_3_a : For every natural number d >= 4 and every natural number N >= d + 15 there is a projectively unique d-polytope with exactly N vertices. For d = 4 this is each N >= 19.
-  Reader verdict: FAITHFUL for `VertexNumbers.every_number`, which has the same statement. The releases up to v2.4 had the bound d + 17 of an earlier text here.
+  AI reader verdict: FAITHFUL for `VertexNumbers.every_number`, which has the same statement. The releases up to v2.4 had the bound d + 17 of an earlier text here.
 * remark_1_3_b : For every natural number d >= 4 and every real e > 0 there is N_0 such that for every natural number N >= N_0 there are a natural number K >= N^((d*([d/2] - 1) - e)*N) and a list of K projectively unique d-polytopes with exactly N vertices each, no two of them combinatorially equivalent.
-  Reader verdict: SAME. Compared with part (b).
+  AI reader verdict: SAME. Compared with part (b).
 * theorem_1_5_a : (1) For every natural number k there is a projectively unique 4-polytope that is not a pyramid, with f_03 + k < 4(f_0 + f_3). (2) For every real C there is a sequence of projectively unique 4-polytopes that are not pyramids, no two of them combinatorially equivalent, for none of which 4(f_0 + f_3) - C <= f_03.
-  Reader verdict: SAME.
+  AI reader verdict: SAME.
 * theorem_1_5_b : For every 4-polytope that is not a pyramid and is isolated over C (Definition 12.1), 4(f_0 + f_3) - 24 <= f_03.
-  Reader verdict: SAME.
+  AI reader verdict: SAME.
 * theorem_3_4 : Let n >= 42 be prime to 5 and let T be a set of cells as in Section 3. The points v_t, u_r and the caps are exactly the extreme points of their convex hull, there are 8n + |T| of them, and the polytope with these vertices is projectively unique.
-  Reader verdict: SAME.
+  AI reader verdict: SAME.
 * theorem_12_13_a : Let g_1, ..., g_r be polynomials in n unknowns with rational coefficients and let c be an isolated point of the set of their real common zeros. For every natural number N there is a projectively unique 4-polytope with more than N vertices, not a pyramid, such that for each choice of the forms, of the five vertices and of the tree the normalized system at its point p is locally isomorphic to g_1 = ... = g_r = 0 at c; and for each choice of the forms there is a choice of the five vertices and of the tree.
-  Reader verdict: none for this form. A statement reader compared `germ_zero`, from which it is proved: SAME.
+  AI reader verdict: none for this form. A statement reader compared `germ_zero`, from which it is proved: SAME.
 * theorem_12_13_b : For every projectively unique 4-polytope that is not a pyramid: for each choice of the forms there is a choice of the five vertices and of the tree; and for each choice of the three the normalized system at p is locally isomorphic to a system of polynomials with rational coefficients at an isolated point of its set of real zeros.
-  Reader verdict: none for this form. A statement reader compared `germ_conv`, from which it is proved: STRONGER than the print.
+  AI reader verdict: none for this form. A statement reader compared `germ_conv`, from which it is proved: STRONGER than the print.
 * proposition_12_25 : For all natural numbers m >= 2 and N >= 1 there are a projectively unique 4-polytope with more than N vertices, all of them rational, and a complex polynomial h in the unknowns of its slack matrix such that h^m is in the slack ideal and h^(m-1) is not; and there is a sequence of projectively unique 4-polytopes, no two of them combinatorially equivalent, such that for each of them some power of some h is in the slack ideal and h is not.
-  Reader verdict: none for this form. A statement reader compared `slack_nilpotent`, from which it is proved: STRONGER than the print.
+  AI reader verdict: none for this form. A statement reader compared `slack_nilpotent`, from which it is proved: STRONGER than the print.
 
 Differences from the printed text. (1) A polytope is the family of its vertices; "exactly N vertices" is the number of the names, and different names have different points. (2) "Infinitely many types" is a sequence of polytopes of pairwise different types, and "at least x types" is a list of K >= x polytopes of pairwise different types. (3) A real number field is a subfield of R of finite degree over Q. (4) A facet is a face of dimension d-1, and a pyramid is a polytope with a facet that contains all vertices but one. (5) In theorem_1_5_b "isolated over C" is asked for one choice of the facet forms; by `definition_12_1` in `Remarks/Definitions.lean` the choice has no effect. (6) Remark 1.3 is proved here, although the paper does not prove it. (7) In theorem_12_13_a and theorem_12_13_b the choice of the facet forms is named too, and the existence of a normalized system is a part of the statement. (8) The slack ideal is a set here; slackIdeal_isIdeal shows that it is an ideal.
 -/

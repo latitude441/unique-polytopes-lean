@@ -8,8 +8,6 @@ public import UniquePolytopes.Statements
 public import Library.Restriction.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The positive semidefinite rank of the polytopes of Theorem 1.1
@@ -106,6 +104,3 @@ theorem rank_of_unique (cited : GPRT) :
 
 end UniquePolytopes.PsdRank
 
-#print axioms UniquePolytopes.PsdRank.psdRank_spec
-#print axioms UniquePolytopes.PsdRank.rank_larger
-#print axioms UniquePolytopes.PsdRank.rank_of_unique

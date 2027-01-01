@@ -7,8 +7,6 @@ module
 public import Library.GridForms.Host
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Table 10.1: the columns and the rows that the caps use.
@@ -197,5 +195,3 @@ theorem C0_services : C0 N1 M1 Y = {w | (∃ j, 1 ≤ j ∧ j ≤ M1 + 100 - 1 �
     (∃ t, 1 ≤ t ∧ t + 2 ≤ nn N1 Y ∧ w ∈ columnService N1 M1 Y t) ∨ w = cap0 N1 M1 Y .L1 ∨ w = cap0 N1 M1 Y .L2 ∨ w = cap0 N1 M1 Y .L3} := rfl
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.table_10_1
-#print axioms UniquePolytopes.Text.C0_services

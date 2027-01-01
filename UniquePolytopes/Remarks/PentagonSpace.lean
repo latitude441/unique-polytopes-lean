@@ -7,8 +7,6 @@ module
 public import Library.Restriction.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # A space of realizations modulo projective maps that is stably equivalent to a point and has dimension 2
@@ -421,4 +419,3 @@ theorem pentagon_space : StablyEquivalent params (Set.univ : Set (Fin 0 → ℝ)
 
 end UniquePolytopes.Pentagon
 
-#print axioms UniquePolytopes.Pentagon.pentagon_space

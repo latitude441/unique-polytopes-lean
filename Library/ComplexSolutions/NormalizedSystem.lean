@@ -8,8 +8,6 @@ public import Library.ComplexSolutions.LocalDimension
 public import Library.ComplexSolutions.NearPoint
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -31,15 +29,15 @@ exists_norm. Here d = 4, the family is finite and it is a polytope that is not a
 
 === STATEMENTS
 * sys_zero : Let v be a family of points in R^d with facet forms (b, a): b_F + a_F . v_i >= 0 for all i, with equality exactly for i in F. For any B and T, each equation of the normalized system is 0 at the base point (1, v_i), (b_F, a_F), read as a complex point. It is not assumed that v is a polytope.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dim_bound : Let v be a finite family in R^d with facet forms (b, a), and B, T a normalization (the vectors (1, v_(B j)), j = 0, ..., d, are independent; T is a tree on names and facets whose edges join i and F with i not in F). If a natural n satisfies n + (number of pairs of a facet and a name in it) + (d+1)^2 <= d (number of names + number of facets) + 1, then n is at most the Krull dimension of the local ring at the base point of the complex polynomial ring modulo the ideal that the equations generate.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * one_real_point : Let v be a finite family in R^d that is a projectively unique polytope, (b, a) facet forms and B, T a normalization. There is an open set U of the real space of the unknowns that contains the base point such that each z in U that satisfies all equations of the normalized system is the base point.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_forms : For every family v of points in R^d (no further hypothesis) there are b and a that are facet forms of v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_norm : For every finite family v in R^4 that is a polytope and is not a pyramid (no facet contains all names but one) there are five names B and a tree T that form a normalization.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The normalized complex system of a polytope: its local dimension, and its one real point

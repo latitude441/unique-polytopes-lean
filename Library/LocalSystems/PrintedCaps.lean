@@ -9,8 +9,6 @@ public import Library.LocalSystems.Families
 public import Library.LocalSystems.FourVerticesSystem
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # The printed set C₀ of an arithmetic system, and the four vertices of the other facets
 

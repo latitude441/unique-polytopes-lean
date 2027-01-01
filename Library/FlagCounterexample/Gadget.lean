@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -37,7 +35,7 @@ Notes on the statements. Nothing is assumed "near" the solution: the theorem hol
 
 === STATEMENTS
 * gadget : Let x, y, z and A, P, B, Q, S, A', P', B', Q', S' be real numbers with 0 < x < 1 and z < 2 (no condition on y, and no lower bound for z), and with the equations Ax + Px + S = 0; A(-3y - 2) + Py + 9B + 3Q + S = 0; A(3z - 2) + Pz + 16B + 4Q + S = 0; (37/10)A + (19/10)P + S = 0; (17/5)A - (9/5)P + B + Q + S = 0; the inequalities 9A - 3P + B + Q + S > 0 and 16A + 4P + B + Q + S > 0; the equations A'x + P'x + S' = 0; A'(-3y - 2) + P'y + 9B' + 3Q' + S' = 0; A'(3z - 2) + P'z + 16B' + 4Q' + S' = 0; (11/5)A' - (7/5)P' + 16B' + 4Q' + S' = 0; (1/10)A' - (1/10)P' + 25B' + 5Q' + S' = 0; and the inequality 16A' + 4P' + B' + Q' + S' > 0. Then x = 1/10, y = -7/4, z = 7/5; there is l > 0 with A = 120l, P = -240l, B = 289l, Q = -1141l, S = 12l; and there is l > 0 with A' = 40l, P' = 0, B' = 21l, Q' = -105l, S' = -4l.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * acnode : Let x, y, z be real numbers with 0 < x < 1 and z < 2, and let p = (A,P,B,Q,S) and W = (A',P',B',Q',S') be real coefficient vectors of functions A X + P x + B z^2 + Q z + S. Suppose p is 0 at the three points (x, x) in row 0, (y, -3y-2) in row 3, (z, 3z-2) in row 4 and at the points (19/10, 37/10) in row 0 and (-9/5, 17/5) in row 1, and > 0 at the cells (-3,1) and (4,1); and W is 0 at the same three points and at (-7/5, 11/5) in row 4 and (-1/10, 1/10) in row 5, and > 0 at the cell (4,1). Then x = 1/10, y = -7/4, z = 7/5, and p and W are positive multiples of 120 X + 289 z^2 - 240 x - 1141 z + 12 and 40 X + 21 z^2 - 105 z - 4 (gadget). The core (acnode): if 3a + 90b + 9c = 40ab + 10ac and 7a + 210b + 21c = 5ac - 150bc and a < 9/34 and c < 3/5, then a = b = c = 0.
 * condp : The condition on the three common edge points that comes from p
 * condW : The condition that comes from W

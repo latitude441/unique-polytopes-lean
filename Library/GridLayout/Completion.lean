@@ -10,8 +10,6 @@ public import Library.Classes.Host
 public import Library.Universal.Down
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -40,29 +38,29 @@ completion_printed. Take C0 and C as above. The caps of C0 are rigid by rigid0, 
 
 === STATEMENTS
 * face_form : Let v be a family of points of R^d over any index set V and Z a subset of V. Z is the index set of a face of v (there is an affine function that is >= 0 at all v_i and 0 exactly for i in Z) if and only if there is a linear form phi on R x R^d with phi(1, v_i) >= 0 for all i and Z = {i : phi(1, v_i) = 0}.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * proj_symm : Let v, w be families of points of R^d over V and W and sigma a bijection from V to W. If a projective map carries v to w along sigma (a linear bijection g of R x R^d and numbers k_i > 0 with g(1, v_i) = k_i (1, w_(sigma i)) for all i), then a projective map carries w to v along the inverse of sigma.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * proj_trans : Let v, w, u be families of points of R^d over V, W, U, sigma a bijection from V to W and tau a bijection from W to U. If a projective map carries v to w along sigma and a projective map carries w to u along tau, then a projective map carries v to u along the composition tau after sigma.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * comb_trans : Let v, w, u be families of points of R^d over V, W, U, sigma a bijection from V to W and tau a bijection from W to U. If sigma is an isomorphism of the face lattices of v and w (Z is a face of v if and only if sigma(Z) is a face of w, for all Z) and tau one of w and u, then tau after sigma is one of v and u.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * box : Let (N1, M1, Y, C1) be an arithmetic system, w in C1, y a real number and r a natural number with w(y, r) <= 0. Then y < N1 and r < M1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_C0 : A quadratic function w is in the finite set C0(N1, M1, Y) if and only if w = cap0(c) for an index c of the service and level caps that is admissible for N1, M1 and the number of the elements of Y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * g1 : Let (N1, M1, Y, C1) be an arithmetic system and C the union of C0(N1, M1, Y) and C1, with the columns 0, ..., N1 + 100 and Y and the rows 0, ..., M1 + 100. Then each cap of C is negative at some cell; two different caps of C are not both negative at any cell; and at each cell where a cap of C is 0 no cap of C is negative.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * g2 : For an arithmetic system and C = C0 with C1 as in g1: each row contains open cells in three columns t1 < t2 < t3, and each column contains open cells in three rows r1 < r2 < r3. A cell is open if no cap of C is negative there.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * far_of : Let a, b, n be natural numbers with a + 1 < n, b + 1 < n, a not b, a + 1 not b and b + 1 not a. Then a is not b, (a + 1) mod n is not b, and (b + 1) mod n is not a.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * g3 : For an arithmetic system and C = C0 with C1 as in g1, let n and m be the numbers of the columns and of the rows; columns are named by their numbers 0, ..., n - 1. For each row r with 1 <= r and r + 2 <= m there are three column numbers i_1, i_2, i_3 with i_k + 2 <= n, pairwise different and not neighbours modulo n, such that for each k there is a cap w in C with: the four cells with column number i_k or i_k + 1 and row r - 1 or r + 1 are open and w is 0 there. For each column number t with 1 <= t and t + 2 <= n there are three rows j_1, j_2, j_3 with j_k + 2 <= m, pairwise different and not neighbours modulo m, such that for each k there is a cap w in C that is 0 at the four cells with column number t - 1 or t + 1 and row j_k or j_k + 1, and these cells are open.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * g4 : For an arithmetic system and C = C0 with C1 as in g1: for any two open cells p and q there is a finite chain of open cells from p to q in which two consecutive cells are in the same column or in the same row.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * completion_printed : Let (N1, M1, Y, C1) be an arithmetic system. Then there are finite sets C0 and C of quadratic functions la (x-c)^2 + mu (z-d)^2 - rho such that C is the union of C0 and C1; each w in C0 is a cap (la, mu, rho > 0) and is rigid; C satisfies (G1), (G2), (G3) and (G4) for the columns {0, ..., N1 + 100} with Y and the rows 0, ..., M1 + 100; there is a family p of points of R^4 that is P(C) (IsP: p is the vertex list of a 4-dimensional polytope over the names v_t, u_r, w in C, a linear bijection maps the function of each name to a positive multiple of (1, p of the name), and at each open cell the names whose function is 0 there form a facet, that is, a maximal proper face); and every family p that is P(C) is projectively unique, and for every subfield L of R there is a polytope in R^4 with all vertex coordinates in L that is combinatorially equivalent to p if and only if every element of Y is in L.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module PT4.Red
@@ -727,4 +725,3 @@ end sys
 
 end PT4.PapLay
 
-#print axioms PT4.PapLay.completion_printed

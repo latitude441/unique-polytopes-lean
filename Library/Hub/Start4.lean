@@ -8,8 +8,6 @@ public import Library.Hub.Start3
 public import Library.Hub.State
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -27,15 +25,15 @@ v13_10. Expand the scalar product with `dotv` and compare the polynomials in H, 
 
 === STATEMENTS
 * zP : For real numbers a, b, c, d, e, a', b', c', d', e' with a a' + b b' + c c' + d d' + e e' = 0, the scalar product of the vectors (a, b, c, d, e) and (a', b', c', d', e') of R^5 is 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pP : For real numbers a, b, c, d, e, a', b', c', d', e' with 0 < a a' + b b' + c c' + d d' + e e', the scalar product of the vectors (a, b, c, d, e) and (a', b', c', d', e') of R^5 is positive.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PZ2' : For all real numbers H, D: PZ (H + D) D 2 = z2 H D, that is, the vector (1, 1 - D, 1 + (H + D), 1, 1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PZ3' : For all real numbers H, D: PZ (H + D) D 3 = z3 H D, that is, the vector (1, 1 - D (1 + (H + D)), 1 - D + (H + D)(1 + (H + D)), 1 - D, 1 + (H + D)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * v13_10 : For all real numbers H, D, s the scalar product of the vectors fm13 H D s and pt10 H D s of R^5 is s (H - 1 - s (D^2 + 1)) ((H + D)^2 - D)^2 D^5.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

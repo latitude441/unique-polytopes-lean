@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Remarks.DegreeCountSteps
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Many types with a least field of exponential degree

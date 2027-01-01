@@ -7,8 +7,6 @@ module
 public import Library.GridForms.SameCap
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -34,17 +32,17 @@ Objects. Let n >= 42 be prime to 5 and let T be an allowed set of cells: the res
 
 === STATEMENTS
 * small : For n >= 10 and a natural number m with 0 < m < 10, the class of m in Z/n is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dim3 : Let n >= 10, let V, U, F, ok satisfy the conditions Side for one factor in a real vector space E, and let every V_k be a real combination of V_(i-1), V_i, V_(i+1) for every i. Then the span of all V_k has dimension 3.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * open_iff : Let n >= 7 and let S be a finite set of cells. A cell s is open (phi_s is not negative at any cap of the set of caps of S) if and only if s is in the hole of no cap, where the holes are given by the lists of cells of the five kinds of caps.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cellForms_iff : Let n >= 7, let S be a finite set of cells, x a family of vectors of R x R^4 indexed by the vertices of P_(n,S), and psi a family of linear forms indexed by the cells. Then psi is a family of cell forms for x (for each open cell (t,r): 0 at v_(t-1), v_t, u_(r-1), u_r and at each cap where phi_(t,r) is 0, and > 0 at every other vertex) if and only if for each cell in no hole and each vertex a: psi_s(x_a) >= 0, and psi_s(x_a) = 0 exactly when the table puts a on s.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_5_1 : Let n >= 42 be prime to 5, let S be an allowed finite set of cells, let q list the vertices of a 4-dimensional polytope in R^4, and let sigma be a bijection of the vertices that is an isomorphism of the face lattices from P_(n,S) to q. Let psi be any family of cell forms for the vectors (1, q(sigma(a))), and let o, alpha, beta be any choice as in Lemma 4.2 (o in V and U, alpha_t(o) = 1, beta_r(o) = 1, and psi_(t,r) restricts to alpha_t on V and to beta_r on U for every open cell). Then for every i in Z/n: alpha_(i-1) and alpha_(i+2) are different, alpha_i and alpha_(i+1) are different, and the affine lines through these two pairs in the dual space of V are parallel; alpha_(i-2) and alpha_(i+2) are different, alpha_(i-1) and alpha_(i+1) are different, and the lines through these two pairs are parallel. The same holds for beta. (The hypothesis that q is a polytope is stated but the proof does not use it.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_4_2 : Let n >= 42 be prime to 5, let S be an allowed finite set of cells, let q be a family of points of R^4 and sigma a bijection from the vertices of P_(n,S) to the index set of q that carries faces to faces in both directions. Then there are cell forms psi for the vectors (1, q(sigma(a))), a vector o and forms alpha_t on V, beta_r on U as in Centre42 (o in V and U, alpha_t(o) = beta_r(o) = 1, restrictions of psi_(t,r) equal to alpha_t and beta_r at each open cell), and dim V = dim U = 3, the meet of V and U is the line spanned by o, and V + U is the whole space R x R^4. (It is not assumed that q is a polytope.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -415,6 +413,3 @@ end
 
 end PT4.PapForm
 
-#print axioms PT4.PapForm.lemma_4_2
-
-#print axioms PT4.PapForm.lemma_5_1

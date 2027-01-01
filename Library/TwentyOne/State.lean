@@ -11,8 +11,6 @@ public import Library.TwentyOne.Elim3
 public import Library.TwentyOne.Elim4
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -41,11 +39,11 @@ w(u) = 3 u^10 - 9 u^8 - 12 u^7 + 16 u^6 + 23 u^5 - 5 u^4 - 21 u^3 - u^2 + 6 u - 
 
 === STATEMENTS
 * facs : Let x, P, Y, u be real numbers in the cell (1 < x, x < u, 0 < P, u - 1 < Y, x u + P < x + u). Then each of the 16 polynomials in the list F has a value different from 0 at (x, P, Y, u). (The polynomials are evaluated with two more variables that are set to 0.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * elim : Let x, P, Y, u be real numbers in the cell. If the four polynomials Z_0, Z_1, Z_2, Z_3 are 0 at (x, P, Y, u), then each of the first 165 polynomials of the list Q is 0 at (x, P, Y, u).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * one_state : Let (x, P, Y, u) and (x', P', Y', u') be two points of the cell at which the four polynomials Z_0, Z_1, Z_2, Z_3 are 0. Then x = x', P = P', Y = Y' and u = u'. The statement gives uniqueness only; it does not say that such a point exists.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4
@@ -292,4 +290,3 @@ theorem one_state {x P Y u x' P' Y' u' : ℝ} (Z : Cell x P Y u) (Z' : Cell x' P
 end El
 end T21
 end PT4
-#print axioms PT4.T21.El.one_state

@@ -8,8 +8,6 @@ public import Library.LocalStructure.PolynomialSystems
 public import Library.LocalStructure.Equations
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Polynomial equations as linear equations and squares
 

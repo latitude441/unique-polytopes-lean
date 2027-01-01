@@ -8,8 +8,6 @@ public import Library.LocalSystems.FourVertices
 public import Library.Classes.Grid
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # The facets of P(C) for an arithmetic system
 

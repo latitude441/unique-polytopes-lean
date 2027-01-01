@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Remarks.ProductOfNodes
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The linearized normalized system of P(a,b) has at least 2ab independent solutions
@@ -201,4 +199,3 @@ end
 
 end UniquePolytopes.Strength
 
-#print axioms UniquePolytopes.Strength.jacobian_kernel

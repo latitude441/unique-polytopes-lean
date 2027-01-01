@@ -7,8 +7,6 @@ module
 public import Library.CapsAllDims.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -24,7 +22,7 @@ The boxes are disjoint. If a cell is in the boxes of the labels i and i', the in
 
 === STATEMENTS
 * packing_dim : Let n >= 200, m, M and q >= 1 be naturals with M <= (floor(floor(n/16)/(300(m+1)q)))^(m+1). There are M centres c_i in (Z/n)^(m+1) such that every cell of the box of c_i, that is every c_i + a mod n with integers |a_j| < 150(m+1)q, is in the free region (for each l = 1, ..., m the residue t_0 - 3 t_l is the class of an integer from 52 to n - 5), and a cell that is in the boxes of c_i and c_j forces i = j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -116,4 +114,3 @@ end
 
 end PT4.Dim
 
-#print axioms PT4.Dim.packing_dim

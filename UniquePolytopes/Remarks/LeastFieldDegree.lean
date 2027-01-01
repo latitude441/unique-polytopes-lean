@@ -8,8 +8,6 @@ public import UniquePolytopes.Remarks.LeastField
 public import Library.ComplexSolutions.NearPoint
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The degree of the least field of realization

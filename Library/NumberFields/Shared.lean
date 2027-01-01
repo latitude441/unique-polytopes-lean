@@ -9,8 +9,6 @@ public import Library.NumberFields.Defs
 public import Library.NumberFields.System
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -33,9 +31,9 @@ Notes on the statements. field_system: K : IntermediateField Q R of finite degre
 
 === STATEMENTS
 * field_system : Let K be a subfield of R that contains Q and has finite dimension over Q, and let N0 be a natural number. Then there are natural numbers N1, M1 >= N0, a number n, a finite set X of real numbers and n ellipses C_i(x, z) = la_i (x - c_i)^2 + mu_i (z - d_i)^2 - rho_i that form an arithmetic system, with Q(X) = K. Arithmetic system means, with the columns {0, .., N1} and X and the rows 0, .., M1: 0 < x < N1 and x is not an integer for x in X; la_i, mu_i, rho_i > 0; (I1) C_i(x, z) > 0 for all real x, z with x >= N1 or z >= M1; (I2) C_i < 0 at some cell, and if C_i < 0 at a cell, then C_j > 0 there for each j not equal to i; (I3) if e_0 + e_1 x + e_2 x^2 + e_3 z + e_4 z^2 is 0 at all cells with C_i = 0, then it is a real multiple of C_i; (I4) for every map a from R to R^2 with a(k) = (k, k^2) for 0 <= k <= N1 that is injective on the columns: if for each i there are affine functions f, g on R^2 with f(a(x)) + g(z, z^2) = 0 at the cells (x, z) with C_i = 0 and with f(a(x)) + g(z, z^2) > 0 at the cells with C_i > 0 and all C_j >= 0, then a(x) = (x, x^2) for all x in X.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * field_system_subfield : Let K be a subfield of R of finite dimension over Q, and let N0 be a natural number. Then there are natural numbers N1, M1 >= N0, a number n, a finite set X of real numbers and n ellipses that form an arithmetic system in the sense of field_system, such that for every subfield L of R: all elements of X are in L if and only if K is contained in L.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * of_Fld : a system without further rows is a system in the shared sense
 -/
 

@@ -7,8 +7,6 @@ module
 public import Library.Caps.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -53,43 +51,43 @@ Notes on the statements. It is for every realization (every F, V, U with the zer
 
 === STATEMENTS
 * nz : For natural numbers n >= 10 and k with 0 < k < 10, the residue of k modulo n is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * nz1 : For n >= 10, 1 is not 0 in the ring Z mod n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * nz2 : For n >= 10, 2 is not 0 in the ring Z mod n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * nz3 : For n >= 10, 3 is not 0 in the ring Z mod n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * two : Let c, d, c', d', P, R, P', R' be real numbers with P > 0, P' > 0, c P + d R = 0, c' P' + d' R' = 0, 0 < c' P + d' R and 0 < c P' + d R'. Then d d' < 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * three : There are no real numbers a, b, c with ab < 0, ac < 0 and bc < 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * v0 : Assume Side (the table of the forms F(t,r) at the vectors V_i, U_j, and the caps; see the hand proof). If the cell (t,r) is valid and t = i or t = i+1, then F(t,r)(V_i) = 0. No condition on n or on dim E.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * u0 : Assume Side. If the cell (t,r) is valid and r = j or r = j+1, then F(t,r)(U_j) = 0. No condition on n or on dim E.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * vp : Assume Side. If the cell (t,r) is valid, t is not i and t is not i+1, then F(t,r)(V_i) > 0. No condition on n or on dim E.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * up : Assume Side. If the cell (t,r) is valid, r is not j and r is not j+1, then F(t,r)(U_j) > 0. No condition on n or on dim E.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * row : Assume Side. For each row r there is a column t such that the cell (t,r) is valid.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ind3 : Assume n >= 10 and Side. For each residue r and all real a, b, c: if a U_(r-1) + b U_r + c U_(r+1) = 0, then a = b = c = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ind5 : Assume n >= 10 and Side, and let the cells (i,r) and (i+1,r) be valid. For all real a, b, c, d, e: if a V_(i-1) + b V_i + c V_(i+1) + d U_(r-1) + e U_r = 0, then a = b = c = d = e = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * comb : Assume n >= 10, Side, E of finite dimension 5, and that the cells (i,r) and (i+1,r) are valid. If W in E satisfies F(i,r)(W) = 0 and F(i+1,r)(W) = 0, then there are real a, b, c with W = a V_i + b U_(r-1) + c U_r.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * capV : Assume n >= 10, Side, E of finite dimension 5, and that a U_(j-2) + b U_(j-1) + c U_j + d U_(j+1) = 0 implies a = b = c = d = 0. If (i,j) is the centre of a domino cap (the six cells (i-1,j), (i+2,j), (i,j+1), (i+1,j+1), (i,j-1), (i+1,j-1) are valid, and some vector has values >= 0 at all valid cells and the value 0 exactly at these six), then V_i = a U_(j-2) + b U_(j-1) + c U_j + d U_(j+1) for some real a, b, c, d.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * val : Assume n >= 10 and Side, and let the cell (i,j-1) be valid. Then F(i,j-1) is 0 at U_(j-2) and at U_(j-1), and it is positive at U_j and at U_(j+1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dep : Assume n >= 10, Side and E of finite dimension 5. For each j the vectors U_(j-2), U_(j-1), U_j, U_(j+1) are linearly dependent: it is not true that a U_(j-2) + b U_(j-1) + c U_j + d U_(j+1) = 0 implies a = b = c = d = 0 for all real a, b, c, d.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * next : Assume n >= 10, Side and E of finite dimension 5. For each j there are real a, b, c with U_(j+1) = a U_(j-2) + b U_(j-1) + c U_j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * planes : Assume n >= 10 (n is a non-zero natural number), Side and E of finite dimension 5. For all residues j and k there are real a, b, c with U_k = a U_(j-1) + b U_j + c U_(j+1). The statement is for the family U only; it is applied to V with the two families exchanged.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * row2 : Each row has a valid cell outside the columns i, i+1
 -/
 

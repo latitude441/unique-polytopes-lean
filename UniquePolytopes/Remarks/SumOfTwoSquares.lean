@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The model equation `x^2 + y^2 = 0`
@@ -57,4 +55,3 @@ theorem sum_of_squares : {q : ℝ × ℝ | q.1 ^ 2 + q.2 ^ 2 = 0} = {0} ∧
 
 end UniquePolytopes.Model
 
-#print axioms UniquePolytopes.Model.sum_of_squares

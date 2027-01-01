@@ -7,8 +7,6 @@ module
 public import Library.Nineteen.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Faces: the faces of the affine polytope are the zero sets of the nonnegative linear forms on the vectors.

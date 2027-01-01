@@ -7,8 +7,6 @@ module
 public import Library.TwentyOne.Closure
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -33,25 +31,25 @@ What the checks give. The soundness lemmas run_sound, zer_sound and sgn_sound of
 
 === STATEMENTS
 * r0 : The check run accepts the list L0 of 9 steps, started with the first 10 vectors of KN and the first 7 factors of NZ: the steps add the vectors number 10 to 16 and the factors number 7 and 8 (numbers from 0). This is an equation between finite computations with integer polynomials; it says nothing by itself about a realization.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * r1 : The check run accepts the list L1 of 9 steps, started with the first 17 vectors of KN and the first 9 factors of NZ: the steps add the vectors number 17 to 23 and the factors number 9 and 10.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * r2 : The check run accepts the list L2 of 6 steps, started with the first 24 vectors of KN and the first 11 factors of NZ: the steps add the vectors number 24 to 26 and the factors number 11, 12 and 13.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * r3 : The check run accepts the list L3 of 9 steps, started with the first 27 vectors of KN and the first 21 factors of NZ: the steps add the vectors number 27 to 35 and no factor. (The run r2 ends with 14 factors, so the factors number 14 to 20 are an extra input here.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * r4 : The check run accepts the list L4 of 9 steps, started with the first 36 vectors of KN and the first 21 factors of NZ: the steps add the vectors number 36 to 43 and the factor number 21.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * z0 : The entries 39 and 34 of KN are the point 2 and the facet 73, they are incident in the table, and the product of their polynomial vectors is, as a polynomial, 1*N_1*N_0*N_5*N_6*N_18*N_7*N_8*N_11*Z0, where N_i is the entry i of NZ.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * z1 : The entries 38 and 42 of KN are the point 20 and the facet 67, they are incident in the table, and the product of their polynomial vectors is, as a polynomial, -1*N_14*N_7*N_10*N_0*N_0*N_8*N_8*Z1, where N_i is the entry i of NZ.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * z2 : The entries 37 and 43 of KN are the point 4 and the facet 69, they are incident in the table, and the product of their polynomial vectors is, as a polynomial, 1*N_1*N_0*N_18*N_7*N_11*N_8*N_8*N_8*Z2, where N_i is the entry i of NZ.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * z3 : The entries 36 and 43 of KN are the point 5 and the facet 69, they are incident in the table, and the product of their polynomial vectors is, as a polynomial, 1*N_1*N_0*N_6*N_18*N_11*N_8*N_8*Z3, where N_i is the entry i of NZ.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * g0 : The check sgn accepts the list G0 of ten products of vectors of objects that are not incident (among the first 27 vectors of KN, each product an integer not 0 times a product of the first 14 factors of NZ) and returns: after all pairs of equal signs are removed, only the factor N_11 remains, and the total sign is negative. (By the soundness lemma of the other file this means that N_11 is negative in a realization.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4
@@ -59,6 +57,7 @@ namespace T21
 open H
 namespace Cc
 set_option maxRecDepth 1000000
+-- No time limit in this file: the kernel evaluates long certificates of polynomial identities.
 set_option maxHeartbeats 0
 def KN : List (Nat × HV) := [(0, H% "0", H% "0", H% "0", H% "0", H% "1"),
   (1, H% "1", H% "0", H% "0", H% "0", H% "0"),
@@ -303,4 +302,3 @@ theorem g0 : sgn KN NZ 27 14 G0 = some ([111], true) := by decide +kernel
 end Cc
 end T21
 end PT4
-#print axioms PT4.T21.Cc.r0

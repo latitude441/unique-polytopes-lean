@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "«unique-polytopes-lean»",
+ "name": "UniquePolytopesLean",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

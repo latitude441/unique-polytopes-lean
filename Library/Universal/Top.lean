@@ -8,8 +8,6 @@ public import Library.Universal.Col
 public import Library.Universal.Normal
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

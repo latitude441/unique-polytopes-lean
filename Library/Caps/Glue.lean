@@ -10,8 +10,6 @@ public import Library.Caps.Combinatorics
 public import Library.Caps.Kernel
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -31,7 +29,7 @@ Expand cos(ang - x) and cos(ang - 3x) by the addition formula and use sin(3x) co
 
 === STATEMENTS
 * two_vec : Let n >= 7, let E be a real vector space, let G_(t,r) (t, r in Z/n) be linear forms on E, let ok be any predicate on the cells, let V_i (i in Z/n) and o be vectors of E. Assume that for each i there is a real c > 0 such that G_(t,r)(V_i) = G_(t,r)(o) (c A(t-i)) for all cells (t,r) with ok(t,r), where A(k) = cos(theta/2) - cos(ang(k) - theta/2), theta = 2 pi/n and ang(k) = k theta for the representative k in 0, ..., n-1. Then there are vectors Y1 and Y2 in E such that G_(t,r)(Y1) = -(G_(t,r)(o) cos(ang(t))) and G_(t,r)(Y2) = -(G_(t,r)(o) sin(ang(t))) for all cells with ok(t,r).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

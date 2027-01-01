@@ -7,8 +7,6 @@ module
 public import Library.NumberFields.Reduct
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -43,23 +41,23 @@ centre'. Let the table hold also with the two factors exchanged, and let the ope
 
 === STATEMENTS
 * Tab.v0 : Let Tab hold for V, U, W, F, ok, rim, let (t, r) be an open cell and let i = t - 1 or i = t (residues modulo n). Then F_(t,r)(V_i) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Tab.u0 : Let Tab hold, let (t, r) be an open cell and let j = r - 1 or j = r (residues modulo m). Then F_(t,r)(U_j) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Tab.vp : Let Tab hold, let (t, r) be an open cell and let i be a residue modulo n with i not equal to t - 1 and i not equal to t. Then F_(t,r)(V_i) > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Tab.up : Let Tab hold, let (t, r) be an open cell and let j be a residue modulo m with j not equal to r - 1 and j not equal to r. Then F_(t,r)(U_j) > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * corner : Let n, m >= 5, E a real vector space of dimension 5 and let Tab hold. Let j be a residue modulo m such that U_(j-2), U_(j-1), U_j, U_(j+1) are linearly independent. Let i be a residue modulo n and c an index such that for t = i, i + 1 and r = j - 1, j + 1 the cell (t, r) is open and in the rim of c. Then V_i = x U_(j-2) + y U_(j-1) + z U_j + u U_(j+1) for some real numbers x, y, z, u.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * step : Let n, m >= 5, E a real vector space of dimension 5 and let Tab hold. For each residue j modulo m with j not equal to 0 and j not equal to -1, U_(j+1) is in the span of U_(j-2), U_(j-1), U_j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * plane : Let n, m >= 5, E a real vector space of dimension 5 and let Tab hold. Then the span of all U_j has dimension 3, and for each j modulo m the span of U_(j-1), U_j, U_(j+1) is the span of all U_j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * coef : Let n, m >= 5, E a real vector space of dimension 5 and let Tab hold. For each residue r modulo m and each y in the span of all U_j there are real numbers a, b, c with y = a U_(r-1) + b U_r + c U_(r+1) such that for every t with (t, r) open, F_(t,r)(U_(r+1)) > 0 and F_(t,r)(y) = c F_(t,r)(U_(r+1)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * centre' : Let n, m >= 5, E a real vector space of dimension 5, let Tab hold, let Tab hold also with the factors exchanged (V and U, n and m, t and r), and let the open cells be connected in the sense of Conn (any two functions a on Z/n and b on Z/m with values in {-1, 0, 1} and a(t) = b(r) at every open cell (t, r) are equal to one common constant). Then there is a vector o in the span of the V_i and in the span of the U_j such that F_(t,r)(o) > 0 at every open cell, the intersection of the two spans is the line spanned by o, and the sum of the two spans is E.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module PT4.Red
@@ -375,5 +373,3 @@ end
 
 end PT4.PapForm
 
-#print axioms PT4.PapForm.plane
-#print axioms PT4.PapForm.centre'

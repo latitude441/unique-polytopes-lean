@@ -9,8 +9,6 @@ public import Library.NumberFields.Columns
 public import Library.NumberFields.System
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -46,55 +44,55 @@ Objects. Write pt(t) = (t, t^2). A cap is a function F(x,z) = la (x-c)^2 + mu (z
 
 === STATEMENTS
 * Hyp.mono : Let S be contained in S' (lists of caps) and B in B' (sets of columns). If the points a on the column set A satisfy Hyp for (S', B'), then they satisfy Hyp for (S, B).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ev.mono : Let S be contained in S' and B in B'. If Ev(alpha, S, B, x, psi) holds (for all A, a, t with Hyp(S,B,A,a), a_alpha = pt(t) and a_(alpha+1) = pt(t+1): a_x = pt(psi(t))), then Ev(alpha, S', B', x, psi) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Inv.union : If (S, B) and (S', B') are admissible systems for K and alpha, then so is (S followed by S', union of B and B').
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Inv.extend : Let (S, B) be admissible, let B' be a finite set of real numbers, let every cap of the list S' satisfy OK for the union of B and B', and let every x in B' lie in K and have a function psi with psi(alpha) = x and Ev for x and psi in the joint system (S followed by S', union of B and B'). Then the joint system is admissible.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Inv.nil : The empty list of caps with the empty set of columns is an admissible system, for every K and alpha.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * DL.nil : For the empty list of pairs (column, function) there is an admissible system that contains it, for every K and alpha.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * DL.cons : If the column x is forced to have the function phi (D1) and the pairs of the list l are together forced in one admissible system (DL), then the pairs (x, phi) and l are together forced in one admissible system.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.congr : If D1(x, phi) holds, x = x' and phi(t) = phi'(t) for all real t, then D1(x', phi') holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ev.int : For every list S of caps, every set B of columns and every integer n with n in B: Ev(alpha, S, B, n, the constant function n) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.int : For every integer n, D1(n, the constant function n) holds (for every K and alpha).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.base : If alpha lies in K, then D1(alpha, identity) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.chord : Let D1 hold for the pairs (y, phi_y), (u, phi_u), (v, phi_v), (y2, phi_y2), (u2, phi_u2), (v2, phi_v2), and let x + y = u + v and x + y2 = u2 + v2. Let x differ from y, u, v, y2, u2, v2, let u differ from v, u2 from v2 and y from y2. Let phi(t) = phi_u(t) + phi_v(t) - phi_y(t) = phi_u2(t) + phi_v2(t) - phi_y2(t) for all real t. Then D1(x, phi) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.shift : If D1(s, phi) holds and k is an integer, then D1(s + k, t -> phi(t) + k) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.add : If D1(u, phi) and D1(v, chi) hold, then D1(u + v, t -> phi(t) + chi(t)) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.neg : If D1(v, phi) holds, then D1(-v, t -> -phi(t)) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.nsmul : If D1(v, phi) holds and n is a natural number, then D1(n v, t -> n phi(t)) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * newpt : Let R lie in K. Then there are a list S of caps and a finite set B of columns such that every cap of S satisfies OK for B; R and R + 1 lie in B; every x in B lies in K and is R, R + 1 or an integer; and for all A and a with Hyp(S,B,A,a) there is a real r with a_R = pt(r) and a_(R+1) = pt(r+1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.half2 : If D1(P, phi) holds and P > 2, then D1(P^2/2, t -> phi(t)^2/2) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.half : If D1(P, phi) holds, then D1(P^2/2, t -> phi(t)^2/2) holds, for every real P.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.mul : If D1(u, phi) and D1(v, chi) hold, then D1(u v, t -> phi(t) chi(t)) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D1.poly : If alpha lies in K and p is a polynomial with integer coefficients, then D1(p(alpha), t -> p(t)) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * excl_sys : Let alpha lie in K and let beta be a real number that is not alpha. Then there is an admissible system (S, B) such that for all A, a, t with Hyp(S,B,A,a), a_alpha = pt(t) and a_(alpha+1) = pt(t+1): t is not beta.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * excl_all : Let alpha lie in K and let T be a finite set of real numbers. Then there is an admissible system (S, B) such that for all A, a, t with Hyp(S,B,A,a), a_alpha = pt(t), a_(alpha+1) = pt(t+1) and t in T: t = alpha.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rigid : Let alpha lie in K and let p be a nonzero polynomial with integer coefficients and p(alpha) = 0. Then there are a list S of caps and a finite set B of columns with every cap of S satisfying OK for B, B contained in K and alpha in B, such that for all A and a with Hyp(S,B,A,a): a_x = (x, x^2) for every x in B.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * field_system_printed : Let K be a subfield of R of finite degree over Q and N0 a natural number. Then there are natural numbers N1, M1, a finite set Y of real numbers and a finite set C1 of caps with N0 <= N1 that form an arithmetic system in the sense of Definition 10.1 (N1, M1 >= 1; Y in the open interval (0, N1) without integers; conditions (A1) to (A4) with the columns 0, ..., N1 + 100 and Y and the rows 0, ..., M1 + 100), and the field generated by Y over Q is K.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

@@ -7,8 +7,6 @@ module
 public import Library.Hub.Solution
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,21 +34,21 @@ z2_Z, z3_Z. If sg(k) = (a, b), then sg(k+1) = (1 - D b, a + T b) by the recursio
 
 === STATEMENTS
 * lc : For all real numbers a, b and all u, v, w in R^5: (a u - b v) . w = a (u . w) - b (v . w).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * z0_A : For all real numbers H, D, s and all natural numbers k: f_0(H, D, s) . A_k = 0, where A_k is the chain point with T = H + D.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * z1_A : For all real numbers H, D, s and all natural numbers k: f_1(H, D, s) . A_k = 0, where A_k is the chain point with T = H + D.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * z2_Z : For all real numbers H, D, s and all natural numbers k: f_2(H, D, s) . Z_k = 0, where Z_k is the chain point with T = H + D.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * z3_Z : For all real numbers H, D, s and all natural numbers k: f_3(H, D, s) . Z_k = 0, where Z_k is the chain point with T = H + D.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * zS : Let H, D, s be real numbers with E1(H, D, s) = 0, E2(H, D, s) = 0 and E3(H, D, s) = 0. For all natural numbers i < 21 and all j in the list tS(i): f_i . pt_j = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * zA : Let H, D, s be real numbers (no equation is assumed). For all natural numbers i < 21 and all k in the list tA(i): f_i . A_k = 0. The forms f_0 and f_1 have the empty list here; they are the subject of z0_A and z1_A.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * zZ : Let H, D, s be real numbers (no equation is assumed). For all natural numbers i < 21 and all k in the list tZ(i): f_i . Z_k = 0. The forms f_2 and f_3 have the empty list here; they are the subject of z2_Z and z3_Z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4
@@ -509,6 +507,5 @@ theorem zZ {H D s : ℝ} (i k : ℕ) (hi : i < 21) (h : k ∈ tZ i) : fo H D s i
     · exact z17_Z3 H D s
     · exact z17_Z4 H D s
 
-#print axioms zS
 end HubN
 end PT4

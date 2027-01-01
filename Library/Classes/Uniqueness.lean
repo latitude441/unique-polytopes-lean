@@ -8,8 +8,6 @@ public import Library.Classes.Exist
 public import Library.NumberFields.ProjectiveUniqueness
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,9 +34,9 @@ Notes on the statements. `PU6.IsCombIso`, `PU6.IsProjIso` are the definitions. R
 
 === STATEMENTS
 * first : Let N1, M1 be natural numbers, X a finite set of real numbers, C a family of caps with index type iota. Assume Layout N1 M1 X C and Exist N1 M1 X C, and that no element of X equals a natural number. Let R be a property of families a : Z/nn -> R^2, where nn = N1 + |X| + 101. Assume (rg): each family a has the property R if (1) a is a strictly convex polygon in this cyclic order, (2) a_t = (k, k^2) for each t < nn and each natural number k with col t = k, and (3) for each i in iota there are two triples f, g such that, at each valid cell (t, r), f_0 + f_1 (a_t)_1 + f_2 (a_t)_2 + g_0 + g_1 r + g_2 r^2 is >= 0, and is 0 if and only if the cap C i is 0 at (col t, r). Let kappa be a finite type, w : kappa -> R^4, and sigma a bijection from the vertex names Vtx to kappa that carries the faces of pol to the faces of w in both directions. Then there are linear forms F(t, r) on R x R^4 (one for each t in Z/nn and each r in Z/mm, where mm = M1 + 101; the columns and rows are named by the standard representatives of t and r), a family a0 : Z/nn -> R^2 and a linear bijection Psi : R x R^4 -> R^5 with: R a0; for each valid cell (t, r) and each vertex i, F(t, r)(1, w(sigma i)) >= 0, with equality if and only if Inc t r i; and for each valid cell (t, r) there is k > 0 with F(t, r)(x) = k T(a0 t, (r, r^2))(Psi x) for all x. It is not assumed that w is a polytope.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * finish : Let N1, M1, X, C be as above. Assume Layout N1 M1 X C and Exist N1 M1 X C. Let kappa be a type (not assumed finite), w : kappa -> R^4 a family of points, and sigma a bijection from Vtx to kappa. Let F(t, r), for t in Z/nn and r in Z/mm, be linear forms on R x R^4 (nn = N1 + |X| + 101, mm = M1 + 101) and Psi : R x R^4 -> R^5 a linear bijection. Assume that for each valid cell (t, r) and each vertex i, F(t, r)(1, w(sigma i)) >= 0, with equality if and only if Inc t r i. Assume that for each valid cell (t, r) there is k > 0 with F(t, r)(x) = k T((col t, (col t)^2), (r, r^2))(Psi x) for all x. Then there are a linear bijection g of R x R^4 and numbers c_i > 0 with g(1, pol i) = c_i (1, w(sigma i)) for each vertex i, that is, a projective transformation carries pol i to w(sigma i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * completion_set : The completion theorem with any property R of the planar columns in place of one fixed solution.
 -/
 

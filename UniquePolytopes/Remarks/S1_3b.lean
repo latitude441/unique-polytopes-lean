@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Remarks.S1_3
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -22,10 +20,10 @@ labellings_le. A labelled type is the family of the vertex sets of the faces of 
 
 === STATEMENTS
 * remark_1_3_a : For each d >= 4 and each N >= d + 17 there is a projectively unique d-polytope with exactly N vertices. For d = 4 there is one for each N >= 21.
-  Reader verdict: SAME.
+  AI reader verdict: SAME.
 * labellings : (definition) The set of the labelled types of all polytopes of the type t.
 * labellings_le : Let N and d be natural numbers. Each type t of d-polytopes with N vertices has at most N! labellings. Each labelled type is a labelling of some type. The number of the labelled types is at most N! times the number of the types.
-  Reader verdict: STRONGER than the sentence "Each type has at most N! labellings": all N and d, and the bound for the total number too.
+  AI reader verdict: STRONGER than the sentence "Each type has at most N! labellings": all N and d, and the bound for the total number too.
 
 No published theorem enters as a hypothesis.
 

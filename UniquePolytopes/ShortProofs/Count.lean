@@ -42,7 +42,7 @@ The Lean statement and all differences:
 - `ProjectivelyUnique` is the labelled definition of Section 2: each isomorphism of face lattices is induced by a projective map.
 - "No two of them combinatorially equivalent" is the last part: for `t ≠ t'` there is no isomorphism of the face lattices.
 - "For all sufficiently large N" is `∃ N0, ∀ N ≥ N0`.
-- Reader verdict: SAME.
+- AI reader verdict: SAME.
 
 ## Results used
 

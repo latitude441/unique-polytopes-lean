@@ -8,8 +8,6 @@ public import Library.Classes.Lattice
 public import Library.GridLayout.Completion
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # The facets that are not facets of open cells have four vertices
 

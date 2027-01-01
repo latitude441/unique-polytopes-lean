@@ -10,8 +10,6 @@ public import Library.CapsAllDims.Kernel
 public import Library.CapsAllDims.EndLibrary
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -40,7 +38,7 @@ even_main, even_poly. HPoly is hpoly_even, and HPU is hpu_even.
 
 === STATEMENTS
 * even_poly : Let n >= 55 be a natural number such that 3 is invertible modulo n, let m >= 1, and let w be a family (over any index set) of vectors of S = (R^2)^(m+1) x R that is admissible in the sense AdmE: every w_a has a positive last coordinate; for every a some cell t (an (m+1)-tuple of residues modulo n) has T_t(w_a) < 0; T_t(w_a) < 0 and T_t(w_b) < 0 imply a = b; T_t(w_a) < 0 implies that for each l = 1, ..., m the residue t_0 - 3 t_l is the class of an integer c with 52 <= c and c + 5 <= n; and for every a, every x in S with T_t(x) = 0 for each valid cell t with T_t(w_a) = 0 is a real multiple of w_a. Then the family gd, made of all vertices of the m + 1 regular n-gons, all forced caps of the m pairs (0,l), and all w_a, has these two properties. HPoly: the vectors span S, some linear form is positive at all of them, and for each of them some linear form is 0 at it and positive at all others. HPU: for each finite-dimensional real vector space E' with dim E' = dim S and each family x' in E' over the same index set such that for each linear form H on S with H >= 0 at all vectors of gd there is a linear form H' on E' with H' >= 0 at all x' and the same zeros, there are a linear isomorphism g from S to E' and real numbers k_i > 0 with x'_i = k_i g(gd_i) for all i. The statement is about vectors in homogeneous coordinates (dimension 2m + 3), not about points of R^(2m+2); the index set of w is not assumed to be finite.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -123,4 +121,3 @@ theorem even_poly {n : ℕ} [NeZero n] {m : ℕ} {κ : Type} (hn : 55 ≤ n) (h3
 
 end PT4.Dim
 
-#print axioms PT4.Dim.even_poly

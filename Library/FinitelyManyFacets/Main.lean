@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.DimSix.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -44,39 +42,39 @@ no_three. Let (1, v_c) = s*(1, v_a) + t*(1, v_b) with three different indices. A
 
 === STATEMENTS
 * face_iff : For every index set I, every d, every family v of points of R^d and every set Z of indices: Z is a face of v (there are b in R and a in R^d with b + a.v_i >= 0 for all i and Z = {i : b + a.v_i = 0}) if and only if there is a linear form f on R x R^d with f(1, v_i) >= 0 for all i and Z = {i : f(1, v_i) = 0}.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * face_empty : For every family v of points of R^d the empty set is a face of v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_hull : Let v be a finite family of points of R^d and y in R^d. If g(1, y) >= 0 for each linear form g on R x R^d that has g(1, v_i) >= 0 for all i, then y is in the convex hull of the points v_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * face_vertex : Let v be a finite convexly independent family of points of R^d. Then {j} is a face of v for each index j. (No condition on the affine span.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * convexIndependent_of_faces : Let w be a family of points of R^d with any index set. If {j} is a face of w for each index j, then the family w is convexly independent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * span_of_affine : Let v be a family of points of R^d with any index set. If the affine span of the points is R^d, then the vectors (1, v_i) span R x R^d.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * affine_of_span : Let v be a finite family of points of R^d. If the vectors (1, v_i) span R x R^d, then the affine span of the points v_i is R^d.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Good.face : Let w be a finite family of points of R^d, let F_f be sets of indices and q_f linear forms on R x R^d, f in a finite set, and assume the condition Good: q_f(1, w_j) >= 0 for all f, j, with equality if and only if j is in F_f; and there is an open convex set U in R^d that contains all w_j, such that each y in U with q_f(1, y) >= 0 for all f is in the convex hull of the w_j. Then for each non-empty set Z of indices: Z is a face of w if and only if Z is the set of all k that are in F_f for every f with Z contained in F_f. (If no F_f contains Z, this set is the set of all indices.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * gen : Let x be a finite family of vectors that spans a real vector space E of finite dimension, and let y be in E. Assume f(y) >= 0 for each linear form f on E with f(x_i) >= 0 for all i for which the span of {x_i : f(x_i) = 0} has dimension dim E - 1. Then h(y) >= 0 for each linear form h on E with h(x_i) >= 0 for all i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * finrank_Eh : For every natural number d the real vector space R x R^d has dimension d + 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * form_unique : Let W be a linear subspace of R x R^d of dimension d, and let f and g be linear forms on R x R^d that are 0 on W, with f not 0. Then g = c*f for some real number c.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * zero_on_span : Let v be a family of points of R^d, Z a set of indices and f a linear form on R x R^d with f(1, v_i) = 0 for all i in Z. Then f is 0 on the span of the vectors (1, v_i), i in Z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Fct.ne_univ : Let v be a family of points of R^d for which the vectors (1, v_i) span R x R^d, and let Z be a face of v for which the vectors (1, v_i), i in Z, span a space of dimension d. Then Z is not the set of all indices.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Fct.isFacet : Let v be a family of points of R^d for which the vectors (1, v_i) span R x R^d, and let Z be a face of v for which the vectors (1, v_i), i in Z, span a space of dimension d. Then Z is a facet: Z is a face, it is not the set of all indices, and each face that contains Z is Z or the set of all indices.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * facets_cut : Let v be a finite family of points of R^d for which the vectors (1, v_i) span R x R^d. For each face Z of v whose vectors (1, v_i), i in Z, span a space of dimension d let h_Z be a linear form with h_Z(1, v_i) >= 0 for all i and Z = {i : h_Z(1, v_i) = 0}. If y in R^d has h_Z(1, y) >= 0 for all these Z, then y is in the convex hull of the points v_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * isFacet_iff : Let v be a finite family of points of R^d that is a polytope (the points span R^d affinely and are convexly independent), and let Z be a set of indices. Then Z is a facet (a face that is not the set of all indices and that is contained in no face other than Z and the set of all indices) if and only if Z is a face and the vectors (1, v_i), i in Z, span a space of dimension d. (For d = 0 the empty set is the facet.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * no_three : Let v be a finite convexly independent family of points of R^d, and let a, b, c be three different indices. Then (1, v_c) is not of the form s*(1, v_a) + t*(1, v_b) with real numbers s, t.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

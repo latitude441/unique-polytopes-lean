@@ -8,8 +8,6 @@ public import UniquePolytopes.Remarks.FirstOrderFlexCount
 public import UniquePolytopes.Remarks.HolomorphicNormalization
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # A product of ab plane nodes in the complex solutions near P(a,b)
@@ -655,4 +653,3 @@ end
 
 end UniquePolytopes.Strength
 
-#print axioms UniquePolytopes.Strength.nodes

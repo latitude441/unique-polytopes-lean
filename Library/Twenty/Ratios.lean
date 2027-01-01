@@ -7,12 +7,10 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Twenty.Ratios: the scalar part of the uniqueness of the type R20.
-SOURCE: a longer proof in words that is not in this repository, sections "Coefficient equations" (8) to (10) and "Four ratios and exclusion".
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), sections "Coefficient equations" (8) to (10) and "Four ratios and exclusion".
 HAND PROOF. (a) `key`: the coefficient equations of the vertex V give m = - n r2 r1, n r2 (x2 - 1 + r0 r1) = 1, r2 + t3 = (t0 - 1)(x2 - 1) r2 and
 z0 y1 = n (z3 x2 + t3 (x2 - 1)). (b) `twelve`: put a = r3 t3 / t0, b = r0 t0 / t1, c = r1 t1 / t2, f = r2 t2 / t3. Then x0 = t0 (1 + a), and so on.
 (a) gives t0 f F = t2 b E with F = 1 + c + b c (1 + a), E = 1 + a + a f (1 + c), and then 1 + f + f c = b c (1 + a + a f).

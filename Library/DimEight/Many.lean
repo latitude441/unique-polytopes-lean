@@ -7,8 +7,6 @@ module
 public import Library.DimEight.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -31,17 +29,17 @@ nonprop. Suppose that a and b are different. Take a linear form H with H(x_a) = 
 
 === STATEMENTS
 * affine_of_homog' : Let I be a finite index set, E a finite-dimensional real vector space of dimension d + 1, and x : I -> E a family with HPoly x and HPU x. Then there are a family v : I -> R^d, a linear isomorphism Theta : R x R^d -> E and real numbers t_i with t_i > 0 and x_i = t_i Theta(1, v_i) for all i, such that v is a d-polytope (IsPolytope) and v is projectively unique (ProjectivelyUnique).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * CombEquiv.refl : For every index set I, every d and every family v : I -> R^d (no assumption on v), CombEquiv v v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * CombEquiv.symm : For families v : I -> R^d and w : J -> R^d: if CombEquiv v w, then CombEquiv w v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * CombEquiv.trans : For families v : I -> R^d, w : J -> R^d and u : L -> R^d: if CombEquiv v w and CombEquiv w u, then CombEquiv v u.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * classes : Let A be a finite set and R a relation on A that is reflexive, symmetric and transitive (three hypotheses). Let B > 0 be a natural number such that for each a in A the set of the b with R a b has at most B elements, and let K be a natural number with K B <= |A|. Then there is a map phi : {0,...,K-1} -> A such that R (phi t) (phi t') is false for all t, t' with t not equal to t'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * nonprop : Let x : I -> E be a family with HPoly x in a real vector space E, let a, b be indices and s > 0, t > 0 real numbers with s x_a = t x_b. Then a = b.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

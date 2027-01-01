@@ -7,8 +7,6 @@ module
 public import Library.CapsAllDims.Base
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,13 +34,13 @@ Every label is pr_l(b) for some pair l and some b (pr_surj, which uses m >= 1). 
 
 === STATEMENTS
 * nz : Let n >= 7 and u = th/2 with th = 2 pi / n. Then sin(2u) is not 0 and cos u is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ind3 : Let n >= 7 and let a, b, c be real numbers with a VE_0 + b VE_1 + c VE_2 = 0 in R^5. Then a = 0, b = 0 and c = 0. Here VE_i = (cos(ang i + th/2), sin(ang i + th/2), 0, 0, cos(th/2)) and th = 2 pi / n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * scale : Let n >= 7, let g and g' be linear maps from R^5 to a real vector space E, g' injective, and let r be a function from the residues modulo n to the positive real numbers with g(VE_i) = r(i) g'(VE_i) for all residues i. Then there is a real rho > 0 with g(y) = rho g'(y) for all y in R^5 whose coordinates 2 and 3 are 0 (coordinates are counted from 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * glue_pairs : Let n >= 7 and m >= 1, let E be a real vector space, let x assign a vector of E to each label of a forced vector of Sp(m+1), let g_l : R^5 -> E (l = 0, ..., m-1) be injective linear maps and c_l(a) real numbers, for l and for a in V4, with c_l(a) > 0 and x(pr_l(a)) = c_l(a) g_l(g4(a)) for all l and a. Then there are a linear map G : Sp(m+1) -> E and a function C on the labels with C(a) > 0 and x(a) = C(a) G(bs(a)) for every label a, where bs(a) is the forced vector with the label a. (The statement does not say that G is injective.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -286,4 +284,3 @@ theorem glue_pairs {n : ℕ} [NeZero n] {E : Type} [AddCommGroup E] [Module ℝ 
 
 end PT4.Dim
 
-#print axioms PT4.Dim.glue_pairs

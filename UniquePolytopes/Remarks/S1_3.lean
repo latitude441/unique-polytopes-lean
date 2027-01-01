@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -32,7 +30,7 @@ Projectively unique polytopes. By part (b) of the remark, which is proved in thi
 
 === STATEMENTS
 * remark_1_3_comparison : Suppose the two published bounds below. (1) The number d(floor(d/2) - 1) is 4, 5, 12, 14, 24, 27 for d = 4, .., 9. It is d(d-2)/2 for even d and d(d-3)/2 for odd d, and it is larger than d - 3 for each d >= 4. (2) Let d >= 4 and eps > 0. For all sufficiently large N the number of the types without labels of d-polytopes with N vertices is at least N^((d-3-eps)N) and at most N^((d^2+eps)N); the number of the types without labels of projectively unique d-polytopes with N vertices is at least N^((d(floor(d/2)-1)-eps)N) and at most the number of all types.
-  Reader verdict: WEAKER. Missing: part (a) of the remark and the step "each type has at most N! labellings"; both are in S1_3b. Part (b) and the comparison of the exponents are there. The lower bound for the labelled types is a cited hypothesis, as in the print. The upper bound is not in the print. The hypothesis Alon_Theorem_5_1 is a hypothesis of the whole theorem, also of the lower bound, and the print does not use it; `lower_bound_all_types` in `AllTypesLowerBound.lean` has the lower bound without it.
+  AI reader verdict: WEAKER. Missing: part (a) of the remark and the step "each type has at most N! labellings"; both are in S1_3b. Part (b) and the comparison of the exponents are there. The lower bound for the labelled types is a cited hypothesis, as in the print. The upper bound is not in the print. The hypothesis Alon_Theorem_5_1 is a hypothesis of the whole theorem, also of the lower bound, and the print does not use it; `lower_bound_all_types` in `AllTypesLowerBound.lean` has the lower bound without it.
 
 Published theorems that enter as hypotheses.
 * PadrolPhilippeSantos_Theorem_1_1 : A. Padrol, E. Philippe, F. Santos, Many regular triangulations and many polytopes, Math. Ann. 389 (2024), 745-763, Theorem 1.1 (arXiv 2207.01985). For each fixed d > 3 and delta > 0 there are at least (N!)^(d-2-delta) labelled types of d-polytopes with N vertices, for all sufficiently large N. The statement was compared with the arXiv version.

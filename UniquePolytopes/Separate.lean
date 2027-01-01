@@ -8,8 +8,6 @@ public import UniquePolytopes.Remarks.FieldCountFour
 public import UniquePolytopes.Remarks.CountFour
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Many types over each real number field, and Theorem 1.2

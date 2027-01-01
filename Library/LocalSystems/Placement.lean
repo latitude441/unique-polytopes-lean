@@ -8,8 +8,6 @@ public import Library.LocalSystems.Caps
 public import Library.LocalSystems.LocalCorrespondence
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # The choice of the rows
 

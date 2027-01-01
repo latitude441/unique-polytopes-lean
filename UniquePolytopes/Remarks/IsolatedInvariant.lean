@@ -8,8 +8,6 @@ public import Library.FlagInequality.Main
 public import Library.Universal.Imp
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Section 12, after Definition 12.1: isolated over the complex numbers does not change under a projective image.
@@ -174,4 +172,3 @@ theorem isolated_of_proj (h : PU6.IsProjIso v w σ) (hv : ComplexIsolated v) : C
 
 end
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.isolated_of_proj

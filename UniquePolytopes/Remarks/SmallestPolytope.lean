@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Remarks.SmallestFamilyMember
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # P(1,1) is the smallest polytope P(a,b) with a, b ≥ 1, as a statement about polytopes

@@ -8,8 +8,6 @@ public import Library.AllDims.Base
 public import Library.CapsPyramids.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,9 +27,9 @@ lem_pyramid_b. Call a vertex a free if for any two sets Z and Z' of vertices tha
 
 === STATEMENTS
 * lem_pyramid_a : Let v be a finite family of points of R^d, d any natural number (d = 0 and d = 1 included; the paper has d >= 2), that is the vertex family of a d-dimensional polytope and is projectively unique: for each polytope w in R^d and each bijection of the vertices that is an isomorphism of the face lattices, a linear bijection of R x R^d carries each (1, v_i) to a positive multiple of (1, w) at the vertex of the same name. Let w be any pyramid over v (an injective affine map from R^d to R^(d+1) carries v to the base of w, and the apex is not in its image). Then w is the vertex family of a (d+1)-dimensional polytope, and w is projectively unique.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lem_pyramid_b : Let v and v' be families of points of R^d (over any two index sets, d any natural number), w a pyramid over v and w' a pyramid over v'. If a bijection of the vertices of w and w' carries faces to faces in both directions, then there is such a bijection for v and v'. It is not assumed that v and v' are polytopes or that they are finite.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! Lemma 2.1 (lem:pyramid) of the paper "Projectively unique polytopes in every dimension at least four: their number and their fields of realization"

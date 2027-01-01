@@ -7,8 +7,6 @@ module
 public import Library.TwentyOne.Closure
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,19 +27,19 @@ g0 to g4. For the lists G0, ..., G4 all scalars s_a cancel, and one factor remai
 
 === STATEMENTS
 * r0 : The check `run` returns true for the lists KN (18 objects) and NZ (11 factors), the list of events L0, and the start with 13 known objects and 0 known factors.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * r1 : The check `run` returns true for the lists KN and NZ, the list of events L1, and the start with 16 known objects and 6 known factors.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * g0 : The sign check `sgn` for KN and NZ with 18 known objects and 11 known factors accepts the list G0, and its result is the list [105] with the sign bit false: the odd part of the product is factor 5 of NZ (numbered from 0), and it is positive.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * g1 : The sign check `sgn` for KN and NZ with 18 known objects and 11 known factors accepts the list G1, and its result is the list [104] with the sign bit true: the odd part of the product is factor 4 of NZ, and it is negative.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * g2 : The sign check `sgn` for KN and NZ with 18 known objects and 11 known factors accepts the list G2, and its result is the list [109] with the sign bit true: the odd part of the product is factor 9 of NZ, and it is negative.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * g3 : The sign check `sgn` for KN and NZ with 18 known objects and 11 known factors accepts the list G3, and its result is the list [110] with the sign bit false: the odd part of the product is factor 10 of NZ, and it is positive.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * g4 : The sign check `sgn` for KN and NZ with 18 known objects and 11 known factors accepts the list G4, and its result is the list [108] with the sign bit false: the odd part of the product is factor 8 of NZ, and it is positive.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4
@@ -49,6 +47,7 @@ namespace T21
 open H
 namespace Rw
 set_option maxRecDepth 1000000
+-- No time limit in this file: the kernel evaluates long certificates of polynomial identities.
 set_option maxHeartbeats 0
 def KN : List (Nat × HV) := [(0, H% "0", H% "0", H% "0", H% "0", H% "1"),
   (1, H% "1", H% "0", H% "0", H% "0", H% "0"),
@@ -110,4 +109,3 @@ theorem g4 : sgn KN NZ 18 11 G4 = some ([108], false) := by decide +kernel
 end Rw
 end T21
 end PT4
-#print axioms PT4.T21.Rw.r0

@@ -8,8 +8,6 @@ public import Library.GridLayout.Definitions
 public import Library.NumberFields.Reduct
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -35,11 +33,11 @@ polygon_of_Poly. The condition Poly uses residues modulo n as indices and the pa
 
 === STATEMENTS
 * ConvexPolygon.inj : Let n >= 3 and let p_0, ..., p_(n-1) in R^2 satisfy ConvexPolygon: for each t < n there are real a, b, c such that for all s < n, a + b (p_s)_1 + c (p_s)_2 >= 0, with equality if and only if s = t or s = (t + 1) mod n. If i, j < n and p_i = p_j, then i = j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * positive : Let x_0 < ... < x_(n-1) be real numbers and alpha a function from R to R^2 such that the points alpha(x_0), ..., alpha(x_(n-1)) satisfy ConvexPolygon. Let k be a real number and t0, t1, t2 < n with x_(t0) = k, x_(t1) = k + 1, x_(t2) = k + 2, alpha(k) = (k, k^2), alpha(k+1) = (k+1, (k+1)^2) and alpha(k+2) = (k+2, (k+2)^2). Then for all i < j < l < n, det3(alpha(x_i), alpha(x_j), alpha(x_l)) > 0, where det3(p, q, r) = (q1 - p1)(r2 - p2) - (q2 - p2)(r1 - p1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * polygon_of_Poly : Let n >= 1 and let a be a family of points of R^2 indexed by the residues modulo n such that for each residue i there are real u, v, w with u + v (a_t)_1 + w (a_t)_2 >= 0 for all residues t, with equality if and only if t = i or t = i + 1. Then the points a_0, ..., a_(n-1) satisfy ConvexPolygon: for each t < n there are real numbers u, v, w such that for all s < n the value u + v (a_s)_1 + w (a_s)_2 is >= 0, and it is 0 if and only if s = t or s = (t + 1) mod n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

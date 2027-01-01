@@ -7,8 +7,6 @@ module
 public import Library.NumberFields.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -38,29 +36,29 @@ Notes on the statements. Statements on `col` for every finite X with 0 < x < N1,
 
 === STATEMENTS
 * len : Assume Good N1 X (each x in the finite set X satisfies 0 < x < N1 and is not an integer). The increasing list of the elements of X together with the integers 0, ..., N1 + 100 has the length N1 + |X| + 101.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col_eq : Assume Good N1 X and t < N1 + |X| + 101. Then col(t) is the entry number t, counted from 0, of the increasing list of the columns.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col_mono : Assume Good N1 X. If t < t' and t' < N1 + |X| + 101, then col(t) < col(t').
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col_mem : Assume Good N1 X and t < N1 + |X| + 101. Then col(t) is in X or is an integer k with 0 <= k <= N1 + 100.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col_surj : Assume Good N1 X. If a real number x is in X or is an integer from 0 to N1 + 100, then there is a t < N1 + |X| + 101 with col(t) = x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col_lt_iff : Assume Good N1 X and t, t' < N1 + |X| + 101. Then col(t) < col(t') if and only if t < t'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col_inj : Assume Good N1 X and t, t' < N1 + |X| + 101. If col(t) = col(t'), then t = t'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col_big : Assume Good N1 X and let q be a natural number with q <= 100. Then col(N1 + |X| + q) = N1 + q.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lt_iff_xi : For each real x and each integer i: x < i if and only if xi(x) < 2i, where xi(x) = 2 floor(x) if x is an integer and 2 floor(x) + 1 otherwise.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * le_iff_xi : For each real x and each integer i: x <= i if and only if xi(x) <= 2i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * xi_int : For each integer k: xi(k) = 2k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col_cases : Assume Good N1 X and t < N1 + |X| + 101. Then either t < N1 + |X| and xi(col(t)) < 2 N1, or t >= N1 + |X|, xi(col(t)) = 2 (t - |X|) and col(t) = t - |X|, with the differences taken in the integers and in the real numbers.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * big_int : a column that is >= N1 is an integer
 -/
 

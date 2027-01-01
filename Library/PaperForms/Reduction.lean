@@ -8,8 +8,6 @@ public import Library.PaperForms.Polygon
 public import Library.GridForms.Reduction
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,9 +27,9 @@ Now let psi, o, alpha, beta be any family of cell forms with a centre. V meets U
 
 === STATEMENTS
 * pol8 : Let n, m >= 5, let the grid x, z with the set CC of ellipse functions satisfy G2, G3 and G4, let p be a polytope model over the grid (IsModel), q a polytope with any name type, s a combinatorial isomorphism from p to q, psi a family of forms on R x R^4 (one for each cell) with the sign property at the open cells, and o, alpha, beta a centre of psi (o in V and U; alpha_t(o) = beta_r(o) = 1; psi_(t,r) restricts to alpha_t on V and beta_r on U at open cells). Then the vectors of the column vertices in V with o and alpha have the property Pol modulo n (dim V = 3; alpha_t(o) = 1; alpha_t(v_i) >= 0, and = 0 iff t = i or t = i+1), and the vectors of the row vertices in U with o and beta have it modulo m.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * prop_reduction : Let n, m >= 5, x strictly increasing on indices below n and z below m, CC a set of ellipse functions that are caps (positive coefficients), with the grid conditions G2, G3, G4 (G1 is not assumed). Let p be any polytope over this grid (IsModel), q a polytope with any name type and s a combinatorial isomorphism from p to q. V, U are the spans of the vectors (1,q) of the column and row vertices. (a) dim V = dim U = 3 and V meets U in span{o} for some o not 0. (b) Forms with the sign property at open cells exist; for each such family phi there are factors c_(t,r) > 0, o, alpha, beta such that c phi has the sign property and restricts to alpha_t on V and beta_r on U with values 1 at o. For each family psi, o, alpha, beta of this kind: V meets U in span{o}; the alpha_t are injective, lie in {f(o) = 1}, are exactly the extreme points of their convex hull, for each s some linear function is >= 0 on them and 0 exactly at alpha_s, alpha_(s+1), and the others are strictly on one side of the line through alpha_s, alpha_(s+1); the same for beta; each w in R x R^4 is y + y' with y in V, y' in U; and psi_(t,r)(y + y') = alpha_t(y) + beta_r(y') at open cells. (c) If there are injective affine maps from R^2 onto {f(o) = 1} in the duals of V and U with (x_t, x_t^2) -> alpha_t and (z_r, z_r^2) -> beta_r for all t and r, there is a linear isomorphism G from R x R^4 to R^5 such that the function 1, x, x^2, z, z^2 with coefficients G(y) has the value psi_(t,r)(y) at (x_t, z_r) for all y and all open cells, and G sends (1,q) of each column vertex, each row vertex, and each rigid cap whose rim cells are all open to a positive multiple of the standard vector of the same name.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-!
@@ -195,4 +193,3 @@ end
 
 end PaperU
 
-#print axioms PaperU.prop_reduction

@@ -7,8 +7,6 @@ module
 public import Library.NumberFields.Layout
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -50,39 +48,39 @@ Notes on the statements. `Sys` is weaker than `ArithSys`: the holes of C may mee
 
 === STATEMENTS
 * c1_box : Let the system conditions hold. If C_i(col(t), r) <= 0 for natural numbers t and r, then col(t) < N1 and r < M1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mix : Let the system conditions hold, let t < n and r be natural numbers. It is not possible that a cap C_i of the first kind and a cap of C0 are both <= 0 at (col(t), r).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * disj0 : Let the system conditions hold, let t < n and r be natural numbers, and let d, d' be (admissible names of) caps of C0. If d < 0 and d' <= 0 at (col(t), r), then d = d'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rim_ok : Let the system conditions hold. Each rim cell (t, r), t modulo n and r modulo m, of a cap of any of the two kinds is open: all caps of the two kinds are >= 0 there.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ok_free : Let the system conditions hold, t < n, r < m, and N1 + |X| <= t or M1 <= r. If the cell (t, r) is in the hole of no cap name of C0 (in the sense of the explicit description of the holes), then it is open.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ok1' : Let the system conditions hold, 96 <= q <= 98, z < M1 or M1 + 34 < z, and z < m. Then the cell with the column index N1 + q + |X| and the row z is open.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ok2' : Let the system conditions hold and M1 <= z <= M1 + 36. If z is even and q is 0, 3 or 4, or if z is odd and q is 0, 1 or 2, then the cell with the column index N1 + q + |X| and the row z is open.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * row_free : Let the system conditions hold. For each row r and all column indices a, b there is a t different from a and b such that (t, r) is open.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col_free : Let the system conditions hold. For each column index t and all rows a, b there is an r different from a and b such that (t, r) is open.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * connected : Let the system conditions hold. The pattern of the open cells is connected in the sense of the imported definition: if a(t) and b(r) are labellings of the column indices and of the rows with values in {-1, 0, 1}, and a(t) = b(r) at each open cell (t, r), then all a(t) and all b(r) are one and the same value.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * off : Let the system conditions hold. For each cap c of any of the two kinds there is an open cell that is not in the rim of c.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dom_row : Let the system conditions hold, let s be 0, 1 or 2 and 1 <= z <= M1 + 99. Put a = p(z) + 1 + 4s + 2(z mod 2) + |X| (a column index), where p(z) = N1 + 60 if M1 + 57 <= z <= M1 + 97 and p(z) = N1 otherwise. Then the row domino with the number s in the row z has the domino property at the place a in the row z: the four cells in the columns a, a + 1 and the rows z - 1, z + 1 are open and in its rim, and there is one more open cell in its rim that is in the row z and in a column different from a and a + 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dom_col : Let the system conditions hold, let s be 0, 1 or 2 and 1 <= t <= N1 + |X| + 99. Put a = p'(t) + 1 + 4s + 2(t mod 2), where p'(t) = M1 + 60 if N1 + |X| <= t + 3 and t <= N1 + |X| + 37, and p'(t) = M1 otherwise. Then the column domino with the number s in the column with the index t has the domino property at the place a, with rows and columns exchanged: the four cells in the rows a, a + 1 and the column indices t - 1, t + 1 are open and in its rim, and there is one more open cell in its rim that is in the column t and in a row different from a and a + 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * three_row : Let the system conditions hold and let r be a row with 1 <= r <= M1 + 99. There are three caps with the domino property in the row r, at three places of which no two are equal or cyclic neighbours.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * three_col : Let the system conditions hold and let t be a column index with 1 <= t <= N1 + |X| + 99. There are three caps with the domino property in the column t (rows and columns exchanged), at three places of which no two are equal or cyclic neighbours.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * kernel : Let the system conditions hold, and let c be a cap of C0 or a cap C_i with i in K. If e in R^5 satisfies e_0 + e_1 x + e_2 x^2 + e_3 z + e_4 z^2 = 0 at all rim cells of c, then e = k (l c^2 + u d^2 - q, -2lc, l, -2ud, u) for some real k; the second factor is the vector of the coefficients of c.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * layout : Let the system conditions hold. Then the following list holds. The function col is strictly increasing on 0, .., n - 1, and its values are exactly the columns. Every rim cell is open. For each cap there is an open cell outside its rim. The statements of row_free and col_free hold. For all rows except three cyclically consecutive ones, and for all columns except three consecutive ones, there are three domino caps as in three_row and three_col. The pattern is connected as in connected. The statement of kernel holds for the caps of C0 and for the C_i with i in K. A cell in a column of {0, .., N1} or X and in a row r <= M1 is open if all C_i are >= 0 there. There are caps with given zeros (points (x, z) with integer coordinates), as follows. For each integer 1 <= i <= N1 + 98 there is an integer 1 <= j <= M1 + 99 such that some cap is 0 at (i, j +- 1), (i + 1, j +- 1), (i - 1, j), (i + 2, j). For each integer 2 <= i <= N1 + 98 there is an integer 1 <= j <= M1 + 99 such that some cap is 0 at (i - 1, j +- 1), (i + 1, j +- 1), (i - 2, j), (i + 2, j). The same two claims hold with the two coordinates exchanged and N1, M1 exchanged. Some cap is 0 at the ten points (c, d +- 8), (c + 1, d +- 7), (c - 1, d +- 7), (c + 2, d +- 2), (c - 2, d +- 2) for (c, d) = (N1 + 40, M1 + 45). Some cap is 0 at the ten points (c, d +- 8), (c + 2, d +- 7), (c - 2, d +- 7), (c + 4, d +- 2), (c - 4, d +- 2) for (c, d) = (N1 + 48, M1 + 45). Some cap is 0 at the ten points (c +- 8, d), (c + 7, d +- 1), (c - 7, d +- 1), (c + 2, d +- 2), (c - 2, d +- 2) for (c, d) = (N1 + 47, M1 + 56).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys, Lay1 : Let C be a family of functions la (x-c)^2 + mu (z-d)^2 - rho with la, mu > 0 on the columns {0,..,N1} + X and the rows 0,..,M1 with: each is positive for x >= N1 and for z >= M1; at a cell where one is 0 no other one is negative; each member of a chosen part K is known from its zero cells up to a factor (Sys). The holes may meet, and a member that is not in K may have no zero cell. Then C together with the host caps C0 has the facts of Lay1: each rim cell is valid; each row and column has valid cells off any two given places; each row and column, with at most three consecutive exceptions, has three domino caps; the valid cells are connected; each cap of C0 and of K is known from its rim; the caps D, X, D', X', L1, L2, L3 of the host are there (layout).
 -/
 

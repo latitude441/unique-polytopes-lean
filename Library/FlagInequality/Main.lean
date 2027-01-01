@@ -8,8 +8,6 @@ public import Library.FinitelyManyFacets.Main
 public import Library.FlagInequality.Core
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -35,17 +33,17 @@ Objects. A d-polytope is given by the list v of its vertices in R^d: the points 
 
 === STATEMENTS
 * forms_separate : Let v be a finite family of points of R^d such that the vectors (1, v_i) span R x R^d. For each facet F (a face, given as a vertex set, whose vectors (1, v_i) span a space of dimension d) let h_F be a linear form whose zeros among the vectors (1, v_i) are exactly those with i in F. If y satisfies h_F(y) = 0 for every F, then y = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * connected_of_not_pyramid : Let v be a finite family that lists the vertices of a 4-dimensional polytope in R^4, and let v not be a pyramid (there is no vertex i such that the set of all vertices except i is a facet). Let G be any simple graph on the disjoint union of the vertices and the facets in which a vertex i and a facet F are adjacent whenever i is not on F. Then G is connected.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cf_cx : For points v_i of R^d, a real number b, a in R^d and an index i: the dot product of the complex vectors (b, a) and (1, v_i) is the real number b + sum_k a_k v_(i,k), read as a complex number.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ComplexUnique.isolated : Let v be a finite family of points of R^d that is projectively unique over C: there are real affine forms of the facets (>= 0 at all v_i, and 0 exactly on the facet) such that all complex vectors x'_i and forms a'_F with a'_F(x'_i) = 0 exactly for i on F are equivalent to the vectors (1, v_i) and these forms. Then v is isolated over C: there are such facet forms and a complex polynomial h in the coordinates of vectors and forms, not 0 at the vectors (1, v_i) and these forms, such that all complex x', a' with a'_F(x'_i) = 0 for i on F and h(x', a') not 0 are equivalent to them. (Equivalent: x'_i = c_i g(x_i) and a'_F(g y) = d_F a_F(y) for one linear bijection g of C^(d+1) and nonzero complex numbers c_i, d_F.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * span_cx : Let v be a finite family of points of R^d such that the real vectors (1, v_i) span R x R^d over R. Then the complex vectors (1, v_i) span C^(d+1) over C.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * flag_inequality : Let v be a finite family that lists the vertices of a 4-dimensional polytope in R^4, let v not be a pyramid, and let v be isolated over C in the sense given at ComplexUnique.isolated. Then 4 (number of vertices + number of facets) <= (number of pairs of a facet and a vertex on it) + 24. Projective uniqueness is not assumed.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

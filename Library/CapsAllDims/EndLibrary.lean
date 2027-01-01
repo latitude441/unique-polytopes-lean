@@ -7,8 +7,6 @@ module
 public import Library.CapsAllDims.Base
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -32,15 +30,15 @@ last_step. Let S and E' be real vector spaces, T_s (s in an index set) linear fo
 
 === STATEMENTS
 * finrank_Sp : For each natural number k, the real vector space S_k = (R^2)^k x R has dimension 2k + 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * two_planes : Let i and j be different places in {0, ..., k-1}, a and b residues modulo n, r and s real numbers and y in S_k with y = r p(i,a) and y = s p(j,b), where p(l,j) is the vertex j of the polygon in the plane l (with the height cos(pi/n) as last coordinate). Then y = 0. Here n is any natural number that is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * form_eq : Let n >= 7, t a cell (a k-tuple of residues modulo n) and phi a linear form on S_k with phi(p(l,t_l)) = 0 and phi(p(l,t_l - 1)) = 0 for each place l. Then phi(y) = phi(ctr) T_t(y) for each y in S_k, where ctr = (0; 1) and T_t(y) = h - sum over l of (cos(t_l theta) y_(l,0) + sin(t_l theta) y_(l,1)), theta = 2 pi / n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * form_pos : Let n >= 7, t a cell and phi a linear form on S_k such that for each place l and each residue j: phi(p(l,j)) >= 0, and phi(p(l,j)) = 0 if and only if T_t(p(l,j)) = 0. Let there be at least one place i (so k >= 1). Then phi(ctr) > 0, and phi(y) = phi(ctr) T_t(y) for each y in S_k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * last_step : Let S and E' be real vector spaces (no condition on the dimension), T_s linear forms on S for s in an index set, a subset of valid indices, and X_a vectors of S for a in a second index set. Assume: (1) for each a and y in S: if T_s(y) = 0 for each valid s with T_s(X_a) = 0, then y is a real multiple of X_a; (2) T_s(X_a) >= 0 for valid s and all a; (3) for each a there is a valid s with T_s(X_a) not 0. Let Theta be a linear isomorphism from S to E', let F_s be linear forms on E' and mu_s real numbers with mu_s > 0 and F_s(Theta(y)) = mu_s T_s(y) for valid s and all y. Let x'_a be vectors of E' with F_s(x'_a) >= 0 and (F_s(x'_a) = 0 if and only if T_s(X_a) = 0) for valid s and all a. Then there are real numbers c_a with c_a > 0 and x'_a = c_a Theta(X_a) for all a.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -178,7 +176,3 @@ theorem last_step {S E' Λ V : Type} [AddCommGroup S] [Module ℝ S] [AddCommGro
 
 end PT4.Dim
 
-#print axioms PT4.Dim.form_pos
-#print axioms PT4.Dim.last_step
-#print axioms PT4.Dim.two_planes
-#print axioms PT4.Dim.finrank_Sp

@@ -7,12 +7,10 @@ module
 public import Library.Nineteen.Equations
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Signs: the signs of the new quantities: Theta > 1, x > I > J > 0, x < 2.
-SOURCE: a longer proof in words that is not in this repository, "Two evaluations at vertex 4 and the sign of x - I".
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), "Two evaluations at vertex 4 and the sign of x - I".
 HAND PROOF. Put S1 = d Lam mu (mu yo (1 + a E + A e B) + a mu E). Formula (16) says Theta w S1 = (1 + eta mu lm) T0 mu yo. The bounds Lam (R + mu) < 1, y mu Lam <= x (1 - mu), x E < 1, e B < P and
 d < R give S1 < T0 mu yo. If Theta <= 1, then with w < 1 the left side is at most S1, a contradiction; so Theta > 1. Then (x - I) P is a product of Theta - 1 and positive quantities, so x > I.
 Formula (18) with J < I < 1 gives x (x - 1) < (1 + x) y P, and x y P < 1, so x^2 (x - 1) < 1 + x, which is false for x >= 2.

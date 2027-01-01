@@ -9,8 +9,6 @@ public import UniquePolytopes.Statements
 public import UniquePolytopes.Remarks.LeastField
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The main theorems of the short paper
@@ -58,9 +56,11 @@ types of projectively unique `4`-polytopes `P` with the following property: for 
 theorem theorem_1_2 (K : Subfield ℝ) (hK : FiniteDimensional ℚ K) :
     InfinitelyManyTypes (d := 4) fun v => ProjectivelyUnique v ∧ ∀ L : Subfield ℝ, HasRealizationOver v L ↔ K ≤ L := UniquePolytopes.thm_field K hK
 
-/-- **Theorem 1.3.** For each integer `k ≥ 0` there is a projectively unique `4`-polytope that is not a pyramid and has
-`f_03 + k < 4 (f_0 + f_3)`. For each real constant `C` (the inequality (1.1) of the paper has `C = 24`) the inequality `f_03 ≥ 4 (f_0 + f_3) - C`
-fails for infinitely many types of projectively unique `4`-polytopes that are not pyramids. -/
+/-- **Theorem 1.3.** Let `f_0` and `f_3` be the numbers of vertices and of facets of a `4`-polytope, and let `f_03` be the number of pairs of a facet
+and a vertex on it. A count of variables and equations suggests `f_03 ≥ 4 (f_0 + f_3) - 24` for projectively unique `4`-polytopes that are not
+pyramids; this is the inequality (1.1) of the paper. It is false, with any constant: for each integer `k ≥ 0` there is a projectively unique
+`4`-polytope that is not a pyramid and has `f_03 + k < 4 (f_0 + f_3)`, and for each real constant `C` the inequality
+`f_03 ≥ 4 (f_0 + f_3) - C` fails for infinitely many types of projectively unique `4`-polytopes that are not pyramids. -/
 theorem theorem_1_3 :
     (∀ k : ℕ, ∃ (ι : Type) (_ : Fintype ι) (v : ι → Fin 4 → ℝ), IsPolytope v ∧ ProjectivelyUnique v ∧ ¬ IsPyramid v ∧
         f03 v + k < 4 * (f0 v + f3 v)) ∧
@@ -76,7 +76,8 @@ theorem theorem_1_3 :
 
 /-- **Theorem 3.4.** Let `n ≥ 42` be prime to `5`, and let `T` be an allowed set of cells. Then `P_{n,T}` has exactly `8n + |T|` vertices and is
 projectively unique: the points are the vertices of their convex hull, there are `8n + |T|` of them, and the polytope that they form is
-projectively unique. -/
+projectively unique. The `8n` vertices are the `2n` of the two polygons and `6n` caps. Theorem 1.1 in dimension four comes from these polytopes
+with `n ≥ 48`, so `8n ≥ 384`; each higher dimension adds a pyramid, and so one vertex. -/
 theorem theorem_3_4 (n : ℕ) (hn : 42 ≤ n) (h5 : n.Coprime 5) (T : Finset (ZMod n × ZMod n)) (hT : Allowed T) :
     (convexHull ℝ (points T)).extremePoints ℝ = points T ∧ (points T).ncard = 8 * n + T.card ∧
       ∃ (ι : Type) (_ : Fintype ι) (p : ι → Fin 4 → ℝ), Set.range p = points T ∧ IsPolytope p ∧ ProjectivelyUnique p := by

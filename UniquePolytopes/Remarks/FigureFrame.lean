@@ -7,8 +7,6 @@ module
 public import Library.PaperForms.SixCaps
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Figure 12.3: the clauses of the caption that hold in the whole frame.
@@ -85,4 +83,3 @@ theorem figure_12_1_frame :
     exact ⟨rfl, by linarith, rfl⟩
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.figure_12_1_frame

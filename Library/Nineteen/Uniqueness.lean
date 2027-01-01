@@ -8,12 +8,10 @@ public import Library.Nineteen.Coordinates
 public import Library.Nineteen.OneSolution
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Uniqueness: two configurations with the table R19 differ by a linear isomorphism and positive factors.
-SOURCE: a longer proof in words that is not in this repository, "Why the parameters are forced", "Global uniqueness", "Recovery". Written by a script.
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), "Why the parameters are forced", "Global uniqueness", "Recovery". Written by a script.
 HAND PROOF. `frame19`: the quadrangles 3 8 7 0 and 2 8 16 10 give a basis 0, 10, 8, 7, 16 and factors, so that the points 7, 8, 10, 16, 0, 2, 3 are in the standard position; the other
 points are scaled to t = 1, and 1, 6 to Z - N = 1, Z = 1. `geo` gives nine parameters with (1)-(9). `geo_sy` gives a solution of the bounded system; it has one solution only (`Sy.uniq`),
 and the nine parameters are functions of it (`rec9`). The rows are functions of the nine parameters (`Geo.det`, `rows_eq`).

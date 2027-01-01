@@ -10,8 +10,6 @@ public import Library.Restriction.Defs
 public import Library.AlgebraicReal.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -39,11 +37,11 @@ printed_Pab. This joins exists_IsPab, IsPab.isModel, prop_acnunique_P and prop_a
 
 === STATEMENTS
 * f3_fct : Let iota be a finite index set and let v be a family of points of R^4 that is a polytope with these vertices. Then the number of the faces Z for which the vectors (1, v_i), i in Z, span a space of dimension 4 is equal to the number of the facets, where a facet is a maximal proper face; and the number of the pairs (Z, i) with Z such a face and i in Z is equal to the number of the pairs (facet, vertex on it) for facets as maximal proper faces.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * IsPab.isModel : For all natural numbers a, b and each family P of points of R^4 with the names of the polytope P_{a,b}: if IsPab a b P holds (a linear bijection from the space of dimension 5 of the functions to R x R^4 has the first coordinate H and carries each F_y to H(F_y)*(1, P_y)), then IsModelP a b P holds: P is a polytope with these vertices, a linear bijection carries each F_y to a positive multiple of (1, P_y), and each open cell gives a facet whose vertices are the names of its table.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * printed_Pab : Let a and b be any natural numbers (0 is allowed; the paper takes a, b >= 1). Then there is a family P of points of R^4 with IsPab a b P. For each P with IsPab a b P: P is a polytope with these vertices, it is projectively unique, and it is not a pyramid; the points P_y are different and their number f_0 is 6ab + 102a + 84b + 1201; and ab - 102a - 84b - 1190 <= 4*(f_0 + f_3) - f_03 as integers, where f_3 is the number of the facets (maximal proper faces) and f_03 is the number of the pairs of a facet and a vertex on it.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The paper, Proposition 12.6 (prop:acnunique) and Proposition 12.7 (prop:acncount) for the printed polytope P(a,b)
@@ -324,7 +322,3 @@ end
 
 end PL.U3
 
-#print axioms PL.U3.model_proj
-#print axioms PL.U3.prop_acnunique_P
-#print axioms PL.U3.prop_acncount_P
-#print axioms PL.U3.printed_Pab

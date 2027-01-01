@@ -7,12 +7,10 @@ module
 public import Library.Twenty.Table
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Twenty.Shift: the cyclic shift of the type R20, scaling, and the relation of four consecutive vertices of a polygon.
-SOURCE: a longer proof in words that is not in this repository, "Labels and construction" (the shift sigma) and the first paragraph of "Incidences forcing a frame".
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), "Labels and construction" (the shift sigma) and the first paragraph of "Incidences forcing a frame".
 NAMES. Index i modulo 4: A = 2, 18, 3, 19; B = 7, 16, 13, 10; C = 8, 17, 12, 9; D = 14, 0, 6, 5; U = 1, 15, 1, 15; V = 11, 4, 11, 4.
 HAND PROOF. `quad`: the forms f, g contain a, b, c, d, so these four lie in a space of dimension 3 and d = p a - q b + r c. The forms of facets on ab, bc, cd
 give p, q, r > 0.

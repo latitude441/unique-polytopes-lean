@@ -7,8 +7,6 @@ module
 public import Library.HubSix.Start2
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -43,7 +41,7 @@ Real.stage1 determines the first points in the coordinates of the frame. The sin
 
 === STATEMENTS
 * Real.stage1 : Let n >= 6, let x, h be a realization of the table for n (h_f . x_v >= 0, and h_f . x_v = 0 if and only if Inc(n) has v on f, for all form names f and point names v that are present for n), and let x satisfy the frame condition Fr. Then there are real numbers H, D, s with St1(n, x, H, D, s), that is: Fr(x); D > 0, s > 0, H > 0, H - 1 - s(D^2 + 1) > 0, (H + D)^2 - D > 0, H(H + D) - D > 0 and H(H + D)^2 - 2HD - D^2 > 0; for all k with 2k <= n + 1 the vector x(A_k) is a positive multiple of PA(H + D, D, k); for all k with 2k <= n the vector x(Z_k) is a positive multiple of PZ(H + D, D, k); x(s_i) is a positive multiple of the explicit vector pt_i(H, D, s) for i = 0, 1, 2, 4, 5, 6, 7, 8 (for example pt0 = (0,0,0,-H,1), pt1 = (0,0,0,-H-(H+D)s,1+s), pt2 = (0,-H+D^2 s,1,0,0), pt4 = (0,-D,0,-H-D,1), pt5 = (0,-H-D^2-D,1,-H-D^2-D,1)); and x(s_3) is a positive multiple of (0,-K,1,0,0) for some real K.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module

@@ -8,8 +8,6 @@ public import Library.CapsAllDims.Few
 public import Library.CapsAllDims.Box
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,23 +27,23 @@ many_even. For each small family e there is a cap w = f(e) in the box whose zero
 
 === STATEMENTS
 * off_inj : Let n, q be natural numbers with 2q < n, u a residue modulo n, and b, x, y integers with |x| <= q and |y| <= q. If u + (b + x) = u + (b + y) modulo n, then x = y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * small_n : If k >= 1, q >= 1 and 6300 k^2 q <= n, then 2q < n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_I : For a natural number q and an integer x: x is in I(q), the interval of the integers from -q to q, if and only if |x| <= q.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * card_I : The set I(q) of the integers from -q to q has 2q + 1 elements.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_offs : A family e of integers e(l,b,i) (l and i in {0..k-1}, b a Boolean value) is in the finite set offs(k,q) if and only if |e(l,b,i)| <= q for all l, b, i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * card_offs : The set offs(k,q) has (2q + 1)^(2 k k) elements.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pc_box : Let k >= 1, q >= 1, let c be a k-tuple of residues modulo n, and let e be a family of offsets with all |e(l,b,i)| <= q. Then for every l and b the cell pc(q,c,e,l,b), with the coordinates c_i + e(l,b,i) for i different from l and c_l + 100kq + e(l,b,l) (b true) or c_l - 100kq + e(l,b,l) (b false), is in the box Bx(q,c): it is c + a for integers a_i with |a_i| < 150 k q.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pc_inj : Let 2q < n, let c be a k-tuple of residues modulo n, and let e and e' be two families of offsets, all of absolute value at most q. If pc(q,c,e,l,b) and pc(q,c,e',l,b) have the same coordinates for all l and b, then e = e'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * many_even : Let k >= 1, let n be a prime number with n > (2k + 1)!, let q >= 1 with 6300 k^2 q <= n, and let c be a k-tuple of residues modulo n. Then there is a finite set W of vectors of (R^2)^k x R such that (2q + 1)^(2 k k) <= Cr(1,k,2k) |W| and every w in W satisfies InBx(q,c,w): TT_c(w) = -1, the height of w is positive, every cell t with TT_t(w) <= 0 is in the box Bx(q,c), and every vector x with TT_t(x) = 0 for all cells t with TT_t(w) = 0 is a real multiple of w. Here Cr(1,k,2k) = (((5 ((1 + 2k)!)^2)^k)^k)^(2k).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -157,4 +155,3 @@ theorem many_even [Fact n.Prime] (hk : 1 ≤ k) (hn : (2 * k + 1).factorial < n)
 
 end PT4.Dim
 
-#print axioms PT4.Dim.many_even

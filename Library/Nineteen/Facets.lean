@@ -10,12 +10,10 @@ public import Library.Nineteen.Dimension
 public import Library.Nineteen.Faces
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Facets: the convex 4-polytope with these 26 facets on 19 vertices exists and is projectively unique.
-SOURCE: a longer proof in words that is not in this repository, the theorem.
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), the theorem.
 HAND PROOF. Take the configuration x_v, h_f of `model_box` and the affine polytope p of `PU6.affine_faces`. Faces of p are the zero sets Z of the forms H >= 0 on the x_v, and
 dim aff p(Z) + 1 is the rank of x(Z) (`rank_dim`). Let Z have dimension 3, so rank 4: choose a < b < c < d in Z with independent vectors. If they lie in no listed facet, the side test
 (`ch_all`) gives H = 0, so Z is everything and has rank 5, a contradiction. If they lie in the listed facet f, then H and h_f both vanish on a subspace of dimension 4, so

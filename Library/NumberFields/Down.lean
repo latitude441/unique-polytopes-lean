@@ -7,8 +7,6 @@ module
 public import Library.NumberFields.Exist
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -41,21 +39,21 @@ Notes on the statements. `PU6.IsProjIso`, `PU6.ProjectivelyUnique`, `PU6.CombEqu
 
 === STATEMENTS
 * proj_L : For each subfield L of R there is a function pi from R to R with these properties: pi(x) is in L for all x; pi(x) = x for x in L; pi(x + y) = pi(x) + pi(y) for all x, y; pi(xa) = pi(x) a for all a in L and all real x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * T_side : For a natural number c with c + 1 < N1 + |X| + 101 and all real x, z: the form T(x,z) has the value (x - x_c)(x - x_(c+1)) at the vector of the side c of the column polygon, where x_c is the column number c. T(x,z)(e) = e_0 + e_1 x + e_2 x^2 + e_3 z + e_4 z^2. No condition on X or on the caps.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * T_side' : For a natural number c with c + 1 < M1 + 101 and all real x, z: T(x,z) has the value (z - c)(z - (c + 1)) at the vector of the side c of the row polygon. No condition on X or on the caps.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dual5 : For each linear form phi on R^5 and each e in R^5: phi(e) = e_0 phi(b_0) + e_1 phi(b_1) + e_2 phi(b_2) + e_3 phi(b_3) + e_4 phi(b_4), where b_0, ..., b_4 is the standard basis.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cov : Let N1, M1, X, C be an arithmetic system (ArithSys), let 1 <= t and t + 1 < N1 + |X| + 101, and let phi be a linear form on R^5 that is 0 at the vectors of the sides t-1 and t of the column polygon and of the sides 0 and 1 of the row polygon. Then phi = phi(b_0) T(x_t, 1), where b_0 is the first standard basis vector and x_t the column number t.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * form_at : For each linear form psi on R x R^4 and each y in R^4: psi(1, y) = psi(1, 0) + sum over k = 0, ..., 3 of psi(0, b_k) y_k, where b_k is the standard basis of R^4.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ratio : Let N1, M1, X, C be an arithmetic system, L a subfield of R, w a family of points of R^4 indexed by the vertices of the system with all coordinates in L, B a linear bijection from R x R^4 to R^5 and m_v real numbers with m_v not 0 and B(1, w_v) = m_v vec(v) for all vertices v. Let 1 <= t, t + 1 < N1 + |X| + 101, and let v0 be a vertex with T(x_t, 1)(vec(v0)) not 0. Then there is a real number s, not 0, such that m_v T(x_t, 1)(vec(v))/s is in L for all vertices v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * field_iff : Let N1, M1, X, C be an arithmetic system with a finite index set of caps, and let its polytope pol be projectively unique (a hypothesis here). For each subfield L of R: there is a polytope w in R^4 (a finite family of points) that is combinatorially equivalent to pol and has all coordinates in L if and only if every x in X is in L. The rows of the system are integers only, and the caps are ellipses with axes parallel to the coordinate axes.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * down : If a projective image of the polytope pol of an arithmetic system has all coordinates in a subfield L of R, then X is contained in L (down).
 -/
 

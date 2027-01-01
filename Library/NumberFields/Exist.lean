@@ -8,8 +8,6 @@ public import Library.NumberFields.Layout
 public import Library.OneField.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -38,61 +36,61 @@ exist. poly_chart is the general fact that points with a positive multiple of Th
 
 === STATEMENTS
 * poly_chart : Let I be a finite type, E a real vector space, d a natural number, Theta a linear bijection from R x R^d to E, and x a family of vectors of E that is a homogeneous polytope (the x_i span E, some linear form is positive at all x_i, and for each i some linear form is 0 at x_i and positive at all other x_j). Let v be a family of points of R^d and a_i > 0 real numbers with x_i = a_i Theta(1, v_i) for all i. Then v is a polytope: its points span R^d affinely and are convexly independent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * TL_apply : For p, q in R^2 and e in R^5, the linear form TL(p,q) has at e the value T(p,q)(e) = e_0 + p_1 e_1 + p_2 e_2 + q_1 e_3 + q_2 e_4.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * side_val : Let n >= 2, let f be a function from the natural numbers to R with f(a) < f(b) for all a < b < n, and let i, t be residues modulo n with the representatives in {0, ..., n-1}. The polynomial of the side number i (coefficients side(n,f,i)) has at f(t) a value >= 0, and the value is 0 if and only if t = i or t = i+1 modulo n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * form_val : Let ArithSys(N1, M1, X, C) hold, let (t,r) be a valid cell and v a vertex label. Then TT(t,r)(vec(v)) >= 0, and it is 0 if and only if v is in Inc(t,r).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cap_pos : Let ArithSys(N1, M1, X, C) hold. For each cap c (in C or in C0) the coefficients la and mu are positive.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hole : Let ArithSys(N1, M1, X, C) hold. For each cap c there are natural numbers t < nn and r such that the cap is negative at the point (col(t), r). (The statement gives no upper bound for r.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * quad3 : Let m, c, k, x, y, z be real numbers with m not 0, and let x, y, z be different from each other. Then m(x-c)^2 + k, m(y-c)^2 + k and m(z-c)^2 + k are not all 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * val_inj : Let n be a positive integer. Two different residues modulo n have different representatives in {0, ..., n-1}.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * two_ne : Let n >= 3 and let i be a residue modulo n. Then i is not equal to i+1+1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * vec_ne : Let ArithSys(N1, M1, X, C) hold, and let c, c' be caps with vec(c') = k vec(c) for a real number k. Then c = c'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * known : Let ArithSys(N1, M1, X, C) hold, and let v, v' be vertex labels such that v' is in Inc(t,r) for each valid cell (t,r) with v in Inc(t,r). Then v = v'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hL_apply : For each e in R^5, the linear form hL has at e the value hgt(e), the sum of TT(t,r)(e) over all valid cells. No hypothesis is needed.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hgt_pos : Let e be a vector of R^5 with TT(t,r)(e) >= 0 for all valid cells and TT(t,r)(e) > 0 for at least one valid cell. Then hgt(e) > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * out : Let ArithSys(N1, M1, X, C) hold. For each vertex label v there is a valid cell (t,r) such that v is not in Inc(t,r).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * vec_pos : Let ArithSys(N1, M1, X, C) hold. Then hgt(vec(v)) > 0 for each vertex label v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * h0_pos : Let ArithSys(N1, M1, X, C) hold. Then hgt(1,0,0,0,0) > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * psi_inj : Let ArithSys(N1, M1, X, C) hold. Then the linear map psi from R^5 to R x R^4 with psi(e) = (hgt(e), (e_1, e_2, e_3, e_4)) is injective.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tht_pol : Let ArithSys(N1, M1, X, C) hold, and let tht be the inverse of the linear bijection psi. Then vec(v) = hgt(vec(v)) tht(1, pol(v)) for each vertex label v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chart_form : Let ArithSys(N1, M1, X, C) hold, and let phi be a linear form on R^5. Then there are a real number b and a vector a of R^4 such that phi(vec(v)) = hgt(vec(v)) (b + sum_k a_k pol(v)_k) for all vertex labels v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * spans : Let ArithSys(N1, M1, X, C) hold. Then the vectors vec(v) of all vertex labels span R^5.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hpoly : Let ArithSys(N1, M1, X, C) hold. Then the family vec is a homogeneous polytope: the vectors span R^5, some linear form is positive at all of them, and for each v some linear form is 0 at vec(v) and positive at vec(v') for all v' different from v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * side_mem : Let L be a subfield of R, n a natural number, f a function from the natural numbers to R with f(t) in L for all t < n, and i < n. Then the three coefficients of side(n,f,i) are in L.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col_L : Let ArithSys(N1, M1, X, C) hold, and let L be a subfield of R that contains X. Then col(t) is in L for each t < nn.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * TT_L : Let ArithSys(N1, M1, X, C) hold, let L be a subfield of R that contains X, and let e be a vector of R^5 with coordinates in L. Then TT(t,r)(e) is in L for each cell (t,r), valid or not.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cap_L : Let ArithSys(N1, M1, X, C) hold, and let L be a subfield of R that contains X. For each cap c the five coordinates of vec(c), divided by the coefficient mu of c, are in L.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hgt_L : Let ArithSys(N1, M1, X, C) hold, let L be a subfield of R that contains X, and let e be a vector of R^5 with coordinates in L. Then hgt(e) is in L.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pol_L : Let ArithSys(N1, M1, X, C) hold, and let L be a subfield of R that contains X. Then all four coordinates of pol(v) are in L for each vertex label v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exist : Let ArithSys(N1, M1, X, C) hold, where the set of the labels of the caps C is finite. Then Exist(N1, M1, X, C) holds: the family pol of points of R^4 is a polytope (affinely spanning and convexly independent); for each valid cell (t,r) the set Inc(t,r) is a face of pol; hgt(vec(v)) > 0 for each vertex label v; and for each subfield L of R that contains X all coordinates of all points pol(v) are in L. (The statement says "face", not "facet".)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Number fields: exist

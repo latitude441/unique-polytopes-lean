@@ -9,8 +9,6 @@ public import Library.DimSix.Main
 public import Library.DimEight.Many
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -32,19 +30,19 @@ one_scale. Put th = 2 pi / n. By ang_small the angles of the residues 0, 1, 2 ar
 
 === STATEMENTS
 * affine_of_homog' : Let I be a finite index set, E a finite-dimensional real vector space of dimension d + 1, and x : I -> E a family with HPoly x and HPU x. Then there are a family v : I -> R^d, a linear isomorphism Theta : R x R^d -> E and real numbers t_i with t_i > 0 and x_i = t_i Theta(1, v_i) for all i, such that v is a d-polytope (IsPolytope) and v is projectively unique (ProjectivelyUnique).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ce_refl : For every family v : I -> R^d (I any index set, no assumption on v), CombEquiv v v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ce_symm : For families v : I -> R^d and w : J -> R^d: if CombEquiv v w, then CombEquiv w v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ce_trans : For families v : I -> R^d, w : J -> R^d and u : L -> R^d: if CombEquiv v w and CombEquiv w u, then CombEquiv v u.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * classes : Let A be a finite set and R a relation on A that is reflexive, symmetric and transitive (three hypotheses). Let B > 0 be a natural number such that for each a in A the set of the b with R a b has at most B elements, and let K be a natural number with K B <= |A|. Then there is a map phi : {0,...,K-1} -> A such that R (phi t) (phi t') is false for all t, t' with t not equal to t'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * nonprop : Let x : I -> E be a family with HPoly x in a real vector space E, let a, b be indices and s > 0, t > 0 real numbers with s x_a = t x_b. Then a = b.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * one_scale : Let n >= 7, let K be an index set and z : K -> (Z/n) x (Z/n) any map (it does not occur in the vectors used). Let A and B be linear maps from R^5 to a real vector space W, with B injective. Let the six places be v_0, v_1, v_2 (vertices 0, 1, 2 of the first polygon) and u_0, u_1, u_2 (of the second polygon), and let C be a real number for each place, with no sign condition, such that A x = C(q) B x for the vector x of each place q. Then A x = C(v_0) B x for all x in R^5.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

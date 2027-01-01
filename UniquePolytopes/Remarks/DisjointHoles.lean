@@ -7,8 +7,6 @@ module
 public import Library.GridForms.Model
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Section 8, after Lemma 8.1: two caps with disjoint holes that are not empty are not proportional.
@@ -53,4 +51,3 @@ theorem disjoint_holes_not_proportional {n m : ℕ} {x z : ℕ → ℝ} {w w' : 
     exact Set.disjoint_left.1 hd ⟨h1, h2, by rw [e]; exact mul_neg_of_pos_of_neg (cap_factor_pos hw' hw e) h3⟩ ⟨h1, h2, h3⟩
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.disjoint_holes_not_proportional

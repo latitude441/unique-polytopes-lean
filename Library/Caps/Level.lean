@@ -7,8 +7,6 @@ module
 public import Library.Caps.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -55,19 +53,19 @@ Notes on the statements. The definitions are those (imported, not changed). The 
 
 === STATEMENTS
 * n_th : For every integer n >= 1, n times th(n) = 2 pi, where th(n) = 2 pi / n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ang_sub : For n >= 1 and residues a, b modulo n there is an integer m with ang(a - b) = ang(a) - ang(b) + m (2 pi). Here ang(t) = (the representative of t in 0, ..., n-1) times 2 pi / n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * th_pos : For every integer n >= 1, 0 < th(n) = 2 pi / n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * level_pos : For every integer n >= 7, with th = 2 pi / n: 0 < p, p < q, 0 < Q, 0 < cos th and 0 < cos(th/2), where p = 1 - cos th, q = cos th - cos(2 th), Q = cos(th/2) - cos(3 th/2).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * level_A : Let n >= 7 and k a residue modulo n, th = 2 pi / n, A(k) = cos(th/2) - cos(ang(k) - th/2), Q = cos(th/2) - cos(3 th/2). If k = 0 or k = 1, then A(k) = 0. If k = -1 or k = 2, then A(k) = Q. If k is none of 0, 1, -1, 2, then Q < A(k).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * T_points : For n >= 1, a cell s = (s1, s2) of residues modulo n and a residue i: T_s(VE_i) = A(s1 - i), T_s(VC_i) = M(s1 - i), T_s(UE_i) = A(s2 - i), T_s(UC_i) = M(s2 - i) and T_s(ctr) = 1. Here T_s(x) = x4 - cos(ang s1) x0 - sin(ang s1) x1 - cos(ang s2) x2 - sin(ang s2) x3 on R^5, A(k) = cos(th/2) - cos(ang k - th/2), M(k) = cos th - cos(ang k), VE_i = (cos(ang i + th/2), sin(ang i + th/2), 0, 0, cos(th/2)), VC_i = (cos ang i, sin ang i, 0, 0, cos th), UE_i and UC_i are the same vectors with the first two coordinates moved to the places 2 and 3, and ctr = (0,0,0,0,1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cap_sign : Let n >= 7, let k be one of the five kinds D, D', X, X', O, let c = (i, j) be a centre and s a cell (pairs of residues modulo n), and let cap(k, c) be the vector of R^5: p VE_i + Q UC_j for D, Q VC_i + p UE_j for D', p VC_i + q UC_j for X, q VC_i + p UC_j for X', VC_i + UC_j + p ctr for O. If s is in the hole of the cap, then T_s(cap) < 0. If s is in the rim, then T_s(cap) = 0. If s is neither in the hole nor in the rim, then T_s(cap) > 0. The hole and the rim are the sets of the cells (i + e1, j + e2), with (e1, e2) in the lists: D: hole (0,0), (1,0), rim (-1,0), (2,0), (0,1), (0,-1), (1,1), (1,-1); D': hole (0,0), (0,1), rim (0,-1), (0,2), (1,0), (-1,0), (1,1), (-1,1); X: hole (0,0), (1,0), (-1,0), (0,1), (0,-1), rim (2,0), (-2,0), (1,1), (1,-1), (-1,1), (-1,-1); X': the same hole as X, rim (0,2), (0,-2), (1,1), (1,-1), (-1,1), (-1,-1); O: hole (0,0), rim (1,0), (-1,0), (0,1), (0,-1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * level_M : For n >= 7: the values of the levels A and M at each residue (0, Q or more than Q; -p, 0, q or more than q), the values of the form of a cell at the polygon vertices, and the sign of the form of a cell at a cap: negative in the hole, zero on the boundary, positive at every other cell.
 * ang_int : The angle of the residue of an integer, up to full turns
 * cos_lt : Cos is strictly decreasing on [0, pi]

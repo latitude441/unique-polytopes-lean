@@ -7,8 +7,6 @@ module
 public import Library.DimSix.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Section 2: the labelled form of the definition implies the form without labels.
@@ -59,4 +57,3 @@ theorem labelled_implies_unlabelled {ι : Type} {d : ℕ} {v : ι → Fin d → 
   exact ⟨_, proj_trans (proj_symm (hu κ w hw σ h)) (hu μ u hu' τ h')⟩
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.labelled_implies_unlabelled

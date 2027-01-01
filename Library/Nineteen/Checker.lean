@@ -8,12 +8,10 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Checker: a checker for exclusion trees with interval steps and linear (envelope) certificates, and its soundness.
-SOURCE: a longer proof in words that is not in this repository, "Exclusion certificate" (the arithmetic list and the interval rules). The linear certificates replace most of the splits
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), "Exclusion certificate" (the arithmetic list and the interval rules). The linear certificates replace most of the splits
 of the printed recurrence.
 HAND PROOF. All quantities v_i = S val_i are nonnegative reals with relations z = x + y or S z = x y. A state gives l_i <= v_i <= u_i (u_i = 0 means: no upper bound known).
 Each interval step is monotonicity of +, -, *, / with outward rounding. A linear certificate adds nonnegative multiples of the four products of the kind

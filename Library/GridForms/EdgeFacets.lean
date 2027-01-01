@@ -8,8 +8,6 @@ public import Library.GridForms.FiveVertices
 public import Library.GridForms.Host
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -27,13 +25,13 @@ lemma_12_5_P. Let P be any polytope as in IsModel. Let e = s_nu in the copy (i, 
 
 === STATEMENTS
 * range_cap : For natural numbers a, b (0 is allowed): the set of the values of the cap function of the layout with N_1 = 17a+1, M_1 = 14b+1, no extra columns and the 6ab caps of the copies is CCab(a,b), the union of the host caps C_0(17a+1, 14b+1, empty set) and the set of the caps of the copies.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ren_vec : For natural numbers a, b and each vertex name v of P(a,b): the coefficient vector in R^5 of the renamed vertex ren(v), computed for the column list, the row list and the cap set CCab(a,b), is equal to the coefficient vector of v in the first naming.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_12_5_P : Let a, b be natural numbers and P a family of points of R^4, indexed by the vertex names for the columns 0..17a+101, the rows 0..14b+101 and the cap set CCab(a,b), with IsModel (P is a polytope with these vertices, one linear bijection R^5 -> R x R^4 maps the coefficient vector of each vertex y to a positive multiple of (1, P(y)), and each open cell defines a facet given by the functions that vanish there). Let i < a, j < b, and let nu be one of the seven indices; put k = 12 + 17i + k_nu, l = 6 + 14j + l_nu, tau = tau_nu as in the table in the proof. Then: (1) (1 - tau) F(k, l) + tau F(k+1, l) >= 0 for the function F of every vertex; (2) the set of the vertices where this value is 0 is a facet of P (a face whose points span an affine space of dimension 3); (3) this set is {v_k, u_{l-1}, u_l, and the two caps of the copy (i, j) with the value 0 at s_nu}, where the indices of v and u are read modulo the number of columns and rows; (4) it has exactly 5 elements.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * acn_isModel : For all natural numbers a, b the polytope P(a,b), with its vertices renamed by the inverse of ren, satisfies IsModel for the columns 0..17a+101, the rows 0..14b+101 and the cap set CCab(a,b).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module PT4.Red PT4.Arith PT4.Acn
@@ -146,5 +144,3 @@ end
 
 end PT4.PapForm
 
-#print axioms PT4.PapForm.lemma_12_5_P
-#print axioms PT4.PapForm.acn_isModel

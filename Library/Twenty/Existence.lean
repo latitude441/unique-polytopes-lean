@@ -7,8 +7,6 @@ module
 public import Library.TwentyOne.Model
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Twenty.Existence: the type R20 (20 vertices, 28 facets) is the table of a rational configuration. Written by a script.

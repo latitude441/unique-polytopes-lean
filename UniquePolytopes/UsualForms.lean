@@ -10,8 +10,6 @@ public import UniquePolytopes.Remarks.LabelledForm
 public import Library.ComplexSolutions.NotToric
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The definitions in their usual form

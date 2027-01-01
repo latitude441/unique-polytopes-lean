@@ -10,8 +10,6 @@ public import Library.LocalSystems.ClassOfVectors
 public import Library.LocalSystems.ProjectiveClasses
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Near P(a,b) the solutions of the incidence equations are exactly the product of the ab nodes

@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.AsPrinted
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Proposition A.6(a) of the short paper: the list of 28 further functions

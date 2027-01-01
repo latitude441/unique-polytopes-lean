@@ -7,8 +7,6 @@ module
 public import Library.CapsAllDims.Pair
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -46,11 +44,11 @@ Objects. E is a real vector space (of finite dimension where this is needed) wit
 
 === STATEMENTS
 * dim3 : Let n >= 10, let V, U, F, ok satisfy Side in a real vector space E, and let each U_k be a real combination of U_(j-1), U_j, U_(j+1) for every j. Then the linear span of all U_k has dimension 3. (E need not have finite dimension.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ne0 : Let n >= 10, let Side hold for (V, U, F, ok) and for the exchanged data, and let the three-term condition hold for U and for V. If y lies in the span of V and in the span of U, (t,r) is a valid cell and F_(t,r)(y) = 0, then y = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pair_span : Let n >= 55, let 3 be a unit in Z/n, let E be a real vector space of finite dimension, let x be a family of vectors of E with the labels of one pair: two n-gons (i and j in Z/n) and the eight families of n forced caps. For each cell s = (t,r) let F_s be a linear form on E and Z_s a subspace of E. Assume for each cell s that lies in the rim of a forced cap: F_s >= 0 at every x_a, and F_s(x_a) = 0 exactly when the label a is on the cell s in the table; dim Z_s <= 4; and Z_s contains x_a for every label a on the cell s. Then the linear span of all x_a has dimension 5.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -476,4 +474,3 @@ theorem pair_span {n : ℕ} [NeZero n] {E : Type} [AddCommGroup E] [Module ℝ E
 
 end PT4.Dim
 
-#print axioms PT4.Dim.pair_span

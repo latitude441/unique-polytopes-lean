@@ -8,12 +8,10 @@ public import Library.Twenty.Uniqueness
 public import Library.Twenty.Polytopes
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Twenty.Main: a projectively unique 4-polytope with 20 vertices.
-SOURCE: a longer proof in words that is not in this repository (construction (1), last section); the words IsPolytope and ProjectivelyUnique are those of Library.DimSix.Main, as for 21 vertices (Library.TwentyOne.Main).
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it) (construction (1), last section); the words IsPolytope and ProjectivelyUnique are those of Library.DimSix.Main, as for 21 vertices (Library.TwentyOne.Main).
 HAND PROOF. `std` and `fin20` (Library.Twenty.Uniqueness) give the uniqueness of the vector configuration up to a linear isomorphism and positive factors (`unique20`);
 `model20` gives the existence; Library.Twenty.Polytopes passes to the words of Library.DimSix.Main.
 FIDELITY. `projectively_unique_20` has no hypothesis: 20 points of R^4 that are the vertices of a 4-polytope, and each 4-polytope with the same face lattice is a projective

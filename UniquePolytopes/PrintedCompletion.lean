@@ -7,8 +7,6 @@ module
 public import Library.LocalSystems.PrintedCompletion
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Theorem 10.2 with the printed set C₀
 

@@ -62,8 +62,6 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -95,17 +93,17 @@ projective_between. Compose u with the inverse of v, and f with the inverse of g
 
 === STATEMENTS
 * subset : Let C be a set of points, v a map from the points to a real vector space V, and F a cut: F = {x in C : f(v(x)) = 0} for a linear form f on V with f(v(x)) >= 0 for all x in C. Then F is a subset of C.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * interpolate : Let V be a real vector space of finite dimension, C a set of points and v a map from the points to V. Suppose that there is a finite subset K of C such that each linear form that is >= 0 on v(K) is >= 0 on v(C). Let F and G be cuts of (C, v) with F < G (strict inclusion) and dim span v(F) + 1 < dim span v(G). Then there is a cut H with F < H < G.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * total_le : Let V and W be real vector spaces of finite dimension, C and D sets of points with maps v to V and w to W. Suppose that (C, v) has a finite test set as in 'interpolate', that a linear form r on V has r(v(x)) = 1 for all x in C, and that there is an isomorphism of the ordered set of the cuts of (C, v) onto the ordered set of the cuts of (D, w). Then dim span v(C) <= dim span w(D).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tested_hull : Let X be a real normed space, K a finite subset and C the convex hull of K. Then for the lift x -> (1, x) into R x X the pair (C, lift) has a finite test set: there is a finite subset K' of C such that each linear form on R x X that is >= 0 at the lifts of the points of K' is >= 0 at the lifts of all points of C.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ray_bijection : Let Q be a convex set in a real normed space, V a real vector space, K a subset of V and P its convex hull. Let r be a linear form on V with r(y) = 1 for all y in P. Let m be an injective linear map from HomSpace(Q) (the span of the vectors (1, x), x in Q) to V. Suppose that for each x in Q there are y in P and a > 0 with m(1, x) = a y, and that for each y in K there are x in Q and a > 0 with m(1, x) = a y. Then there is a bijection f from Q to P such that for each x in Q there is a > 0 with m(1, x) = a f(x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * projective_between : Let Q and R be sets in real normed spaces and P a set in a real vector space. Let u and v be linear isomorphisms from HomSpace(Q) and from HomSpace(R) onto the span of P, and let f from Q to P and g from R to P be bijections, such that for each x in Q there is a > 0 with u(1, x) = a f(x), and for each y in R there is b > 0 with v(1, y) = b g(y). Then Q and R are projectively equivalent: there are a linear isomorphism m from HomSpace(Q) onto HomSpace(R) and a bijection f' from Q to R such that for each x in Q there is a > 0 with m(1, x) = a (1, f'(x)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the other files of `Library/` use. -/
@@ -114,7 +112,6 @@ set_option autoImplicit false
 
 set_option relaxedAutoImplicit false
 
-set_option pp.unicode.fun true
 
 section
 

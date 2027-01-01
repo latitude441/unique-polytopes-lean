@@ -10,8 +10,6 @@ public import Library.Caps.Kernel
 public import Library.Caps.Glue
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -42,25 +40,25 @@ glue. By the hypothesis hV, each vertex VE_i has at (t, r) the value F(o) c A(t 
 
 === STATEMENTS
 * small_ne : Let n >= 42 and let a < b < 42 be natural numbers. Then a and b are different modulo n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * kernel : Let n >= 42 with 5 a unit modulo n, and let z be a family of places of optional caps with Good z (the family can be infinite as a type, but the places are pairwise different). Let a be a vertex name and y in R^5 with T_s(y) = 0 for each valid cell s that has the vertex a (Inc z s a). Then y = c vx(a) for some real number c, where vx(a) is the listed vector of a.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * VE_sign : For n >= 7, each cell s and each residue i: T_s(VE_i) >= 0, and T_s(VE_i) = 0 if and only if s.1 = i or s.1 = i + 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * UE_sign : For n >= 7, each cell s and each residue i: T_s(UE_i) >= 0, and T_s(UE_i) = 0 if and only if s.2 = i or s.2 = i + 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * model : For n >= 7 and each family z of places (no other condition): for each valid cell s and each vertex a, T_s(vx(a)) >= 0, with equality if and only if Inc z s a.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * span_top : For n >= 42 and each family z of places, the vectors vx(a) of all vertices span R^5.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * height : For n >= 7, each family z of places and each vertex a, the last coordinate of vx(a) is positive.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * centre_hole : For each kind of cap and each place c, the cell c is in the hole of the cap of this kind at c (for each n != 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hpoly : Let n >= 42 with 5 a unit modulo n, and Good z. Then the family vx is a homogeneous polytope in R^5: the vectors span R^5, some linear form is positive at all of them, and for each vertex a there is a linear form that is 0 at vx(a) and positive at vx(b) for all b != a.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * glue : Let n >= 42 with 5 a unit modulo n, and Good z. Let E be a real vector space of dimension 5, x a family of vectors of E and F a family of linear forms on E with the signs of the table at all valid cells (Rz z x F). Let o in E with F_s(o) > 0 for each valid cell s. Assume that for each i there is c > 0 with F_{t,r}(x(v_i)) = F_{t,r}(o) c A(t - i) for all valid (t, r), and that for each j there is c > 0 with F_{t,r}(x(u_j)) = F_{t,r}(o) c A(r - j) for all valid (t, r), where A(k) = cos(theta/2) - cos(ang k - theta/2). Then there are a linear bijection g from R^5 to E and numbers c_a > 0 with x_a = c_a g(vx(a)) for each vertex a.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

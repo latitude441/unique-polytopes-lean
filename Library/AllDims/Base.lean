@@ -7,8 +7,6 @@ module
 public import Library.Universal.Map
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -49,17 +47,17 @@ Notes on the statements. `Real (pyr v)` is the set of ALL polytopes in ℝ^(d+1)
 
 === STATEMENTS
 * faceAs_pyr : For every type V, every natural number d and every v : V -> R^d (no polytope hypothesis), FaceAs v (pyr v) some holds: the inclusion "some" of V into V with the extra label "none" is injective, the old labels form a face of the pyramid pyr(v), and there are an injective linear map phi : R x R^d -> R x R^(d+1) and numbers c_i > 0 with phi(1, v_i) = c_i (1, pyr(v)_i) for all i in V.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * faces_pyr : Let G : V -> R^d and w : Option V -> R^D with FaceAs G w some (d and D arbitrary, no polytope hypothesis). For every set Z of labels in Option V: Z is a face of w if and only if the set of the i in V with some i in Z is a face of G.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * comb_pyr : Let G, G' : V -> R^d and w, w' : Option V -> R^D with FaceAs G w some and FaceAs G' w' some. If the identity of V is a combinatorial isomorphism from G to G' (Z is a face of G iff Z is a face of G', for all Z), then the identity of Option V is a combinatorial isomorphism from w to w'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * base_exists : Let V be finite and v : V -> R^d a polytope. For every realization w of the pyramid pyr(v), that is, every polytope w : Option V -> R^(d+1) with the same faces (as label sets) as pyr(v), there is a realization G of v (a polytope G : V -> R^d with the same faces as v) with FaceAs G w some.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * split : Let G : V -> R^d be a polytope and w : Option V -> R^(d+1) with FaceAs G w some. Then there are a linear bijection F from (R x R^d) x R onto R x R^(d+1) and numbers c_i, i in V, with c_i > 0 and F((1, G_i), 0) = c_i (1, w_(some i)) for all i in V, and F(0, 1) = (1, w_none).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * proj_up : Let G : V -> R^d and G' : V' -> R^d be polytopes, let w : Option V -> R^(d+1) and w' : Option V' -> R^(d+1) with FaceAs G w some and FaceAs G' w' some, and let s : V -> V' be a bijection. If there is a projective isomorphism of G onto G' along s, then there is a projective isomorphism of w onto w' along the bijection of Option V onto Option V' that is s on V and carries none to none.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pyr, poly_pyr, pyr_base, proj_iff, apex_swap, projEquiv_iff, restr_bijective, pyrCls, pyrCls0, card_pyr : Words. A d-polytope is given by the finite list of its vertices: points v_i of R^d in convex position (each point is a vertex, no point twice) that span R^d affinely; the vertices have names i in V. A face is the set of the vertices where an affine form that is >= 0 on all of them is 0. A realization of v is a d-polytope w with the same names and the same faces. Two realizations are in one class WITH NAMES if a projective map that is defined on the whole first polytope (positive factors) carries each vertex to the vertex with the same name; in one class WITHOUT NAMES if a projective map that is defined on the whole first polytope carries its vertices to those of the other in some matching. Reflections are allowed. A class is over a subfield L of R if SOME member has all coordinates in L. An algebraic polygon is a convex polygon in R^2 with real algebraic coordinates. "A list e of vertices is a face, projectively equivalent to F" means: e has each vertex once, its vertices are the vertex set of a face, and an injective linear map carries each (1,F_i) to a positive multiple of (1,w_e(i)). The pyramid over v: the points (v_i, 0) of R^(d+1) and one new point, the apex (0,..,0,1), with the new name `none`. Let v be a d-polytope, for any d >= 0. (A) `pyr_base`: let w be ANY (d+1)-polytope with the names and the faces of the pyramid over v. Then the old points of w lie in a hyperplane and are a facet of w, the apex is outside, and there is an affine injective map A of R^d onto the hyperplane and a realization G of v with A(G_i) = w_i for all old names i; G is w without one coordinate.
 * proj_down : a projective map of the pyramids that keeps the apex restricts to the bases
 -/

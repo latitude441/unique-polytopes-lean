@@ -8,8 +8,6 @@ public import Library.LocalSystems.LocalCorrespondence
 public import Library.LocalStructure.Naturality
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # The points of a class, and the proposition
 

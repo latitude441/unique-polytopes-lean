@@ -8,12 +8,10 @@ public import Library.Nineteen.Table
 public import Library.Nineteen.Equations
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Coordinates: the incidences of a configuration with the table R19 in the standard frame give the nine parameters, the equations (1)-(9), the signs, and the rows of all points.
-SOURCE: a longer proof in words that is not in this repository, "Coordinates" and "Why the parameters are forced".
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), "Coordinates" and "Why the parameters are forced".
 Coordinates 0, .., 4 are (G, h, N, Z, t) of the source. y v is the point v, h f the form of facet f.
 HAND PROOF. In the standard frame the points 0, 7, 8, 10, 16 are given. Each incidence h_f(y_v) = 0 is one bilinear equation; taken in the order of the source each one gives a coordinate of a form or a point,
 and the last nine are the equations (1)-(9). A strict sign h_f(y_v) > 0 gives the sign of each quantity by which one divides.

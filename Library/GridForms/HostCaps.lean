@@ -8,8 +8,6 @@ public import Library.FlagCounterexample.Layout
 public import Library.GridForms.Grid
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -32,23 +30,23 @@ edgeP. Compare the explicit hole list with the ranges of the indices; a hole cel
 
 === STATEMENTS
 * formulas : For real i, j, x, z: D(i,j) has the value (x-i)(x-i-1)/2 + (z-j)^2 - 1, D'(i,j) the value (x-i)^2 - 1 + (z-j)(z-j-1)/2, X(i,j) the value ((x-i)^2-1)/3 + (z-j)^2 - 1, and X'(i,j) the value (x-i)^2 - 1 + ((z-j)^2-1)/3.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * qx_nat : For a natural i the number q of the real column i (M_1 + 60 if N_1 - 3 <= i <= N_1 + 37, else M_1) is the number of the same name in the definition with naturals (M_1 + 60 if N_1 <= i + 3 and i <= N_1 + 37, else M_1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col_zero : If Y is Good (each y in Y has 0 < y < N_1 and is not an integer), the column with the number 0 is 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_C0 : If Y is Good and N_1 >= 1, an ellipse w is in the set C0 if and only if w is the cap of some name whose indices are in the allowed ranges.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * qs : If Y is Good and N_1 >= 1, and k = |Y|, then for each column number u <= N_1 + k + 99 with value q(u) = q(col u): if N_1 + k <= u <= N_1 + k + 37, q(u) = M_1 + 60; if u > N_1 + k + 37, q(u) = M_1; if u + 1 = N_1 + k, q(u) = M_1 + 60; and if u + 1 < N_1 + k, q(u) is M_1 or M_1 + 60.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * signsP : Let Y be Good, c an allowed name, t < nn a column number and r a natural row. If the cap c is negative at (col t, r), then the cell is in the explicit hole list of c; if it is <= 0 there, the cell is in the explicit list of hole and rim cells of c. (Only these two implications are stated, not the converses.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sepP : Let q satisfy the four conditions of qs, and let (t, y) be compatible as a column number and doubled coordinate (either t < N_1 + k and y < 2N_1, or t >= N_1 + k and y = 2(t - k)). If the cell (t, y, z) is in the hole list of an allowed name c and in the hole-and-rim list of an allowed name c', then c = c'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * outP : Under the same conditions on q and (t, y), if the cell is in the hole-and-rim list of an allowed name, then 2N_1 <= y (the column is at N_1 or to the right of it) or M_1 <= z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * edgeP : Let N_1 >= 1, q and (t, y) as in sepP, and assume that t = 0 implies y = 0. If the cell (t, y, z) is in the hole list of an allowed name, then t is not 0, t is not N_1 + k + 100, z is not 0 and z is not M_1 + 100.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

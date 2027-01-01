@@ -8,8 +8,6 @@ public import Library.GridLayout.CapLemma
 public import Library.GridForms.Grid
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Section 11: the chord caps and the square caps are rigid.
@@ -72,5 +70,3 @@ theorem square_cap_rigid {n m : ℕ} {x z : ℕ → ℝ} {p d : ℝ} (hp : 2 < p
   · rw [p3, q3]; exact k2 _ (.inr rfl)
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.chord_cap_rigid
-#print axioms UniquePolytopes.Text.square_cap_rigid

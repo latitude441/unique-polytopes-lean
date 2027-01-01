@@ -7,8 +7,6 @@ module
 public import Library.Rational.OnePlane
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Rational.Coordinates

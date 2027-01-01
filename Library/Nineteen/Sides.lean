@@ -12,8 +12,6 @@ public import Library.Nineteen.Sides4
 public import Library.Nineteen.Sides5
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Sides: the side test for all pairs a < b (source, hand proof and fidelity: see Library.Nineteen.SideTable). Written by a script.

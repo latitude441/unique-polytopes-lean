@@ -8,8 +8,6 @@ public import Library.PaperForms.Reduction
 public import Library.NumberFields.Unique
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -30,9 +28,9 @@ prop_integer.
 
 === STATEMENTS
 * interp : Let (X_k, Y_k), k an integer, be points of R^2 and let M >= 2 be an integer. Assume that for each three different indices i, j, k in 0, ..., M a linear function v X + w Y that has the same value at the three points is 0 (v = w = 0). Then for all real numbers s0, s1, s2 there is an affine function on R^2 with the values s0, s1, s2 at the points with the numbers 0, 1, 2.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * prop_integer : Let n, m >= 5, let x be strictly increasing on 0, ..., n-1 and z strictly increasing on 0, ..., m-1, and let CC be a set of caps with positive la, mu, rho that satisfies (G2), (G3), (G4). Let p be a family of vertices of the model polytope of (x, z, CC), q a polytope in R^4 with vertices indexed by a type kappa, and sigma a bijection of the vertices that is an isomorphism of the face lattices from p to q. Let psi be a choice of facet forms of q at the open cells, and let o, al_t, be_r satisfy Centre8. Let N, M be integers such that each integer 0, ..., N is a column and each integer 0, ..., M is a row (other columns and rows are allowed). Assume that CC has, with all rim cells of Table 9.1 being open cells: for each integer i with 1 <= i <= N-2 a cap D(i, j) with some real j; for each i with 2 <= i <= N-2 a cap X(i, j) with some real j; for each j with 1 <= j <= M-2 a cap D'(i, j) with some real i; for each j with 2 <= j <= M-2 a cap X'(i, j) with some real i; and level caps L_1(c, c'), L_2(d, c'), L_3(e, e') with integers 4 <= c <= N-4, 4 <= d <= N-4, 8 <= c' <= M-8, 8 <= e <= N-8, 4 <= e' <= M-4. Then there is an injective affine map from R^2 to the dual space of V whose image is the set of all forms with the value 1 at o and that takes (k, k^2) to al_t for each integer 0 <= k <= N and each index t with x_t = k. There is also such a map for U with (k, k^2) -> be_r for each integer 0 <= k <= M and each index r with z_r = k. Condition (G1) is not assumed.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-!
@@ -319,4 +317,3 @@ end
 
 end PaperU
 
-#print axioms PaperU.prop_integer

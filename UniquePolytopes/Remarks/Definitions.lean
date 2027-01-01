@@ -8,8 +8,6 @@ public import UniquePolytopes.Solution
 public import Library.NumberFields.Columns
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,21 +27,21 @@ definition_12_1. The formal definition says: for some list of facet forms there 
 
 === STATEMENTS
 * P (definition) : P n T is the convex hull of the points v_t, u_r and the caps in C.
-  Reader verdict: SAME.
+  AI reader verdict: SAME.
 * IsolatedWith (definition) : IsolatedWith v b a is the condition of Definition 12.1 for the vertices v and the facet forms (b, a).
-  Reader verdict: SAME. For d = 4; the definition is given for each dimension d and for one list of facet forms.
+  AI reader verdict: SAME. For d = 4; the definition is given for each dimension d and for one list of facet forms.
 * definition_3_3 : Let n >= 42 be prime to 5 and T a set of cells as in Section 3. Then P_{n,T} is the convex hull of the points v_t, u_r and the caps in C, the points v_t and u_r are 2n points, there are 6n + |T| caps, and the extreme points of P_{n,T} are exactly these points.
-  Reader verdict: STRONGER. It also says that the extreme points are exactly these points.
+  AI reader verdict: STRONGER. It also says that the extreme points are exactly these points.
 * points_formal : For n not 0 and each finite set T of cells the set of the points v_t, u_r and the caps in C, with the definitions of `Challenge.lean`, is equal to the set `PL.U1.Points T` that the library uses.
-  Reader verdict: SAME, as a link between the two forms of the definition; the paper has no such claim.
+  AI reader verdict: SAME, as a link between the two forms of the definition; the paper has no such claim.
 * definition_10_1 : Let N_1, M_1 be natural numbers, Y a finite set of real numbers and C_1 a finite set of caps, given by their five numbers. The formal definition of an arithmetic system holds for these data if and only if the printed conditions hold for N_1, M_1, Y and the set of the functions of the caps: N_1, M_1 >= 1, Y is a finite set in (0, N_1) without integers, C_1 is a finite set of caps, and (A1), (A2), (A3), (A4).
-  Reader verdict: SAME.
+  AI reader verdict: SAME.
 * caps_by_numbers : Each finite set of caps in the sense of the paper, that is of functions lambda (x - c)^2 + mu (z - c')^2 - rho with lambda, mu, rho > 0, is the set of the functions of a finite set of caps given by five numbers.
-  Reader verdict: SAME, as a link between the two forms of the definition; the paper has no such claim.
+  AI reader verdict: SAME, as a link between the two forms of the definition; the paper has no such claim.
 * definition_12_1 : Let v be the family of the vertices of a polytope. The definition "isolated over C" in the words of the paper and the formal definition agree for v. There is a list of facet forms of v, and for each list of facet forms the definition is the same as the printed condition for this list.
-  Reader verdict: STRONGER. It is the printed definition for d-polytopes, not only for d = 4, and it says that the choice of the facet forms has no effect.
+  AI reader verdict: STRONGER. It is the printed definition for d-polytopes, not only for d = 4, and it says that the choice of the facet forms has no effect.
 * facetForms_unique : Let v be the family of the vertices of a d-polytope, and let two lists of facet forms of v be given. Then each form of the second list is a positive multiple of the form of the same facet in the first list. (Section 2: "It is unique up to a positive factor.")
-  Reader verdict: STRONGER. The same statement for every dimension d.
+  AI reader verdict: STRONGER. The same statement for every dimension d.
 
 Differences from the printed text. (1) Definition 3.3 prints only the convex hull. The numbers 2n and 6n + |T| in it are statements; they are proved here for n >= 42 prime to 5 with the help of the vertex count of Theorem 3.4. (2) In Definition 10.1 a cap is a function, and the formal definition gives it by five numbers; the two theorems together cover every printed system. (3) In (A4) the words "the vertices of a convex polygon in the cyclic order of the columns" are made exact: for each two neighbours some affine function is 0 at these two points and positive at all other points. (4) The affine functions f_w and the polynomials g_w depend on w, as printed. (5) Definition 12.1 is printed for 4-polytopes. The formal definition is the same condition in each dimension. (6) The paper fixes one form a_F for each facet F; the last clause shows that the choice has no effect.
 -/

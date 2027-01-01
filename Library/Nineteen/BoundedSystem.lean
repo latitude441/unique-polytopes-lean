@@ -7,12 +7,10 @@ module
 public import Library.Nineteen.Signs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.BoundedSystem: every solution of (1)-(9) gives a solution of the bounded system `Sy` in positive quantities.
-SOURCE: a longer proof in words that is not in this repository, formulas (17) to (21) and "Recovery".
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), formulas (17) to (21) and "Recovery".
 HAND PROOF. The 56 quantities are the quantities of the source divided by suitable positive ones; each equation of `Sy` is a sum relation or a product relation, and each one is an identity in the field
 of the quantities of `Geo` (`to_Sy`).
 FIDELITY. `Sy` is a consequence of (1)-(9), not a restatement; only this direction is used (uniqueness).

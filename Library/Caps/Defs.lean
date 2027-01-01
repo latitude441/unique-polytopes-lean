@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -31,7 +29,7 @@ T_apply. The linear form T_s is defined as the combination of the coordinate pro
 
 === STATEMENTS
 * T_apply : For every natural number n, every cell s = (t, r) of residues modulo n and every x in R^5: T_s(x) = x_4 - cos(ang t) x_0 - sin(ang t) x_1 - cos(ang r) x_2 - sin(ang r) x_3, where ang(t) = val(t) * 2 pi/n and val(t) is the standard representative of the residue.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

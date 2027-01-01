@@ -8,12 +8,10 @@ public import Library.Nineteen.Determinants
 public import Library.Nineteen.Existence
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.SideTable: each set of four vertices of R19 that lies in no listed facet has a vertex strictly on each side. Written by a script.
-SOURCE: a longer proof in words that is not in this repository (the list of 26 facets is complete); here as a table of 3445 sets, each with two vertices p, q.
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it) (the list of 26 facets is complete); here as a table of 3445 sets, each with two vertices p, q.
 HAND PROOF. UU holds the coordinates of the points times 2^96 as pairs (centre, radius); the determinants (a, b, c, d, p) > 0 > (a, b, c, d, q) are computed with these pairs in integers.
 RR gives in each listed facet four vertices, and a vertex off it, with a determinant > 0, so these four vectors are independent.
 FIDELITY. `side_all` runs over all a < b < c < d < 19. The kernel does the arithmetic.

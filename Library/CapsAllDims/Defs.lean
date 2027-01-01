@@ -8,8 +8,6 @@ public import Library.CapsFour.Defs
 public import Library.DimSix.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -34,13 +32,13 @@ Proofs. dt_apply: dt is defined as cos(ang t) times the first coordinate form pl
 
 === STATEMENTS
 * dt_apply : For every natural number n, every residue t modulo n and every y in R^2 (coordinates y_0, y_1), dt(t)(y) = cos(ang t)*y_0 + sin(ang t)*y_1, where ang t = val(t)*2*pi/n. There is no hypothesis on n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * TT_apply : For all natural numbers k, n, every cell t = (t_l), l < k, of residues modulo n, and every x = (y, h) in (R^2)^k x R, TT_t(x) = h - sum over l < k of dt(t_l)(y_l).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * TO_false : For all natural numbers k, n, every cell t in (Z/n)^k and every x = (x_1, z) in Sp(k) x R, the form of the signed cell (t, false) has the value TO_(t,false)(x) = TT_t(x_1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * TO_true : For all natural numbers k, n, every cell t in (Z/n)^k and every x = (x_1, z) in Sp(k) x R, the form of the signed cell (t, true) has the value TO_(t,true)(x) = TT_t(x_1) + z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module

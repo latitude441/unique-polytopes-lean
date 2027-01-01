@@ -9,8 +9,6 @@ public import Library.GridForms.Facets
 public import Library.GridForms.Model
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -35,9 +33,9 @@ Number. The five names are different: l' - 1 and l' are different modulo M1 + 10
 
 === STATEMENTS
 * acn_model : For all natural numbers a, b there are a linear bijection Theta from R x R^4 to R^5 and a real function l on the names of the polytope P(a, b) such that for every name y, l(y) > 0 and vec(y) = l(y) Theta(1, P(a,b)_y). Here vec(y) is the coefficient vector (of 1, x, x^2, z, z^2) of the function with the name y, for the columns 0, ..., 17a + 101 and the rows 0, ..., 14b + 101, and P(a,b)_y in R^4 is the point with the name y in the definition of the family acn(a, b).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * five_gen : Let a, b be natural numbers, p a family of points of R^4 over the names of P(a, b), Theta a linear bijection from R x R^4 to R^5 and l a function on the names with l(y) > 0 and vec(y) = l(y) Theta(1, p_y) for all names y. Let i < a, j < b and nu one of the seven point numbers, with tau = tau_nu, k' = 12 + 17i + k_nu, l' = 6 + 14j + l_nu, where (k, 20 tau, l) for nu = 1, ..., 7 is (0,2,0), (-2,5,3), (1,8,4), (1,18,0), (-2,4,1), (-2,12,4), (-1,18,5). For a name y let E(y) = (1 - tau) F_y(k', l') + tau F_y(k' + 1, l'), where F_y is the function of y. Then: E(y) >= 0 for all names y; the set {y : E(y) = 0} is a facet of p (it is the index set of a face, and the direction space of its points has dimension 3); this set is equal to {v_k', u_(l'-1), u_l', the two caps of the copy (i, j) named for nu}, which are W1 and W2 for nu = 1, 2, 3, R3 and W1 for nu = 4, R4 and W1 for nu = 5, R1 and W2 for nu = 6, R2 and W2 for nu = 7; and it has exactly 5 elements. (The statement does not assume that p is the vertex list of a polytope.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

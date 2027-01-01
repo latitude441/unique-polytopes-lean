@@ -7,12 +7,10 @@ module
 public import Library.Nineteen.Polytopes
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Main: a projectively unique 4-polytope with 19 vertices.
-SOURCE: a longer proof in words that is not in this repository; the words IsPolytope and ProjectivelyUnique are those of Library.DimSix.Main, as for 20 vertices (Library.Twenty.Main) and
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it); the words IsPolytope and ProjectivelyUnique are those of Library.DimSix.Main, as for 20 vertices (Library.Twenty.Main) and
 21 vertices (Library.TwentyOne.Main).
 HAND PROOF. `unique19` (Library.Nineteen.Uniqueness) gives the uniqueness of the vector configuration up to a linear isomorphism and positive factors; `model19` (Library.Nineteen.Existence) gives the existence;
 Library.Nineteen.Polytopes passes to the words of Library.DimSix.Main.

@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Remarks.S1_3
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Remark 1.3: the comparison from the published lower bound alone
@@ -23,7 +21,7 @@ So for d = 4 the exponent 4 in Theorem 1.2 is larger than the exponent 1 of this
 The only hypothesis is the published theorem that the print cites: A. Padrol, E. Philippe, F. Santos, Many regular triangulations and many polytopes, Math. Ann. 389 (2024), 745-763, Theorem 1.1, as the named hypothesis `PadrolPhilippeSantos_Theorem_1_1`.
 `remark_1_3_comparison` has also an upper bound, and for it a second published theorem as a hypothesis; the two theorems here do not have that hypothesis.
 
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `comparison_dim_four` SAME. `lower_bound_all_types` STRONGER: it is for each `d ≥ 4`, and the paper compares for `d = 4` only. Both have the cited theorem as a hypothesis, so they do not give Remark 1.3 (b), which is printed without a condition.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `comparison_dim_four` SAME. `lower_bound_all_types` STRONGER: it is for each `d ≥ 4`, and the paper compares for `d = 4` only. Both have the cited theorem as a hypothesis, so they do not give Remark 1.3 (b), which is printed without a condition.
 -/
 
 set_option autoImplicit false

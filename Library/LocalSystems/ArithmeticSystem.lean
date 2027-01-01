@@ -9,8 +9,6 @@ public import Library.LocalSystems.PointsOfClass
 public import Library.LocalSystems.SquareForm
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # An arithmetic system for each isolated zero
 

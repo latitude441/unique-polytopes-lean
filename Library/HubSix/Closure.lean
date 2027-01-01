@@ -7,8 +7,6 @@ module
 public import Library.HubSix.Start5
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -44,9 +42,9 @@ unique. Let two realizations of the table be given, with n >= 6. By 'normal' the
 
 === STATEMENTS
 * normal : Let n >= 6 and let x, h be a realization of the table for n: h_f . x_v >= 0, and h_f . x_v = 0 if and only if Inc(n) has v on f, for all form names f and point names v that are present for n. Then there are a linear bijection g of R^5 and real numbers H, D, s such that Sg(H, D, s) holds (D > 0, s > 0, H > 0, H - 1 - s(D^2 + 1) > 0, (H + D)^2 - D > 0, H(H + D) - D > 0, H(H + D)^2 - 2HD - D^2 > 0), E1(H, D, s) = 0, E2(H, D, s) = 0, E3(H, D, s) = 0 for the three explicit polynomials of the construction, and for every point name v that is present for n the vector g^(-1)(x_v) is a positive multiple of the explicit vector Pt(H, D, s)_v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * unique : Let n >= 6 and let (x, h) and (x', h') be two realizations of the table for n in R^5. Then there are a linear bijection g of R^5 and a real function c on the point names such that for every point name v that is present for n, c(v) > 0 and x'_v = c(v) g(x_v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module

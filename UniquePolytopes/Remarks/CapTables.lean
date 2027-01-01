@@ -9,8 +9,6 @@ public import Library.PaperForms.IntegerPoints
 public import Library.GridForms.EdgeFacets
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Table 3.2 (hole residues), Table 9.1 (functions and rims), Section 12 ((G1) fails for `P(a,b)`).
@@ -143,6 +141,3 @@ theorem g1_fails (a b : ℕ) (ha : 1 ≤ a) (hb : 1 ≤ b) :
 end g1fails
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.table_3_2
-#print axioms UniquePolytopes.Text.table_9_1
-#print axioms UniquePolytopes.Text.g1_fails

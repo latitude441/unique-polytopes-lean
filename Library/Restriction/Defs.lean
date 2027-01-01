@@ -8,8 +8,6 @@ public import Library.FinitelyManyFacets.Main
 public import Library.Faces.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -38,17 +36,17 @@ Notes on the statements. A TYPE OF d-POLYTOPE WITH NAMES is given by one realiza
 
 === STATEMENTS
 * face_iff : For every index set V, every d, every family v of points of R^d and every set Z of names: Z is a face of v (there are b in R and a in R^d with b + a.v_i >= 0 for all i and Z = {i : b + a.v_i = 0}) if and only if there is a linear form f on R x R^d with f(1, v_i) >= 0 for all i and Z = {i : f(1, v_i) = 0}.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * proj_symm : Let v, w be families of points of R^d with index sets V, W and sigma: V -> W a bijection. If sigma is a projective isomorphism from v to w (a linear bijection of R x R^d carries each (1, v_i) to a positive multiple of (1, w_{sigma(i)})), then the inverse of sigma is a projective isomorphism from w to v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * proj_trans : Let u, v, w be families of points of R^d with index sets U, V, W and sigma: U -> V, tau: V -> W bijections. If sigma is a projective isomorphism from u to v and tau is one from v to w, then the composition (first sigma, then tau) is a projective isomorphism from u to w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * comb_symm : Let v, w be families of points of R^d with index sets V, W and sigma: V -> W a bijection. If sigma carries faces to faces in both directions (for every set Z, Z is a face of v if and only if sigma(Z) is a face of w), then the inverse of sigma has this property from w to v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * comb_trans : Let u, v, w be families of points of R^d with index sets U, V, W and sigma: U -> V, tau: V -> W bijections. If sigma is an isomorphism of the faces from u to v (for every set Z, Z is a face of u if and only if sigma(Z) is a face of v) and tau is one from v to w, then the composition (first sigma, then tau) is one from u to w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * all_names : Let v be a family of points of R^d with names V, let w be a polytope in R^d with names in a set K, and let sigma: V -> K be a bijection such that for every set Z of names, Z is a face of v if and only if sigma(Z) is a face of w. Then there is an element w' of Real(v) (a polytope with the names V that has the same faces as v) with w'_x = w_{sigma(x)} for all x, such that for every u in Real(v): u and w' are in the same projective class (with the identity on the names) if and only if sigma is a projective isomorphism from u to w. (It is not assumed that v is a polytope or that V is finite.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real, Cls, cl, Cls0, Over, FaceAs, Restr, Basic, Reg, SameType, RegFam, Carries, Homeo, Biregular, Input, G2Gen, restr_iff, unique : Words. A d-polytope is given by the finite list of its vertices: points v_i of R^d in convex position (each point is a vertex, no point twice) that span R^d affinely; the vertices have names i in V. A face is the set of the vertices where an affine form that is >= 0 on all of them is 0; a facet is a maximal face that is not the whole polytope. A realization of v is a d-polytope w with the same names and the same faces. Two realizations are in one class if a projective map that is defined on the first (positive factors) carries each vertex to the vertex with the same name; reflections are allowed. M(v) is the set of the classes with the quotient topology. A class is over a subfield L of R if SOME member has all coordinates in L. A basic set over Q is the set of the real points at which finitely many polynomials over Q are 0 and finitely many are > 0; it can be empty. Regular over Q: one quotient of two polynomials over Q whose denominator has no zero on the set. Definitions for realization spaces with marked faces, and elementary facts on them. `Real v`: the realizations of v. `Cls v`: M(v); `cl w`: the class of w; `Cls0 v`: the classes with the names forgotten. `Over c L`: the class c is over L. `FaceAs G w e`: the list e of vertices is injective, it is the vertex set of a face of w, and an injective linear map carries each (1,G_i) to a positive multiple of (1,w_e(i)); so the face is projectively G. `Restr v e c G`: the face e is projectively G in EVERY realization in the class c.
 * face_move : The forms can be moved by a map that carries the points to positive multiples of points
 * proj_comb : a projective image has the same faces

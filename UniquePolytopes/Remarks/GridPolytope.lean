@@ -8,8 +8,6 @@ public import Library.GridForms.Model
 public import Library.GridLayout.Completion
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Section 8, after Lemma 8.1: the polytope `P(C)`.
@@ -96,4 +94,3 @@ theorem grid_polytope (hn : 5 ≤ n) (hm : 5 ≤ m) (hx : ∀ a b, a < b → b <
     exact ⟨h, PT4.PapLay.proj_comb h⟩
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.grid_polytope

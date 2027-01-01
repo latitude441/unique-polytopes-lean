@@ -15,8 +15,6 @@ public import Library.Caps.Levels
 public import Library.Caps.Glue
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -38,15 +36,15 @@ gspan_top. The listed vectors gx are the vertices of two regular n-gons, the for
 
 === STATEMENTS
 * cls_fce : For every natural number n, every family i in 0..7, every j in Z/n and every integer pair e: the class (first coordinate minus 3 times the second) of the cell with offset e from the centre of the forced cap (i,j) is the class modulo n of the integer c_i + (e_1 - 3 e_2), where c_i is the class number of the family i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fb_fv : Let n >= 55. If a cell is in the rim of a forced cap, then it is in the hole of no forced cap.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fh_inj : Let n >= 55. If a cell s is in the hole of the forced cap a = (i,j) and in the hole of the forced cap a' = (i',j'), then a = a'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col' : If 3 is a unit in Z/n, then for each natural number b and each i in Z/n there is a j in Z/n with i = 3j + b.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * gspan_top : Let n >= 55 and let w be any family (with any index type) of vectors of R^5. Then the vectors of the two polygons, the vectors of the forced caps and the vectors w together span R^5. (No condition on 3 modulo n and none on w.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

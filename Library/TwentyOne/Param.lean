@@ -7,8 +7,6 @@ module
 public import Library.TwentyOne.Closure
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -26,11 +24,11 @@ raw. Work in the frame of the lemma frame. A form that contains one of the verti
 
 === STATEMENTS
 * Geo.pull : If X has the zeros and positive values of the table (vertices 0 to 20, facets 50 to 74 without 71), then for each linear automorphism g of R^5 the family with g^(-1) X_a for a < 50 and the forms v -> X_a . g(v) for a >= 50 has them too.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * frame : If X has the zeros and positive values of the table, there are a linear automorphism g of R^5 and non-zero real numbers s_1, s_7, s_14, s_3, s_0 such that in the frame g the vectors of the vertices 1, 7, 14, 3, 0 are s_1 e_0, s_7 e_1, s_14 e_2, s_3 e_3, s_0 e_4 and the vector of the vertex 15 is (1,1,1,1,1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * raw : If X has the zeros and positive values of the table, there are a linear automorphism g and real numbers x, q, a, u, k, C such that in the frame g: the vectors of the vertices 1, 7, 14, 3, 0 are non-zero multiples of e_0, e_1, e_2, e_3, e_4 and that of the vertex 15 of (1,1,1,1,1); the vector of the vertex 16 is a non-zero multiple of (a, a, 1, k, a); the forms 50, 53, 54, 55, 57, 60 are non-zero multiples of e_2, (0,0,-1,0,1), (1,-1,0,0,0), (-x, x^2 - xu + x + C, x(u-x), 0, 0), (1,-x,0,0,x-1), (0,0,0,-q,1). The pulled family again has the zeros and positive values of the table. The factors may be negative; that x is not 0 and not 1 is used in the proof but is not a part of the statement.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -297,4 +295,3 @@ theorem raw {X : ℕ → E5} (G : Geo X) : ∃ (g : E5 ≃ₗ[ℝ] E5) (x q a u 
 
 end T21
 end PT4
-#print axioms PT4.T21.raw

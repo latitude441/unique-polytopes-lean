@@ -7,8 +7,6 @@ module
 public import Library.HubSix.Frame
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,19 +34,19 @@ The coordinate 0 of each chain vector is positive, since no chain point is on f_
 
 === STATEMENTS
 * Real.f4 : Let n >= 6, let (x, h) be a realization of the table of length n in R^5, and let the frame condition hold for x. Then h(f_4) is a positive real multiple of (1,0,0,0,0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.f5 : Let n >= 6, let (x, h) be a realization of the table of length n in R^5, and let the frame condition hold for x. Then h(f_5) is a positive real multiple of (0,0,1,0,0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.f6 : Let n >= 6, let (x, h) be a realization of the table of length n in R^5, and let the frame condition hold for x. Then h(f_6) is a positive real multiple of (1,-1,0,0,0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.f7 : Let n >= 6, let (x, h) be a realization of the table of length n in R^5, and let the frame condition hold for x. Then h(f_7) is a positive real multiple of (0,0,0,0,1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.hubk : Let n >= 6, let (x, h) be a realization of the table of length n in R^5, let the frame condition hold for x, and let i = 2 or i = 3. Then there is a real number kappa such that x(s_i) is a positive real multiple of (0,-kappa,1,0,0). (kappa can depend on i, and its sign is not stated.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.hubh : Let n >= 6, let (x, h) be a realization of the table of length n in R^5, let the frame condition hold for x, and let i = 0 or i = 1. Then there is a real number eta such that x(s_i) is a positive real multiple of (0,0,0,-eta,1). (eta can depend on i, and its sign is not stated.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.chain : Let n >= 6, let (x, h) be a realization of the table of length n in R^5, and let the frame condition hold for x. Then there are real numbers T and D such that x(A_k) is a positive real multiple of (1, a_k, b_k, a_k, b_k) for every natural k with 2k <= n+1, and x(Z_k) is a positive real multiple of (1, a_{k+1}, b_{k+1}, a_k, b_k) for every natural k with 2k <= n, where (a_0, b_0) = (0, 0) and (a_{k+1}, b_{k+1}) = (1 - D*b_k, a_k + T*b_k). No sign condition on T and D is stated.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module

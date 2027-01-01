@@ -9,8 +9,6 @@ public import Library.NumberFields.Defs
 public import Library.NumberFields.Unique
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -33,29 +31,29 @@ Step 4. The map J(e) = (hgt(e), e_1, ..., e_4) from R^5 to R x R^4 is linear. It
 
 === STATEMENTS
 * puFaceForm : Let w be a family of points of R^4 with any type of labels, and let the set Z of labels be a face of w (the zero set of an affine function that is >= 0 at all points). Then there is a linear form H on R x R^4 with H(1, w_j) >= 0 for all j and H(1, w_j) = 0 if and only if j is in Z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * puValSucc : Let n > 1 and let s be a residue modulo n. The representative of s+1 in {0, ..., n-1} is val(s)+1 if val(s)+1 < n, and 0 if not.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * puColInj : Let Layout(N1, M1, X, C) hold, and let t, t' < nn. If col(t) = col(t'), then t = t'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * puCidxSpec : Let Layout(N1, M1, X, C) hold, and let x be in X or an integer from 0 to N1+100. Then the number puCidx(x) is less than nn and col(puCidx(x)) = x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * puIotaCol : Let Layout(N1, M1, X, C) hold, and let k be an integer with 0 <= k <= N1+100. Then the column with the number puIota(k) (a residue modulo nn) has the value k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * puIota'Val : Let k be an integer with 0 <= k <= M1+100. Then the representative of the residue puIota'(k) modulo mm = M1+101 is k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * puLayOf : Let Layout(N1, M1, X, C) hold, and let R be a list of pairs of integers (a,b), all with 0 <= a <= N1+100 and 0 <= b <= M1+100. If some cap is 0 at all the points of R (HasRim), then there is a cap c such that for each (a,b) in R the cell with the column value a and the row b is valid and in the rim of c.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * puHgtAdd : For all vectors e, e' of R^5, hgt(e + e') = hgt(e) + hgt(e'), where hgt is the sum of the forms TT(t,r) of all valid cells. No hypothesis is needed.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * puHgtSmul : For every real number c and every vector e of R^5, hgt(c e) = c hgt(e). No hypothesis is needed.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * puKerV : Let Layout(N1, M1, X, C) hold, let s be a residue modulo nn and y a vector of R^5 with TT(t,r)(y) = 0 for all valid cells (t,r) with t = s or t = s+1. Then y is a real multiple of the vector vec of the side number s of the column polygon.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * puKerU : Let Layout(N1, M1, X, C) hold, let j be a residue modulo mm and y a vector of R^5 with TT(t,r)(y) = 0 for all valid cells (t,r) with r = j or r = j+1. Then y is a real multiple of the vector vec of the side number j of the row polygon.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * projUnique : Let N1, M1 be natural numbers, X a finite set of real numbers and C a family of ellipses with any type of labels. Suppose that Layout(N1, M1, X, C), Exist(N1, M1, X, C) and ArithSys(N1, M1, X, C) hold. Then the family pol of points of R^4 is projectively unique: for each polytope w in R^4 with a finite set of labels and each bijection sigma of the labels that carries faces to faces in both directions, a linear bijection of R x R^4 carries each (1, pol(i)) to a positive multiple of (1, w_(sigma(i))).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Number fields: projective uniqueness

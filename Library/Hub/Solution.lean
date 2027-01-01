@@ -7,8 +7,6 @@ module
 public import Library.Hub.Interval
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -38,9 +36,9 @@ F6_id: D^3*(H*(H+D)^2 - 2*H*D - D^2)*F6(H-1, D) = A^2*E3 - E1*(an explicit polyn
 
 === STATEMENTS
 * mem_Icc : Let q = 10^36, let a, b be integers and x a real number with a/q <= x <= b/q. Then a <= x*q and x*q <= b (this is the relation Mem((a, b), x)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sol : There are real numbers H, D, s with, for q = 10^36, 1942419299156577680341141159189528980 <= H*q <= 1942419299156577680341143159189528980, 4204526622318936837237428782330401619 <= D*q <= 4204526622318936839237428782330401619, 49204835667406821726009447094337453 <= s*q <= 49204835667406841726009447094337453, and E1(H,D,s) = 0, E2(H,D,s) = 0, E3(H,D,s) = 0, where E1, E2, E3 are the explicit polynomials with integer coefficients of the file Hub/State. The statement is existence only; it does not say that the solution is unique.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4
@@ -238,6 +236,5 @@ theorem sol : ∃ H D s : ℝ, Mem IH H ∧ Mem ID D ∧ Mem IS s ∧ E1 H D s =
     have : (H^2*D^4 + 2*H*D^5 + H*D^4 + D^6 + D^4) ^ 2 * E3 H D (U / (H^2*D^4 + 2*H*D^5 + H*D^4 + D^6 + D^4)) = 0 := by linear_combination -h
     exact (mul_eq_zero.mp this).resolve_left (pow_pos pA 2).ne'
 
-#print axioms sol
 end HubN
 end PT4

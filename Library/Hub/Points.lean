@@ -7,8 +7,6 @@ module
 public import Library.Hub.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -28,7 +26,7 @@ dotv. The product of two explicit vectors of R^5 is the sum of the five products
 
 === STATEMENTS
 * dotv : For all real numbers a, b, c, d, e, a', b', c', d', e' the scalar product of the vectors (a, b, c, d, e) and (a', b', c', d', e') of R^5 is a a' + b b' + c c' + d d' + e e'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4

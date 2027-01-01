@@ -7,12 +7,10 @@ module
 public import Library.Twenty.Frame
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Twenty.Coefficients: the coefficient equations of a configuration in normal form.
-SOURCE: a longer proof in words that is not in this repository, equation (4) and section "Coefficient equations", equations (6), (7).
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), equation (4) and section "Coefficient equations", equations (6), (7).
 HAND PROOF. In the doc comment of each lemma. With `F5` the vector y 12 is eliminated and the coefficients in the basis 15, 8, 1, 17, 9 (`li9`) are compared.
 FIDELITY. `Sc1`, `Sc2` are equations of real numbers at index 0; the other indices follow by the shift.
 NOTE. `sc1`, `sc2` use `relv`, `li9` of Library.Twenty.Frame; `sc1_of`, `sc2_of` have these as hypotheses.

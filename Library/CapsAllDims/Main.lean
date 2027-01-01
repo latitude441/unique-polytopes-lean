@@ -10,8 +10,6 @@ public import Library.CapsAllDims.CoreOdd
 public import Library.CapsAllDims.Arith
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,9 +27,9 @@ count_dim. Let e > 0, k >= 2, and let N be large. In many_of_core one takes a pr
 
 === STATEMENTS
 * Cr_pos : For all natural numbers g, k, D the natural number Cr(g, k, D) = (((5 ((g + 2k)!)^2)^k)^k)^D is at least 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * count_dim : Let d >= 4 be a natural number and e > 0 real. Then there is a natural number N_0 such that for each N >= N_0 there are a natural number K and K families v_1..v_K of N points in R^d with: K >= N^((d (floor(d/2) - 1) - e) N) (real power of the real number N); each v_t is a polytope (the N points span R^d affinely and are convexly independent, so all N points are vertices) and is projectively unique (each bijection of its indices with the finite index set of another polytope in R^d that preserves faces in both directions is given by a projective map); and v_t and v_t' are not combinatorially equivalent for t different from t'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

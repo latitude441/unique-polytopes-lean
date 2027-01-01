@@ -9,8 +9,6 @@ public import Library.PaperForms.MainTheorems
 public import Library.Rational.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem 1.1: rational projectively unique polytopes with each number of vertices from 105 + (d - 4) on

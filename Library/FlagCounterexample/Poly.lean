@@ -9,8 +9,6 @@ public import Library.NumberFields.Unique
 public import Library.FlagCounterexample.Layout
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -49,47 +47,47 @@ Notes on the statements. `PU6.IsPolytope`, `PU6.ProjectivelyUnique` are the defi
 
 === STATEMENTS
 * cap_pos : Let the system conditions hold. For each cap w(x, z) = l(x - c)^2 + u(z - d)^2 - q of any of the two kinds, l > 0 and u > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * vec_ne : Let the system conditions hold, and suppose that for all i, j with i in K and all real k, C_j = k C_i implies i = j. Let c be a cap of C0 or a C_i with i in K, let c' be any cap, and let k be real with vec(c') = k vec(c). Then c = c'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * form_val : Let the system conditions hold and let (t, r) be an open cell. For each vertex v the value of vec(v) at (t, r) is >= 0, and it is 0 if and only if v is incident to (t, r).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * known : Let the system conditions hold, with the assumption of vec_ne on the C_i. Let v be a vertex that is not a cap C_i with i not in K, and let v' be a vertex that is incident to each open cell that is incident to v. Then v = v'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * out : Let the system conditions hold. For each vertex v there is an open cell that is not incident to v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * vec_pos : Let the system conditions hold. For each vertex v, hgt(vec(v)) > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * h0_pos : Let the system conditions hold. Then hgt((1, 0, 0, 0, 0)) > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * psi_inj : Let the system conditions hold. The linear map e -> (hgt(e), (e_1, e_2, e_3, e_4)) from R^5 to R x R^4 is injective.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tht_pol : Let the system conditions hold. For each vertex v, vec(v) = hgt(vec(v)) theta(1, pol(v)), where theta is the inverse of the map of psi_inj.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chart_form : Let the system conditions hold. For each linear form f on R^5 there are a real b and a in R^4 such that f(vec(v)) = hgt(vec(v)) (b + a . pol(v)) for all vertices v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * spans : Let the system conditions hold. The vectors vec(v) of all vertices v span R^5.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * good0 : For each natural number N1 the empty set satisfies the condition on the set X of additional columns (each member is in (0, N1) and is not an integer).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col0 : For t < n = N1 + 101 the column with the index t, for the empty set X, is the number t.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * T_spt : For each cap w, each real x and natural numbers k, r: the value of vec(w) at the point ((x, (2k + 1)x - k(k + 1)), (r, r^2)) is (k + 1 - x) w(k, r) + (x - k) w(k + 1, r).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * side_col : The three coefficients of the side with the index i of the column polygon are the same if they are computed from the columns of the empty set X or from the numbers t -> t.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * spec_val : Let the conditions on the special points hold. For each special point s and each vertex v the value of vec(v) at the special point is >= 0, and it is 0 if and only if v is incident to s, that is, v is v_(k_s), u_(r_s - 1), u_(r_s) or one of the caps c1_s, c2_s.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sep : Let the system conditions and the conditions on the special points hold, and let v' and v be different vertices. Then there is an open cell that is incident to v and not to v', or there is a special point that is incident to v and not to v'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hpoly : Let the system conditions and the conditions on finitely many special points hold. Then the family vec(v) spans R^5, there is a linear form that is positive at all vec(v), and for each v there is a linear form that is 0 at vec(v) and positive at vec(v') for all v' different from v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * poly : Let the system conditions and the conditions on finitely many special points hold, with a finite family C_i. Then the points pol(v) are the vertices of a polytope in R^4, one for each label: their affine span is R^4, and they are convexly independent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * face_cell : Let the system conditions hold and let (t, q) be an open cell. The set of the vertices incident to (t, q) is a face of the family pol: there is an affine function on R^4 that is >= 0 at all pol(v) and is 0 exactly for these v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * face_spec : Let the system conditions and the conditions on the special points hold. For each special point s the set of the vertices incident to s is a face of the family pol, in the same sense.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * spt, SI, Spc : Let C satisfy Sys (with X empty), and let finitely many special points be given, each inside a grid edge from (k,r) to (k+1,r) with exactly two members of C equal to 0 there and all others positive, such that each member outside K is known from the special points on it (Spc). Then the points pol are the vertices of a 4-polytope (poly); each valid cell (t,r) is a face with the vertices: two sides of each polygon and the caps with (t,r) in the rim (face_cell); each special point is a face with the vertices: the side k of the first polygon, two sides of the second one and the two caps (face_spec).
 * box0 : In the box the caps C0 are positive
 * face_of : a form that is >= 0 at all vertices gives a face

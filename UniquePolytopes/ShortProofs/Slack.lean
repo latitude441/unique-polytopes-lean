@@ -52,8 +52,8 @@ The Lean statement and all differences:
 - (1.1) is stated as `4 * (f0 v + f3 v) ≤ f03 v + 24`, without a difference.
 - `IsPab t t P` says that `P` is the list of the vertices of P(t, t), made as in the paper.
 - Steps 3 and 4 in Lean are a small variation: the vector s has only one coordinate s_j that is not 0, and the logarithms of the row and column factors are linear in s_j. This gives the equality of the exponent sums for one j at a time. Step 5 compares the matrix of the complex system with σ through the paths of the tree, without a separate normal form.
-- Reader verdict for `prop_slack_toric_short`: SAME. Compared with part (a).
-- Reader verdict for `prop_slack_not_short`: WEAKER. Missing from part (b): the numbers t from 1 to 192. `ShortProofs.Slack.prop_slack_not_printed` has part (b) for each t >= 1.
+- AI reader verdict for `prop_slack_toric_short`: SAME. Compared with part (a).
+- AI reader verdict for `prop_slack_not_short`: WEAKER. Missing from part (b): the numbers t from 1 to 192. `ShortProofs.Slack.prop_slack_not_printed` has part (b) for each t >= 1.
 
 ## Results used
 

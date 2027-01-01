@@ -7,8 +7,6 @@ module
 public import Library.CapsAllDims.Pair
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -34,31 +32,31 @@ bs_label: two forced vectors, one a positive multiple of the other, have the sam
 
 === STATEMENTS
 * one_ne : For every natural number n >= 55: 1 != 0 in Z/n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * two_ne : For every natural number n >= 55: 2 != 0 in Z/n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ex_BC : Let 3 be a unit in Z/n, l in {1, ..., m} and s = (s_1, s_2) a boundary cell of dimension 4 (a cell in the rim of a forced cap). Then there is a cell t = (t_0, ..., t_m) such that every pair (t_0, t_j), j = 1, ..., m, is a boundary cell, t_0 = s_1 and t_l = s_2. There is no lower bound for n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ex_cell : Let n >= 55 and 3 a unit in Z/n. For each forced vector b of dimension 4 (a vertex of one of the two polygons or a forced cap) there is a boundary cell s that is in the table of b. For the vertex i of the first polygon this means s_1 = i or s_1 = i + 1, for the vertex j of the second polygon s_2 = j or s_2 = j + 1, and for a cap that s is in its rim.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cross : Let n >= 55 and 3 a unit in Z/n, l in {1, ..., m}, b a forced vector of dimension 4 and y in R^(2(m+1)) x R. If TT_t(y) = 0 for every B-cell t whose pair (t_0, t_l) is in the table of b, then y is a real multiple of the forced vector with the label (l, b). For a vertex of the first polygon this is the vertex of the polygon 0, for a vertex of the second polygon the vertex of the polygon l, and for a cap the image of the cap in the planes 0 and l.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sep : Let n >= 55, 3 a unit in Z/n and m >= 1. If TT_t(y) = 0 for every B-cell t, then y = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fr_fv : Let n be a nonzero natural number and t a cell such that for every l in {1, ..., m} there is a natural number c with 52 <= c, c + 5 <= n and t_0 - 3 t_l = c in Z/n. Then for every l the pair (t_0, t_l) is in no hole of a forced cap.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bs_label : Let n >= 55 and 3 a unit in Z/n. If a and b are labels of forced vectors in R^(2(m+1)) x R and the vector of b is c times the vector of a with c > 0, then b = a.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bs_height : Let n >= 7 and m >= 1. Every forced vector has a positive last coordinate (height).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bs_span : Let n >= 55 and m >= 1. The forced vectors span the real vector space R^(2(m+1)) x R.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * expo : Let E be a real vector space, S a finite index type, F_s (s in S) linear forms on E, x_a (a in I, any index type) vectors of E and V a condition on S. Assume that F_s(x_a) >= 0 for all s with V(s) and all a, and that for all a, b: if every s with V(s) and F_s(x_a) = 0 has F_s(x_b) = 0, then b = a. Then for every a there is a linear form H on E with H(x_a) = 0 and H(x_b) > 0 for all b != a.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * kernel_even : Let n >= 55, 3 a unit in Z/n, m >= 1 and w an admissible family of general caps in R^(2(m+1)) x R (condition AdmE: positive heights; each w_k is negative at some cell; no cell is negative at two of them; each cell that is negative at some w_k has all classes t_0 - 3 t_l in 52, ..., n-5; the forms of the valid cells that vanish at w_k have only the multiples of w_k as common zeros). Let x be a listed vector (a forced vector or some w_k) and y a vector with TT_t(y) = 0 for every valid cell t with TT_t(x) = 0. Then y = r x for some real r. A cell is valid if no pair (t_0, t_l) is in a hole of a forced cap and TT_t(w_k) >= 0 for all k. For the general caps the claim is one of the hypotheses.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hpoly_even : Let n >= 55, 3 a unit in Z/n, m >= 1 and w an admissible family of general caps in R^(2(m+1)) x R, with any index set. Then the family of all listed vectors (forced vectors and the w_k) satisfies HPoly: it spans the space, some linear form is positive on all of them, and for each listed vector there is a linear form that is 0 at it and positive at all other listed vectors.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -389,5 +387,3 @@ end
 
 end PT4.Dim
 
-#print axioms PT4.Dim.kernel_even
-#print axioms PT4.Dim.hpoly_even

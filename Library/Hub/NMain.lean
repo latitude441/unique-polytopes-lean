@@ -8,8 +8,6 @@ public import Library.DimSix.Main
 public import Library.Hub.Model
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,17 +27,17 @@ dl_apply. dl(u) is the linear form that is the sum of u_i times the i-th coordin
 
 === STATEMENTS
 * mem_forms : For every natural number n and every form name f: f is in the finite set forms n if and only if OkF n f holds, that is, f is f_i with i < 21, or L_k with 1 <= k and 2k + 2 <= n, or M_k with 3 <= k and 2k + 1 <= n, or Om, or W with n even, or U with n odd.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * toV_ok : For every natural number n and every v in the index type Vx n, the vertex name toV(v) satisfies Ok n: it is s_i with i < 15, or A_k with 2k <= n + 1, or Z_k with 2k <= n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * toV_inj : For every natural number n the map toV from Vx n to the vertex names is injective.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * toV_surj : For every natural number n and every vertex name v with Ok n v there is u in Vx n with toV(u) = v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * card_Vx : For every natural number n the type Vx n has exactly n + 17 elements.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dl_apply : For all u, y in R^5 the linear form dl(u) has the value sum of u_i y_i (i = 0, ..., 4) at y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

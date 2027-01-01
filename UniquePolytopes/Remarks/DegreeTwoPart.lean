@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Remarks.S12_4
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Remark 12.4: the part of degree 2 of the cubic (12.5)
@@ -20,7 +18,7 @@ FIDELITY. Printed: "The point 0 is an isolated point of the set of its real poin
 degree 2 of the polynomial `cubicPoly` of (12.5) is the printed form; the components of degree 0 and 1 are 0; and at each real point other than 0 the value of the component of degree 2 is a positive real number.
 That 0 is an isolated real point is a part of `remark_12_4`. The polynomial has complex coefficients, as in that module. No hypothesis.
 
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `degree_two_part` STRONGER: the polynomial is (12.5) and the part of degree 2 is the printed form and is positive definite; it also says that the parts of degree 0 and 1 are 0. The other sentences of Remark 12.4 are not in it.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `degree_two_part` STRONGER: the polynomial is (12.5) and the part of degree 2 is the printed form and is positive definite; it also says that the parts of degree 0 and 1 are 0. The other sentences of Remark 12.4 are not in it.
 -/
 
 namespace UniquePolytopes.Remark124

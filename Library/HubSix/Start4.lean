@@ -7,8 +7,6 @@ module
 public import Library.HubSix.Start3
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -39,17 +37,17 @@ Real.step9. The point s_10 lies on f_15, f_16, Om, f_4, and these forms are inde
 
 === STATEMENTS
 * Z2s : Let St1 hold for n, x, H, D, s (the points of the first stage are known up to positive factors; see the hand proof) and let n >= 6. Then the vector of the vertex Z_2 is a positive multiple of z2 = (1, 1 - D, 1 + (H + D), 1, 1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Z3s : Let St1 hold for n, x, H, D, s and let n >= 6. Then the vector of the vertex Z_3 is a positive multiple of z3 = (1, 1 - D (1 + (H + D)), 1 - D + (H + D)(1 + (H + D)), 1 - D, 1 + (H + D)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.g11 : Let x, h be a realization of the table for n (all values h(f) . x(v) >= 0, with equality exactly at the incidences, for all forms and vertices present at n), let n >= 6 and let St1 hold for n, x, H, D, s. Then the form h(f_11) is a positive multiple of the vector fm11(H,D,s) with explicit polynomial coordinates.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.g13 : Under the same hypotheses (realization of the table for n, n >= 6, St1 for n, x, H, D, s), the form h(f_13) is a positive multiple of the explicit vector fm13(H,D,s).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.step8 : Under the same hypotheses, the vector of the vertex s_9 is a positive multiple of the explicit vector pt9(H,D,s), whose coordinate 0 is 0 and whose coordinate 4 is D^4 s.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.step9 : Under the same hypotheses, the vector of the vertex s_10 is a positive multiple of the explicit vector pt10(H,D,s) with polynomial coordinates in H, D, s.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module

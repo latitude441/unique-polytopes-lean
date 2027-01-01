@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Remarks.LargeDimension
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The constructions in the remark on earlier bounds in high dimensions

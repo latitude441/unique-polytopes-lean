@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The polytope P(173,212)
@@ -118,5 +116,3 @@ theorem smallest_example :
 
 end UniquePolytopes.Remarks
 
-#print axioms UniquePolytopes.Remarks.least_count
-#print axioms UniquePolytopes.Remarks.smallest_example

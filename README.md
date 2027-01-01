@@ -1,10 +1,14 @@
 # Lean proofs for "Projectively unique polytopes in every dimension at least four"
 
-Lean 4 proofs for the paper *Projectively unique polytopes in every dimension at least four* by W. J. Cahill, version 2, December 2026. Version 1, posted on 28 December 2026, is longer and has a longer title. This is the release `unique-polytopes-v2.9`.
+Lean 4 proofs for the paper *Projectively unique polytopes in every dimension at least four* by W. J. Cahill, version 2, December 2026. Version 1, posted on 28 December 2026, is longer and has a longer title. This is the release `unique-polytopes-v2.10`.
 
 A convex polytope is projectively unique if every isomorphism from its face lattice to that of another polytope is induced by a projective transformation. The paper proves that there are infinitely many combinatorial types of projectively unique `d`-polytopes for each `d ≥ 4`, as G. M. Ziegler conjectured (A. S. Ziegler proved this concurrently). It gives such a polytope with exactly `N` vertices for each `N ≥ 384 + (d - 4)`, a lower bound for the number of types, the least fields of realization in dimension four, and 4-polytopes for which a count of parameters fails.
 
 **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+
+## Earlier work
+
+In dimensions two and three there are only finitely many types of projectively unique polytopes. K. A. Adiprasito and G. M. Ziegler (*Many projectively unique polytopes*, Invent. Math. 199, 2015) found infinitely many in each dimension `d ≥ 69`. G. M. Ziegler conjectured in a lecture of 2022 that there are infinitely many for each `d ≥ 4`. A. S. Ziegler proved this in a preprint of 27 December 2026 ([10.5281/zenodo.25697872](https://doi.org/10.5281/zenodo.25697872)); version 1 of the paper of this repository is of 28 December 2026. The two proofs use different polytopes. No theorem here uses a result of these works. The preprint of A. S. Ziegler has a Lean 4 archive; according to its abstract, that archive proves projective uniqueness for a polytope with 394 vertices and for an infinite family in each dimension at least four. For the other theorems of this repository we know of no earlier formal proof. On 1 January 2027 we searched an index of public libraries of formal proofs, made on 10 December 2026, and found none; such a search cannot exclude one.
 
 ## What to read
 
@@ -71,4 +75,4 @@ AI systems wrote the Lean statements and proofs under the direction of the autho
 
 ## Licence
 
-Apache License 2.0 (`LICENSE`); for the texts see `LICENSE-TEXT.md`.
+Apache License 2.0 (`LICENSE`); for the texts see `UniquePolytopes/LICENSE-TEXT.md`.

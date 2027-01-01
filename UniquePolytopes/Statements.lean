@@ -23,8 +23,6 @@ public import Library.GridLayout.FieldSystem
 public import Library.TwentyOne.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -102,83 +100,83 @@ prop_slack_not. (slack_not_toric) P(t,t) is projectively unique and not a pyrami
 
 === STATEMENTS
 * thm_main : For each natural d >= 4: (1) for each natural N with 384 + (d-4) <= N there is a family Fin N -> R^d that is a polytope (affinely spanning, convexly independent names) and is projectively unique in the labelled sense; (2) there is a sequence, indexed by the naturals, of finite families in R^d, each a projectively unique polytope, no two of which (different indices) are combinatorially equivalent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * thm_count (the first count of Section 7; Theorem 1.2 itself is `count_four` in `Separate.lean`) : For each natural d >= 4 and each real e > 0 there is N0 such that for all naturals N >= N0 there are a natural K and K families Fin N -> R^d with N^((1-e)N) <= K (real power), all projectively unique polytopes, and pairwise not combinatorially equivalent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * thm_strong_hub : For each natural d >= 4 and each natural v >= d + 17 there is a projectively unique d-polytope given by a family with exactly v names (the names are different points).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * thm_strong_dim : For each natural d >= 4 and each real e > 0 there is N0 such that for all naturals N >= N0 there are K and K projectively unique d-polytopes Fin N -> R^d, pairwise not combinatorially equivalent, with N^((d (floor(d/2) - 1) - e) N) <= K (real power; d/2 is the integer quotient).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * thm_field : Let K be a subfield of R that is finite-dimensional over Q. There is a sequence of finite families v_t in R^4 such that each v_t is a projectively unique polytope and, for every subfield L of R, some finite polytope in R^4 that is combinatorially equivalent to v_t has all coordinates in L if and only if K is contained in L; and v_s, v_t are not combinatorially equivalent for s different from t.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * thm_flag_false : (1) For each natural k there is a finite family in R^4 that is a projectively unique polytope and not a pyramid (no facet contains all names but one) with f_03 + k < 4(f_0 + f_3), where f_0 is the number of names, f_3 the number of facets and f_03 the number of pairs (facet, name in it). (2) For each real C there is a sequence of such polytopes, pairwise not combinatorially equivalent, for each of which 4(f_0 + f_3) - C <= f_03 is false.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * thm_flag_iso : Let v be a finite family in R^4 that is a polytope, is not a pyramid and is isolated over C in this sense: for some choice of real facet forms there is a complex polynomial h, not zero at the given vectors and forms, such that all complex solutions of the incidence equations with h not 0 are equivalent under one linear isomorphism and one factor for each point and each form. Then 4(f_0 + f_3) - 24 <= f_03.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lem_holes : Let n >= 42 be prime to 5 (the last condition is not used) and i, j residues modulo n. The hole {phi < 0} and the rim {phi = 0} of the caps are: D(i,j): hole (i,j),(i+1,j); rim (i-1,j),(i+2,j),(i,j+1),(i,j-1),(i+1,j+1),(i+1,j-1). D'(i,j): hole (i,j),(i,j+1); rim (i,j-1),(i,j+2),(i+1,j),(i-1,j),(i+1,j+1),(i-1,j+1). X(i,j): hole (i,j),(i+1,j),(i-1,j),(i,j+1),(i,j-1); rim (i+2,j),(i-2,j) and the four (i+-1, j+-1). X'(i,j): the same hole; rim (i,j+2),(i,j-2) and the four (i+-1, j+-1). O(i,j): hole (i,j); rim (i+1,j),(i-1,j),(i,j+1),(i,j-1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * thm_PnT : Let n >= 42 be prime to 5 and let S be an Allowed finite set of cells. The extreme points of the convex hull of Points S are exactly Points S; Points S has 8n + |S| elements; and there is a family p in R^4 with range Points S that is a projectively unique polytope.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lem_kernel : Let n >= 42 be prime to 5, S Allowed and x in Points S. The intersection of the kernels in R x R^4 of the linear forms (s, w) -> s - (a_t,a_r) . w of all open cells (t,r) with phi_(t,r)(x) = 0 is the line spanned by (1, x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lem_facets : Let n >= 42 be prime to 5 and S Allowed. (a) For each open cell (t,r): phi_(t,r) >= 0 at all named points; its zero set among the names is v_(t-1), v_t, u_(r-1), u_r and the cap names at which phi_(t,r) is 0; this set is a facet (a face whose affine span has dimension 3). (b) The names have different points, the points affinely span R^4, the extreme points of their convex hull are exactly the points, the number of names and the number of points are 8n + |S|, and the points with cap names are exactly CapSet S.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lem_planes : Let n >= 42 be prime to 5, S Allowed, q a family in R^4 with any name type and s a combinatorial isomorphism from the named points of S to q (q is not assumed to be a polytope). The span of the vectors (1, q(s v_t)), t modulo n, has dimension 3, and so has the span of the (1, q(s u_r)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lem_centre : With the data of lem_planes let psi be a family of linear forms on R x R^4, one for each cell, such that for each open cell psi is 0 at the vectors of the facet names of the cell and positive at all others. There are a vector o, numbers c_s > 0 for all cells s, forms alpha_t on V and beta_r on U such that V meets U exactly in span{o}, o is not 0, V + U is the whole space, the scaled forms c_s psi_s have again the sign property, o is in V and in U, alpha_t(o) = 1 and beta_r(o) = 1 for all t, r, and for each open cell (t,r) the form c psi_(t,r) restricts to alpha_t on V and to beta_r on U.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lem_regular : With the data of lem_planes, forms psi with the sign property of lem_centre, and any o, alpha, beta with o in V and U, alpha_t(o) = beta_r(o) = 1 and psi_(t,r) restricting to alpha_t and beta_r at open cells: there is an injective affine map from R^2 to the dual of V with image {f : f(o) = 1} that sends (cos t th, sin t th) to alpha_t for all t, and one from R^2 to the dual of U with image {f : f(o) = 1} that sends the same points to beta_r.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * prop_reduction : Let n, m >= 5, x strictly increasing on indices below n and z below m, CC a set of ellipse functions that are caps (positive coefficients), with the grid conditions G2, G3, G4 (G1 is not assumed). Let p be any polytope over this grid (IsModel), q a polytope with any name type and s a combinatorial isomorphism from p to q. V, U are the spans of the vectors (1,q) of the column and row vertices. (a) dim V = dim U = 3 and V meets U in span{o} for some o not 0. (b) Forms with the sign property at open cells exist; for each such family phi there are factors c_(t,r) > 0, o, alpha, beta such that c phi has the sign property and restricts to alpha_t on V and beta_r on U with values 1 at o. For each family psi, o, alpha, beta of this kind: V meets U in span{o}; the alpha_t are injective, lie in {f(o) = 1}, are exactly the extreme points of their convex hull, for each s some linear function is >= 0 on them and 0 exactly at alpha_s, alpha_(s+1), and the others are strictly on one side of the line through alpha_s, alpha_(s+1); the same for beta; each w in R x R^4 is y + y' with y in V, y' in U; and psi_(t,r)(y + y') = alpha_t(y) + beta_r(y') at open cells. (c) If there are injective affine maps from R^2 onto {f(o) = 1} in the duals of V and U with (x_t, x_t^2) -> alpha_t and (z_r, z_r^2) -> beta_r for all t and r, there is a linear isomorphism G from R x R^4 to R^5 such that the function 1, x, x^2, z, z^2 with coefficients G(y) has the value psi_(t,r)(y) at (x_t, z_r) for all y and all open cells, and G sends (1,q) of each column vertex, each row vertex, and each rigid cap whose rim cells are all open to a positive multiple of the standard vector of the same name.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * prop_integer : With the hypotheses of prop_reduction, forms psi with the sign property, and o, alpha, beta as there; let N, M be integers such that each integer 0 <= k <= N is some x_t and each integer 0 <= k <= M is some z_r. Assume that these seven kinds of caps are present with their rim points, listed after the functions, among the open cells (HasCap): (x-i)(x-i-1)/2 + (z-j)^2 - 1 for 1 <= i <= N-2 and some real j; ((x-i)^2-1)/3 + (z-j)^2 - 1 for 2 <= i <= N-2 and some real j; (x-i)^2 - 1 + (z-j)(z-j-1)/2 for 1 <= j <= M-2 and some real i; (x-i)^2 - 1 + ((z-j)^2-1)/3 for 2 <= j <= M-2 and some real i; 15(x-c)^2 + (z-c')^2 - 64; 15(x-d)^2 + 4(z-c')^2 - 256; (x-e)^2 + 15(z-e')^2 - 64, with integers 4 <= c, d <= N-4, 8 <= c' <= M-8, 8 <= e <= N-8, 4 <= e' <= M-4. The rim points are, in the same order: (i,j+-1), (i+1,j+-1), (i-1,j), (i+2,j); (i+-1,j+-1), (i+-2,j); (i+-1,j), (i+-1,j+1), (i,j-1), (i,j+2); (i+-1,j+-1), (i,j+-2); (c,c'+-8), (c+-1,c'+-7), (c+-2,c'+-2); (d,c'+-8), (d+-2,c'+-7), (d+-4,c'+-2); (e+-8,e'), (e+-7,e'+-1), (e+-2,e'+-2), with all choices of the signs. Then there is an injective affine map from R^2 onto {f(o) = 1} in the dual of V that sends (k, k^2) to alpha_t whenever 0 <= k <= N and x_t = k, and the same for U, beta and 0 <= k <= M.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lem_gadget : For the six functions Cap_0 = 17x^2+78z^2+201x-612z+1444, Cap_1 = 19x^2+81z^2+39x-1047z+3212, Cap_2 = 7x^2+8z^2-41x+30z+52, Cap_3 = 18x^2+5z^2+84x+19z+66, Cap_4 = 120x^2+289z^2-240x-1141z+12, Cap_5 = 40x^2+21z^2-105z-4: (a) Cap <= 0 at real (x,z) implies -11 < x < 6 and -11/2 < z < 17/2. (b) The integer zeros of each function are exactly its listed rim; for the functions 0 to 3 every F = f(x) + g(z) with f, g of degree <= 2 that vanishes at the integer zeros is a real multiple of the function; and all six functions are >= 0 at each rim point and at (-3,1) and (4,1). (c) At the seven points with t = 1/10, 1/4, 2/5, 9/10, 1/5, 3/5, 9/10 on the horizontal edges from (0,0), (-2,3), (1,4), (1,0), (-2,1), (-2,4), (-1,5), where a function takes the interpolated value (1-t)F(k,l) + tF(k+1,l), the values are the listed ones; exactly two functions are 0 at each point and the others are positive; an F as in (b) whose interpolated values at the points 1 to 5 are 0 is a multiple of Cap_4, and at the points 1, 2, 3, 6, 7 of Cap_5. (d) For two different functions, integers k, l and real 0 < t < 1: if both interpolated values on the horizontal edge are 0, then it is one of the seven points; both interpolated values on a vertical edge are never 0. (e) The ten sums Cap_0+Cap_2, Cap_0+3Cap_3, 4Cap_0+Cap_4, Cap_1+Cap_2, Cap_1+Cap_3, 2Cap_1+Cap_4, Cap_2+Cap_3, 2Cap_2+Cap_5, 3Cap_3+Cap_5, Cap_0+Cap_1+Cap_5 are positive at all real (x,z).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lem_acnode : Let t_1, t_2, t_3 be real numbers strictly between 0 and 1 (the condition on t_2 is not used) and w_1, w_2 functions f(x)+g(z) with f, g of degree <= 2. Assume that the interpolated values of w_1 are 0 on the edges of the points 1, 2, 3 at t_1, t_2, t_3 and at the points 4 and 5, that w_1(-3,1) > 0 and w_1(4,1) > 0, that the interpolated values of w_2 are 0 on the edges of the points 1, 2, 3 at t_1, t_2, t_3 and at the points 6 and 7, and w_2(4,1) > 0. Then t_1 = 1/10, t_2 = 1/4, t_3 = 2/5, w_1 is a positive multiple of Cap_4 and w_2 is a positive multiple of Cap_5.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * prop_acncount : For all naturals a, b (0 allowed) and each family P in R^4 that is a polytope P(a,b): the number of names is 6ab + 102a + 84b + 1201 and P is injective; and in the integers ab - 102a - 84b - 1190 <= 4(number of names + number of facets) - (number of pairs of a facet and a name in it), where a facet is a maximal proper face.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lem_pyramid_pu : Let v be a finite family in R^d, d any natural number, that is a projectively unique polytope, and let w be a pyramid over v in R^(d+1) (an injective affine map carries v to the base of w, and the apex is not in its image). Then w is a polytope and is projectively unique. The type is that of `PL.U1.lem_pyramid_a`.
-  Reader verdict: STRONGER. Each natural number d, not only d >= 2.
+  AI reader verdict: STRONGER. Each natural number d, not only d >= 2.
 * lem_pyramid_type : Let w and w' be pyramids over the families v and v' in R^d. If w and w' are combinatorially equivalent, then v and v' are. It is not assumed that v and v' are polytopes. The type is that of `PL.U1.lem_pyramid_b`.
-  Reader verdict: STRONGER. Each natural number d, and the two families need not be polytopes.
+  AI reader verdict: STRONGER. Each natural number d, and the two families need not be polytopes.
 * lem_samecap : Let n >= 42 be prime to 5 (the last condition is not used), S Allowed, w and w' caps of CapSet S, and s, s' two cells that are equal or adjacent. If s is in the hole of w and s' is in the hole of w', then w = w'. The type is that of `PT4.PapForm.lemma_3_2`.
-  Reader verdict: SAME.
+  AI reader verdict: SAME.
 * lem_parallel : With n, S as in thm_PnT, a polytope q with an isomorphism from the face lattice of the named points of S, forms psi with the sign property of lem_centre and o, alpha, beta as there: for each i the points alpha_(i-1), alpha_(i+2) are different, the points alpha_i, alpha_(i+1) are different, and the lines through these two pairs are parallel; the points alpha_(i-2), alpha_(i+2) are different, the points alpha_(i-1), alpha_(i+1) are different, and the lines through these two pairs are parallel. The same holds for beta. The type is that of `PT4.PapForm.lemma_5_1`.
-  Reader verdict: SAME. The forms, the point o and the points alpha_t, beta_r are those of Lemma 4.2, and lem_centre says that they exist.
+  AI reader verdict: SAME. The forms, the point o and the points alpha_t, beta_r are those of Lemma 4.2, and lem_centre says that they exist.
 * lem_model : Let n, m >= 5, x and z strictly increasing, CC a finite set of caps with (G2), no two of them proportional, and S a finite set of linear forms on the space of the functions as in the printed lemma. Then there are a family p in R^4 that is a polytope with the names v_t, u_r, w in CC, a linear bijection and positive factors that carry the function of each name to the vector (1, p of the name); at each open cell the value is >= 0 on all names and 0 exactly at v_(t-1), v_t, u_(r-1), u_r and the caps with the cell in the rim, and these names are a facet; the points are different, and there are n + m + |CC| names. The type is that of `PT4.PapForm.lemma_8_1`.
-  Reader verdict: SAME.
+  AI reader verdict: SAME.
 * thm_completion : For each arithmetic system (N1, M1, Y, C1) there are finite sets C0 and C of functions such that C is the union of C0 and C1, each element of C0 is a rigid cap, C satisfies (G1) to (G4), a polytope P(C) exists, and each P(C) is projectively unique and has a realization over a subfield L of R if and only if each y in Y is in L. The type is that of `PT4.PapLay.completion_printed`. The statement does not say which set C0 is, and the proof uses the set `PT4.PapLay.C0`, in which the rows of the caps D'_x depend on the number of the column x. `UniquePolytopes.thm_completion_printed` (`PrintedCompletion.lean`) is the statement for the printed set.
-  Reader verdict: SAME.
+  AI reader verdict: SAME.
 * lem_host : Let N1, M1 >= 1, Y a finite set in (0, N1) without integers and C1 a finite set of caps with (A1). For the set C0 of the paper: C0 is finite, and all its elements are rigid caps with a hole cell; the holes of a cap in C0 and of a different cap in C0 or C1 are disjoint; the rim cells of C0 are open; the hole cells and the rim cells of C0 are in columns x >= N1 or in rows z >= M1; no hole cell of C0 is in the first or the last column or row; C satisfies (G2), (G3), (G4), and also (G1) if C1 satisfies (A2). The type is that of `PT4.PapForm.lemma_10_3`.
-  Reader verdict: SAME.
+  AI reader verdict: SAME.
 * lem_arith_par : Let columns, rows, C1 and points alpha be as in (A4) (Setting). If a chord cap for the pairs {p, q} and {r, s} with the centre row d is in C1, if p, q, r, s are columns and d-1, d, d+1 are rows, then alpha_p, alpha_q are different, alpha_r, alpha_s are different, and the two lines are parallel. The type is that of `PT4.PapLay.lemma_a`.
-  Reader verdict: SAME.
+  AI reader verdict: SAME.
 * lem_arith_new : With Setting, let s be a real number that is not an integer, s and s+1 columns, and let three different integers j < s have chord caps in C1 for the pairs {j-1, s+1} and {j, s}. Then there is a real s' such that s is good with the value s' and s+1 is good with the value s'+1. The type is that of `PT4.PapLay.lemma_b`.
-  Reader verdict: SAME.
+  AI reader verdict: SAME.
 * lem_arith_sum : With Setting, let y, y1, y2, e, e1, e2 be good with the values v, v1, v2, u, u1, u2, let y and e be different, c + y = y1 + y2 and c + e = e1 + e2, and let C1 contain chord caps for {c, y}, {y1, y2} and for {c, e}, {e1, e2}. If v1 + v2 - v = u1 + u2 - u, then c is good with this value. The type is that of `PT4.PapLay.lemma_c`.
-  Reader verdict: SAME.
+  AI reader verdict: SAME.
 * lem_arith_square : With Setting, let p > 2, let -1 be a column, let p^2/2 + 1, p + 1 and 1 - p be good with the values r' + 1, p' + 1 and 1 - p', and let the square cap for p with the centre row d be in C1, where d-7, ..., d+7 are rows. Then r' = p'^2/2. The type is that of `PT4.PapLay.lemma_d`.
-  Reader verdict: SAME.
+  AI reader verdict: SAME.
 * prop_system : For each subfield K of R of finite degree over Q and each natural number N0 there is an arithmetic system (N1, M1, Y, C1) with N0 <= N1 and Q(Y) = K. The type is that of `PT4.PapSys.field_system_printed`.
-  Reader verdict: SAME.
+  AI reader verdict: SAME.
 * lem_five : Let a, b be natural numbers, P a polytope P(a,b), and s_nu one of the seven points of a copy, inside the grid edge from (k, l) to (k+1, l). The value at s_nu is >= 0 at all vertices, the set of its zeros is a facet, this set is {v_k, u_(l-1), u_l and the two caps of the copy that the table names}, and it has five elements. It is `PT4.PapForm.lemma_12_5_P` for the polytopes P(a,b).
-  Reader verdict: SAME.
+  AI reader verdict: SAME.
 * prop_acnunique : For all natural numbers a, b a polytope P(a,b) exists, and each P(a,b) is a polytope, is projectively unique and is not a pyramid. It is a part of `PL.U3.printed_Pab`.
-  Reader verdict: STRONGER. It also says that P(a,b) exists and is a polytope, and it allows a = 0 and b = 0.
+  AI reader verdict: STRONGER. It also says that P(a,b) exists and is a polytope, and it allows a = 0 and b = 0.
 * prop_cxdim_choice : For a finite family v in R^4 that is a polytope and not a pyramid, facet forms exist, and five vertices with independent vectors and a spanning tree of the graph of the non-incident pairs exist. It joins `PL.F2.exists_forms` and `PL.F2.exists_norm`.
-  Reader verdict: SAME. Compared with the sentence before Proposition 12.8 on the choice of the five vertices and of the tree; the proposition itself has no such claim.
+  AI reader verdict: SAME. Compared with the sentence before Proposition 12.8 on the choice of the five vertices and of the tree; the proposition itself has no such claim.
 * prop_cxdim_real : Let v be a projectively unique 4-polytope, with any facet forms, any five vertices with independent vectors and any spanning tree. There is an open set U of real points that contains p, and p is the only solution of the normalized system in U. It is `PL.F2.one_real_point` in dimension 4.
-  Reader verdict: SAME. Compared with part (a).
+  AI reader verdict: SAME. Compared with part (a).
 * prop_cxdim_dim : With any facet forms, five vertices and tree, p solves the normalized system, and each natural number n <= 4 (f_0 + f_3) - f_03 - 24 is at most the local dimension at p, that is, the Krull dimension of the local ring of the complex solution set at p. It joins `PL.F2.sys_zero` and `PL.F2.dim_bound` in dimension 4.
-  Reader verdict: STRONGER. Compared with part (b): it needs neither projective uniqueness nor "not a pyramid". The dimension is the Krull dimension of the local ring at p.
+  AI reader verdict: STRONGER. Compared with part (b): it needs neither projective uniqueness nor "not a pyramid". The dimension is the Krull dimension of the local ring at p.
 * prop_cxdim_rate : For each natural t and each P(t,t): f_0 = 6t^2 + 186t + 1201, and for all choices each natural number n <= t^2 - 186t - 1214 is at most the local dimension at p. For each real c < 1/6 there is t0 such that for all t >= t0 and all choices the local dimension at p is at least c f_0. It joins parts of `PL.F2.gap` and `PL.F2.ratio`.
-  Reader verdict: SAME. Compared with part (c). The dimension is the Krull dimension of the local ring at p.
+  AI reader verdict: SAME. Compared with part (c). The dimension is the Krull dimension of the local ring at p.
 * prop_slack_toric : Let v be a projectively unique 4-polytope that is not a pyramid. If its slack ideal over C is toric, then 4 (f_0 + f_3) <= f_03 + 24. It is `PL.F2.flag_of_toric`.
-  Reader verdict: SAME. Compared with part (a).
+  AI reader verdict: SAME. Compared with part (a).
 * prop_slack_not : For each natural t >= 193 and each P(t,t) the slack ideal over C is not toric. The type is that of `PL.F2.slack_not_toric`.
-  Reader verdict: WEAKER. Missing from part (b): the numbers t from 1 to 192. `ShortProofs.Slack.prop_slack_not_printed` has part (b) for each t >= 1.
+  AI reader verdict: WEAKER. Missing from part (b): the numbers t from 1 to 192. `ShortProofs.Slack.prop_slack_not_printed` has part (b) for each t >= 1.
 
 === COMPARISON WITH THE PRINTED TEXT
 For all theorems: a polytope is the family of its vertices, so "exactly N vertices" is the number of the names, and different names have different points. "Infinitely many types" is a sequence of polytopes, no two of them combinatorially equivalent. "At least x types" is a list of K >= x polytopes, no two of them combinatorially equivalent. The printed text and each difference are in CORRESPONDENCE.md. In short:

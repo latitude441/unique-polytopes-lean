@@ -7,8 +7,6 @@ module
 public import Library.Hub.Start4
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -43,13 +41,13 @@ with the two polynomials E1 and E2 of the statement. The product of the two is t
 
 === STATEMENTS
 * at11 : For all real H, D, s and each vector u in R^5: u.pt11 = (fm13.pt10)(fm1.z3)(u.z2) - (fm13.pt10)(fm1.z2)(u.z3) + (fm1.z2)(fm13.z3)(u.pt10). The vectors are the explicit vectors that depend on H, D, s.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * at13 : For all real H, D, s and each vector u in R^5: u.pt13 = -(pt10)_1 (u.vv) + D (u.pt10), where (pt10)_1 is the coordinate with the number 1 in the numbering 0,...,4.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * at14 : For all real H, D, s and each vector u in R^5: u.pt14 = (fm13.pt13)(u.p2) - (fm13.p2)(u.pt13).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * raw2 : For all real H, D, s: (fm13.pt10)(fm1.z3)(fm11.z2 - 1) - (fm13.pt10)(fm1.z2)(fm11.z3 - 1) + (fm1.z2)(fm13.z3)(fm11.pt10) = -(s (H-1-s(D^2+1)) ((H+D)^2-D)^3 D^5) ((H-1-s(D^2+1)) E1 + E2). Here E1 = -H^5 - 4H^4 D - 5H^3 D^2 + 3H^3 D + H^2 D^4 s - 2H^2 D^3 + 7H^2 D^2 + 2H D^5 s + H D^4 s + 3H D^3 - 2H D^2 + D^6 s + D^4 s - D^3, and E2 = -H^4 D^2 + H^3 D^4 s - 2H^3 D^3 + H^3 D^2 s + H^3 D^2 + H^3 + 2H^2 D^5 s - H^2 D^4 + 2H^2 D^3 s + 4H^2 D^3 + 2H^2 D - H^2 + H D^6 s - 2H D^5 s + H D^4 s + 2H D^4 - 2H D^3 s - 2H D^3 + H D^2 - 3H D - D^6 s - 2D^4 s - D^4 - D^2 + D.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

@@ -52,7 +52,7 @@ The Lean statement and all differences:
 - `hcol` and `hrow` say that the integers 0, ..., N are columns and 0, ..., M are rows. There can be other columns and rows.
 - `HasCap` says that the function of Table 9.1 is in the set of caps, and that each point of the third column of the table is an open cell. For the caps D and X the free centre coordinate `j` is a real number, and for D' and X' it is `i`. The paper has a cell in this place, so the Lean hypothesis asks for less.
 - "An affine bijection from R^2 to E_V" is an injective affine map whose image is exactly the plane E_V.
-- Reader verdict: SAME.
+- AI reader verdict: SAME.
 
 ## Results used
 

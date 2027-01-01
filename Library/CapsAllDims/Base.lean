@@ -8,8 +8,6 @@ public import Library.CapsAllDims.Defs
 public import Library.CapsFour.Rigid
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -43,51 +41,51 @@ Crosses. crs(l, t, r, c, e) is the cell with t in plane 0, r in plane l + 1 and 
 
 === STATEMENTS
 * emb_snd : For a pair index l in {0, ..., m-1} and x in R^5, the height (last component) of emb_l(x) is x4. Here emb_l(x) in (R^2)^(m+1) x R has (x0, x1) in plane 0, (x2, x3) in plane l + 1, 0 in the other planes, and height x4.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * emb_zero : For l in {0, ..., m-1} and x in R^5, the component of emb_l(x) in plane 0 is (x0, x1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * emb_succ : For l in {0, ..., m-1} and x in R^5, the component of emb_l(x) in plane l + 1 is (x2, x3).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * emb_ne : For l in {0, ..., m-1}, x in R^5 and a plane i in {0, ..., m} with i not 0 and i not l + 1, the component of emb_l(x) in plane i is 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sum_two : Let M be a commutative additive monoid, l in {0, ..., m-1} and f a function from {0, ..., m} to M with f(i) = 0 for all i different from 0 and l + 1. Then the sum of f over {0, ..., m} is f(0) + f(l + 1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * TT_emb : For a cell t in (Z/n)^(m+1), l in {0, ..., m-1} and x in R^5, TT_t(emb_l(x)) = T_(t_0, t_(l+1))(x). (n is any natural number.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * emb_VE : For l in {0, ..., m-1} and a residue i modulo n, emb_l(VE_i) = pv(0, i), the vertex i of polygon 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * emb_UE : For l in {0, ..., m-1} and a residue i modulo n, emb_l(UE_i) = pv(l + 1, i), the vertex i of polygon l + 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bs_pr : For l in {0, ..., m-1} and a label a in V4 (a vertex of one of the two polygons or a forced cap), the forced vector with the label pr_l(a) is emb_l(g4(a)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pr_surj : If m >= 1, then for every label a of a forced vector there are l in {0, ..., m-1} and b in V4 with a = pr_l(b).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * TT_pv : For n >= 1, a cell t in (Z/n)^k, a plane l and a residue j, TT_t(pv(l, j)) = A(t_l - j), where A(u) = cos(th/2) - cos(ang u - th/2) and th = 2 pi / n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * TT_ctr : For every cell t in (Z/n)^k, TT_t(0, 1) = 1: the form of the cell is 1 at the vector with all planes 0 and height 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * g4_sign : Let n >= 7, s a cell (pair of residues) that is in no hole of a forced cap, and a a label in V4. Then T_s(g4(a)) >= 0, and T_s(g4(a)) = 0 if and only if I4(s, a). I4(s, a) means: s1 = i or s1 = i + 1 for a = VE_i; s2 = j or s2 = j + 1 for a = UE_j; s is in the rim of the cap for a forced cap a.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bs_nonneg : Let n >= 7, m >= 1, and let t in (Z/n)^(m+1) be such that for each l in {0, ..., m-1} the pair (t_0, t_(l+1)) is in no hole of a forced cap. Then TT_t is >= 0 at every forced vector.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bs_pr_zero : Let n >= 7, t in (Z/n)^(m+1) and l in {0, ..., m-1}, and let the pair (t_0, t_(l+1)) be in no hole of a forced cap. Then for each a in V4, TT_t is 0 at the forced vector pr_l(a) if and only if I4((t_0, t_(l+1)), a). (The other pairs of t are not restricted.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * BC.fv : Let n >= 55 and let t in (Z/n)^(m+1) be such that for each l in {0, ..., m-1} the pair (t_0, t_(l+1)) is in the rim of a forced cap. Then for each l the pair (t_0, t_(l+1)) is in no hole of a forced cap.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * BC.vl : Let n >= 55, m >= 1, w an admissible family of general caps for even dimension (AdmE), and t a cell such that each pair (t_0, t_(l+1)) is in the rim of a forced cap. Then t is a valid cell: each pair (t_0, t_(l+1)) is in no hole of a forced cap, and TT_t(w_a) >= 0 for all a.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * BC.vlo : Let n >= 55, m >= 1, w an admissible family of general caps for odd dimension (AdmO), t a cell such that each pair (t_0, t_(l+1)) is in the rim of a forced cap, and b one of the two signs. Then the signed cell (t, b) is valid: each pair (t_0, t_(l+1)) is in no hole of a forced cap, and TO_(t,b)(w_a) >= 0 for all a. Here TO_(t,b)(x, r) is TT_t(x) for the sign + and TT_t(x) + r for the sign -.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col_three : Let 3 be invertible modulo n. For every residue t modulo n there is a residue c such that the three cells (t, c), (t, c + 1), (t, c - 1) are in rims of forced caps.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * crs_zero : The coordinate 0 of the cell crs(l, t, r, c, e) is t.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * crs_same : The coordinate l + 1 of the cell crs(l, t, r, c, e) is r.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * crs_ne : For j in {0, ..., m-1} with j not l, the coordinate j + 1 of the cell crs(l, t, r, c, e) is c + e_j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * crs_BC : Let (t, r) be a rim cell of a forced cap, let c be a residue such that (t, c), (t, c + 1) and (t, c - 1) are rim cells of forced caps, and let e_j be 0, 1 or -1 for each j in {0, ..., m-1}. Then for the cell u = crs(l, t, r, c, e) each pair (u_0, u_(j+1)) is a rim cell of a forced cap.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -250,9 +248,3 @@ end
 
 end PT4.Dim
 
-#print axioms PT4.Dim.TT_pv
-#print axioms PT4.Dim.bs_pr_zero
-#print axioms PT4.Dim.BC.vl
-#print axioms PT4.Dim.BC.vlo
-#print axioms PT4.Dim.crs_BC
-#print axioms PT4.Dim.col_three

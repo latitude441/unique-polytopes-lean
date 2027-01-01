@@ -9,8 +9,6 @@ public import Library.Nineteen.Facets
 public import Library.Twenty.EveryNumber
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Projectively unique polytopes with 19 vertices, with 20 vertices, and with each larger number

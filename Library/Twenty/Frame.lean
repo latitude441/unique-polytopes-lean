@@ -7,12 +7,10 @@ module
 public import Library.Twenty.Shift
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Twenty.Frame: the incidences force a frame.
-SOURCE: a longer proof in words that is not in this repository, section "Incidences forcing a frame in an arbitrary realization", equations (2), (3), (5). (Equation (4) is in Library.Twenty.Coefficients.)
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), section "Incidences forcing a frame in an arbitrary realization", equations (2), (3), (5). (Equation (4) is in Library.Twenty.Coefficients.)
 NAMES. y 1, y 15 are the two U; y 8, y 17, y 12, y 9 are C at the indices 0, 1, 2, 3. `Par` holds the scalars x, y, z, w, d, e, t of the source as functions of the index.
 The statements are at index 0; `All P y p` is P at the four indices.
 HAND PROOF. In the doc comment of each lemma. The method is always the same: a 2-face gives one linear relation of four vertices (`quad`), facet forms give

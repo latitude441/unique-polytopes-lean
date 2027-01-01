@@ -9,8 +9,6 @@ public import Library.TwentyOne.Model
 public import Library.Hub.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -41,29 +39,29 @@ every_vertex_number_all_dim. For v = d + 17 or d + 18 put r = d - 4 in homog_all
 
 === STATEMENTS
 * prop : Let X and X' be two sets of geometric data for T21: 21 points and 24 forms (without the form 21) in R^5, with the product 0 for incident pairs and a product > 0 for the other pairs of a point and a form. Then there are linear bijections g, g' of R^5 and real numbers t_a such that for each covered object a (all points and all forms except the forms 21 and 22): t_a is not 0, and the object a of X' moved by g' is t_a times the object a of X moved by g. (Points are moved by the inverse of g, forms by the pull-back along g.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * signs : Let X, X', g, g', t be as in prop, with the conclusion of prop for all covered objects. Then t_a t_b > 0 for all covered a, b that are a point and a form (in any order) that are not incident, and t_0 t_v > 0 for each vertex v < 21.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * finish : Let nv be a natural number, x and x' sequences of vectors in R^5, g and g' linear bijections of R^5, t a sequence of real numbers with t_0 not 0, and for each v < nv let t_0 t_v > 0 and g'^(-1)(x'_v) = t_v g^(-1)(x_v). Then there are a linear bijection e of R^5 and numbers c_v with c_v > 0 and x'_v = c_v e(x_v) for all v < nv.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Re.z : If (x, h) is a realization of the table T with nv vertices and the forms fs, f is in fs, v < nv, and v is in the list T_f, then h_f . x_v = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Re.p : If (x, h) is a realization of the table T with nv vertices and the forms fs, f is in fs, v < nv, and v is not in the list T_f, then h_f . x_v > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pd : For a linear bijection g of R^5 and f, v in R^5: the pull-back of f along g, paired with g^(-1)(v), is f . v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * indep5 : For geometric data for T21 the five points 14, 0, 3, 7, 1 are linearly independent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * span_top : If the points x and forms h, joined to one list, are geometric data for T21, and nv >= 21, then the vectors x_v with v < nv span R^5.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hpoly : Let T be a table, nv a number and fs a list of forms such that (1) nv >= 21, all forms f < 25 except possibly 21 are in fs, and their lists agree with T21 on the vertices < 21; (2) for each vertex v < nv some f in fs does not contain v, and for different v, w < nv some f in fs contains v and not w. If (x, h) is a realization, then the family x_v, v < nv, spans R^5, some linear form is positive on all of it, and for each v some linear form is 0 at x_v and positive at the other x_w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hpu : Let T, nv, fs be such that for any two realizations (x, h), (x', h') there are a linear bijection e of R^5 and numbers c_v > 0 with x'_v = c_v e(x_v) for all v < nv. If (x, h) is a realization, then the family x_v, v < nv, is projectively unique in the homogeneous sense: for each finite-dimensional real space E' of the dimension 5 and each family x' in E' such that for each linear form H on R^5 with H(x_v) >= 0 for all v there is a linear form H' on E' with H'(x'_v) >= 0 for all v, and H'(x'_v) = 0 if and only if H(x_v) = 0, there are a linear bijection g from R^5 to E' and numbers k_v > 0 with x'_v = k_v g(x_v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * homog_all : For each natural number r and v = 21 or v = 22 there are a finite set of v + r labels, a real vector space of the dimension 4 + r + 1 and a family of vectors in it with these labels that has the property in the conclusion of hpoly (it spans, lies in an open half-space, and each member is exposed) and is projectively unique in the homogeneous sense of hpu.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * every_vertex_number_all_dim : For all natural numbers d >= 4 and v >= d + 17 there are v labelled points in R^d that are the vertices of a polytope (their affine span is R^d and they are convexly independent) and that are projectively unique: each polytope in R^d with the same faces under a bijection of the labels is the image of this one under a projective map that is given by a linear bijection of R x R^d with positive factors.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

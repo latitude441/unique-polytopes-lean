@@ -42,7 +42,7 @@ The Lean statement and all differences:
 - A cell is a pair of residues modulo n. "Adjacent" is `Adj`: one coordinate is equal and the other one differs by 1 modulo n.
 - "The cell s lies in the hole of the cap w" is `phi s w < 0`. A cap is given as its point of `R^4`, and "the same cap" says that the two points are equal.
 - The hypothesis `_h5` (n is prime to 5) is a part of the setting. The proof does not use it.
-- Reader verdict: SAME.
+- AI reader verdict: SAME.
 
 ## Results used
 

@@ -7,8 +7,6 @@ module
 public import Library.CapsFour.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -26,17 +24,17 @@ chi_neg_eq: (cos(ang a) - i sin(ang a)) chi(a) = cos^2 + sin^2 = 1 by chi_eq. So
 
 === STATEMENTS
 * root_sum : Let n be a prime number and c a function from the residues modulo n to the integers. If the sum over all residues e of c(e) (e^(2 pi i / n))^(e.val) is 0, where e.val is the representative of e in 0, ..., n-1, then c(e) = c(e') for all residues e and e'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * prim : For every integer n >= 1 the complex number e^(2 pi i / n) is a primitive n-th root of unity.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chi_zero : For every integer n >= 1, chi(0) = 1, where chi(e) = (e^(2 pi i / n))^(e.val) for e in Z/n and e.val is the representative of e in 0, ..., n-1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chi_add : For n >= 1 and residues a, b modulo n, chi(a + b) = chi(a) chi(b), where chi(e) = (e^(2 pi i / n))^(e.val).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chi_eq : For every integer n >= 1 and a residue a modulo n, chi(a) = cos(ang a) + i sin(ang a), where chi(a) = (e^(2 pi i / n))^(a.val) and ang(a) = a.val times 2 pi / n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chi_neg_eq : For n >= 1 and a residue a modulo n, chi(-a) = cos(ang a) - i sin(ang a), where chi(e) = (e^(2 pi i / n))^(e.val) and ang(a) = a.val times 2 pi / n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

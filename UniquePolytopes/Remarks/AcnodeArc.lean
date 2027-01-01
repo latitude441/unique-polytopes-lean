@@ -7,8 +7,6 @@ module
 public import Library.PaperForms.SixCaps
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Figure 12.3: the real points of the cubic (12.5) in the frame.
@@ -174,4 +172,3 @@ theorem figure_12_1 :
       nlinarith
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.figure_12_1

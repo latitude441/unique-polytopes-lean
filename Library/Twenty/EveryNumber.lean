@@ -8,8 +8,6 @@ public import Library.Twenty.Main
 public import Library.TwentyOne.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Twenty.EveryNumber: every vertex number from 20 on.

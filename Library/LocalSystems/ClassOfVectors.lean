@@ -7,8 +7,6 @@ module
 public import Library.LocalStructure.NormalizedSystem
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # The class of a solution of the normalized system is the class of its vectors
 

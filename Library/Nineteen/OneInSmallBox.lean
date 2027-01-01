@@ -9,12 +9,10 @@ public import Library.Nineteen.DifferenceTree
 public import Library.Nineteen.SmallTree
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.OneInSmallBox: two solutions in the small box agree. Written by a script.
-SOURCE: a longer proof in words that is not in this repository, "Exclusion certificate", last part (one solution in Q); the interval Jacobian of the source is replaced by the exact difference
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), "Exclusion certificate", last part (one solution in Q); the interval Jacobian of the source is replaced by the exact difference
 z - z' = a (y - y') + b (x - x') of a product, with the means a = (x + x')/2, b = (y + y')/2.
 HAND PROOF. Let D > 0 be a bound of all differences. The numbers E = 1 + (difference)/D lie in [0, 2] and satisfy linear relations with the coefficients a, b, which lie in the small box.
 The certificate `U.excl` gives E in [1/2, 3/2]. So D/2 is also a bound, and all differences are 0 (`half`).

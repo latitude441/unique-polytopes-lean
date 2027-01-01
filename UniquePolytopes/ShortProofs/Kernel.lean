@@ -51,7 +51,7 @@ The Lean statement and all differences:
 - `Points S` is the set of the points v_t, u_r and of the caps in the set C of the paper. The vector of a point x in R^5 is `(1, x)`.
 - `phiL s` is the linear form of the cell s, and `Open S s` says that the cell s is in no hole.
 - The common kernel is the intersection of the kernels, and it is equal to the line of `(1, x)`.
-- Reader verdict: SAME.
+- AI reader verdict: SAME.
 
 ## Results used
 

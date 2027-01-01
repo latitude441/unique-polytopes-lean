@@ -7,8 +7,6 @@ module
 public import Library.Hub.Forms
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -31,31 +29,31 @@ ck_comb. The sequence f(k) = a*c_k1 + b*c_k2 has f(0) = a, f(1) = b and the recu
 
 === STATEMENTS
 * sg_ck : For all real T, D and every natural number k: s_{k+1} = s_k + c_k (both coordinates), where s_0 = (0,0), s_{k+1} = (1 - D*s_k2, s_k1 + T*s_k2), c_0 = (1,0), c_{k+1} = (-D*c_k2, c_k1 + T*c_k2).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * grow : Let T, D, y be real with D > 0 and T - D - 1 >= 0, and let f: N -> R satisfy f(j+2) = T*f(j+1) - D*f(j) + y for all natural j. Let j0 be a natural number with f(j0+1) > 0, f(j0) <= f(j0+1) and (T-D-1)*f(j0+1) + y >= 0. Then f(j) > 0 for all j >= j0+1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * growD : Let T, D, y be real with D > 0 and T - D - 1 >= 0, and let f: N -> R satisfy f(k+2) = T*f(k+1) - D*f(k) + y*D^(k+1) for all natural k. Let k0 be a natural number with f(k0+1) > 0, D*f(k0) <= f(k0+1) and (T-D-1)*f(k0+1) + y*D^(k0+1) >= 0. Then f(k) > 0 for all k >= k0+1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Bv_nonneg : Let D > 0 and T - D - 1 >= 0. For all natural numbers k, j the number B(k,j) = c_k1*(s_j2 - s_k2) - c_k2*(s_j1 - s_k1) is >= 0, and it is 0 if and only if j = k or j = k+1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Lf_A : For all real T, D and all natural k, j: L_k . A_j = B(k+1, j), with L_k = (S_{k+1}, -c_{k+1,2}, c_{k+1,1}, 0, 0), S_k = c_k2*s_k1 - c_k1*s_k2, A_j = (1, s_j1, s_j2, s_j1, s_j2) and the standard scalar product of R^5.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Lf_Z : For all real T, D and all natural k, j: L_k . Z_j = B(k+1, j+1), with Z_j = (1, s_{j+1,1}, s_{j+1,2}, s_j1, s_j2).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Mf_A : For all real T, D and all natural k, j: M_k . A_j = B(k, j), with M_k = (S_k, 0, 0, -c_k2, c_k1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Mf_Z : For all real T, D and all natural k, j: M_k . Z_j = B(k, j).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Lf_rec : For all real T, D, every v in R^5 (first coordinate v_0) and every natural k: L_{k+2}.v = T*(L_{k+1}.v) - D*(L_k.v) + (D*v_0)*D^(k+1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Mf_rec : For all real T, D, every v in R^5 (first coordinate v_0) and every natural k: M_{k+2}.v = T*(M_{k+1}.v) - D*(M_k.v) + v_0*D^(k+1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PA_rec : For all real T, D, every u in R^5 and every natural j: u.A_{j+2} = T*(u.A_{j+1}) - D*(u.A_j) + u.K with K = (1-T+D, 1-T, 1, 1-T, 1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PZ_rec : For all real T, D, every u in R^5 and every natural j: u.Z_{j+2} = T*(u.Z_{j+1}) - D*(u.Z_j) + u.K with K = (1-T+D, 1-T, 1, 1-T, 1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ck_comb : Let T, D, a, b be real with D > 0, T - D - 1 >= 0, a > 0 and a <= b. Then a*c_k1 + b*c_k2 > 0 for every natural number k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4
@@ -241,6 +239,5 @@ theorem ck_comb {T D : ℝ} (hD : 0 < D) (hw : 0 ≤ T - D - 1) (a b : ℝ) (ha 
     · simpa [ck] using hb
     · simp [ck]; exact mul_nonneg hw (ha.le.trans hb)
 
-#print axioms Bv_nonneg
 end HubN
 end PT4

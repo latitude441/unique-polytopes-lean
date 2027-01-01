@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.PolytopeCones.ProjectivelyUnique
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,13 +27,13 @@ bridge_unique. Let P be the hull of v, Q the hull of a finite set T in a space Y
 
 === STATEMENTS
 * dual_coord : Let d be a natural number, H a linear form on R x R^d, t real and u in R^d. Then H(t, u) = t H(1, 0) + sum over k of H(0, e_k) u_k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_hull : Let v be a family of points of R^d with a finite index set I, Z a subset of I and x in R^d. Then x is in the convex hull of {v_i : i in Z} if and only if there are real t_i, i in I, with t_i >= 0 for all i, t_i = 0 for i not in Z, sum of all t_i = 1 and sum of all t_i v_i = x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lin_split : Let X be a real vector space, L a linear form on R x X and x in X. Then L(1, x) = L(1, 0) + L(0, x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bridge_unique : Let v be a family of points of R^d with a finite index set that spans R^d affinely and is convexly independent, and let v be projectively unique as a listed polytope (each bijection of its indices with those of a listed polytope w in R^d, with a finite index set, that preserves index faces in both directions is given by a linear bijection of R x R^d that maps (1, v_i) to a positive multiple of (1, w_{sigma(i)})). Then the convex hull P of v is projectively unique in the other sense: for all finite-dimensional real normed spaces Y, Z, each Q in Y and R in Z that are convex hulls of finite sets, and all order isomorphisms from the exposed faces of P to those of Q and to those of R, the sets Q and R are projectively equivalent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

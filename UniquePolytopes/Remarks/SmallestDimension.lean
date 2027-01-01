@@ -8,8 +8,6 @@ public import UniquePolytopes.Statements
 public import Library.Restrict.Slack
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 1: four is the smallest dimension with infinitely many types
@@ -219,5 +217,3 @@ theorem four_smallest (AZ : AdiprasitoZiegler_Section_1) : IsLeast {d | Infinite
 
 end UniquePolytopes.Text
 
-#print axioms UniquePolytopes.Text.low_dimension
-#print axioms UniquePolytopes.Text.four_smallest

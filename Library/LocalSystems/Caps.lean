@@ -7,8 +7,6 @@ module
 public import Library.GridLayout.Definitions
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Caps with free row distances
 

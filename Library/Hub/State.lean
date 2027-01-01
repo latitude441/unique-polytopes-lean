@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,17 +34,17 @@ one_state. The equations E1 = E2 = E3 = 0 (written in the statement) are used in
 
 === STATEMENTS
 * mono : For every finite list of real numbers a_0, ..., a_m such that a_i <= 0 implies a_(i+1) <= 0 for all i < m, and all real t1, t2 with 0 < t1 <= t2: if ev(t1) <= 0 then ev(t2) <= ev(t1), where ev(t) = a_0 + a_1*t + ... + a_m*t^m (0 for the empty list).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mono_lt : For every such list a_0, ..., a_m (non-empty, a_i <= 0 implies a_(i+1) <= 0) with a_0 > 0, and all real t1, t2 with 0 < t1 < t2: if ev(t1) <= 0 then ev(t2) < ev(t1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * posZ : For every list of integers with all entries >= 0 and at least one entry > 0, and every real t > 0: ev(t) > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * row : Let r be a list of integers and let q be r without the zeros at its start. Suppose that q_i <= 0 implies q_(i+1) <= 0 for all neighbours in q. For all real t1, t2 with 0 < t1 <= t2: if ev_r(t1) <= 0 then ev_r(t2) <= 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * desN5 : For every real w > 0, the list of the nine values at w of the rows of N5 falls in sign: if one value is <= 0 then the next value is <= 0. A row [a_0, a_1, ...] has the value a_0 + a_1*w + a_2*w^2 + ..., and N5 = [[1,8,28,56,70,56,28,8,1],[1,12,51,110,135,96,37,6],[0,12,65,148,178,118,42,8,1],[0,12,69,156,181,112,37,6],[0,6,34,88,102,56,13],[0,2,7,24,30,12],[0,0,-5,0,3],[0,0,-3,-2],[0,0,-1]].
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * one_state : Let H, D, s, H', D', s' be real numbers with H > 1, D > 0, H(H+D)^2 - 2HD - D^2 > 0 and the same three conditions for H', D'. Suppose that E1 = E2 = E3 = 0 at (H,D,s) and at (H',D',s'). Then H = H', D = D' and s = s'. Here E1 = -H^5 - 4*H^4*D - 5*H^3*D^2 + 3*H^3*D + H^2*D^4*s - 2*H^2*D^3 + 7*H^2*D^2 + 2*H*D^5*s + H*D^4*s + 3*H*D^3 - 2*H*D^2 + D^6*s + D^4*s - D^3; E2 = -H^4*D^2 + H^3*D^4*s - 2*H^3*D^3 + H^3*D^2*s + H^3*D^2 + H^3 + 2*H^2*D^5*s - H^2*D^4 + 2*H^2*D^3*s + 4*H^2*D^3 + 2*H^2*D - H^2 + H*D^6*s - 2*H*D^5*s + H*D^4*s + 2*H*D^4 - 2*H*D^3*s - 2*H*D^3 + H*D^2 - 3*H*D - D^6*s - 2*D^4*s - D^4 - D^2 + D; E3 = c2*s^2 - c1*s - c0 with c2 = D^3 * ((D^3 + D^2 + 2*D + 1)*H^5 + (6*D^4 + 6*D^3 + 13*D^2 + 7*D + 1)*H^4 + (14*D^5 + 14*D^4 + 32*D^3 + 16*D^2 + 2*D)*H^3 + (16*D^6 + 15*D^5 + 39*D^4 + 12*D^3 - 2*D^2 - 2*D)*H^2 + (9*D^7 + 7*D^6 + 24*D^5 - D^4 - 6*D^3 - 3*D^2)*H + (2*D^8 + D^7 + 6*D^6 - 3*D^5 - 2*D^4 - D^3 + D^2)); c1 = (1)*H^8 + (6*D + 1)*H^7 + (D^4 + 18*D^2 + 2*D)*H^6 + (5*D^5 + 2*D^4 + 36*D^3 - D^2 - 3*D)*H^5 + (10*D^6 + 6*D^5 + 50*D^4 - 12*D^3 - 7*D^2)*H^4 + (10*D^7 + 5*D^6 + 41*D^5 - 29*D^4 - 8*D^3 + 3*D^2)*H^3 + (5*D^8 - D^7 + 14*D^6 - 34*D^5 - 2*D^4 + 4*D^3)*H^2 + (D^9 - 3*D^8 - D^7 - 17*D^6 + 5*D^5 + 3*D^4 - D^3)*H + (-D^9 - D^8 - 3*D^7 + 3*D^6); c0 = H * (H * (H + D) - D) * ((H + D)^2 - D) * (H * (H + D)^2 - 2 * H * D - D^2). The statement gives at most one solution; it does not claim that one exists.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4
@@ -460,4 +458,3 @@ theorem one_state {H D s H' D' s' : ℝ} (h1 : 1 < H) (h2 : 0 < D) (h3 : 0 < H *
 end HubN
 end PT4
 
-#print axioms PT4.HubN.one_state

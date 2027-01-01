@@ -7,8 +7,6 @@ module
 public import Library.Hub.Frame
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -22,11 +20,11 @@ If u = c P with c > 0, then B.u = c (B.P). So B.u = 0 gives c (B.P) = 0, and B.P
 
 === STATEMENTS
 * Pm.zero : Let u, P, B be vectors of R^5 and u = c P for some real c > 0. If B.u = 0, then B.P = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Pm.zero' : Let u, P, B be vectors of R^5 and u = c P for some real c > 0. If B.P = 0, then B.u = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Pm.pos : Let u, P, B be vectors of R^5 and u = c P for some real c > 0. If 0 < B.u, then 0 < B.P.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

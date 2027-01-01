@@ -9,8 +9,6 @@ public import Library.DimSix.Main
 public import Library.Caps.Kernel
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -41,15 +39,15 @@ Notes on the statements. `a`, `v`, `capPt`, `pt` are the formulas of the text, w
 
 === STATEMENTS
 * v_spec : Let n >= 7 and let t be a residue modulo n. Then a_t . v_t = 1 and a_(t+1) . v_t = 1, where a_t = (cos(ang t), sin(ang t)), v_t = (cos(ang t + th/2), sin(ang t + th/2))/cos(th/2), th = 2 pi/n and ang(t) = val(t) th.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Th_eq : Let h be a real number, y a vector of R^4 and w a vector of R^5 with w_k = h y_k for k = 0, 1, 2, 3 and w_4 = h. Then w = h Th(1, y), where Th(r, y) = (y_0, y_1, y_2, y_3, r).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cap_pt : Let n >= 7. For each of the five kinds k of caps (D, D', X, X', O) and each cell s there is a real number h > 0 such that the model vector cap(k, s) of R^5 is h Th(1, capPt(k, s)), where capPt(k, s) is the point of R^4 given by the formulas in the hand proof.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * vx_pt : Let n >= 7, and let z be a family of cells with any type of labels. For each vertex label b (a vertex of the first or of the second n-gon, or a cap of the six forced families, or a cap O at a cell of z) there is a real number h > 0 such that the model vector vx(z, b) of R^5 is h Th(1, pt(z, b)), where pt(z, b) is the corresponding point of R^4.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * of_homog : Let I be a finite type, E a finite-dimensional real vector space, d a natural number and Theta a linear bijection from R x R^d to E. Let x be a family of vectors of E, v a family of points of R^d and l a family of real numbers, all with the labels I, with l_i > 0 and x_i = l_i Theta(1, v_i) for all i. Suppose that x is a homogeneous polytope (HPoly: the x_i span E, some linear form is positive at all x_i, and for each i some linear form is 0 at x_i and positive at all other x_j) and projectively unique in the homogeneous sense (HPU). Then v is a polytope (it spans R^d affinely and is convexly independent), and v is projectively unique: every isomorphism of its face lattice with that of a polytope w with finitely many vertices is induced by a linear bijection of R x R^d that carries each (1, v_i) to a positive multiple of (1, w_(s(i))).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * a, v, capPt, pt : The points (2), (3) of the text in R^4: v_t, the polygon vertices (v_i, 0) and (0, v_j), and the five kinds of caps, with c = cos(2 pi/n). For n >= 7: a_t . v_t = a_(t+1) . v_t = 1, and each vector of the model is a positive multiple of (point, 1). For every homogeneous polytope that is homogeneously unique: points v_i with x_i = l_i (1, v_i), l_i > 0, are the vertices of a projectively unique polytope.
 * Qq : Q = 2 (1-c) cos(th/2) and q = (1-c)(1+2c)
 -/

@@ -7,8 +7,6 @@ module
 public import Library.FlagInequality.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -30,11 +28,11 @@ exp_sum_zero. Let P = sum of c_m*t^m be a Laurent polynomial, and let E(s) = sum
 
 === STATEMENTS
 * tw_zero : Let X be any index type, n a natural number, A_j in Z^n and S_j in C for j in X. Suppose that every polynomial f in the variables x_j over C with tw_1(f) = 0 satisfies f(S) = 0. Then every polynomial f with tw_1(f) = 0 satisfies tw_S(f) = 0. Here tw_S is the C-algebra map from the polynomial ring to the Laurent polynomials in n variables with x_j -> S_j*t^(A_j), and tw_1 is this map for the family that is constantly 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eval_shift : For every A_j in Z^n, S_j in C (j in X), every s in R^n and every polynomial f in the x_j over C: the value of f at the point (S_j*exp(sum over i of (A_j)_i*s_i)) is the image of tw_S(f) under the C-linear ring map from the Laurent polynomials to C with t^m -> exp(sum over i of m_i*s_i). There is no hypothesis on S.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exp_sum_zero : Let P be a Laurent polynomial in n variables over C. If for all s in some neighbourhood of 0 in R^n the number (sum over m of (coefficient of t^m in P)*exp(sum over i of m_i*s_i)) is 0, then P = 0. The s are real.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Toric ideals: the torus acts on the zeros, and an exponential sum that vanishes near 0 is 0
@@ -168,6 +166,3 @@ theorem exp_sum_zero (P : LR n) (h : ∀ᶠ s in 𝓝 (0 : Fin n → ℝ), AddMo
 
 end PL.F2
 
-#print axioms PL.F2.tw_zero
-#print axioms PL.F2.eval_shift
-#print axioms PL.F2.exp_sum_zero

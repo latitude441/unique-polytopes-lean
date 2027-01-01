@@ -72,8 +72,6 @@ public import UniquePolytopes.Remarks.Translation
 public import UniquePolytopes.Remarks.TwoExamples
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The remarks and definitions of the paper and the claims in the text

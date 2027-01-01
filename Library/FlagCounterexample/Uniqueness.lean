@@ -9,8 +9,6 @@ public import Library.NumberFields.ProjectiveUniqueness
 public import Library.NumberFields.Down
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -40,19 +38,19 @@ projUnique. Let w be a polytope in R^4 with a combinatorial isomorphism from pol
 
 === STATEMENTS
 * face_form : Let w be a family of points in R^4 and Z a face of w (the set of the labels where some affine function that is >= 0 at all points is 0). Then there is a linear form H on R x R^4 such that for all labels j: H(1, w_j) >= 0, and H(1, w_j) = 0 if and only if j is in Z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dual5 : For each linear form f on R^5 and each e in R^5: f(e) is the sum of e_i f(b_i) over i = 0, .., 4, where b_i is the unit vector with the number i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * val_add_one : Let n > 1 and s a residue modulo n, with the representative s' in 0, .., n - 1. The representative of s + 1 is s' + 1 if s' + 1 < n, and 0 otherwise.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ne_val : If a and b are different residues modulo n (n not 0), then their representatives in 0, .., n - 1 are different as real numbers.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * vecV : For a natural number k with k + 1 < N1 + 101 the vector of the side v_k is (k(k + 1), -(2k + 1), 1, 0, 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * vecU : For a natural number k with k + 1 < M1 + 101 the vector of the side u_k is (k(k + 1), 0, 0, -(2k + 1), 1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * projUnique : Let the system conditions hold for the caps C_i with no additional columns and with the set K, and let the conditions on the special points s (x_s, k_s, r_s, c1_s, c2_s) hold. Assume the following rigidity hypothesis: for all real numbers y_s with k_s < y_s < k_s + 1 and all vectors e_i in R^5 such that (i) for each i in K, e_i is a positive multiple of vec(C_i); (ii) for each s, the vectors with the indices c1_s and c2_s have the value 0 at the point ((y_s, (2k_s + 1)y_s - k_s(k_s + 1)), (r_s, r_s^2)); (iii) for each i and all natural numbers t <= N1, z <= M1 with C_j(t, z) >= 0 for all j and C_i(t, z) not 0, the value of e_i at ((t, t^2), (z, z^2)) is > 0; one has for each i not in K that e_i is a positive multiple of vec(C_i). Then the family pol in R^4 is projectively unique: for each finite type of labels, each polytope w in R^4 with these labels and each bijection of the labels that maps the faces of pol exactly to the faces of w, there are a linear bijection g of R x R^4 and positive numbers a_v with g(1, pol(v)) = a_v (1, w_v) for all v. (The labels of w form a finite type; the number of special points and of caps is not restricted in this statement.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

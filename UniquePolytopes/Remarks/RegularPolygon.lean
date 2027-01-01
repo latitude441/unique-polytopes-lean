@@ -11,8 +11,6 @@ public import Library.Caps.CountCore
 public import Library.FinitelyManyFacets.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Section 3: the points `v_t` are the vertices of the regular `n`-gon; Section 1: the facets of the free sum.
@@ -409,5 +407,3 @@ theorem free_sum_facets [NeZero n] (hn : 7 ≤ n) :
       · rintro rfl; exact ⟨.inr rfl, .inl (by ring)⟩
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.regular_polygon
-#print axioms UniquePolytopes.Text.free_sum_facets

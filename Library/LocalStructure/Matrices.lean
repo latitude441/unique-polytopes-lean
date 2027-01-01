@@ -9,8 +9,6 @@ public import Library.LocalStructure.Helpers
 public import Library.LocalStructure.Naturality
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

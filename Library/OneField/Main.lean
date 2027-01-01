@@ -11,8 +11,6 @@ public import Library.DimFour.Zero
 public import Library.DimFour.ModelAbstract
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -28,7 +26,7 @@ Convex position: suppose that v_i is in the convex hull of the points v_j with j
 
 === STATEMENTS
 * poly_of_chart : Let I be a finite index set, E a real vector space, Theta : R x R^d -> E a linear isomorphism, x : I -> E a family with HPoly x (the vectors span E, some linear form is positive on all of them, and for each i some linear form is 0 at x_i and positive at all other x_j), v : I -> R^d a family of points and a : I -> R a family of numbers with a_i > 0 and x_i = a_i Theta(1, v_i) for all i. Then v is a polytope: its points are in convex position and their affine span is R^d.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # One field

@@ -7,8 +7,6 @@ module
 public import Library.TwentyOne.Ring
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -28,7 +26,7 @@ chkR_sound. Induction on the list of certificates. For the empty list the claim 
 
 === STATEMENTS
 * chkR_sound : Let F and Q be lists of integer polynomials (in nested form) and r an assignment of real numbers to the variables, such that F_i(r) is not 0 for each i less than the length of F. Let l be a list of certificates and s a natural number such that Q_j(r) = 0 for all j < s, and let the check chkR(F, Q, l, s) be true. Then Q_j(r) = 0 for all j < s + (length of l). Here Q_j is the polynomial 0 if j is not less than the length of Q.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4
@@ -541,4 +539,3 @@ def Q : List H := HL% ". . . . 0 . 0 . 0 . 0 -1 0 . . . 0 . 0 . 0 1 0 0 . . . . 
 end El
 end T21
 end PT4
-#print axioms PT4.T21.chkR_sound

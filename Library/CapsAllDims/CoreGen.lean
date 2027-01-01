@@ -9,8 +9,6 @@ public import Library.CapsAllDims.Base
 public import Library.Caps.CountCore
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -35,25 +33,25 @@ core_even_of. Let k = m+1 >= 2. Assume (H6) that the forced vectors and any admi
 
 === STATEMENTS
 * count_core : Let E be a finite-dimensional real vector space of dimension d + 1, I and Fm finite types with |I| = A > 0, x0 : I -> E, and M, S, K natural numbers. For each i < M let zeta_i be an injective map from {0..S-1} to E, and let cen_i be a linear form on E with cen_i(zeta_i(a)) = -1 for all a, cen_i(zeta_j(a)) >= 0 for all j different from i and all a, and cen_i(x0_j) >= 0 for all j. Suppose that for every choice f of one index a = f(i) for each i the family consisting of x0 and the vectors zeta_i(f(i)) is a homogeneous polytope (HPoly) and projectively unique in the homogeneous sense (HPU). Let fr : Fm -> I be such that for all linear maps G1, G2 from E to E, G2 injective, and all positive numbers C_q with G1(x0(fr q)) = C_q G2(x0(fr q)) for all q, there is one r > 0 with G1 = r G2. Suppose K (A + M S)^|Fm| <= S^M. Then there are K families of A + M points in R^d, each of them the vertex family of a d-polytope (affinely spanning and convexly independent) and projectively unique, and no two of them combinatorially equivalent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * frame_even : Let n >= 7 and m >= 1, let W be a real vector space, and let G1, G2 be linear maps from Sp(m+1) = (R^2)^(m+1) x R to W, with G2 injective. For each l in {0..m} and i in {0,1,2} let C(l,i) be a real number with G1(pv(l,i)) = C(l,i) G2(pv(l,i)), where pv(l,i) is the vertex with the index i of the n-gon in the plane l. Then G1(x) = C(0,0) G2(x) for all x. (The numbers C need not be positive.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fr_fvd : Let t be a cell, that is, an (m+1)-tuple of residues modulo n, such that for each l < m there is a natural number c with 52 <= c, c + 5 <= n and t_0 - 3 t_(l+1) = c modulo n. Then for each l < m the pair cell (t_0, t_(l+1)) is in no hole of a cap of the eight forced families.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bx_self : For natural numbers k >= 1 and q >= 1, any n and any k-tuple c of residues modulo n, the cell c is in the box with the centre c: there are integers a_i with |a_i| < 150 k q and c_i = c_i + a_i modulo n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * unit3 : If n is a prime number and n >= 4, then 3 is a unit in the ring of residues modulo n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Cr_pos : For all natural numbers g, k, D the number Cr(g,k,D) = (((5 ((g + 2k)!)^2)^k)^k)^D is positive.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * finrank_Sp : The real vector space (R^2)^k x R has the dimension 2k + 1, for every natural number k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * card_Bs : For n not 0 and every m, the set of the labels of the forced vectors (the pairs of one of m + 1 polygons and a residue modulo n, together with the triples of one of m pairs, one of 8 families and a residue modulo n) has (9m + 1) n elements.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pick : Let P be a property of the elements of a type E, W a finite subset of E all of whose elements have P, and S <= |W|. Then there is an injective map zeta from {0..S-1} to E such that every zeta(a) has the property P.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * core_even_of : Let m >= 1 and k = m + 1. Assume three hypotheses. (H6) For all n that are not 0 and at least 55 with 3 a unit modulo n, and every admissible family w of further caps (AdmE), the forced vectors together with w are a homogeneous polytope and projectively unique in the homogeneous sense. (H3) For every prime n > (2k + 1)!, every q >= 1 with 6300 k^2 q <= n and every cell c there is a finite set W of vectors with (2q + 1)^(2k k) <= Cr(1,k,2k) |W| whose members are all caps in the box (q,c) (InBx). (H4) For every n >= 200, all q >= 1 and all M <= (floor(floor(n/16)/(300 k q)))^k there are M centres such that the box of each of them lies in the free region Fr and no cell is in two of the boxes. Then CoreP(k, 2k, 9m + 1, 0, 3k, Cr(1,k,2k), 2k) holds, that is: for every prime n with n >= 200 and n > (2k + 1)!, and all natural numbers q, M, S, K with q >= 1, 6300 k^2 q <= n, Cr(1,k,2k) S <= (2q + 1)^(2k k), M + 2 <= (floor(floor(n/16)/(300 k q)))^k and K ((9m + 1) n + 0 + M S)^(3k) <= S^M, there are K families of (9m + 1) n + 0 + M points in R^(2k), each the vertex family of a projectively unique 2k-polytope, no two of them combinatorially equivalent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -313,4 +311,3 @@ theorem core_even_of (m : ℕ) (hm : 1 ≤ m)
 
 end PT4.Dim
 
-#print axioms PT4.Dim.core_even_of

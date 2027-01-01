@@ -9,8 +9,6 @@ public import UniquePolytopes.Remarks.ComplexFamily
 public import UniquePolytopes.Remarks.SmallestExample
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Two examples: P(1,1) and P(173,212)
@@ -70,5 +68,3 @@ theorem least_example : (∃ P : NmP 173 212 → Fin 4 → ℝ, IsPab 173 212 P)
 
 end UniquePolytopes.Strength
 
-#print axioms UniquePolytopes.Strength.small_example
-#print axioms UniquePolytopes.Strength.least_example

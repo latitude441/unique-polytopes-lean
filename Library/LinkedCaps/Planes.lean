@@ -8,8 +8,6 @@ public import Library.LinkedCaps.Defs
 public import Library.Caps.Planes
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -51,37 +49,37 @@ Notes on the statements. It holds for every realization of the zero pattern, not
 
 === STATEMENTS
 * nz1 : For n >= 10, 1 is not 0 modulo n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * nz2 : For n >= 10, 2 is not 0 modulo n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * nz3 : For n >= 10, 3 is not 0 modulo n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * three : There are no real numbers a, b, c with ab < 0, ac < 0 and bc < 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * v0 : Assume Side V U F ok. If the cell (t, r) is valid and t = i or t = i + 1, then F_{t,r}(V_i) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * u0 : Assume Side V U F ok. If the cell (t, r) is valid and r = j or r = j + 1, then F_{t,r}(U_j) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * vp : Assume Side V U F ok. If the cell (t, r) is valid, t != i and t != i + 1, then F_{t,r}(V_i) > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * up : Assume Side V U F ok. If the cell (t, r) is valid, r != j and r != j + 1, then F_{t,r}(U_j) > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * row : Assume Side V U F ok. For each r there is t such that the cell (t, r) is valid.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ind3 : Let n >= 10 and assume Side V U F ok. If a U_{r-1} + b U_r + c U_{r+1} = 0 with real numbers a, b, c, then a = b = c = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ind5 : Let n >= 10, assume Side V U F ok, and let the cells (i, r) and (i+1, r) be valid. If a V_{i-1} + b V_i + c V_{i+1} + d U_{r-1} + e U_r = 0, then a = b = c = d = e = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * comb : Let n >= 10, let E have dimension 5, assume Side V U F ok, and let the cells (i, r) and (i+1, r) be valid. If W in E has F_{i,r}(W) = 0 and F_{i+1,r}(W) = 0, then W = a V_i + b U_{r-1} + c U_r for some real numbers a, b, c.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ne0 : Let n >= 10 and assume Side V U F ok. Let W in E be such that at each valid cell (t, r), F_{t,r}(W) >= 0, with equality if and only if (r = j and t is i-1 or i+2) or (r is j+1 or j-1, and t is i or i+1). Then W != 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dep : Let n >= 10, let E have dimension 5, and assume Side V U F ok. For each j the four vectors U_{j-2}, U_{j-1}, U_j, U_{j+1} are linearly dependent (it is not true that each relation between them is trivial).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * next : Let n >= 10, let E have dimension 5, and assume Side V U F ok. For each j there are real numbers a, b, c with U_{j+1} = a U_{j-2} + b U_{j-1} + c U_j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * planes : Let n >= 10 (n not 0), let E be a real vector space of dimension 5, and assume Side V U F ok. For all residues j, k there are real numbers a, b, c with U_k = a U_{j-1} + b U_j + c U_{j+1}. So all vectors U_k are in the span of any three neighbours. The statement is for the family U; the same statement for the family V needs the condition Side with the two factors exchanged.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * three_dep : In every realization, n >= 10, dimension 5, with two linked dominoes in each row: four neighbours U_(j-2), .., U_(j+1) of one polygon are dependent, and each vertex U_k is a linear combination of U_(j-1), U_j, U_(j+1), for each j.
 * opp : a relation with positive weights: opposite signs or both 0
 * indF : (F3) three valid forms of one row, in columns at distance at least 3, are independent

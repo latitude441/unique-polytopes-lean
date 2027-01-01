@@ -8,8 +8,6 @@ public import Library.CapsAllDims.Defs
 public import Library.Caps.Kernel
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -48,17 +46,17 @@ box_even. Let (u, v) be the solution of solve. By exists_vec let w be the vector
 
 === STATEMENTS
 * vec_zero : Let n >= 1, k and q be natural numbers, k >= 1, q >= 1, c a cell in (Z/n)^k, and x = (y, h) in (R^2)^k x R. If al_i(x) = (cos(c_i th) y_i(0) + sin(c_i th) y_i(1)) rho^2/2 = 0 and be_i(x) = -(cos(c_i th) y_i(1) - sin(c_i th) y_i(0)) rho = 0 for all i, and TT_c(x) = h - sum_i dt(c_i)(y_i) = 0, then x = 0. Here th = 2 pi/n and rho = 100 k q th.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bound : Let k >= 1, let A, B be real arrays with indices (l, b, i), l and i in {0, .., k-1}, b in {true, false}, and let sg(true) = 1, sg(false) = -1. Suppose |A(l,b,l) - 1| <= 22/1000 and |B(l,b,l) - sg(b)| <= 12/1000 for all l, b, and |A(l,b,i)| <= 1/(100 k), |B(l,b,i)| <= 1/(100 k) for all l, b and all i not equal to l. Let u, v in R^k and d in R with |sum_i (u_i A(l,b,i) + v_i B(l,b,i))| <= d for all l, b. Then |u_i| + |v_i| <= (104/100) d for every i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * solve : Let n >= 1, k >= 1, q >= 1 with 6300 k^2 q <= n, and let e be integer offsets with |e(l,b,i)| <= q for all l, b, i. Put po(l,b,i) = e(l,b,i) for i not l, po(l,true,l) = 100 k q + e(l,true,l), po(l,false,l) = -100 k q + e(l,false,l), K(a) = 2(1 - cos(a th))/rho^2 and S(a) = sin(a th)/rho with th = 2 pi/n, rho = 100 k q th. Then (1) if u, v in R^k satisfy sum_i (u_i K(po(l,b,i)) + v_i S(po(l,b,i))) = 0 for all l, b, then all u_i and v_i are 0; and (2) there are u, v in R^k with sum_i (u_i K(po(l,b,i)) + v_i S(po(l,b,i))) = 1 for all l, b, and |u_i - 1| <= 1/(40 k), |v_i| <= 1/(40 k) for all i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * low : Let n >= 1, q any natural number, k >= 1, u, v real with |u - 1| <= 1/(40 k) and |v| <= 1/(40 k), and a an integer. Then u K(a) + v S(a) >= -(1/(1000 k)), with K and S as in solve. (For q = 0 the numbers K(a), S(a) are 0 by the convention that division by 0 gives 0.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * far : Let n >= 1, q any natural number, k >= 1, u, v real with |u - 1| <= 1/(40 k) and |v| <= 1/(40 k), and a an integer with K(a) >= 2. Then u K(a) + v S(a) >= 3/2.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * box_even : Let n >= 1, k >= 1, q >= 1 with 6300 k^2 q <= n, c a cell in (Z/n)^k, and e integer offsets with all |e(l,b,i)| <= q. Then there is a vector w = (y, h) in (R^2)^k x R with these properties. (a) TT_c(w) = -1, h > 0, every cell t with TT_t(w) <= 0 lies in the box with centre c (t_i = c_i + a_i with integers |a_i| < 150 k q), and each x with TT_t(x) = 0 for all cells t with TT_t(w) = 0 is a real multiple of w. (b) TT is 0 at w for the 2k cells pc(l,b), whose place i is c_i + e(l,b,i), plus 100 k q (b = true) or minus 100 k q (b = false) if i = l. (c) Each x for which TT is 0 at these 2k cells is a real multiple of w. (d) For every cell t in the box and every i, cos(t_i th) y_i(0) + sin(t_i th) y_i(1) > 0. (e) TT_(c+a)(w) < 0 for all integer vectors a with |a_i| <= q for all i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -678,4 +676,3 @@ theorem box_even {k n : ℕ} [NeZero n] (hk : 1 ≤ k) (q : ℕ) (hq : 1 ≤ q) 
 
 end PT4.Dim
 
-#print axioms PT4.Dim.box_even

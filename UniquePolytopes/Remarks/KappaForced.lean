@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 1, the idea: the closed polygon forces κ = 2cos(2π/n), and the further caps force κ = 2
@@ -283,5 +281,3 @@ end
 
 end UniquePolytopes.KappaForced
 
-#print axioms UniquePolytopes.KappaForced.closed_polygon
-#print axioms UniquePolytopes.KappaForced.caps_force_two

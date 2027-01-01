@@ -7,8 +7,6 @@ module
 public import Library.HubSix.Start1
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -37,13 +35,13 @@ The factors D, H - K and T^2 - D are positive. If t = K + D, then r1 gives t = T
 
 === STATEMENTS
 * Real.step4 : Let n >= 6, let x and h realize the table Inc(n) (all scalar products <h_f, x_v> of present labels are >= 0, and 0 exactly for the pairs of the table), and let x satisfy the frame condition Fr. Let H, D, t be real numbers with D > 0. Suppose that x(Z_2) is a positive multiple of (1, 1-D, 1+T, 1, 1), x(Z_3) of (1, 1-D(1+T), 1-D+T(1+T), 1-D, 1+T) with T = H + D, x(s_0) of (0,0,0,-H,1) and x(s_5) of (0,-t,1,-t,1). Then x(s_6) is a positive multiple of q4(H,D,t) = ((H-1)(T^2-D), -W, 0, -(W + H D^2), D^2), where W = T^2 (t-T) + T^2 - D(t-T) - D + D^3.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.step5 : Let n >= 6, let x and h realize the table Inc(n), and let x satisfy Fr. Let H, D, t, K, K' be real numbers with D > 0. Suppose that x(s_0) is a positive multiple of (0,0,0,-H,1), x(s_2) of (0,-K,1,0,0), x(s_3) of (0,-K',1,0,0) and x(s_6) of q4(H,D,t). Then x(s_7) is a positive multiple of q5(H,D,t,K) = ((H-1)((H+D)^2-D) - D^2 (H-K), -(W + H D^2), D^2, -(W + H D^2), D^2), with W as in step 4.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.step6 : Let n >= 6, let x and h realize the table Inc(n), and let x satisfy Fr. Let H, D, t, K be real numbers with D > 0 and H - K > 0. Suppose that x(s_6) is a positive multiple of q4(H,D,t) and x(s_7) of q5(H,D,t,K). Then x(s_8) is a positive multiple of q6(H,D,t,K), the vector whose first, fourth and fifth coordinates are D^2 (H-K) and whose second and third coordinates are the polynomials q6_1 and q6_2 in H, D, t, K that are printed in the hand proof.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.cond2 : Let n >= 6, let x and h realize the table Inc(n), and let x satisfy Fr. Let H, D, E, K, t be real numbers with D > 0, H > 0, (H+D)^2 - D > 0, H - K > 0, H + D - E > 0, K(H+D-E) - D > 0 and (H+D-E)(K-t) + D(t-E) = 0. Suppose that x(Z_3) is a positive multiple of (1, 1-D(1+H+D), 1-D+(H+D)(1+H+D), 1-D, 1+H+D), x(s_1) of (0,0,0,-E,1), x(s_2) of (0,-K,1,0,0), x(s_4) of (0,-D,0,-(H+D),1) and x(s_8) of q6(H,D,t,K). Then t = D^2 + H + D. (The hypothesis H > 0 is not needed in the proof.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module

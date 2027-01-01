@@ -8,8 +8,6 @@ public import Library.FlagCounterexample.Uniqueness
 public import Library.FlagCounterexample.Gadget
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -37,43 +35,43 @@ acnode_family. The host with these caps and special points gives a polytope P(a,
 
 === STATEMENTS
 * Pr_int : For kappa in {0..5} and integers x, z: the real function P_kappa at (x, z) is the integer value Pz_kappa(x, z), where P_kappa(x, z) = al x^2 + be z^2 + p x + q z + s with the coefficients in row kappa of the table.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * co_pos : For each kappa in {0..5} the coefficients al and be (of x^2 and of z^2) in row kappa of the table are positive real numbers.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mk_vec : For kappa in {0..5} and real x0, z0: the coefficient vector of the cap mk(kappa, x0, z0) in the basis 1, x, x^2, z, z^2 is (s - p x0 + al x0^2 - q z0 + be z0^2, p - 2 al x0, al, q - 2 be z0, be), with (al, be, p, q, s) the row kappa.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * posx : Let la, mu, p, q, s, x0, x, z be real numbers with mu > 0, (x - x0)(la (x + x0) + p) >= 0 and q^2 < 4 mu (la x0^2 + p x0 + s). Then la x^2 + mu z^2 + p x + q z + s > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * out_box : Let kappa be in {0..5} and x, z real with x <= -11 or x >= 6 or z <= -6 or z >= 9. Then P_kappa(x, z) > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tab : For kappa, kappa' in {0..5} and integers x, z with -10 <= x <= 5 and -5 <= z <= 8: if P_kappa(x, z) = 0, then P_kappa'(x, z) >= 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tabS : For each of the seven points m (with k = sk_m - 2, r = sr_m, and the numerator sn_m of tau = sn_m / 20) and each kappa in {0..5}: the integer (20 - sn_m) P_kappa(k, r) + sn_m P_kappa(k + 1, r) is >= 0, and it is 0 if and only if kappa is one of the two caps s1_m, s2_m of the point. The tables are sn = (2, 5, 8, 12, 18, 18, 4), sk = (2, 0, 3, 0, 1, 3, 0), sr = (0, 3, 4, 4, 5, 0, 1), s1 = (4, 4, 4, 0, 1, 2, 3), s2 = (5, 5, 5, 5, 5, 4, 4).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tabB : For each of the seven points m: 0 < sn_m < 20, sk_m <= 3 and sr_m <= 5.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tabC : For each kappa in {0..5}: P_kappa(-3, 1) >= 0 and P_kappa(4, 1) >= 0. Moreover P_4(-3, 1), P_4(4, 1) and P_5(4, 1) are not 0 (index 4 is W1, index 5 is W2).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * gad_F : For natural a, b, a cap g = (i, j, kappa) with i < a, j < b, and real x, z: the value of the cap g of the copies at (x, z) is P_kappa(x - (12 + 17i), z - (6 + 14j)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * far : Let g = (i', j', kappa) be a cap of the copies, i < a, j < b, and not both i' = i and j' = j. Let t, z be natural numbers with 2 + 17i <= t <= 17 + 17i and 1 + 14j <= z <= 14 + 14j. Then the cap g is positive at (t, z).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * zero_box : Let g = (i, j, kappa) be a cap of the copies and t, z natural numbers such that the value of g at (t, z) is <= 0. Then 2 + 17i <= t <= 17 + 17i and 1 + 14j <= z <= 14 + 14j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * gad_int : Let g = (i, j, kappa) be a cap of the copies, u, v integers and t, z natural numbers with t = 12 + 17i + u and z = 6 + 14j + v. Then the value of g at (t, z) is the integer P_kappa(u, v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rimK : Let kappa be one of 0, 1, 2, 3 (the caps R1..R4) and E0..E4 real numbers such that E0 + E1 u + E2 u^2 + E3 v + E4 v^2 = 0 for all integers u, v with -10 <= u <= 5, -5 <= v <= 8 and P_kappa(u, v) = 0. Then there is a real k with E2 = k al, E4 = k be, E1 = k p, E3 = k q and E0 = k s, for the row (al, be, p, q, s) of kappa.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * gad_sys : For all natural numbers a, b the 6ab caps of the copies satisfy the system conditions for N_1 = 17a + 1, M_1 = 14b + 1, no extra columns, and the caps R1..R4 as the caps of the first kind: both square coefficients of each cap are positive; each cap is positive at all real (x, z) with x >= N_1 or z >= M_1; if a cap is 0 at a cell (column x = 0..N_1, row z = 0..M_1), then each cap is >= 0 there; and for a cap of the first kind each function e_0 + e_1 x + e_2 x^2 + e_3 z + e_4 z^2 that is 0 at the cells where the cap is 0 is a real multiple of the cap.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pk_px : For a special point s = (i, j, m) of the copies: px(s) = pk(s) + sn_m / 20, where px(s) = 10 + 17i + sk_m + sn_m / 20 and pk(s) = 10 + 17i + sk_m.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ends : For i < a, j < b, a point m of the seven and kappa in {0..5}: the cap (i, j, kappa) has at the cell (pk, pr) of the point (i, j, m) the integer value P_kappa(sk_m - 2, sr_m), and at the cell (pk + 1, pr) the integer value P_kappa(sk_m - 1, sr_m), where pk = 10 + 17i + sk_m and pr = 6 + 14j + sr_m.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * gad_spc : For all natural numbers a, b the 7ab special points and the 6ab caps satisfy the conditions on special points for N_1 = 17a + 1, M_1 = 14b + 1: 1 <= pk, pk + 1 < N_1, 1 <= pr < M_1; pk < px < pk + 1; the linear form (value at (pk, pr) and (pk+1, pr) with the weights pk + 1 - px and px - pk) is >= 0 at each cap and 0 exactly at the two named caps of the point; if the coefficient vector of a cap is a real multiple of that of a cap R1..R4, the two caps are the same; and for a cap of the kind W1 or W2, each vertex that is on the facet of every special point that has this cap is this cap.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * acnode_family : For all natural numbers a, b (0 is allowed) the family acn(a, b) of points of R^4 is a polytope (it spans R^4 affinely and is convexly independent), and it is projectively unique: for each polytope w in R^4 with a finite index set and each bijection of the vertices that preserves faces in both directions there is a linear bijection of R x R^4 that maps (1, v) to a positive multiple of (1, w) for each pair of corresponding vertices. Here acn(a, b) is the polytope of the host layout with columns 0..17a+101, rows 0..14b+101, the host caps, and the caps of the ab copies.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

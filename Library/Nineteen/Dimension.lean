@@ -9,8 +9,6 @@ public import Mathlib.Tactic
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Dimension: the dimension of the affine hull of points p_i, i in Z, and the rank of the vectors (1, p_i).

@@ -7,8 +7,6 @@ module
 public import Library.GridLayout.Definitions
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Section 11, first paragraph: translation by an integer.
@@ -109,4 +107,3 @@ theorem translation (n m : ℕ) (x z : ℕ → ℝ) (a : ℤ) :
   · simp only [tau]; refine Prod.ext rfl (by simp only; ring)
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.translation

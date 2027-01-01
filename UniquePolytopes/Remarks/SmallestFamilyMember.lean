@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Remarks.TwoExamples
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # P(1,1) is the smallest of the polytopes P(a,b) with a, b ≥ 1
@@ -19,7 +17,7 @@ is larger than 1393. The polytopes `P(1,1)` exist and are not isolated over the 
 FIDELITY. Printed (the text after the proof of Proposition 12.8): "The smallest polytope to which (d) and (e) apply is P(1,1), with 1393 vertices". The parts (d) and (e) are about `P(a,b)` with `a, b ≥ 1`. Lean (`smallest_family_member`): a polytope `P(1,1)` exists, each one
 has 1393 vertices, and for `a, b ≥ 1` each polytope `P(a,b)` has at least 1393 vertices, and exactly 1393 only for `a = b = 1`. "Smallest" is read as the least number of vertices. No hypothesis.
 
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `smallest_family_member` WEAKER. Missing: that the names counted by `f0` are the vertices of `P(a,b)`; the number 1393 and the minimum are numbers of names. The printed clause "the smallest" is proved in part.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `smallest_family_member` WEAKER. Missing: that the names counted by `f0` are the vertices of `P(a,b)`; the number 1393 and the minimum are numbers of names. The printed clause "the smallest" is proved in part.
 The missing words are in `smallest_family_member_polytope` (`Remarks/SmallestPolytope.lean`).
 -/
 

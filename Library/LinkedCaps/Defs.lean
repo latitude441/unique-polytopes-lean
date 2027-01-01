@@ -7,8 +7,6 @@ module
 public import Library.Caps.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -24,9 +22,9 @@ Side.avoid. Let j be a row. The hypothesis gives a column i with dominoes at i a
 
 === STATEMENTS
 * nz : Let n >= 10 and let k be a natural number with 0 < k < 10. Then the class of k in the integers modulo n is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Side.avoid : Let n >= 10, let Side V U F ok hold (the incidence hypotheses of one side, in particular: each row j has a column i with dominoes at i and i+3), and let j, a, b be integers modulo n. Then there is a column t (an integer modulo n) such that the cell (t, j) is valid, t is not a, and t is not b.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module

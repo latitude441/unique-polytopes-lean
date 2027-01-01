@@ -9,8 +9,6 @@ public import Library.NumberFields.Reduct
 public import Library.NumberFields.IntegerPoints
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -41,25 +39,25 @@ Notes on the statements. `Side`, `Conn`, `Poly`, `T` are those (the table of ONE
 
 === STATEMENTS
 * poly_ne : Let n >= 3 and a : Z/n -> R^2 a polygon (for each i there are real A, B, C with A + B a(t)_1 + C a(t)_2 >= 0 for all t, with equality exactly for t = i and t = i + 1). If p and q are different, then a(p) and a(q) are different.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mid : Let a : Z/n -> R^2 be a polygon (any natural n), p, q, s pairwise different indices, d_1, d_2 real, tau_1 < 0 < tau_2, a(q) = a(p) + tau_1 (d_1, d_2) and a(s) = a(p) + tau_2 (d_1, d_2). This is impossible.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * poly_nc : Let n >= 3, a : Z/n -> R^2 a polygon and p, q, s pairwise different indices. If v, w are real with v a(p)_1 + w a(p)_2 = v a(q)_1 + w a(q)_2 = v a(s)_1 + w a(s)_2, then v = 0 and w = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * nc_of_poly : Let n >= 3, a : Z/n -> R^2 a polygon, N an integer and iota : Z -> Z/n injective on the integers 0..N. Then the points a(iota(k)), 0 <= k <= N, are in general position in the following sense: for pairwise different i, j, k in 0..N, a linear function v x_1 + w x_2 with the same value at the three points is 0 (v = 0 and w = 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * aff_inj : Let p, u, v in R^2 with u_1 v_2 - u_2 v_1 not 0. If p + x_1 u + x_2 v = p + y_1 u + y_2 v for x, y in R^2, then x = y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * aff_surj : Let p, u, v in R^2 with u_1 v_2 - u_2 v_1 not 0, and y in R^2. Then there is x in R^2 with p + x_1 u + x_2 v = y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * poly_aff : Let a, a' : Z/n -> R^2 and p, u, v in R^2 with a(t) = p + a'(t)_1 u + a'(t)_2 v for all t. If a is a polygon, then a' is a polygon. (No condition on the determinant of u, v is made.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * T_aff : For p, u, v, q, u', v', x, y in R^2 and w in R^5: T(p + x_1 u + x_2 v, q + y_1 u' + y_2 v') w = T(x, y)(w'), where T(x, y) w = w_0 + x_1 w_1 + x_2 w_2 + y_1 w_3 + y_2 w_4 and w' = (w_0 + p.(w_1, w_2) + q.(w_3, w_4), u.(w_1, w_2), v.(w_1, w_2), u'.(w_3, w_4), v'.(w_3, w_4)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cap_of_lay : Let a : Z/n -> R^2, b : Z/m -> R^2 and w(c) in R^5 satisfy CapCond: for each cap c and each open cell (t, r), T(a(t), b(r)) w(c) >= 0, with equality exactly if (t, r) is on the rim of c. Assume that each cap has an open cell that is not on its rim. Let iota : Z -> Z/n and iota' : Z -> Z/m, c a cap and R a list of pairs of integers such that for each (i, j) in R the cell (iota(i), iota'(j)) is open and on the rim of c. Then the points a(iota(k)) and b(iota'(k)) satisfy the cap relation of R: there are affine functions f on the plane of the columns and g on the plane of the rows, not both without linear part and with sum of the constants 0, such that f(a(iota(i))) + g(b(iota'(j))) = 0 for all (i, j) in R.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * completion : Let n, m >= 4, E a real vector space of dimension 5 with vectors V_t (t in Z/n), U_r (r in Z/m), W_c and linear forms F_{t,r}, such that Side holds for (V, U, W, F) and for the exchanged data, and the set of open cells is connected (Conn). Let N, M >= 16 be integers, and iota : Z -> Z/n, iota' : Z -> Z/m injective on 0..N and on 0..M. Assume that open rim cells of caps are laid out as follows: for each i with 1 <= i <= N-2 a cap with the rim of D(i, j) for some j with 1 <= j <= M-1; for each i with 2 <= i <= N-2 a cap with the rim of X(i, j) for some j in the same range; for each j with 1 <= j <= M-2 a cap D'(i, j), and for each j with 2 <= j <= M-2 a cap X'(i, j), for some i with 1 <= i <= N-1; and caps with the rims L1(c, c'), L2(d, c'), L3(c1, c1') with 2 <= c <= N-4, 4 <= d <= N-4, 8 <= c' <= M-8, 8 <= c1 <= N-8, 2 <= c1' <= M-4. Let a_0 : Z/n -> R^2 and b_0 : Z/m -> R^2 be such that all polygons a, b and cap vectors w with CapCond, a(iota(k)) = (k, k^2) for 0 <= k <= N and b(iota'(k)) = (k, k^2) for 0 <= k <= M are equal to a_0 and b_0 (a = a_0, b = b_0). Then there is a linear bijection Psi : E -> R^5 such that for each open cell (t, r) there is k > 0 with F_{t,r}(x) = k T(a_0(t), b_0(r))(Psi(x)) for all x in E.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * CapCond, Lay, cor_R1 : In the setting of Theorem R: if every pair of polygons with the planar conditions of all caps is, up to an affine bijection of each plane, one given pair a0, b0, then there is one linear isomorphism Psi of E onto R^5 such that each F(t,r) is a positive multiple of the form of the cell (a0_t, b0_r) after Psi (cor_R1). If the caps of table (4.3) are among the caps, it is enough that this holds for pairs of polygons whose integer points are (k, k^2) (completion).
 -/
 

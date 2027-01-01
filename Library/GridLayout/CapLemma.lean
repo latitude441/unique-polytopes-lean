@@ -8,8 +8,6 @@ public import Library.GridLayout.Polygon
 public import Library.NumberFields.System
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -40,27 +38,27 @@ lemma_d. Take f and g for the square cap. The columns -1, r+1, p+1, 1-p have the
 
 === STATEMENTS
 * Setting.ne : Assume Setting n m x z C1 al (3 <= n; x is strictly increasing on the indices 0, ..., n-1; the points al(x_t), t < n, are the vertices of a convex polygon in this cyclic order; al(k) = (k, k^2) for each integer k that is a column; for each cap w in C1 there are an affine function f on R^2 and a polynomial g of degree at most 2 with f(al(x_t)) + g(z_r) = 0 at each cell where w is 0, and not 0 at some cell). If y and y' are columns and y != y', then al(y) != al(y').
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Setting.int : Under Setting, if an integer k is a column (as a real number), then Good holds for the column k and the value k, that is, k is a column and al(k) = (k, k^2).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Setting.val_ne : Under Setting, if y and y' are columns with al(y) = (v, v^2) and al(y') = (v', v'^2), and y != y', then v != v'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chord_par : Assume Setting. Let x1 < x3 < x4 < x2 be real numbers with x1 + x2 = x3 + x4 and let d be a real number such that the chord cap of (x1, x2, x4, d) is in C1. If x1, x2, x3, x4 are columns and d, d-1, d+1 are rows, then al(x1) != al(x2), al(x3) != al(x4), and al(x2) - al(x1) is parallel to al(x4) - al(x3).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pair_eq : For real numbers a, b, c, d with {a, b} = {c, d} as sets: (a = c and b = d) or (a = d and b = c).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Par.symm : For points a, b, c, d of R^2: if Par a b c d (a != b, c != d and (b1 - a1)(d2 - c2) = (b2 - a2)(d1 - c1)), then Par c d a b.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Par.swap : For points a, b, c, d of R^2: if Par a b c d, then Par b a c d.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_a : Assume Setting. Let w in C1 be a chord cap for the pairs {p, q} and {r, s} in the row d: there are x1 < x3 < x4 < x2 with x1 + x2 = x3 + x4 such that w is the chord cap of (x1, x2, x4, d), and the two pairs {x1, x2} and {x3, x4} are {p, q} and {r, s}, in one of the two orders. If p, q, r, s are columns and d, d-1, d+1 are rows, then al(p) != al(q), al(r) != al(s), and the line through al(p), al(q) is parallel to the line through al(r), al(s).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_b : Assume Setting. Let s be a real number that is not an integer, with s and s+1 columns. Let j_0, j_1, j_2 be three different integers, all smaller than s, and d_i real numbers and w_i caps in C1 such that w_i is a chord cap for the pairs {j_i - 1, s + 1} and {j_i, s} in the row d_i. Assume that j_i and j_i - 1 are columns and that d_i, d_i - 1, d_i + 1 are rows for each i. Then there is a real number s' with al(s) = (s', s'^2) and al(s+1) = (s'+1, (s'+1)^2). (The proof does not use that s is not an integer or that j_i < s.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_c : Assume Setting. Let c be a column and let y, y1, y2, e, e1, e2 be columns with al-values (v, v^2), (v1, v1^2), (v2, v2^2), (u, u^2), (u1, u1^2), (u2, u2^2) in this order. Assume y != e, c + y = y1 + y2 and c + e = e1 + e2. Assume that C1 has a chord cap for the pairs {c, y} and {y1, y2} in the row d and a chord cap for the pairs {c, e} and {e1, e2} in the row d', and that d, d-1, d+1, d', d'-1, d'+1 are rows. Assume v1 + v2 - v = u1 + u2 - u. Then al(c) = (t, t^2) with t = v1 + v2 - v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_d : Assume Setting. Let p > 2 be a real number, and assume: -1 is a column; p^2/2 + 1 is a column with al-value (r'+1, (r'+1)^2); p + 1 is a column with al-value (p'+1, (p'+1)^2); 1 - p is a column with al-value (1-p', (1-p')^2); the square cap of (p, d) is in C1; and d + i is a row for each integer i with -7 <= i <= 7. Then r' = p'^2/2.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4.PapLay
@@ -268,7 +266,3 @@ theorem lemma_d (S : Setting n m x z C₁ α) {p p' r' d : ℝ} (hp : 2 < p) (cm
 
 end PT4.PapLay
 
-#print axioms PT4.PapLay.lemma_a
-#print axioms PT4.PapLay.lemma_b
-#print axioms PT4.PapLay.lemma_c
-#print axioms PT4.PapLay.lemma_d

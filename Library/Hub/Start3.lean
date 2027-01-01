@@ -7,8 +7,6 @@ module
 public import Library.Hub.Start2
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -24,7 +22,7 @@ Sg.w0. As s > 0 and D^2 + 1 > 0, the product s (D^2 + 1) is positive. The fourth
 
 === STATEMENTS
 * Sg.w0 : Let H, D, s be real numbers with 0 < D, 0 < s, 0 < H, 0 < H - 1 - s (D^2 + 1), 0 < (H + D)^2 - D, 0 < H (H + D) - D and 0 < H (H + D)^2 - 2 H D - D^2. Then 0 < H - 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

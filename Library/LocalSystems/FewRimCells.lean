@@ -7,8 +7,6 @@ module
 public import Library.LocalSystems.Caps
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Caps whose rim has only the named cells
 

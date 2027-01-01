@@ -20,8 +20,6 @@ public import Library.CapsFour.Rigid
 public import Library.CapsFour.Few
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -39,9 +37,9 @@ The file also defines Many(c,d): for every eps > 0 there is N0 such that for eve
 
 === STATEMENTS
 * apex_map : Let v be a family of points in R^d with index set I and w a family of points in R^d with index set K (the same d), let s : I -> K be a bijection such that for every subset Z of I, Z is a face of v if and only if s(Z) is a face of w. If a is an apex of v, then s(a) is an apex of w. Here a is an apex if for all subsets Z, Z' of the index set that agree on all indices different from a: if Z is a face, then Z' is a face.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * apex_swap : Let w be a family of points in R^d with an index set K with decidable equality, let a and b be apexes of w, and let Z be a face of w. Then the image of Z under the exchange of a and b is a face of w. The case a = b is included.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

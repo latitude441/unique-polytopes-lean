@@ -8,8 +8,6 @@ public import Library.FlagCounterexample.Layout
 public import Library.NumberFields.Exist
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -53,59 +51,59 @@ Notes on the statements. It holds also for systems with several solutions, so fo
 
 === STATEMENTS
 * toSys : If (N1, M1, X, C) is a weak system (Sys0: conditions (S1) to (S6) of the hand proof, any index set), then it satisfies the conditions Sys in which every further cap counts as known from its rim: (S1); la > 0 and mu > 0 for each C_i; (S3); for all i, j, x in Cols(N1, X) and integers 0 <= z <= M1, F_{C_i}(x,z) = 0 implies F_{C_j}(x,z) >= 0; and (S6) for each i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * layout0 : If (N1, M1, X, C) is a weak system, then the structure Layout holds: the columns col(0), ..., col(n-1) increase, lie in Cols(N1+100, X) and are all of it; each rim cell of a cap is valid; each cap has a valid cell off its rim; each row has a valid cell outside any two given columns, and each column has one outside any two given rows; for all rows except three consecutive ones (modulo m) there are three domino caps at pairwise distant columns, and the same for columns; the valid cells are connected through common rows and columns (in the form: two sign functions on columns and rows that agree at all valid cells are one constant); for each cap, a vector e of R^5 on which all rim forms vanish is a real multiple of the vector of the cap; a cell of the box Cols(N1, X) x {0, ..., M1} where all C_i are >= 0 is valid; and there are caps with the rims D(i, .) for 1 <= i <= N1+98, X(i, .) for 2 <= i <= N1+98, D'(., j) for 1 <= j <= M1+98, X'(., j) for 2 <= j <= M1+98, and the three level rims at (N1+40, M1+45), (N1+48, M1+45), (N1+47, M1+56).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rim_ok : For a weak system, each cap c (a C_i or a cap of C0) and each cell (t, r): if (t, r) is a rim cell of c (value 0), then (t, r) is valid (all caps are >= 0 there).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * off : For a weak system and each cap c there is a valid cell (t, r) that is not a rim cell of c.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * row_free : For a weak system, each row r and any two columns a, b (equal or not) there is a column t different from a and b such that (t, r) is valid.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col_free : For a weak system, each column t and any two rows a, b (equal or not) there is a row r different from a and b such that (t, r) is valid.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * kernel : For a weak system, each cap c and each e in R^5: if TT(t, r)(e) = 0 for all rim cells (t, r) of c, then e = k*vec(c) for some real number k (k = 0 is allowed).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * disj : For a weak system, caps c and c', a natural number t < n and a natural number r (r need not be a row of the layout): if F_c(col t, r) < 0 and F_{c'}(col t, r) <= 0, then c = c'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * form_val : For a weak system, each valid cell (t, r) and each vertex name v: TT(t, r)(vec v) >= 0, and it is 0 if and only if Inc(t, r, v) holds (t = v or t = v+1 modulo n for a column side; r = v or r = v+1 modulo m for a row side; F_v(col t, r) = 0 for a cap).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cap_pos : For a weak system the coefficients la and mu of every cap (a C_i or a cap of C0) are positive.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hole : For a weak system and each cap c there are natural numbers t < n and r with F_c(col t, r) < 0. (The statement gives no upper bound for r.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * vec_ne : For a weak system, caps c, c' and a real number k: if vec(c') = k*vec(c), then c = c'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * known : For a weak system and vertex names v, v': if each valid cell (t, r) with Inc(t, r, v) also has Inc(t, r, v'), then v = v'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * out : For a weak system and each vertex name v there is a valid cell (t, r) for which Inc(t, r, v) is false.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * vec_pos : For a weak system and each vertex name v, hgt(vec v) > 0, where hgt is the sum of the forms of all valid cells.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * h0_pos : For a weak system, hgt(1,0,0,0,0) > 0. (This vector is the constant function 1.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * psi_inj : For a weak system the linear map psi: R^5 -> R x R^4, e -> (hgt e, (e_1, e_2, e_3, e_4)), is injective.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tht_pol : For a weak system and each vertex name v, vec(v) = hgt(vec v) * tht(1, pol v), where tht: R x R^4 -> R^5 is the inverse of the linear bijection psi.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chart_form : For a weak system and each linear form phi on R^5 there are a real number b and a vector a in R^4 with phi(vec v) = hgt(vec v) * (b + sum_k a_k*pol(v)_k) for all vertex names v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * spans : For a weak system the vectors vec(v), v any vertex name, span R^5.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hpoly : For a weak system the family vec(v) is a homogeneous polytope: the vectors span R^5; some linear form is positive on all of them; and for each v some linear form is 0 at vec(v) and positive at vec(v') for each v' different from v. (Finiteness of the index set is not assumed here.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col_L : For a weak system and a subfield L of R that contains X: col(t) is in L for each natural number t < n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * TT_L : For a weak system, a subfield L of R that contains X, any cell (t, r) (valid or not) and e in R^5 with all coordinates in L: TT(t, r)(e) is in L.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cap_L : For a weak system, a subfield L of R that contains X, each cap c and each coordinate j: vec(c)_j / mu(c) is in L, where mu(c) is the coefficient of z^2. (The parameters of the C_i are not assumed to be in L.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hgt_L : For a weak system, a subfield L of R that contains X and e in R^5 with all coordinates in L: hgt(e) is in L.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pol_L : For a weak system and a subfield L of R that contains X, every coordinate of every point pol(v) is in L.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exist : Let the index set of the C_i be finite and let (N1, M1, X, C) be a weak system. Then: the points pol(v), v any vertex name, are the vertices of a 4-dimensional polytope in R^4 (they span R^4 affinely and are convexly independent); for each valid cell (t, r) the set of all v with Inc(t, r, v) is the vertex set of a face (the zero set of an affine function that is >= 0 at all vertices); hgt(vec v) > 0 for each v; and for each subfield L of R that contains X all coordinates of all points pol(v) are in L.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys0 : `Sys0` is the structure `PT4.Arith.ArithSys` without its last condition, the rigidity (I4).
 -/
 

@@ -7,8 +7,6 @@ module
 public import Library.TwentyOne.ElimData
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -35,29 +33,29 @@ USE. If Q_j(r) = 0 for all j < 125 and no F_i(r) is 0, the twelve statements giv
 
 === STATEMENTS
 * c19 : The check of the certificate list C19 with the start number 125 is true. The list has one element. So 1000636416000 (Y-u+1) x (x-1) (x-P+u) Q_125 is a combination of polynomials Q_j with j < 125, with the integer polynomial coefficients of the certificate.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c20 : The check of the certificate list C20 with the start number 126 is true. So 600381849600 (Y-u+1) x (x-1) (x-P+u) Q_126 is a combination of polynomials Q_j with j < 126, with the coefficients of the certificate.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c21 : The check of the certificate list C21 with the start number 127 is true. So 187619328000 (Y-u+1) x (x-1) (x-P+u) Q_127 is a combination of polynomials Q_j with j < 127, with the coefficients of the certificate.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c22 : The check of the certificate list C22 with the start number 128 is true. So 600381849600 (Y-u+1) x (x-1) (x-P+u) Q_128 is a combination of polynomials Q_j with j < 128, with the coefficients of the certificate.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c23 : The check of the certificate list C23 with the start number 129 is true. So 6003818496000 (Y-u+1) x (x-1) (x-P+u) Q_129 is a combination of polynomials Q_j with j < 129, with the coefficients of the certificate.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c24 : The check of the certificate list C24 with the start number 130 is true. So 140089098240000 (Y-u+1) (x-1) x^2 Q_130 is a combination of polynomials Q_j with j < 130, with the coefficients of the certificate.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c25 : The check of the certificate list C25 with the start number 131 is true. So 210133647360000 (Y-u+1) (x-1) x^2 Q_131 is a combination of polynomials Q_j with j < 131, with the coefficients of the certificate.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c26 : The check of the certificate list C26 with the start number 132 is true. So 70044549120000 (Y-u+1) (x-1) x^2 Q_132 is a combination of polynomials Q_j with j < 132, with the coefficients of the certificate.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c27 : The check of the certificate list C27 with the start number 133 is true. So 30019092480000 (Y-u+1) (x-1) x^2 Q_133 is a combination of polynomials Q_j with j < 133, with the coefficients of the certificate.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c28 : The check of the certificate list C28 with the start number 134 is true. So 420267294720000 (Y-u+1) (x-1) x^2 Q_134 is a combination of polynomials Q_j with j < 134, with the coefficients of the certificate.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c29 : The check of the certificate list C29 with the start number 135 is true. So 210133647360000 (Y-u+1) (x-1) x^2 Q_135 is a combination of polynomials Q_j with j < 135, with the coefficients of the certificate.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c30 : The check of the certificate list C30 with the start number 136 is true. So 30019092480000 (Y-u+1) (x-1) x^2 Q_136 is a combination of polynomials Q_j with j < 136, with the coefficients of the certificate.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4
@@ -65,6 +63,7 @@ namespace T21
 open H
 namespace El
 set_option maxRecDepth 1000000
+-- No time limit in this file: the kernel evaluates long certificates of polynomial identities.
 set_option maxHeartbeats 0
 def C19 : List Cert := [(1000636416000, [9, 5, 11, 8], [(0, H% ". . . . -17639679327084534 . -128737348771695502 194891639413016906 . . 81820226000429888 -39323134572001346 -12060673631755164 . . . -157125213971499584 -9155232890524088 -102631977583241794 -5251186455206140 . . . . \
 46978309866917684 -3683115073284368 -87175448561263456 -6886178673104454 20982751465558480"),
@@ -692,4 +691,3 @@ theorem c30 : chkR F Q C30 136 = true := by decide +kernel
 end El
 end T21
 end PT4
-#print axioms PT4.T21.El.c30

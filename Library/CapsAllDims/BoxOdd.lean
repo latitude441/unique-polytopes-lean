@@ -7,8 +7,6 @@ module
 public import Library.CapsAllDims.Box
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -27,7 +25,7 @@ The positivity of the plane parts is that of w0.
 
 === STATEMENTS
 * box_odd : Let n >= 1, k >= 1, q >= 1 with 6300 k^2 q <= n, c a cell in (Z/n)^k, e integer offsets with all |e(l,b,i)| <= q, and e' an integer vector with all |e'_i| <= q. Then there is w = (w0, r) in ((R^2)^k x R) x R, w0 = (y, h), with these properties. (a) TT_c(w0) = -1, 2 h + r > 0, r > 0, the cell t of every signed cell (t, b) with TO_(t,b)(w) <= 0 lies in the box with centre c and half side 150 k q (strict inequality), and each x with TO_s(x) = 0 for all signed cells s with TO_s(w) = 0 is a real multiple of w. (b) TO_(pc(l,b),false)(w) = 0 for all l and b, that is, TT is 0 at w0 for the 2k cells pc(l,b). (c) TO_(c+e',true)(w) = 0, that is, TT_(c+e')(w0) + r = 0. (d) Each x in ((R^2)^k x R) x R that has the value 0 at the 2k + 1 signed cells in (b) and (c) is a real multiple of w. (e) For every cell t in the box and every i, cos(t_i th) y_i(0) + sin(t_i th) y_i(1) > 0. Here th = 2 pi/n, TO_(t,false)(x, s) = TT_t(x) and TO_(t,true)(x, s) = TT_t(x) + s.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -65,4 +63,3 @@ theorem box_odd {k n : ℕ} [NeZero n] (hk : 1 ≤ k) (q : ℕ) (hq : 1 ≤ q) (
 
 end PT4.Dim
 
-#print axioms PT4.Dim.box_odd

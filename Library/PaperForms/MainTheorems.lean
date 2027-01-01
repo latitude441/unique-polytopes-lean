@@ -10,8 +10,6 @@ public import Library.NumberFields.Main
 public import Library.FlagCounterexample.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -37,15 +35,15 @@ thm_flag_b. This is `flag_inequality`, with natural numbers in place of real num
 
 === STATEMENTS
 * thm_main : Let d >= 4. (1) For every natural number N >= 384 + (d - 4) there is a family of N points of R^d, indexed by 0, ..., N - 1, that is a polytope (convex position, affine span R^d) and projectively unique. (2) There is a sequence v_0, v_1, v_2, ... of finite families of points of R^d, each a projectively unique polytope, such that v_s and v_t are not combinatorially equivalent for s not equal to t.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * thm_count : Let d >= 4 and let eps > 0 be a real number. There is N0 such that for every natural number N >= N0 there are a natural number K with N^((1 - eps) N) <= K (a real power) and K families v_0, ..., v_(K-1) of N points of R^d, each a polytope and projectively unique, such that v_t and v_t' are not combinatorially equivalent for t not equal to t'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * thm_field : Let K be a subfield of R that has finite dimension over Q. There is a sequence v_0, v_1, ... of finite families of points of R^4 such that each v_t is a polytope, is projectively unique, and has this property: for every subfield L of R, there is a polytope w (a finite family of points of R^4) that is combinatorially equivalent to v_t and has all coordinates in L if and only if K is contained in L. For s not equal to t, v_s and v_t are not combinatorially equivalent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * thm_flag_a : (1) For every natural number k there is a finite family v of points of R^4 that is a polytope, is projectively unique, is not a pyramid (no facet contains all vertices but one) and satisfies f_03 + k < 4 (f_0 + f_3). (2) For every real number C there is a sequence v_0, v_1, ... of finite families of points of R^4, each a polytope, projectively unique and not a pyramid, for which the inequality 4 (f_0 + f_3) - C <= f_03 is false, such that v_s and v_t are not combinatorially equivalent for s not equal to t. Here f_0 is the number of the vertices, f_3 the number of the facets and f_03 the number of the pairs of a facet and a vertex on it.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * thm_flag_b : Let v be a finite family of points of R^4 that is a polytope, is not a pyramid and is isolated over C (ComplexIsolated). Then 4 (f_0 + f_3) - 24 <= f_03. ComplexIsolated says: for some choice of the affine forms of the facets (nonnegative at all vertices, 0 exactly on the facet) there is a complex polynomial h in the coordinates of the vectors and forms that is not 0 at the vectors (1, v_i) and these forms, and every system of complex vectors x'_i and forms a'_F in C^5 with a'_F(x'_i) = 0 for all i on F and with h not 0 is equivalent to the given one (one linear isomorphism and one factor for each vector and each form). Projective uniqueness is not assumed.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! The printed forms of Theorems 1.1, 1.2, 1.4 and 1.5 of the paper "Projectively unique polytopes in every dimension at least four: their number and their fields of realization" (labels thm:main, thm:count, thm:field, thm:flag).
@@ -203,8 +201,3 @@ theorem thm_flag_b {ι : Type} [Fintype ι] (v : ι → Fin 4 → ℝ) (hv : IsP
 
 end PL.U1
 
-#print axioms PL.U1.thm_main
-#print axioms PL.U1.thm_count
-#print axioms PL.U1.thm_field
-#print axioms PL.U1.thm_flag_a
-#print axioms PL.U1.thm_flag_b

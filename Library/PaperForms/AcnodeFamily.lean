@@ -7,8 +7,6 @@ module
 public import Library.FlagCounterexample.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -30,7 +28,7 @@ prop_acncount. That P(a,b) is a polytope is part of the theorem acnode_family (t
 
 === STATEMENTS
 * prop_acncount : Let a and b be natural numbers (0 is allowed; the paper has a, b >= 1). Let P be the family acn a b of points of R^4 that is indexed by the vertex names. Then (1) P is a polytope with these vertices: the points span R^4 as an affine space and no point is in the convex hull of the others. (2) The number of vertex names is f0 = 6ab + 102a + 84b + 1201. (3) As integers, ab - 102a - 84b - 1190 <= 4(f0 + f3) - f03, where f3 is the number of facets (as vertex sets) and f03 is the number of pairs (facet, vertex in it). The coordinates of the family can differ from those of the paper by a projective transformation; the three numbers do not depend on this.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The paper, Lemma 12.5 (lem:five) and Proposition 12.7 (prop:acncount): the polytopes P(a,b)

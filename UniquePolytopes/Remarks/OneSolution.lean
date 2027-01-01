@@ -9,8 +9,6 @@ public import Library.LinearSize.Main
 public import Library.LinearSize.PrintedLength
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # The number of vertices is linear in the size of a system with one solution
 

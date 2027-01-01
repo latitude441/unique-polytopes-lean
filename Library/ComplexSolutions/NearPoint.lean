@@ -7,8 +7,6 @@ module
 public import Library.FlagInequality.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -32,15 +30,15 @@ near_unique. Let v be projectively unique, y near hom v as in near_comb, and q w
 
 === STATEMENTS
 * lin_apply : For c and y in R x R^d, lin(c)(y) = c.1 y.1 + the sum over k of c.2(k) y.2(k).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lin_smul : For a real number r and c, y in R x R^d, lin(r c)(y) = r lin(c)(y).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * near_comb : Let v be a finite list of points of R^d that is the list of the vertices of a d-dimensional polytope (affine span R^d, convexly independent). Then for all lists y of vectors of R x R^d in some neighbourhood of the list ((1, v_i))_i the following holds for every family of linear forms q_F, F in the set of the facets of v: if the vectors y_i span R x R^d, and for all F and i, q_F(y_i) >= 0, and q_F(y_i) = 0 if and only if i is in F, then there are points w_i in R^d and real numbers k_i > 0 with y_i = k_i (1, w_i) such that w is the list of the vertices of a d-dimensional polytope and the identity on the indices is an isomorphism of the face lattices of v and w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rigid : Let E be a real vector space, x, y two families of vectors of E over an index set I, h, q two families of linear forms on E over an index set Phi, g a linear bijection of E, c a function from I and e a function from Phi to the real numbers, with y_i = c_i g(x_i) for all i and q_F(g(z)) = e_F h_F(z) for all F and z. Let T be a connected simple graph on the disjoint union of I and Phi in which each edge joins an element of I and an element of Phi, with h_F(x_i) not 0 and q_F(y_i) = h_F(x_i) for each edge {i, F}. Let B be a map from an index set to I such that the vectors x_(B j) span E, and y_(B j) = x_(B j) for all j. Let i0 in I and F0 in Phi exist. Then y = x and q = h. (No sign and no finiteness is assumed.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * near_unique : Let v be a finite list of points of R^d that is the list of the vertices of a d-dimensional polytope and let v be projectively unique. Let h_F, F in the set of the facets of v, be linear forms on R x R^d with h_F(1, v_i) >= 0, and h_F(1, v_i) = 0 if and only if i is in F. Let T be a connected simple graph on the disjoint union of the indices and the facets in which each edge joins an index i and a facet F with i not in F. Let B be a map to the indices such that the vectors (1, v_(B j)) span R x R^d, and let i0 be an index and F0 a facet. Then for all lists y of vectors of R x R^d in some neighbourhood of the list ((1, v_i))_i the following holds for every family of linear forms q_F: if q_F(y_i) >= 0, with q_F(y_i) = 0 if and only if i is in F, for all F and i; y_(B j) = (1, v_(B j)) for all j; and q_F(y_i) = h_F(1, v_i) for each edge {i, F} of T; then y_i = (1, v_i) for all i and q = h. (The neighbourhood does not depend on q.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Near a polytope the signs of the facet forms fix the face lattice; projective uniqueness and a normalization fix the point
@@ -308,5 +306,3 @@ theorem near_unique {ι κ : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → 
 
 end PL.F2
 
-#print axioms PL.F2.near_comb
-#print axioms PL.F2.near_unique

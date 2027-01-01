@@ -7,8 +7,6 @@ module
 public import Library.HubSix.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -31,9 +29,9 @@ model. A solution of E1 = E2 = E3 = 0 in the box exists (theorem sol of an impor
 
 === STATEMENTS
 * real : Let H, D, s be real numbers with |H - 1.942419299156577680342141159189528980| <= 10^(-21), |D - 4.204526622318936838237428782330401619| <= 10^(-18), |s - 0.049204835667406831726009447094337453| <= 10^(-17), and with E1(H, D, s) = E2(H, D, s) = E3(H, D, s) = 0 for the three defining polynomials. Then for every natural number n >= 6 the explicit vectors of the points and forms for (H, D, s) realize the table with the parameter n: for each form f that is present (f_i for i < 21; L_k for k >= 1, 2k + 2 <= n; M_k for k >= 3, 2k + 1 <= n; Om; W for n even; U for n odd) and each point v that is present (s_i for i < 15; A_k for 2k <= n + 1; Z_k for 2k <= n) one has h_f . x_v >= 0, and h_f . x_v = 0 if and only if v is incident to f in the table. In this table s_8 is incident to Om exactly if n < 8.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * model : For every natural number n >= 6 there are vectors x_v in R^5 for the points and h_f in R^5 for the forms that realize the table with the parameter n, in the sense of real: h_f . x_v >= 0 for all present f and v, with equality exactly for the incident pairs.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module

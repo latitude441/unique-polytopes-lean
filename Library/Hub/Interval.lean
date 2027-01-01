@@ -7,8 +7,6 @@ module
 public import Library.Hub.Closure
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -42,41 +40,41 @@ Mem5.dot. Apply Mem.mul to the five products and Mem.add to the sum. Mem5.mono i
 
 === STATEMENTS
 * Qz_pos : The real number 10^36 is positive.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Mem.add : If x is in the interval I and y is in the interval J (I_1 <= x 10^36 <= I_2, and the same for y and J), then x + y is in (I_1 + J_1, I_2 + J_2).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Mem.sub : If x is in I and y is in J, then x - y is in (I_1 - J_2, I_2 - J_1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Mem.neg : If x is in I, then -x is in (-I_2, -I_1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Mem.int : For each integer z, the real number z is in the interval (z 10^36, z 10^36).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Mem.zero : The real number 0 is in the interval of the integer 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Mem.one : The real number 1 is in the interval of the integer 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Mem.ofNat : For each natural number n >= 2, the real number written with the numeral n is in the interval (n 10^36, n 10^36).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lin_mul : For real a, b, X, c with a <= X <= b: min(ac, bc) <= Xc <= max(ac, bc).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Mem.mul : If x is in I and y is in J, then xy is in the product interval, whose lower end is the floor of the minimum of I_1 J_1, I_1 J_2, I_2 J_1, I_2 J_2 divided by 10^36, and whose upper end is minus the floor of minus their maximum divided by 10^36.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Mem.pow : If x is in I and k is a natural number, then x^k is in the interval power I^k, defined by I^0 = interval of 1 and I^(k+1) = I^k times I.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Mem.mono : If x is in I and the test that J_1 <= I_1 and I_2 <= J_2 returns true, then x is in J.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Mem.pos : If x is in I and the test 0 < I_1 returns true, then x > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Mem.nonneg : If x is in I and the test 0 <= I_1 returns true, then x >= 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Mem.negv : If x is in I and the test I_2 < 0 returns true, then x < 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Mem5.dot : If the coordinates of u in R^5 are in the five intervals of the box I, and those of v in the five intervals of the box J, then the dot product u . v is in the sum of the five interval products.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Mem5.mono : If u is in the box I and the test that each interval of I is inside the interval of J with the same place returns true, then u is in the box J.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem5v : If the real numbers a, b, c, d, e are in the intervals I0, I1, I2, I3, I4, then the vector (a, b, c, d, e) is in the box with these five intervals.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4

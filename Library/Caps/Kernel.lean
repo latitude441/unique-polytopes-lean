@@ -9,8 +9,6 @@ public import Library.Caps.Level
 public import Library.Caps.Combinatorics
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -44,45 +42,45 @@ centre_hole: the offset (0,0) is in the hole list of each kind.
 
 === STATEMENTS
 * n_th : For every positive natural number n, n th = 2 pi, where th = 2 pi / n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ang_add : For n positive, a residue t modulo n and an integer e there is an integer m with ang(t + e) = ang(t) + e th + m (2 pi).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cos_add' : For n positive, a residue t modulo n and an integer e, cos(ang(t + e)) = cos(ang(t) + e th).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sin_add' : For n positive, a residue t modulo n and an integer e, sin(ang(t + e)) = sin(ang(t) + e th).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * th_pos : For n positive, 0 < th.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * th_lt : For n >= 3, th < pi.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sin_th : For n >= 3, 0 < sin(th).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sin_th2 : For n >= 3, 0 < sin(th / 2).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * circle3 : Let n be positive, let r_1, r_2, r_3 be three pairwise different residues modulo n, and let f, a, b, m be real numbers with a cos(ang(r_i) + f) + b sin(ang(r_i) + f) = m for i = 1, 2, 3. Then a = 0 and b = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fin : Let x, w be vectors of R^5 (coordinates 0 to 4) and b, g, c, P, R real numbers with w_0 = P cos b, w_1 = P sin b, w_2 = R cos g, w_3 = R sin g, cos b x_0 + sin b x_1 = c P, cos b x_1 - sin b x_0 = 0, cos g x_2 + sin g x_3 = c R, cos g x_3 - sin g x_2 = 0 and x_4 = c w_4. Then x = c w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cap_kernel : Let n >= 7, let k be one of the five kinds D, D', X, X', O, let c be a cell and x in R^5 a vector with T_s(x) = 0 for every boundary cell s = shift c e, e in the boundary list of k. Then x = r (cap vector of the kind k with the centre c) for some real number r. The number r can be 0 or negative.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * small_ne : For n >= 55 and natural numbers a < b < 55, the residues of a and b modulo n are different.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * two_eq : Let n >= 7, i a residue modulo n and y0, y1, h real numbers with h = cos(ang i) y0 + sin(ang i) y1 and h = cos(ang(i + 1)) y0 + sin(ang(i + 1)) y1. Then there is a real number c with y0 = c cos(ang i + th/2), y1 = c sin(ang i + th/2) and h = c cos(th/2).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * A_sign : For n >= 7 and a residue k modulo n, A(k) >= 0, and A(k) = 0 if and only if k = 0 or k = 1. Here A(k) = cos(th/2) - cos(ang(k) - th/2).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sub_iff : For any positive natural number n and residues s, i modulo n: s - i = 0 or s - i = 1 holds if and only if s = i or s = i + 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * VE_sign : For n >= 7, a cell s and a residue i: T_s(VE_i) >= 0, and T_s(VE_i) = 0 if and only if s_1 = i or s_1 = i + 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * UE_sign : For n >= 7, a cell s and a residue i: T_s(UE_i) >= 0, and T_s(UE_i) = 0 if and only if s_2 = i or s_2 = i + 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * span_top : Let n >= 55 and let z be any map from an index set to the cells (the centres of the optional caps). Then the vectors vx z a, for a in the two polygons, the forced caps and the optional caps, span R^5.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * height : Let n >= 7 and let z be any map from an index set to the cells. For every vertex name a, the last coordinate (the height) of the vector vx z a is positive.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * centre_hole : For every positive natural number n, every kind k and every cell c, the cell c is in the hole of the cap of the kind k with the centre c.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

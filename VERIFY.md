@@ -1,6 +1,6 @@
 # How to check this release
 
-Lean proofs for the paper *Projectively unique polytopes in every dimension at least four* by W. J. Cahill, version 2 (December 2026). Release `unique-polytopes-v2.9`.
+Lean proofs for the paper *Projectively unique polytopes in every dimension at least four* by W. J. Cahill, version 2 (December 2026). Release `unique-polytopes-v2.10`.
 
 ## 1. What is proved, and what is compared
 
@@ -39,11 +39,11 @@ bash check.sh compare    # lake comparator --config comparator.json
 
 ```text
 step files: hashes of VERIFY.md, form of the files
-  15 hashes agree
+  14 hashes agree
   452 Lean files: each is a module of at most 10000 lines, and sorry is only in Challenge.lean
   comparator.json: 6 theorems, three permitted axioms
 step build: lake build (from an empty build folder this can take an hour; log: .lake/check-build.log)
-  Build completed successfully (19060 jobs).
+  Build completed successfully (19066 jobs).
   Build completed successfully (18523 jobs).
 step axioms
   62 names, only the axioms propext, Classical.choice, Quot.sound
@@ -57,17 +57,19 @@ If a step fails, the script prints a line that starts with `FAIL:` and stops wit
 
 ## 4. What was run
 
-The Lean files of this release are those of the release `unique-polytopes-v2.7`, byte for byte, and so are `check.sh`, `comparator.json`, `lakefile.toml`, `lake-manifest.json` and `lean-toolchain`. Only `README.md`, `VERIFY.md`, `CITATION.cff` and `formalization.yaml` differ. When this page was written, `bash check.sh files` was the only command that had been run on this release itself.
+All runs are of 1 January 2027, on the files that section 5 lists. After them only this page changed.
 
-| Command | Run on | Result |
-|---|---|---|
-| `bash check.sh files` | this release, 1 January 2027 | pass |
-| `bash check.sh`, from an empty build folder | the release `unique-polytopes-v2.7`, 31 December 2026 | `CHECK PASS: all`, 19060 and 18523 jobs, 62 names, the Lean kernel accepts, 700 seconds with 14 threads |
-| `bash check.sh UniquePolytopes`, directly after it | the release `unique-polytopes-v2.7`, 31 December 2026 | `CHECK PASS: UniquePolytopes`, 340 theorems, 21 seconds |
-| `lake comparator --config comparator.json` with the option `--paranoid` | an earlier state of the files, 31 December 2026, before the last changes of the comments and the documents | con-ron, con-leche, NanoDa, lean4lean and the Lean kernel accept |
-| the comparison with a changed `Challenge.lean` (383 in place of 384) | an earlier state of the files, 31 December 2026, before the last changes of the comments and the documents | refused, as it must be |
+| Command | Result |
+|---|---|
+| `lake build` from an empty build folder | exit code 0, 19066 jobs, 452 of 452 Lean files compiled, 2411 seconds with 8 threads |
+| `bash check.sh`, on the same files and with the compiled files of that build | `CHECK PASS: all`, with the output of section 3 |
+| `bash check.sh UniquePolytopes`, on the same files | `CHECK PASS: UniquePolytopes`, 340 theorems |
+| the kernels con-ron (from Lean v4.37.0-rc2) and NanoDa (from Lean v4.36.0-rc1) on the exported proofs of `Solution.lean` | both accept; con-ron counts 55551 declarations |
+| `lake comparator --config comparator.json` with a changed `Challenge.lean` (383 in place of 384 in Theorem 1.1) | refused, as it must be |
 
-After the two runs on `unique-polytopes-v2.7` all 452 Lean files were compiled. The machine was a rented Linux server. AI agents started the commands and wrote this page. `lake comparator` ran there through a small wrapper that changes some options of the sandbox program `bwrap`, because the server was itself a container. The build used the compiled Mathlib that `lake exe cache get` gives.
+The build covers the libraries `Library`, `UniquePolytopes`, `Challenge` and `Solution`. Since the release `unique-polytopes-v2.9` no statement, definition or proof has changed: the Lean files differ in comments, in option lines that were deleted, and in `#print axioms` lines that were deleted.
+
+The machine was a rented Linux server. AI agents started the commands and wrote this page. `lake comparator` ran there through a small wrapper that changes some options of the sandbox program `bwrap`, because the server was itself a container. con-ron and NanoDa ran without a sandbox. The build used the compiled Mathlib that `lake exe cache get` gives.
 
 ## 5. File hashes
 
@@ -80,19 +82,18 @@ find Library -type f ! -name '*.olean' ! -name '*.ilean' -print0 | LC_ALL=C sort
 The list has every file and folder of the release except this page.
 
 ```text
-9ca1079da1eb805f0cdf26d0de3f2320e28e2d1cb2dfaf3afad0178aafbabc7b  .gitignore
-58d9c01e29e5caca6363980032ba621e68475c74ea18536db07f0d5f4f5174ab  CITATION.cff
-bbeb2471c8f87775a3756e9681248a8623672dcb340b2c1c80fda4aaab9fd792  Challenge.lean
+e057ff56bb7e4cb54ccb234ff1c3da9827f8e5f826a8007aaa101c6353fc3fd0  .gitignore
+51270ed5fd4a39d64854e3978ac8ebc730c95fc2cefb2ade5aa23c0d5ae9bff3  CITATION.cff
+dd3381fc139e9846a412e670fbc912bd40291dd3a014926cc33246c53405568a  Challenge.lean
 dc149098545d3c9aa61ff6662ea27f39f9d66f7dfc7f14ddf04a61829db38c00  LICENSE
-b51ca1df00abee4c829db3b932abde8ff3dfe007797333d0cc5240ad7f5c6189  LICENSE-TEXT.md
-e73cd6087ee995a680a904640f91bf368d55b619d09d8fd7357bc12b08ea60be  Library/
-72b5130a81f06a227fa19984f8ab565bebb145ef24a0da2b20b934e0faf84b0c  README.md
+b7b83b07996b3135680a2d4afff469c30cf6b82ecc06380297442986ea66b15e  Library/
+b25b820bccf21adcd35f91ad9d6c502c5c8f8e057b89a952c85b3881b01575bf  README.md
 e45910b341f26654ac34b3477cac42b3dc33c449ea8b15e811053b3a3599c01f  Solution.lean
-dbfdac56601485787552c20163e4c862e67a45b764136816f980c03b3b36e17b  UniquePolytopes/
+89e30df27c5eb91e96c0a8d09f9b40af277b31252764aeb5133cee9391edd3cb  UniquePolytopes/
 e9c3f25b042b20032984f6a14ced4e9cb93a27cfdaf989eecc562947db514bcc  check.sh
 48517ca658231a81f065035c1290c0012bed6526530c4483060118fcd53f5ff1  comparator.json
-60ef760bf236985a35ad849bf195afd853107df442ff51b76609272bd5642775  formalization.yaml
-19ee467edb27b6162a200eece90dddc4cf2fb0d088aab535293011e6a9724c22  lake-manifest.json
-cfdbe221a3f7ec556ac554e1d288d6ab0e965c0803f13b2f9ebccee85bcfaf58  lakefile.toml
+6d606161ddc810c27f47313a49035cb38c747f62bb0d78dacbe27e6494247b5e  formalization.yaml
+1cf2810e848a4cd4664264ab77b7c4fcbfa78dfa46e27e991104733a1dab9e83  lake-manifest.json
+784e8b13fbd1de9fa208492efa3d642edc520c0a672d8952759ed8a9a8ebe145  lakefile.toml
 d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4  lean-toolchain
 ```

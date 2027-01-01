@@ -11,8 +11,6 @@ public import Library.NumberFields.Down
 public import Library.NumberFields.Shared
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,7 +27,7 @@ Since b is arbitrary and combinatorially equivalent polytopes have the same numb
 
 === STATEMENTS
 * real_fields_many : Let K be a subfield of R that has finite dimension over Q, and b a natural number. There are a finite index set V and a family v of points of R^4 indexed by V such that V has at least b elements, v is the family of the vertices of a 4-dimensional polytope (the points span R^4 affinely and are in convex position), v is projectively unique, and for each subfield L of R: there is a finite family w of points of R^4 that is a polytope, is combinatorially equivalent to v and has all coordinates in L if and only if K is contained in L.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

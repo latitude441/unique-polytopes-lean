@@ -7,8 +7,6 @@ module
 public import Library.ComplexSolutions.DimensionGap
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -32,9 +30,9 @@ flag_of_graph. Let v be a 4-polytope that is not a pyramid. By exists_norm it ha
 
 === STATEMENTS
 * eval_slackIdeal : Let v be a finite family of points of R^d with labels i (no polytope hypothesis), and let the facets F of v be the faces for which the vectors (1, v_i), i in F, span a space of dimension d. Let x'_i in C^(d+1) for each label and a'_F in C^(d+1) for each facet, with a'_F . x'_i = 0 if and only if i is in F, for all F and i. Then for every polynomial f in the slack ideal of v (over C, in the variables x_(F,i) for the pairs with i not in F; the saturation of the ideal of the (d+2)-minors of the symbolic slack matrix by the product of all variables) the value of f at x_(F,i) = a'_F . x'_i is 0. The pairing is the bilinear one, without complex conjugation.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * flag_of_graph : Let v be a 4-polytope with a finite set of labelled vertices (points of R^4 that span R^4 affinely and are convexly independent), such that no facet contains all vertices but one. Suppose that the slack ideal of v contains the kernel of the map x_(F,i) -> c_i r_F, i not in F, from the complex polynomial ring in the variables x_(F,i) to the complex polynomial ring in the variables c_i, r_F. Then 4 (f0 + f3) <= f03 + 24, where f0 is the number of vertices, f3 the number of facets and f03 the number of pairs (F, i) with i in F.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The slack ideals of the polytopes P(t,t) are not graphic

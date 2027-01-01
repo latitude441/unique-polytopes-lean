@@ -7,8 +7,6 @@ module
 public import Library.GridForms.Host
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Table 10.1, the last line: the columns and the rows that the caps in `C₁` use.
@@ -39,4 +37,3 @@ theorem table_10_1_last {N1 M1 : ℕ} {Y : Finset ℝ} {C1 : Set Ell} (hA1 : A1 
     rcases h with h | h <;> linarith
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.table_10_1_last

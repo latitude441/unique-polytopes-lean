@@ -7,8 +7,6 @@ module
 public import Library.NumberFields.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -32,9 +30,9 @@ Par a b c d says that a is not b, c is not d, and the vectors b - a and d - c ha
 
 === STATEMENTS
 * chordCap_F : For all real numbers x1, x2, x4, d, x, z, with c = (x1 + x2)/2: the value of chordCap x1 x2 x4 d at (x, z) is (x - c)^2 - (x4 - c)^2 + ((x2 - c)^2 - (x4 - c)^2) ((z - d)^2 - 1). No order of the numbers is assumed; the number x3 = x1 + x2 - x4 is not an argument.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * squareCap_F : For all real numbers p, d, x, z, with r = p^2/2 and la = 48/(p (p^2 - 4)): the value of squareCap p d at (x, z) is la (x - r/2)^2 + (z - d)^2 - (la (r/2 + 1)^2 + 25). The condition p > 2 of the paper is not assumed; for p (p^2 - 4) = 0 the quotient la is 0 by the convention for the division by 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4.PapLay
@@ -174,5 +172,3 @@ def Par (a b c d : ℝ × ℝ) : Prop := a ≠ b ∧ c ≠ d ∧ (b.1 - a.1) * (
 
 end PT4.PapLay
 
-#print axioms PT4.PapLay.chordCap_F
-#print axioms PT4.PapLay.squareCap_F

@@ -10,8 +10,6 @@ public import Library.CapsAllDims.KernelOdd
 public import Library.CapsAllDims.EndLibrary
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -37,11 +35,11 @@ Step 6. For a general cap c the vector Theta^-1(x'_c) is 0 for all valid s with 
 
 === STATEMENTS
 * go_nonneg : Let n >= 55, m >= 1, w any family of vectors of S x R (indexed by any type), and s a signed cell that is valid for w (its cell is in no hole of a pair cap, and TO_s(w_c) >= 0 for all c). Then TO_s(go(a)) >= 0 for every label a (apexes, forced vectors and general caps).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ex_BC : Let n be a natural number such that 3 is a unit modulo n, and m >= 1. Then there is a cell t in (Z/n)^(m+1) such that for each l = 1..m the pair (t_0, t_l) is on the rim of one of the caps of the eight cyclic families.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * odd_poly : Let n >= 55, let 3 be a unit modulo n, m >= 1, w a family of vectors of S x R indexed by any type, S = (R^2)^(m+1) x R, with AdmO n w. Then (1) the family go(n, w) is a homogeneous polytope (it spans; some linear form is positive on it; each vector has a linear form that is 0 at it and positive at the vectors with other labels); and (2) it is homogeneously projectively unique: for each finite-dimensional real vector space E' with dim E' = dim(S x R) = 2m + 4 and each family x' in E' with the same labels such that for each linear form H on S x R with H >= 0 on the family there is a linear form H' on E' with H' >= 0 on x' and with H'(x'_a) = 0 exactly when H(go(a)) = 0, there are a linear bijection g : S x R -> E' and numbers k_a > 0 with x'_a = k_a g(go(a)) for all labels a.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -298,4 +296,3 @@ theorem odd_poly {n : ℕ} [NeZero n] {m : ℕ} {κ : Type} (hn : 55 ≤ n) (h3 
 
 end PT4.Dim
 
-#print axioms PT4.Dim.odd_poly

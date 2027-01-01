@@ -8,8 +8,6 @@ public import UniquePolytopes.Remarks.Introduction
 public import Library.Universal.Imp
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Section 1, before (1.1): the dimension of the realization space of a projectively unique polytope.
@@ -571,6 +569,3 @@ theorem dimension_pyramid {p : ι → Fin 4 → ℝ} (hp : PU6.IsPolytope p) (hu
     simpa using this
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.projective_maps_free
-#print axioms UniquePolytopes.Text.dimension_24
-#print axioms UniquePolytopes.Text.dimension_pyramid

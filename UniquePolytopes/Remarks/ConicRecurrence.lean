@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The points of the recurrence `e_{i-1} + e_{i+1} = κ e_i` lie on a conic
@@ -217,5 +215,3 @@ theorem recurrence_parabola_polygon (N : ℕ) :
 
 end UniquePolytopes.Conics
 
-#print axioms UniquePolytopes.Conics.recurrence_conic
-#print axioms UniquePolytopes.Conics.recurrence_parabola_polygon

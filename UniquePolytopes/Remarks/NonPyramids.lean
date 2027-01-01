@@ -9,8 +9,6 @@ public import Library.LinkedCaps.Main
 public import Library.Caps.CountCore
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 
@@ -623,5 +621,3 @@ theorem non_pyramids_infinite (d : ℕ) (hd : 4 ≤ d) : InfinitelyManyTypes (d 
 
 end UniquePolytopes.Strength
 
-#print axioms UniquePolytopes.Strength.non_pyramids
-#print axioms UniquePolytopes.Strength.non_pyramids_infinite

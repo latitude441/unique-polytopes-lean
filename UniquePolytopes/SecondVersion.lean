@@ -15,8 +15,6 @@ public import UniquePolytopes.Remarks.PrintedLocalStructure
 public import UniquePolytopes.Remarks.DegreeCountFloor
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # The statements that the second version of the paper adds
 

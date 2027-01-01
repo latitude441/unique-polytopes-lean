@@ -8,8 +8,6 @@ public import Library.PaperForms.MainTheorems
 public import Library.FlagInequality.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Section 1: the list of eleven types is not complete, and a join of two faces is a pyramid.
@@ -132,5 +130,3 @@ theorem join_is_pyramid {ι : Type} [Fintype ι] {v : ι → Fin 4 → ℝ} (hv 
   · exact key G F hG (by rw [Set.union_comm]; exact hFG) hd.symm h
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.no_finite_list
-#print axioms UniquePolytopes.Text.join_is_pyramid

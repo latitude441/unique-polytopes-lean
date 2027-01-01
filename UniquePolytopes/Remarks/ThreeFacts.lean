@@ -7,8 +7,6 @@ module
 public import Library.FlagInequality.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Section 2: the facts (F1), (F2), (F3).
@@ -183,6 +181,3 @@ theorem fact_F3 (hv : IsPolytope v) {F : Fin 3 → Fct v} (hF : Function.Injecti
   · exact (P (fun k => -a k) hs' h1).elim
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.fact_F1
-#print axioms UniquePolytopes.Text.fact_F2
-#print axioms UniquePolytopes.Text.fact_F3

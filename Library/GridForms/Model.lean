@@ -9,8 +9,6 @@ public import Library.GridForms.Facets
 public import Library.NumberFields.Exist
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -42,25 +40,25 @@ Step 6. The number of the names is n + m + |CC|.
 
 === STATEMENTS
 * val8 : Let n, m >= 5, let x_0 < ... < x_(n-1) and z_0 < ... < z_(m-1) be real numbers, CC a set of functions la (x - c)^2 + mu (z - d)^2 - rho (no sign condition), and (t, r) a cell (t modulo n, r modulo m) at which no element of CC is negative. Then for every name y (v_i, u_j or an element of CC) the function of y is >= 0 at (x_t, z_r), and it is 0 there if and only if y is v_(t-1), v_t, u_(r-1), u_r or an element of CC that is 0 at (x_t, z_r).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * three_of : If S is a set of natural numbers with cardinality (as a natural number, 0 for an infinite set) at least 3, then there are a, b, c in S that are pairwise different.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * quad : Let a, b, e0, e1, e2 be real numbers with a not b, e0 + e1 a + e2 a^2 = 0 and e0 + e1 b + e2 b^2 = 0. Then e1 = -e2 (a + b) and e0 = e2 a b.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ker_v : Let n >= 5, let m >= 1, x_0 < ... < x_(n-1), z_0 < ... < z_(m-1), and let each row and each column have at least three open cells (G2). Let t be a residue modulo n and e in R^5 such that the function e0 + e1 x + e2 x^2 + e3 z + e4 z^2 is 0 at each open cell (x_s, z_r) with s = t or s = t + 1. Then e is a real multiple of the coefficient vector of v_t.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ker_u : Let m >= 5, let n >= 1, x_0 < ... < x_(n-1), z_0 < ... < z_(m-1), and let each row and each column have at least three open cells (G2). Let r be a residue modulo m and e in R^5 such that the function e0 + e1 x + e2 x^2 + e3 z + e4 z^2 is 0 at each open cell (x_t, z_s) with s = r or s = r + 1. Then e is a real multiple of the coefficient vector of u_r.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pair_eq : Let n >= 5 and i, i' residues modulo n such that for every residue t: (t = i or t = i + 1) if and only if (t = i' or t = i' + 1). Then i = i'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * nonprop : Let n, m >= 5, x_0 < ... < x_(n-1), z_0 < ... < z_(m-1), let all elements of CC have la, mu, rho > 0, and let no two different elements w, w' of CC satisfy w' = k w for a real k. If y, y' are names and k is a real number with vec8(y') = k vec8(y), then y' = y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * face_form : Let Theta be a linear bijection from R x R^4 to R^5, let u_i in R^5, v_i in R^4 and l_i > 0 (i in any index set) with u_i = l_i Theta(1, v_i), let phi be a linear form on R^5 and Z a set of indices such that for all i, phi(u_i) >= 0, and phi(u_i) = 0 if and only if i is in Z. Then Z is the index set of a face of v: there is an affine function that is >= 0 at all v_i and 0 exactly at the v_i with i in Z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * facet8 : Let n, m >= 5, x_0 < ... < x_(n-1), z_0 < ... < z_(m-1). Let Theta be a linear bijection from R x R^4 to R^5, p a family of points of R^4 and l a family of positive numbers over the names, with vec8(y) = l(y) Theta(1, p_y) for all names y. Let (t, r) be an open cell. Then for every name y the function of y is >= 0 at (x_t, z_r), and 0 there if and only if y is in Inc8(t, r); and Inc8(t, r) is a facet of the family p: it is the index set of a face, and the direction space of the points p_y, y in Inc8(t, r), has dimension 3.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_8_1 : Let n, m >= 5, x_0 < ... < x_(n-1), z_0 < ... < z_(m-1), and let CC be a finite set of caps (la, mu, rho > 0) such that each row and each column has at least three open cells (G2) and no two different caps w, w' in CC satisfy w' = k w for a real k. Let S be a finite set of linear forms on R^5 such that for each open cell (t, r) some form in S is e -> (the value of the function e at (x_t, z_r)); each form in S is >= 0 at the coefficient vectors of all names v_t, u_r, w; and for each w in CC, each e in R^5 at which all forms of S that are 0 at w are 0 is a real multiple of w. Then there is a family p of points of R^4 over the names such that: p is the list of the vertices of a 4-dimensional polytope; there are a linear bijection Theta from R^5 to R x R^4 and numbers l(y) > 0 with Theta(vec8(y)) = l(y) (1, p_y) for all names y; for each open cell (t, r) and each name y the function of y is >= 0 at (x_t, z_r), and 0 there if and only if y is in Inc8(t, r) = {v_(t-1), v_t, u_(r-1), u_r, the caps that are 0 at the cell}, and Inc8(t, r) is a facet of p; p is injective; and the number of the names is n + m + |CC|.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

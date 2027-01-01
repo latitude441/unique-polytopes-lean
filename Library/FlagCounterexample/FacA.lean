@@ -7,8 +7,6 @@ module
 public import Library.FlagCounterexample.End
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -44,25 +42,25 @@ PP n: the polygon with the vertices (t, t^2), t = 0..n-1, given by its n sides. 
 
 === STATEMENTS
 * sv_mx : For natural numbers n, t, a real theta and points p, p' of R^2, sv(n, t, (1 - theta) p + theta p') = (1 - theta) sv(n, t, p) + theta sv(n, t, p'). Here sv(n, t, p) = p2 - (2t+1) p1 + t(t+1) if t + 1 < n, and (n-1) p1 - p2 if not.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sv_pt : For natural numbers t < n and s < n, with pt(t) = (t, t^2): sv(n, s, pt(t)) >= 0, and sv(n, s, pt(t)) = 0 if and only if t = s or t = s', where s' = s + 1 if s + 1 < n and s' = 0 if not.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * adj_lt : Let n >= 3 and let (a, b) satisfy: b = a + 1 and b < n, or a = 0 and b + 1 = n. Then a < n, b < n and a is not b.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PP_box : Let n >= 3 and let p in R^2 satisfy sv(n, t, p) >= 0 for all t < n. Then 0 <= p1 <= n - 1 and 0 <= p2 <= (n-1)^2.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PP_cases : Let n >= 3 and let p in R^2 satisfy sv(n, t, p) >= 0 for all t < n. Then p = pt(t) for some t < n; or p = (1 - theta) pt(a) + theta pt(b) for some 0 < theta < 1 and a, b with b = a + 1 < n or (a, b) = (0, n-1); or sv(n, t, p) > 0 for all t < n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PP_par : Let n >= 3 and let p in R^2 satisfy sv(n, t, p) >= 0 for all t < n. Then p1^2 <= p2.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * T_mx1 : For a real theta, points p, p', q of R^2 and e in R^5, T((1 - theta) p + theta p', q)(e) = (1 - theta) T(p, q)(e) + theta T(p', q)(e), where T(p, q)(e) = e0 + p1 e1 + p2 e2 + q1 e3 + q2 e4.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * T_mx2 : For a real theta, points p, q, q' of R^2 and e in R^5, T(p, (1 - theta) q + theta q')(e) = (1 - theta) T(p, q)(e) + theta T(p, q')(e).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mean_zero : Let A, B, theta be real numbers with 0 < theta < 1 and (1 - theta) A + theta B = 0. Then A = 0 and B = 0, or A B < 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rimmin : Let n >= 3, m >= 3 and e, f in R^5. Call (a, b) a side pair for n if b = a + 1 < n or (a = 0 and b + 1 = n). Suppose that for each side pair (a, b) for n and each r < m it is not true that T(pt a, pt r)(e) T(pt b, pt r)(e) < 0, and that for each side pair (a, b) for m and each t < n it is not true that T(pt t, pt a)(e) T(pt t, pt b)(e) < 0. Let p, q in R^2 satisfy sv(n, t, p) >= 0 for all t < n, sv(m, t, q) >= 0 for all t < m, and T(p, q)(e) = 0. Then there are natural numbers t < n and r < m with T(pt t, pt r)(e) = 0 and T(pt t, pt r)(f) <= T(p, q)(f).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PP : Let PP n be the polygon with the vertices (t,t^2), t = 0,..,n-1. A point of it is a vertex, or inside a side, or strictly inside (PP_cases). Let e, f be two forms on the product of PP n and PP m, and let e have no strict sign change between neighbouring cells. If e is 0 at a point (p,q) of the product, then e is 0 at some cell (t,r), and f at (t,r) is at most f at (p,q) (rimmin).
 -/
 

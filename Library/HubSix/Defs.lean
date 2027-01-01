@@ -7,8 +7,6 @@ module
 public import Library.Hub.Model
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,21 +34,21 @@ Real.plane. The forms f and g are 0 at v, a, b, c. The vectors h_g and h_f are l
 
 === STATEMENTS
 * Real.z : Let Real n x h hold. If f and v are present at the length n (OkF n f and Ok n v) and Inc n f v is true, then h_f . x_v = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.p : Let Real n x h hold. If f and v are present at the length n and Inc n f v is false, then h_f . x_v > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.iv3 : Let Real n x h hold. Let v1, v2, v3 be present vertices and g1, g2, g3 present forms such that Inc is false at (g1,v1), true at (g1,v2), (g1,v3), false at (g2,v2), true at (g2,v3), false at (g3,v3). Then x(v1), x(v2), x(v3) are linearly independent over R.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.iv4 : Let Real n x h hold. Let v1, ..., v4 be present vertices and g1, ..., g4 present forms such that Inc is false at (g_i, v_i) for each i and true at (g_i, v_j) for all i < j. Then x(v1), x(v2), x(v3), x(v4) are linearly independent over R.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.if4 : Let Real n x h hold. Let g1, ..., g4 be present forms and v1, ..., v4 present vertices such that Inc is false at (g_i, v_i) for each i and true at (g_j, v_i) for all i < j. Then h(g1), h(g2), h(g3), h(g4) are linearly independent over R.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.fstep : Let Real n x h hold. Let f be a present form, and v1, ..., v4, v0 present vertices, with x(v1), ..., x(v4) linearly independent, Inc n f v_i true for i = 1, ..., 4 and Inc n f v0 false. Let P1, ..., P4, P0, U be vectors of R^5 such that x(v_i) is a positive multiple of P_i for i = 0, ..., 4, U . P_i = 0 for i = 1, ..., 4 and U . P0 > 0. Then h_f is a positive multiple of U.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.vstep : Let Real n x h hold. Let v be a present vertex and f1, ..., f4, f0 present forms, with h(f1), ..., h(f4) linearly independent, Inc n f_i v true for i = 1, ..., 4 and Inc n f0 v false. Let P be a vector of R^5 with h(f_i) . P = 0 for i = 1, ..., 4 and h(f0) . P > 0. Then x_v is a positive multiple of P.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.plane : Let Real n x h hold. Let v, a, b, c, w, w' be present vertices and f, g present forms. Assume that x_a, x_b, x_c are linearly independent; that Inc n f is true at v, a, b, c, w and false at w'; and that Inc n g is true at v, a, b, c and false at w. Let B be a vector of R^5 with B . x_a = B . x_b = B . x_c = 0. Then B . x_v = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

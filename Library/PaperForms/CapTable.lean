@@ -7,8 +7,6 @@ module
 public import Library.GridForms.Parallel
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -32,11 +30,11 @@ have positive factors on the left side. In the row r = j the first is (1 - a_t.v
 
 === STATEMENTS
 * lem_holes : Let n >= 42 be coprime to 5 and let i, j be in Z/n. In Z/n x Z/n: the set of cells s with phi_s < 0 at D(i,j) is {(i,j),(i+1,j)} and the set with phi_s = 0 is {(i-1,j),(i+2,j),(i,j+1),(i,j-1),(i+1,j+1),(i+1,j-1)}. For D'(i,j) the sets are {(i,j),(i,j+1)} and {(i,j-1),(i,j+2),(i+1,j),(i-1,j),(i+1,j+1),(i-1,j+1)}. For X(i,j) they are {(i,j),(i+1,j),(i-1,j),(i,j+1),(i,j-1)} and {(i+2,j),(i-2,j),(i+1,j+1),(i+1,j-1),(i-1,j+1),(i-1,j-1)}. For X'(i,j) they are the same negative set and {(i,j+2),(i,j-2),(i+1,j+1),(i+1,j-1),(i-1,j+1),(i-1,j-1)}. For O(i,j) they are {(i,j)} and {(i+1,j),(i-1,j),(i,j+1),(i,j-1)}. The hypothesis that n is coprime to 5 is stated and not used; the proof needs only n >= 7.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * thm_PnT : Let n >= 42 be coprime to 5 and let T be a finite set of cells such that each (t,r) in T has t-5r = q in Z/n for an odd natural q with 37 <= q and q+11 <= n. Let Q be the set of the points (v_t,0), (0,v_r) and the caps of C. Then the set of the extreme points of the convex hull of Q is Q, Q has exactly 8n+|T| elements, and there is a family of points with the range Q that lists without repetition the vertices of a 4-dimensional polytope and that is projectively unique in the labelled form: each bijection of the vertices onto the vertices of a polytope in R^4 that carries faces to faces in both directions is induced by a projective map.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lem_kernel : Let n >= 42 be coprime to 5, let T be an allowed finite set of cells, and let x be one of the points (v_t,0), (0,v_r) or a cap of C. Then the intersection of the kernels of the linear forms phi_s(a,y,z) = a - a_t.y - a_r.z on R x R^4, over all open cells s = (t,r) with phi_s(x) = 0, is the span of (1,x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! Lemma 3.1 (lem:holes), Theorem 3.4 (thm:PnT) and Lemma 3.5 (lem:kernel) of the paper "Projectively unique polytopes in every dimension at least four: their number and their fields of realization", in the printed form.

@@ -7,8 +7,6 @@ module
 public import Library.CapsAllDims.CoreGen
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -30,7 +28,7 @@ The counting lemma count_core gives K pairwise inequivalent polytopes. It needs:
 
 === STATEMENTS
 * core_odd_of : Let m >= 1 and k = m + 1. Assume four statements. (H7) For all n >= 55 with 3 invertible modulo n and every family w of vectors of Sp(k) x R that is admissible for odd dimension (AdmO), the list go(n, w) of the two apexes, the forced vectors (with last coordinate 0) and the w_a satisfies HPoly and HPU (homogeneous form of: the vertices of a polytope, projectively unique). (H3) For every prime n > (2k + 2)!, every q >= 1 with 6300 k^2 q <= n and every cell c in (Z/n)^k there is a finite set W of vectors with (2q + 1)^((2k+1) k) <= Cr(2, k, 2k+1) |W| such that each w in W is a general cap in the box with centre c (InBxO q c w). (H4) For every n >= 200, every q >= 1 and every M <= (floor(floor(n/16) / (300 k q)))^k there are M centres c_i in (Z/n)^k whose boxes (Bx q) are contained in the free region Fr and are pairwise disjoint. (H5) For every odd n >= 64 and every q >= 1 there is a function b from the cells to the vectors such that for each c: b(c) is a general cap in the box with centre c; each x in Sp(k) with TT_t(x) = 0 for all t with TO_(t,+)(b(c)) = 0 is a multiple of the first component of b(c); each x with TT_t(x) = 0 for all t with TO_(t,-)(b(c)) = 0 is a multiple of b(c).1 + b(c).2 ctrS; and for c different from c', r times the plane-0 component of b(c) equals s times the plane-0 component of b(c') only for r = s = 0. Then CoreP(k, 2k+1, 9m+1, 4, 3k+2, Cr(2, k, 2k+1), 2k+1) holds: for each prime n >= 200 with (2k + 2)! < n and all natural numbers q >= 1, M, S, K with 6300 k^2 q <= n, Cr(2, k, 2k+1) S <= (2q+1)^((2k+1) k), M + 2 <= (floor(floor(n/16) / (300 k q)))^k and K ((9m+1) n + 4 + M S)^(3k+2) <= S^M there are K families of (9m+1) n + 4 + M points of R^(2k+1), each of them the list of the vertices of a projectively unique polytope of dimension 2k+1, pairwise not combinatorially equivalent. The theorem is conditional: (H7), (H3), (H4), (H5) are its hypotheses. Cr(g, k, D) = (((5 ((g + 2k)!)^2)^k)^k)^D.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -161,4 +159,3 @@ theorem core_odd_of (m : ℕ) (hm : 1 ≤ m)
 
 end PT4.Dim
 
-#print axioms PT4.Dim.core_odd_of

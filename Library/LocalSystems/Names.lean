@@ -7,8 +7,6 @@ module
 public import Library.LocalSystems.SquareForm
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Names, their columns, and the equations that the chords force
 

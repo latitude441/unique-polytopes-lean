@@ -8,8 +8,6 @@ public import UniquePolytopes.Solution
 public import UniquePolytopes.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The flag count of P(a,b), exactly
@@ -500,5 +498,3 @@ theorem every_integer (z : ℤ) : ∃ (ι : Type) (_ : Fintype ι) (v : ι → F
 
 end UniquePolytopes.Strength
 
-#print axioms UniquePolytopes.Strength.flag_exact
-#print axioms UniquePolytopes.Strength.every_integer

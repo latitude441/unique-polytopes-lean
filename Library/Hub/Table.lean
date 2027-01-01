@@ -7,8 +7,6 @@ module
 public import Library.Hub.Grow
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -28,43 +26,43 @@ The checks okS, okA, okZ, ogA, ogZ, okL, okM, okO. They are statements on the li
 
 === STATEMENTS
 * mchi : For all real H, D, s in the intervals IH, ID, IS: the vector (0, 1, H - D^2*s, -(1+s), -(H*(1+s) + D*s)) is in the listed 5-interval Bchi. (Here and below: x is in the interval (a,b) of integers if a <= x*10^36 <= b; IH, ID, IS are given in the proof above.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mcw : For all H, D, s in IH, ID, IS: the vector (0,0,0,1,H) is in the listed 5-interval Bcw.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mcu : For all H, D, s in IH, ID, IS: the vector (0, 1, H - D^2*s, 0, 0) is in the listed 5-interval Bcu.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mKv : For all H, D, s in IH, ID, IS, with T = H + D: the vector (1-T+D, 1-T, 1, 1-T, 1) is in the listed 5-interval BKv.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mCA : For all H, D, s in IH, ID, IS and every natural number k < 7: the point A_k (for T = H + D) is in the listed 5-interval CA(k).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mCZ : For all H, D, s in IH, ID, IS and every natural number k < 7: the point Z_k (for T = H + D) is in the listed 5-interval CZ(k).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mLT : For all H, D, s in IH, ID, IS and every k with 1 <= k < 6: the chain form L_k (for T = H + D) is in the listed 5-interval LT(k).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mMT : For all H, D, s in IH, ID, IS and every k with 3 <= k < 6: the chain form M_k (for T = H + D) is in the listed 5-interval MT(k).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mP : For all H, D, s in IH, ID, IS and every natural number j < 15: the fixed point p_j at (H,D,s) is in the listed 5-interval PL(j).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mF : For all H, D, s in IH, ID, IS and every natural number i < 21: the fixed form f_i at (H,D,s) is in the listed 5-interval FL(i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mWT : For all H, D, s in IH, ID, IS: the number H + D - D - 1 = H - 1 is in the listed interval IWT.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * okS : For all i < 21 and j < 15: j is in the list tS(i) or the lower end of dotI(FL(i), PL(j)) is > 0. The lists are tS(0) = [0,4,5,6,7], tS(1) = [5,7,10,11,13], tS(2) = [1,4], tS(3) = [4,5,6], tS(4) = [0,1,2,3,4,5,9,10,12], tS(5) = [0,1,4,6], tS(6) = [0,1,13], tS(7) = [2,3], tS(8) = [2,3,13,14], tS(9) = [2,3,8,13,14], tS(10) = [2,3,8], tS(11) = [2,6,7,8,9,12,14], tS(12) = [2,3,6,7,12], tS(13) = [6,7,8,9,11,14], tS(14) = [13,14], tS(15) = [5,6,7,10,11], tS(16) = [8,9,10,11], tS(17) = [8,9,10], tS(18) = [3,10,13], tS(19) = [3,9,10,11,12,13], tS(20) = [7,9,11,12].
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * okA : For all i with 2 <= i < 21 and k < 7: k is in the list tA(i) or the lower end of dotI(FL(i), CA(k)) is > 0. The lists are tA(5) = [0,1], tA(6) = [1,2], tA(7) = [0,1], tA(8) = [1], tA(9) = [2], tA(10) = [2,3], tA(12) = [0], tA(14) = [2], tA(18) = [2,3], tA(19) = [0,1], tA(20) = [0], and tA(i) is empty for the other i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * okZ : For all i < 21 with i not 2 and not 3 and all k < 7: k is in the list tZ(i) or the lower end of dotI(FL(i), CZ(k)) is > 0. The lists are tZ(5) = [0], tZ(6) = [0,1], tZ(7) = [0,1], tZ(8) = [1], tZ(9) = [2], tZ(10) = [2,3], tZ(11) = [0,1], tZ(12) = [0], tZ(13) = [1,2], tZ(14) = [1,2], tZ(15) = [2,3], tZ(16) = [2,3], tZ(17) = [3,4], and tZ(i) is empty for the other i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ogA : For all i with 2 <= i < 21 and i not 4: the lower end of dotI(FL(i),CA(6)) - dotI(FL(i),CA(5)) (interval difference) is >= 0, and the lower end of IWT*dotI(FL(i),CA(6)) + dotI(FL(i),BKv) (interval operations) is >= 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ogZ : For all i < 21 with i not 2, 3, 4: the lower end of dotI(FL(i),CZ(6)) - dotI(FL(i),CZ(5)) is >= 0, and the lower end of IWT*dotI(FL(i),CZ(6)) + dotI(FL(i),BKv) is >= 0 (interval operations).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * okL : For all j with 2 <= j < 15: the lower end of dotI(LT(k),PL(j)) is > 0 for 1 <= k < 6, and the lower end of dotI(LT(5),PL(j)) - ID*dotI(LT(4),PL(j)) is >= 0 (interval operations).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * okM : For all j < 15 with j not 2 and not 3: the lower end of dotI(MT(k),PL(j)) is > 0 for 3 <= k < 6, and the lower end of dotI(MT(5),PL(j)) - ID*dotI(MT(4),PL(j)) is >= 0 (interval operations).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * okO : For all j < 15, with p the interval of the coordinate 0 of PL(j): the lower end of p is >= 0; j is in [1,2,4,5,9,10] or the lower end of dotI(Bchi,CZ(4))*p - dotI(Bchi,PL(j)) is > 0; j is in [0,2,3] or the lower end of dotI(Bcw,CA(4))*p - dotI(Bcw,PL(j)) is > 0; and j < 3 or the lower end of dotI(Bcu,CZ(4))*p - dotI(Bcu,PL(j)) is > 0 (interval operations).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4
@@ -890,6 +888,5 @@ theorem okL : chkL = true := by decide +kernel
 theorem okM : chkM = true := by decide +kernel
 theorem okO : chkO = true := by decide +kernel
 end
-#print axioms okS
 end HubN
 end PT4

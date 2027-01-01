@@ -7,8 +7,6 @@ module
 public import Library.Hub.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -26,13 +24,13 @@ rel. Let u1, u2, a be independent and f, g independent, and let f and g be 0 at 
 
 === STATEMENTS
 * dot5c : For real a, b, c, d, e and v in R^5: (a, b, c, d, e) . v = a v_0 + b v_1 + c v_2 + d v_3 + e v_4.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dot5c' : For real a, b, c, d, e and v in R^5: v . (a, b, c, d, e) = v_0 a + v_1 b + v_2 c + v_3 d + v_4 e.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ext5 : If u and v in R^5 have equal coordinates 0, 1, 2, 3 and 4, then u = v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rel : Let u1, u2, a, b, f, g, phi be vectors of R^5 such that u1, u2, a are linearly independent, f, g are linearly independent, f and g have dot product 0 with each of u1, u2, a, b, phi . u1 = 0, phi . u2 = 0, phi . a > 0 and phi . b > 0. Then there are real p, q with (phi . b)^(-1) b - (phi . a)^(-1) a = p u1 + q u2.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

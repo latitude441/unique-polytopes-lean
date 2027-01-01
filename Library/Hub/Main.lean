@@ -9,8 +9,6 @@ public import Library.HubSix.Closure
 public import Library.Hub.NMain
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -46,19 +44,19 @@ every_vertex_number_all_dim. Let d = 4 + r and v >= d + 19. Take n = v - 17 - r 
 
 === STATEMENTS
 * sep : Let n >= 6 and let v, w be two different point names that are present for n (s_i with i < 15, A_k with 2k <= n + 1, Z_k with 2k <= n). Then there is a form name f that is present for n such that the table Inc(n) has v on f and does not have w on f.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * off : Let n >= 6 and let v be a point name that is present for n. Then there is a form name f that is present for n such that the table Inc(n) does not have v on f.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * span_top : Let n >= 6 and let x, h be a realization of the table: for all form names f and point names v that are present for n, h_f . x_v >= 0, and h_f . x_v = 0 if and only if Inc(n) has v on f. Then the vectors x_v, v present for n, span R^5.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hpoly : Let n >= 6 and let x, h be a realization of the table for n. Then the list of the n + 17 vectors x_v, v present for n, satisfies HPoly: the vectors span R^5, some linear form is positive at all of them, and for each v some linear form is 0 at x_v and positive at x_w for all w different from v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hpu : Let n >= 6 and let x, h be a realization of the table for n. Then the list of the vectors x_v, v present for n, satisfies HPU: for every real vector space E' of dimension 5 and every list x' in E' with the same names, if for each linear form H on R^5 that is >= 0 at all x_v there is a linear form H' on E' with H'(x'_v) >= 0, and H'(x'_v) = 0 if and only if H(x_v) = 0, for all v, then there are a linear isomorphism g from R^5 to E' and k_v > 0 with x'_v = k_v g(x_v) for all v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * homog_all : For all natural numbers r and n with n >= 6 there are a finite index set with n + 17 + r elements, a real vector space E of dimension 4 + r + 1 and a list x of vectors of E over this index set that satisfies HPoly and HPU.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * every_vertex_number_all_dim : For every d >= 4 and every v >= d + 19 there is a list p of v points of R^d that is the list of the vertices of a d-dimensional convex polytope (the points span R^d affinely and are convexly independent) and is projectively unique: for each finite list w of points of R^d that is the vertex list of a d-dimensional polytope and each bijection of the vertices that is an isomorphism of the face lattices, a linear bijection g of R x R^d and k_i > 0 satisfy g(1, p_i) = k_i (1, w of the image of i) for all i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

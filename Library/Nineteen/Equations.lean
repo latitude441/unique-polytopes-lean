@@ -8,14 +8,12 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 
 /-!
 Library.Nineteen.Equations: from the nine equations of the nineteen-vertex type to the bounded system of the longer proof in words, first part.
-SOURCE: a longer proof in words that is not in this repository, "Global uniqueness", formulas (10) to (21).
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), "Global uniqueness", formulas (10) to (21).
 HAND PROOF. `Geo` lists the parameters, the abbreviations of the source with their defining equations, the nine equations and the signs. `New` lists the quantities of (17)-(21). Each identity is a
 polynomial identity modulo the defining equations: multiply by the (positive) denominators and take the stated linear combination of the equations.
 FIDELITY. Conditional on `Geo`; that a configuration with the table R19 gives `Geo` is `geo` in Library.Nineteen.Coordinates.

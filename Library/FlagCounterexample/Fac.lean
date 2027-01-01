@@ -7,8 +7,6 @@ module
 public import Library.FlagCounterexample.FacB
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -38,31 +36,31 @@ tabE, tabF, tabZ: finite tables of integer values, each checked by evaluation ov
 
 === STATEMENTS
 * hz_box : For each of the seven shapes k and all integers u, v: if Hz_k(u,v) <= 0 then -8 <= u <= 8 and -8 <= v <= 8.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * host_shape : Let X be empty. For each allowed host name d there are a shape k (one of seven), integers i, j and a real number c > 0 such that the host cap at (column t, r) is c Hz_k(t - i, r - j) for all natural numbers t, r; the box of the hole of the shape, moved by (i,j), is inside 1..N1+99 and 1..M1+99; k < 4 or d is one of the three large caps L1, L2, L3; and k < 2 if d is a domino name.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fl : For real x, c and integers k, I with c = I, k >= 0 and (x - c)^2 < (k/2)^2: 2I - k <= floor(2x) <= 2I + k - 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * big_box : For a host name d that is not a domino name (allowed or not, X empty) and real x, z: if the function of the cap d is negative at (x,z), then the pair (floor 2x, floor 2z) is in the list IB of d.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ib_out : If (y,w) is in the list IB of a host name, then 2 N1 <= y or 2 M1 <= w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ib_sep : If (y,w) is in the lists IB of the host names d and d', then d = d'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * host_facet : Let the index type of the caps C be finite, let the system hypothesis Sys hold for N1, M1, X empty, C, K, let Z be a set of vertex names, p a point of the polygon with nn and q a point of the polygon with mm vertices (all side functions >= 0), such that for each vertex name v the form T_(p,q) is >= 0 at the vector of v, and is 0 if and only if v is in Z. If Z contains an allowed domino host cap d, then there is an ok cell (t,r) such that each element of Z is incident with (t,r).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mk_T : For each of the six gadget functions k, real x0, z0 and p, q in R^2: T_(p,q) of the vector of the function k moved to (x0,z0) is Pr_k(p_1 - x0, q_1 - z0) + a_k (p_2 - p_1^2) + b_k (q_2 - q_1^2), where a_k and b_k are the coefficients of x^2 and z^2 in Pr_k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * posW : For each of the ten weight rows and all real x, z the weighted sum of the six functions Pr_k(x,z) is > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * no3 : For three pairwise different indices of the six gadget functions and real x, z it is impossible that all three functions are <= 0 at (x,z).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tabE : For different indices k, k' of the six functions, u in 0..16, v in 0..13, with a = u - 11 and b = v - 5: if Pz_k(a,b) Pz_k(a+1,b) < 0 and Pz_k(a,b) Pz_k'(a+1,b) = Pz_k(a+1,b) Pz_k'(a,b), then (a,b) is one of the seven places (0,0), (-2,3), (1,4), (-2,4), (-1,5), (1,0), (-2,1), and k is one of the two indices listed for this place, which are in this order {4,5}, {4,5}, {4,5}, {0,5}, {1,5}, {2,4}, {3,4} (indices 0..5).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tabF : For different indices k, k', u in 0..15, v in 0..14, with a = u - 10 and b = v - 6: if Pz_k(a,b) Pz_k(a,b+1) < 0 and Pz_k'(a,b) Pz_k'(a,b+1) < 0, then Pz_k(a,b) Pz_k'(a,b+1) is not Pz_k(a,b+1) Pz_k'(a,b).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tabZ : For each index k, u in 0..15, v in 0..13, with a = u - 10 and b = v - 5: if Pz_k(a,b) = 0 then Pz_k(a+1,b) and Pz_k(a,b+1) are not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module PT4.Red PT4.Arith Topology
@@ -451,5 +449,3 @@ theorem tabZ : ∀ κ : Fin 6, ∀ u : Fin 16, ∀ v : Fin 14, Pz κ ((u : ℕ) 
 
 end PT4.Acn
 
-#print axioms PT4.Acn.host_facet
-#print axioms PT4.Acn.no3

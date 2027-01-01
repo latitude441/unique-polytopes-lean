@@ -7,8 +7,6 @@ module
 public import Library.CapsAllDims.Base
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -35,19 +33,19 @@ gunique, pair_unique. gsides gives the two Sides. The general theorems for Sides
 
 === STATEMENTS
 * gsides : Let n >= 55 and let 3 be invertible modulo n. Let E be a real vector space, x : V4 -> E and F a family of linear forms on E, one for each cell, such that for all cells s in a rim of a forced cap and all a in V4: F_s(x_a) >= 0, and F_s(x_a) = 0 if and only if I4(s, a). Then the structure Side holds for both factors, with the set of the cells FB: for (V, U, F) = (x at the first polygon, x at the second polygon, (t, r) -> F_(t,r)), and for (x at the second polygon, x at the first polygon, (r, t) -> F_(t,r)). Side means: at each rim cell the forms are >= 0 at the V_i with zeros exactly for t = i or t = i + 1, and >= 0 at the U_j with zeros exactly for r = j or r = j + 1; for each j there are domino caps (Dom) at (i1, j), (i2, j), (i3, j) where i1, i2, i3 differ pairwise by none of 0, 1, -1, 2, -2; for each i there is a j with a domino cap at (i, j); for each i there is a j with a plus cap (Plus) at (i, j).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * gcol3 : Let n >= 55 and let 3 be invertible modulo n. For every residue t there are three pairwise different residues r1, r2, r3 such that (t, r1), (t, r2), (t, r3) are in rims of forced caps.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * grow3 : Let n >= 55. For every residue r there are three pairwise different residues t1, t2, t3 such that (t1, r), (t2, r), (t3, r) are in rims of forced caps.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bkernel : Let n >= 55 and let 3 be invertible modulo n. Let a be in V4 and x in R^5 with T_s(x) = 0 for all cells s that are in the rim of a forced cap and have I4(s, a). Then x = c g4(a) for some real c.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * g4_height : For n >= 7 and every a in V4, the last coordinate (number 4, counted from 0) of g4(a) is positive.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * gforms_sep : Let n >= 55 and let 3 be invertible modulo n. If y in R^5 has T_s(y) = 0 for all cells s in rims of forced caps, then y = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pair_unique : Let n >= 55 and let 3 be invertible modulo n. Let E be a real vector space of dimension 5, x : V4 -> E and F a family of linear forms on E, one for each cell, such that for all cells s in a rim of a forced cap and all a in V4: F_s(x_a) >= 0, and F_s(x_a) = 0 if and only if I4(s, a). Then there are a linear isomorphism g from R^5 onto E and real numbers c_a with c_a > 0 and x_a = c_a g(g4(a)) for all a in V4.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -327,5 +325,3 @@ theorem pair_unique {n : ℕ} [NeZero n] {E : Type} [AddCommGroup E] [Module ℝ
 
 end PT4.Dim
 
-#print axioms PT4.Dim.Pair.gsides
-#print axioms PT4.Dim.pair_unique

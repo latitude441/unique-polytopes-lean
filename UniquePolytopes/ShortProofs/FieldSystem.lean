@@ -47,7 +47,7 @@ The Lean statement and all differences:
 - "In which N_1 is as large as we want" says that for each `N0` there is a system with `N1 >= N0`.
 - `System N1 M1 Y C₁` is Definition 10.1 with its four conditions. (A2) is split into three lines: no hole is empty, the holes are disjoint, and no rim cell lies in a hole.
 - `IntermediateField.adjoin ℚ Y = K` is Q(Y) = K.
-- Reader verdict: SAME.
+- AI reader verdict: SAME.
 
 ## Results used
 

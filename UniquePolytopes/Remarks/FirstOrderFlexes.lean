@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Remarks.FlagCountExact
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # First-order flexes
@@ -158,5 +156,3 @@ theorem unique_with_flexes (n : ℕ) : ∃ (ι : Type) (_ : Fintype ι) (v : ι 
 
 end UniquePolytopes.Strength
 
-#print axioms UniquePolytopes.Strength.first_order
-#print axioms UniquePolytopes.Strength.unique_with_flexes

@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -42,21 +40,21 @@ Notes on the statements. X, Y : Z -> R are the two coordinates of the points a'_
 
 === STATEMENTS
 * par : For real numbers v, w, u1, u2, s1, s2 with v u1 + w u2 = 0 and v s1 + w s2 = 0, and v, w not both 0: u1 s2 - u2 s1 = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * levels : Let (X_k, Y_k), 0 <= k <= N, be points of the plane such that a linear form with one value at three points with different indices is 0. Let K be a real number different from 0 with a_k - a_(k-1) + a_(k+2) - a_(k+1) = K (a_(k+1) - a_k) for 1 <= k <= N-2, where a_k = (X_k, Y_k). Let c be an integer with 2 <= c <= N-4 and y a non-zero linear form with y(a_(c-2)) = y(a_(c+2)). Put D = y(a_(c+1)) - y(a_c). Then D is not 0, y(a_(c+2)) - y(a_c) = (K+2) D, and y(a_(c+4)) - y(a_c) = K^2 (K+2) D.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * quad : Let N >= 2 be an integer and a_k = (X_k, Y_k) points of the plane, k an integer, with a_k - a_(k-1) + a_(k+2) - a_(k+1) = 2 (a_(k+1) - a_k) for 1 <= k <= N-2. If a_k = p + k u + k^2 w holds for k = 0, 1, 2 with fixed vectors p, u, w, then it holds for all integers k with 0 <= k <= N.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * capD : Let the rows b_k, 0 <= k <= M, have the property that a linear form with one value at three points with different indices is 0. Let i, j be integers with 1 <= j <= M-1, and let there be a cap whose rim contains (i, j+1), (i+1, j+1), (i, j-1), (i+1, j-1), (i-1, j), (i+2, j). Then there is a non-zero linear form y with y(a_i) = y(a_(i+1)) and y(a_(i-1)) = y(a_(i+2)). (A cap with the rim R: affine functions f, g with f(a_t) + g(b_r) = 0 for (t, r) in R, and not both linear parts and the sum of the constants are 0. No condition on i or on the columns.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * capX : Let the rows b_k, 0 <= k <= M, have the property that a linear form with one value at three points with different indices is 0. Let i, j be integers with 1 <= j <= M-1, and let there be a cap whose rim contains (i-1, j+1), (i+1, j+1), (i-1, j-1), (i+1, j-1), (i-2, j), (i+2, j). Then there is a non-zero linear form y with y(a_(i-1)) = y(a_(i+1)) and y(a_(i-2)) = y(a_(i+2)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * capD' : Let the columns a_k, 0 <= k <= N, have the property that a linear form with one value at three points with different indices is 0. Let i, j be integers with 1 <= i <= N-1, and let there be a cap whose rim contains (i+1, j), (i+1, j+1), (i-1, j), (i-1, j+1), (i, j-1), (i, j+2). Then there is a non-zero linear form y with y(b_j) = y(b_(j+1)) and y(b_(j-1)) = y(b_(j+2)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * capX' : Let the columns a_k, 0 <= k <= N, have the property that a linear form with one value at three points with different indices is 0. Let i, j be integers with 1 <= i <= N-1, and let there be a cap whose rim contains (i+1, j-1), (i+1, j+1), (i-1, j-1), (i-1, j+1), (i, j-2), (i, j+2). Then there is a non-zero linear form y with y(b_(j-1)) = y(b_(j+1)) and y(b_(j-2)) = y(b_(j+2)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * integer_points : Let N, M >= 16 be integers, let a_k (0 <= k <= N) and b_k (0 <= k <= M) be points of the plane, each family with the property that a linear form with one value at three points with different indices is 0. Suppose there is a cap with the rim D(i, j) for each 1 <= i <= N-2 and some 1 <= j <= M-1; with the rim X(i, j) for each 2 <= i <= N-2 and some 1 <= j <= M-1; with the rim D'(i, j) for each 1 <= j <= M-2 and some 1 <= i <= N-1; with the rim X'(i, j) for each 2 <= j <= M-2 and some 1 <= i <= N-1; and one with each of the rims L1(c, c'), L2(d, c'), L3(c1, c1'), where 2 <= c <= N-4, 4 <= d <= N-4, 8 <= c' <= M-8 (the same c' in L1 and L2), 8 <= c1 <= N-8, 2 <= c1' <= M-4. Then there are p, u, w in the plane with det(u, w) not 0 and a_k = p + k u + k^2 w for all 0 <= k <= N, and there are p', u', w' with det(u', w') not 0 and b_k = p' + k u' + k^2 w' for all 0 <= k <= M.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * NC, Cap, rimD, rimX, rimD', rimX', rimL1, rimL2, rimL3 : Let N, M >= 16, and let a_0, .., a_N and b_0, .., b_M be points of the plane such that no non-constant affine function has one value at three different a (three different b). A cap with the rim R is a pair of affine functions f, g, not constant with sum 0, with f(a_x) + g(b_z) = 0 at each cell (x,z) of the list R. If the caps D(i,.), X(i,.), D'(.,j), X'(.,j) of the table (4.3) are there for all i, j in the ranges, and the three level caps L1, L2, L3, then a_k = p + k u + k^2 w for k = 0, .., N with independent u, w, and b_k has the same form for k = 0, .., M.
 * nsame : Two different points of the family are different points of the plane
 * ncross : Three consecutive points are not on a line

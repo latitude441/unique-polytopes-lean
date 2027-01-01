@@ -9,12 +9,10 @@ public import Library.Nineteen.OneInSmallBox
 public import Library.Nineteen.MainTree
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.OneSolution: the bounded system has at most one solution. Written by a script.
-SOURCE: a longer proof in words that is not in this repository, "Exclusion certificate".
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), "Exclusion certificate".
 HAND PROOF. The values of the 56 quantities and of the nodes of the equations form a tree `tA`. The equations of `Sy` and the 14 consequences X1 to X14 give all relations of `A.rel`.
 `A.excl` puts the seven inputs into Q, `L.excl` puts all values into the small box, `loc` gives equality.
 FIDELITY. `Sy.uniq`: two solutions of `Sy` with x <= 2 and 3 B <= 1 are equal in all 56 quantities.

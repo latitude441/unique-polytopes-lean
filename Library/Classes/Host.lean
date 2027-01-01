@@ -7,8 +7,6 @@ module
 public import Library.NumberFields.Layout
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,7 +34,7 @@ Notes on the statements. `Od`: the columns that are not integers lie in the unit
 
 === STATEMENTS
 * bord : Let N1, M1, k be natural numbers and let t, y, z be integers. Assume Cl N1 k t y, that is: (t < N1 + k and y < 2 N1) or (N1 + k <= t and y = 2(t - k)). Assume that t <= 0 implies y <= 0. Let c be a name of a fixed cap whose number is in its range (c.Ok N1 M1 k), and assume that the cell (t, y, z) satisfies the hole inequalities of c (Hol N1 M1 k t y z c; for the level caps this is a box around the centre, not the exact hole). Then 1 <= t, t <= N1 + k + 99, 1 <= z and z <= M1 + 99. The statement is about integers only; that the inequalities describe the holes of the caps is proved elsewhere.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sep1 : If all columns that are not integers lie in unit intervals [p,p+1] with p = 3 or 7 mod 12, then no hole cell of a host cap is a neighbour of a hole cell of another host cap.
 -/
 

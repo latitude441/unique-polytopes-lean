@@ -8,8 +8,6 @@ public import UniquePolytopes.Challenge
 public import Library.PaperForms.Pyramids
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Pyramids and fields of realization: part (c) of the lemma on pyramids (Lemma 2.1)

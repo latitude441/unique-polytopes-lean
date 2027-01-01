@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 8: the text after (8.4) and the statement (8.5)
@@ -124,6 +122,3 @@ theorem not_constant (hn : 5 ≤ n) (hm : 5 ≤ m) (hx : ∀ a b, a < b → b < 
 
 end UniquePolytopes.Text
 
-#print axioms UniquePolytopes.Text.second_kind
-#print axioms UniquePolytopes.Text.cap_values
-#print axioms UniquePolytopes.Text.not_constant

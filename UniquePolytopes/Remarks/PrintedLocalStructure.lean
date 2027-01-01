@@ -9,8 +9,6 @@ public import UniquePolytopes.Remarks.LocalStructure
 public import UniquePolytopes.Remarks.LinearFlagBound
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Two printed statements in their printed form

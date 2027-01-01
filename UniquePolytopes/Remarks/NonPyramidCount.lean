@@ -348,4 +348,3 @@ theorem non_pyramid_count (d : ℕ) (hd : 4 ≤ d) (ε : ℝ) (hε : 0 < ε) : �
 
 end UniquePolytopes.Strength
 
-#print axioms UniquePolytopes.Strength.non_pyramid_count

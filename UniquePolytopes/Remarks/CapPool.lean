@@ -8,8 +8,6 @@ public import UniquePolytopes.Remarks.DivisorBound
 public import Library.GridLayout.Definitions
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Many rigid caps in one square of the integer grid
@@ -461,4 +459,3 @@ theorem pool (ε : ℝ) (hε : 0 < ε) : ∃ r0 : ℕ, ∀ r : ℕ, r0 ≤ r →
 
 end UniquePolytopes.Strength.Pool
 
-#print axioms UniquePolytopes.Strength.Pool.pool

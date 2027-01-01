@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Remarks.ProductOfNodes
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # A product of `ab` plane nodes in the complex solutions near `P(a,b)`, on open sets

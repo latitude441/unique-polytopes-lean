@@ -7,8 +7,6 @@ module
 public import Library.Universal.Imp
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -37,9 +35,9 @@ Notes on the statements. `restrMap` is the restriction map: a function Cls v →
 
 === STATEMENTS
 * finrank_E : For every natural number d, the real vector space R x R^d has the dimension d + 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * face_of_face : Let I and V be types, V finite, let G be a family of points of R^r with the labels I, w a family of points of R^d with the labels V, and e a map from I to V. Suppose FaceAs(G, w, e): e is injective, the image of e is a face of w, and there are an injective linear map phi from R x R^r to R x R^d and numbers c_i > 0 with phi(1, G_i) = c_i (1, w_(e(i))) for all i. Then for every subset Z of I: Z is a face of G if and only if e(Z) is a face of w. A face is the zero set of an affine function that is >= 0 at all points, so the empty set and the whole set are faces. No hypothesis says that the points are vertices or that they span.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dim_le, face_exists, restrMap, restrMap_spec : Words. A d-polytope is given by the finite list of its vertices in R^d: points in convex position, affine span R^d, each vertex listed once; the vertices have names. A face is the set of the vertices at which an affine form that is >= 0 on all of them is 0. A realization of v is a d-polytope with the same names and the same faces (sets of names). Two realizations are in one CLASS if a projective map that is defined on the whole first polytope carries each vertex to the vertex with the same name; reflections are allowed. M(v) is the set of the classes with the quotient topology of the space of ALL realizations. A class is OVER a subfield L of R if it has a member with all coordinates in L. A basic set over Q in R^nu is the set of the real points at which finitely many polynomials with rational coefficients are 0 and finitely many are > 0. A marked face of v of the shape F: an injective list e of vertices that is the vertex set of a face, projectively equal to the polytope F of its own dimension.
 * coords : (1) affine coordinates of a list of points in its own span
 * shape : The shape of a non-empty face, as a polytope in its own dimension

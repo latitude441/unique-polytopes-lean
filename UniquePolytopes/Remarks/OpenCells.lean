@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 3: the facts (P2), (P3), (P4) on the open cells and the caps
@@ -194,7 +192,3 @@ theorem fact_P4 (hn : 42 ≤ n) (h5 : n.Coprime 5) (hS : Allowed S) :
 
 end UniquePolytopes.Text
 
-#print axioms UniquePolytopes.Text.open_in_four
-#print axioms UniquePolytopes.Text.fact_P2
-#print axioms UniquePolytopes.Text.fact_P3
-#print axioms UniquePolytopes.Text.fact_P4

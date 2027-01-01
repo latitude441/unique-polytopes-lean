@@ -8,8 +8,6 @@ public import Library.GridForms.HostCaps
 public import Library.NumberFields.Exist
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -44,13 +42,13 @@ Column with the number t outside N1 + |Y|, ..., N1 + |Y| + 34: the rows M1 + 35,
 
 === STATEMENTS
 * three_le : Let S be a set of natural numbers that are all smaller than some n, and let a, b, c be three pairwise different elements of S. Then S has at least 3 elements.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * g4 : Let N1, M1, Y, C1 satisfy Dat (N1 >= 1, M1 >= 1, each y in Y satisfies 0 < y < N1 and is not an integer, C1 is a finite set of caps) and (A1) (each w in C1 is positive at all real (x, z) with x >= N1 or z >= M1). Then C0 together with C1 satisfies (G4) on the nn columns and mm rows: any two open cells are connected by a chain of open cells in which two consecutive cells are in one row or in one column.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * g2 : Let N1, M1, Y, C1 satisfy Dat and (A1), as in g4. Then C0 together with C1 satisfies (G2): each of the mm rows has at least three open cells, and each of the nn columns has at least three open cells.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_10_3 : Let N1, M1, Y, C1 satisfy Dat and (A1), as in g4; (A2) is a hypothesis of the last part only. The columns are 0, ..., N1 + 100 and the elements of Y, the rows are 0, ..., M1 + 100. Then: C0 is finite, and each w in C0 is a cap and is rigid (each function e0 + e1 x + e2 x^2 + e3 z + e4 z^2 that is 0 at all rim cells of w is a multiple of w); each w in C0 has a hole cell; for w in C0 and w' in C0 or C1 with w not equal to w', no cell is in both holes; each rim cell of each w in C0 is open for C0 together with C1; each hole cell and each rim cell of each w in C0 is in a column x >= N1 or in a row z >= M1; no hole cell of a cap in C0 is in the first or last column or in the first or last row; C0 together with C1 satisfies (G2), (G3) and (G4); and if C1 satisfies (A2) on these cells (holes not empty, holes of different caps disjoint, no rim cell of a cap in C1 in a hole of a cap in C1), then C0 together with C1 satisfies (G1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

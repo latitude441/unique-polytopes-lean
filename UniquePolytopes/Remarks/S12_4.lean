@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -30,9 +28,9 @@ remark_12_4. The set 9 - 4 xi != 0 is an open neighbourhood of 0 in C^2, and the
 
 === STATEMENTS
 * remark_12_4 : (1) The polynomial of (12.5) in the variables xi, zeta over C has the total degree 3, and 0 is a zero of it. (2) There is a neighbourhood U of 0 in C^2 such that 10(9 - 4 xi) is not 0 in U, and for each point (xi, zeta) of the curve in U there is exactly one eta such that (xi, eta, zeta) solves (12.3) and (12.4). (3) The form 28 xi^2 - 36 xi zeta + 135 zeta^2 is positive at each real point other than (0, 0), and there is a neighbourhood of 0 in R^2 in which 0 is the only real point of the curve. (4) For real xi < 9/34 and zeta < 3/5 the point (xi, zeta) is on the curve if and only if it is (0, 0).
-  Reader verdict: WEAKER. Missing: one clause, that the form 28 xi^2 - 36 xi zeta + 135 zeta^2 is the part of degree 2 of (12.5). `remark_12_4` does not state it; `degree_two_part` in `DegreeTwoPart.lean` does (reader verdict there: STRONGER). All other clauses are here, and the range xi < 9/34, zeta < 3/5 is stated too.
+  AI reader verdict: WEAKER. Missing: one clause, that the form 28 xi^2 - 36 xi zeta + 135 zeta^2 is the part of degree 2 of (12.5). `remark_12_4` does not state it; `degree_two_part` in `DegreeTwoPart.lean` does (reader verdict there: STRONGER). All other clauses are here, and the range xi < 9/34, zeta < 3/5 is stated too.
 * elimination : Let xi, zeta in C with 10(9 - 4 xi) != 0. Then (xi, zeta) is on the curve if and only if some eta solves (12.3) and (12.4), and two solutions eta of (12.3) are equal.
-  Reader verdict: STRONGER (compared with this clause of the remark only). It holds for all xi other than 9/4, not only near 0.
+  AI reader verdict: STRONGER (compared with this clause of the remark only). It holds for all xi other than 9/4, not only near 0.
 
 Differences from the printed text. (1) "Cubic curve" is the statement that the polynomial has the total degree 3. (2) "Near 0" is a neighbourhood in the usual topology of C^2. (3) The word "acnode" is a name for an isolated real point of this kind. (4) The sentence on the figure is given as part (4): in the range of the figure the curve has no real point but 0. (5) The sentence that no proof uses the remark has no mathematical content. (6) The print calls the quadratic form in (3) the part of degree 2 of (12.5). This is seen from the expansion 28 xi^2 - 36 xi zeta + 135 zeta^2 - 20 xi^2 zeta - 150 xi zeta^2 of the left side. `remark_12_4` states that the form is positive; `degree_two_part` in `DegreeTwoPart.lean` states that the form is this part.
 -/

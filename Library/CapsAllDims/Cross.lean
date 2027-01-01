@@ -7,8 +7,6 @@ module
 public import Library.CapsAllDims.Flat
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,17 +34,17 @@ pair_odd. The space has one more dimension, and each cell has two forms F(t,fals
 
 === STATEMENTS
 * ker_dim : Let E be a real vector space of finite dimension, J a finite set, f0 and f_j (j in J) linear forms on E, v_j (j in J) and u vectors of E. Suppose f0(u) is not 0, f0(v_j) = 0 for all j, f_i(v_j) = 0 for all i different from j, and f_j(v_j) is not 0 for all j. Then there is a subspace Z of E with dim Z + (|J| + 1) = dim E that contains every x with f0(x) = 0 and f_j(x) = 0 for all j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ne_val : Let l be one of the m places and let i and j be pairs (place different from l, sign). If i and j are different, then the pairs (place of i, sign of i) and (place of j, sign of j) are different, where the places are now taken as elements of the full set of m places.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * small : If n >= 55, then 1 is not 0 and 2 is not 0 in Z/n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * vert : Let n >= 55, let l and j be places among 1, ..., m with j different from l, let t, r, c be residues modulo n, let e be a function from the places to Z/n, and let b be a sign. Let s be the cell with t at the place 0, r at the place l and c + e_i at each other place i, and suppose that (t, s_i) is a boundary cell for every place i = 1, ..., m. Then the form TT_s is 0 at the vertex number q of the polygon of the place j, where q = c-1 for b = true and q = c for b = false, if and only if e_j = 0 or e_j = -sg(b), where sg(true) = 1 and sg(false) = -1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pair_even : Let n >= 55 with 3 invertible modulo n, let m be a natural number, and let E be a real vector space of dimension 2(m+1) + 1. Let x_a be vectors of E for the labels a of the forced vectors (the vertices of the m+1 polygons, and for each pair (0,l), 1 <= l <= m, the caps (family, row) of the 8 families), and let F_t be a linear form on E for each cell t = (t_0, ..., t_m). Suppose that for every t for which (t_0, t_l) is a boundary cell for all l = 1, ..., m, and for every label a: F_t(x_a) >= 0, and F_t(x_a) = 0 if and only if TT_t(bs_a) = 0. Then for every l = 1, ..., m there are an injective linear map g : R^5 -> E and numbers c_a such that for every label a of dimension 4: c_a > 0 and x(pr(l,a)) = c_a*g(g4(a)). No hypothesis is made on the forms of the other cells. For m = 0 the statement is empty.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pair_odd : Let n >= 55 with 3 invertible modulo n, let m be a natural number, and let E be a real vector space of dimension 2(m+1) + 2. Let x_a be vectors of E for the labels a of the forced vectors of m+1 polygons, let F_(t,b) be a linear form on E for each cell t and each sign b, and let A be a vector of E. Suppose that for every t for which (t_0, t_l) is a boundary cell for all l = 1, ..., m: for both signs b and every label a, F_(t,b)(x_a) >= 0, and F_(t,b)(x_a) = 0 if and only if TT_t(bs_a) = 0; and F_(t,false)(A) = 0 and F_(t,true)(A) > 0. Then for every l = 1, ..., m there are an injective linear map g : R^5 -> E and numbers c_a such that for every label a of dimension 4: c_a > 0 and x(pr(l,a)) = c_a*g(g4(a)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -264,5 +262,3 @@ theorem pair_odd {n : ℕ} [NeZero n] {E : Type} [AddCommGroup E] [Module ℝ E]
 
 end PT4.Dim
 
-#print axioms PT4.Dim.pair_even
-#print axioms PT4.Dim.pair_odd

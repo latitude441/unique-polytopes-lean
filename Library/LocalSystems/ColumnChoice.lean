@@ -8,8 +8,6 @@ public import Library.LocalSystems.Names
 public import Library.LocalSystems.LocalCorrespondence
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # The choice of J and of the integers of the columns, and caps that fit points of the plane
 

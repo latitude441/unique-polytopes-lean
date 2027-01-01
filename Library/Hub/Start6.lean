@@ -7,8 +7,6 @@ module
 public import Library.Hub.Start5
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -26,7 +24,7 @@ The use of the identity: if X, R and D are not 0, then the point pt14 lies on th
 
 === STATEMENTS
 * raw3 : For all real H, D, s: fm11(H,D,s) . pt14(H,D,s) = -((H - 1 - s (D^2 + 1)) ((H + D)^2 - D) D^3) E3(H,D,s), where fm11 and pt14 are the vectors of R^5 with explicit polynomial coordinates, and E3 = c2(H,D) s^2 - c1(H,D) s - c0(H,D) with the explicit polynomials c0, c1, c2 of the definitions. It is a polynomial identity without hypotheses.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

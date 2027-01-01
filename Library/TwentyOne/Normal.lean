@@ -11,8 +11,6 @@ public import Library.TwentyOne.RunB
 public import Library.TwentyOne.RunC
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -35,11 +33,11 @@ normal. Combine the start, mid and last. Four incidences that were not used to f
 
 === STATEMENTS
 * mid : Let Y be a family of vectors of R^5 and x, q, a, u, k, C real numbers with the data Raw Y x q a u k C (Y has the zeros and signs of the table, and the listed vertices and forms have the listed coordinates up to factors that are not 0). Then there are real numbers P, y, K with the data Mid Y x P y u K C: Y has the zeros and signs of the table; the vertices 0, 1, 3, 7, 14 are nonzero multiples of the coordinate vectors e_5, e_1, e_4, e_2, e_3; the vertex 15 is a nonzero multiple of (1,1,1,1,1); the forms 7, 10, 5 are nonzero multiples of (1, -x, 0, 0, x-1), (0, 0, 0, -(xu+P), xu), (-x, x^2 - xu + x + C, x(u-x), 0, 0); the vertex 16 is a nonzero multiple of (u-1-y, u-1-y, -y, K, u-1-y); and 1 < x < u, 0 < P, u - 1 < y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * last : Assume Mid Y x P y u K C. Then (x, P, y, u) is in the cell (1 < x, x < u, 0 < P, u - 1 < y, x u + P < x + u), and all 44 objects of the last list are known: each of these vertices and forms of Y is a nonzero multiple of the vector of the list, whose coordinates are polynomials in x, P, y, u; also the 22 factors of the last list are not 0 at (x, P, y, u).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * normal : Let X be a family of vectors of R^5 with the zeros and signs of the table (Geo X; the facet 21 is not used). Then there are a linear bijection g of R^5 and real numbers x, P, y, u such that (x, P, y, u) is in the cell, the four polynomials Z_0, Z_1, Z_2, Z_3 are 0 at (x, P, y, u), and for each i < 44 the object number i of the list, written in the frame g (the inverse of g applied to a vertex, the form pulled back by g for a facet), is a nonzero multiple of the listed vector, whose coordinates are polynomials in x, P, y, u. The factors can be negative here.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -299,4 +297,3 @@ theorem normal {X : ℕ → E5} (G : Geo X) : ∃ (g : E5 ≃ₗ[ℝ] E5) (x P y
 
 end T21
 end PT4
-#print axioms PT4.T21.normal

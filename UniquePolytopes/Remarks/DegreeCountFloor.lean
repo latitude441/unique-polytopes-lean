@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Remarks.DegreeCount
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The degree of the common least field for `k = ⌊c₀ ε N⌋`

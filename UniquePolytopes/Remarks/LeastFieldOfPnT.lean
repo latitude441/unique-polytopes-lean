@@ -8,8 +8,6 @@ public import UniquePolytopes.Remarks.LeastField
 public import UniquePolytopes.Solution
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The least field of P_{n,T}
@@ -331,4 +329,3 @@ end
 
 end UniquePolytopes.Strength
 
-#print axioms UniquePolytopes.Strength.least_field_PnT

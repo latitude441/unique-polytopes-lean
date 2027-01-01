@@ -7,8 +7,6 @@ module
 public import Library.TwentyOne.ElimData
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -31,29 +29,29 @@ Use. Together with the certificates of the numbers 4 to 136 (three other files),
 
 === STATEMENTS
 * c31 : The check chkR returns "true" for the fixed lists F (16 divisors) and Q, the list C31 of one certificate, and the start number 137. So there are a non-zero integer D, a list of divisors F_i and cofactors a_j for some indices j < 137, all given in C31, with D * (product of the listed F_i) * Q_137 = sum of a_j Q_j as polynomials with integer coefficients.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c32 : The check chkR returns "true" for F, Q, the list C32 of one certificate, and the start number 138: a non-zero integer times a product of divisors from F times Q_138 is the sum of the given cofactors times polynomials Q_j with j < 138.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c33 : The check chkR returns "true" for F, Q, the list C33 of one certificate, and the start number 139: a non-zero integer times a product of divisors from F times Q_139 is the sum of the given cofactors times polynomials Q_j with j < 139.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c34 : The check chkR returns "true" for F, Q, the list C34 of one certificate, and the start number 140: a non-zero integer times a product of divisors from F times Q_140 is the sum of the given cofactors times polynomials Q_j with j < 140.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c35 : The check chkR returns "true" for F, Q, the list C35 of one certificate, and the start number 141: a non-zero integer times a product of divisors from F times Q_141 is the sum of the given cofactors times polynomials Q_j with j < 141.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c36 : The check chkR returns "true" for F, Q, the list C36 of one certificate, and the start number 142: a non-zero integer times a product of divisors from F times Q_142 is the sum of the given cofactors times polynomials Q_j with j < 142.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c37 : The check chkR returns "true" for F, Q, the list C37 of one certificate, and the start number 143: a non-zero integer times a product of divisors from F times Q_143 is the sum of the given cofactors times polynomials Q_j with j < 143.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c38 : The check chkR returns "true" for F, Q, the list C38 of one certificate, and the start number 144: a non-zero integer times a product of divisors from F times Q_144 is the sum of the given cofactors times polynomials Q_j with j < 144.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c39 : The check chkR returns "true" for F, Q, the list C39 of one certificate, and the start number 145: a non-zero integer times a product of divisors from F times Q_145 is the sum of the given cofactors times polynomials Q_j with j < 145.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c40 : The check chkR returns "true" for F, Q, the list C40 of one certificate, and the start number 146: a non-zero integer times a product of divisors from F times Q_146 is the sum of the given cofactors times polynomials Q_j with j < 146.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c41 : The check chkR returns "true" for F, Q, the list C41 of one certificate, and the start number 147: a non-zero integer times a product of divisors from F times Q_147 is the sum of the given cofactors times polynomials Q_j with j < 147.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c42 : The check chkR returns "true" for F, Q, the list C42 of 17 certificates, and the start number 148: for each k = 148, ..., 164 a non-zero integer times a product of divisors from F (possibly the empty product) times Q_k is the sum of given cofactors times polynomials Q_j with j < k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4
@@ -61,6 +59,7 @@ namespace T21
 open H
 namespace El
 set_option maxRecDepth 1000000
+-- No time limit in this file: the kernel evaluates long certificates of polynomial identities.
 set_option maxHeartbeats 0
 def C31 : List Cert := [(420267294720000, [9, 11, 5, 5], [(0, H% ". . . . -13592167378444222422 . -70412439761887993966 108166092288118893098 . . 42325087716413203904 -20888056783554875618 -6651623726261557212 . . . -86275353967115843072 -9843322042000592504 -53401695128840348002 \
 -5661107880925778620 . . . . 25001304709523264372 -608070602731217744 -50049831708507065248 -1503177997442911782 10231753007732485840"),
@@ -5328,4 +5327,3 @@ theorem c42 : chkR F Q C42 148 = true := by decide +kernel
 end El
 end T21
 end PT4
-#print axioms PT4.T21.El.c42

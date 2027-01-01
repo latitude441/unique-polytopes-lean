@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.DimEight.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -33,19 +31,19 @@ bridge_HPoly. The predicate HPoly is defined twice, in the parts of the library 
 
 === STATEMENTS
 * HPoly_pyr : If x : I -> E is a homogeneous polytope (E any real vector space), then so is its pyramid, with the vectors (0, 1) for the new name and (x_i, 0) for i in E x R.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * HPU_pyr : If E is a finite-dimensional real vector space and x : I -> E is homogeneously projectively unique, then so is its pyramid in E x R. It is not assumed that x is a homogeneous polytope.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dual_coord : For a linear form H on R x R^d, a real t and u in R^d: H(t, u) = t H(1, 0) + sum over k of H(0, e_k) u_k, where e_k is the k-th unit vector.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * affine_of_homog : Let I be finite, E a finite-dimensional real vector space of dimension d + 1 and x : I -> E a homogeneous polytope that is homogeneously projectively unique. There is a family v : I -> R^d that is a polytope and is projectively unique.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * HPoly_equiv : If x : I -> E is a homogeneous polytope and s : I' -> I is a bijection, then x composed with s is a homogeneous polytope.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * HPU_equiv : If x : I -> E is homogeneously projectively unique and s : I' -> I is a bijection, then x composed with s is homogeneously projectively unique.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bridge_HPoly : The two predicates HPoly that the library defines separately (for dimension six and for dimension eight) are equal, for all name types, all real vector spaces and all families.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Dim six

@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.AsPrinted
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The formulas (14.6), (14.7) and (14.8) as they are printed

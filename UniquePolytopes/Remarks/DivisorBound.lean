@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The divisor bound and the number of points of an ellipse in a lattice
@@ -343,5 +341,3 @@ theorem ellipse_card {A B C D E : â„¤} (hA : 0 < A) (hB : 0 < B) (S : Finset (â„
 
 end UniquePolytopes.Strength.Conic
 
-#print axioms UniquePolytopes.Strength.Conic.card_divisors_le
-#print axioms UniquePolytopes.Strength.Conic.ellipse_card

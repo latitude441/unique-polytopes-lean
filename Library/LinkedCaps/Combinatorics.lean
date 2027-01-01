@@ -8,8 +8,6 @@ public import Library.LinkedCaps.Defs
 public import Library.Caps.Combinatorics
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,27 +34,27 @@ sides. Let x and F be a realization of the table: for each valid cell s and each
 
 === STATEMENTS
 * tab_bd_hole : For all forced families i, i', every rim offset e of the kind of i and every hole offset e' of the kind of i': b_i + rc(e) and b_(i') + rc(e') are different integers. Here (b_0, ..., b_5) = (19, 22, 16, 31, 0, 8), the kinds are D, D, D', D', X, X', and rc((u,v)) = u - 5v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tab_hole_hole : For all forced families i, i', every hole offset e of the kind of i and every hole offset e' of the kind of i': if the integers b_i + rc(e) and b_(i') + rc(e') are equal, then i = i' and e = e'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rng_bd : For every forced family i and every rim offset e of its kind, -6 <= b_i + rc(e) <= 36.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rng_hole : For every forced family i and every hole offset e of its kind, -5 <= b_i + rc(e) <= 31.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cls_shift : For every natural number n, every cell c = (t,r) modulo n and every integer offset e = (u,v): the residue of (t+u, r+v), first coordinate minus 5 times the second, is t - 5r + (u - 5v) in Z/n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cls_forced : For every family z of places of optional caps, every forced family i, every row j in Z/n and every integer offset e: the residue of the cell (5j + b_i, j) + e is b_i + rc(e) in Z/n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cls_opt : Let z be a good family of places of the optional caps (injective, and each place (t,r) has t - 5r = 2e+1 in Z/n for some natural number e with 18 <= e and 2e + 12 <= n). Then for each optional cap k there is an integer m with 18 <= m and 2m + 12 <= n such that for every integer offset e the residue of z_k + e is 2m + 1 + rc(e) in Z/n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bd_valid : Let n >= 42 and let z be good. If the cell s is in the rim of some cap (forced or optional), then s is valid: it is in the hole of no cap.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hole_inj : Let n >= 42 and let z be good. If a cell s is in the holes of two caps c and c' (forced or optional), then c = c'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col : Let 5 be invertible in Z/n, b a natural number and i in Z/n. Then there is j in Z/n with i = 5j + b.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sides : Let n >= 42, let 5 be invertible in Z/n, and let z be good. Let E be a real vector space, x_a in E for all vertices a (the vertices i of the first polygon, the vertices j of the second polygon, the caps) and F_s linear forms on E for all cells s, such that for every valid cell s = (t,r) and every vertex a: F_s(x_a) >= 0, and F_s(x_a) = 0 if and only if a is on s (t = i or t = i+1; r = j or r = j+1; s in the rim of the cap). Then the structure Side holds for the first polygon as V, the second as U, and the forms F_(t,r) of the valid cells; and it holds with the two polygons and the two coordinates exchanged. Side(V, U, F, valid) says: for valid (t,r) the forms are >= 0 at V_i with the value 0 exactly for t = i or t = i+1, and >= 0 at U_j with the value 0 exactly for r = j or r = j+1; for every j there is i such that there are dominoes with the centres (i,j) and (i+3,j); for every i there is j with a domino with the centre (i,j); for every i there is j with a plus with the centre (i,j). A domino with the centre (i,j) means that the six cells (i-1,j), (i+2,j), (i,j+1), (i+1,j+1), (i,j-1), (i+1,j-1) are valid and some vector has values >= 0 at all valid forms, with the value 0 exactly at these cells. A plus is the same for the cells (i-2,j), (i+2,j), (i-1,j+1), (i+1,j+1), (i-1,j-1), (i+1,j-1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -234,6 +232,3 @@ end Modules
 
 end PT4.Lnk
 
-#print axioms PT4.Lnk.bd_valid
-#print axioms PT4.Lnk.hole_inj
-#print axioms PT4.Lnk.sides

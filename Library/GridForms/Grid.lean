@@ -8,8 +8,6 @@ public import Library.NumberFields.Defs
 public import Library.GridLayout.Definitions
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -27,11 +25,11 @@ rigid_crit. Let the four cells (t, r), (t, r'), (t', r), (t', r') and one more c
 
 === STATEMENTS
 * fn_T : For every e in R^5 and all real x, z: e_0 + e_1 x + e_2 x^2 + e_3 z + e_4 z^2 = T((x, x^2), (z, z^2))(e), where T(p, q)(e) = e_0 + p_1 e_1 + p_2 e_2 + q_1 e_3 + q_2 e_4.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fn_vec : For all real la, mu, rho, c, d (no sign condition) and all real x, z the function with the coefficients vec(w) = (la c^2 + mu d^2 - rho, -2 la c, la, -2 mu d, mu) of 1, x, x^2, z, z^2 has the value la (x - c)^2 + mu (z - d)^2 - rho at (x, z).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rigid_crit : Let n, m be natural numbers, let x_0, x_1, .. and z_0, z_1, .. be sequences of real numbers (no order is assumed), and let w(x, z) = la (x - c)^2 + mu (z - d)^2 - rho with la, mu, rho > 0. Let t, t', a < n and r, r', b < m with x_t not equal to x_t' and z_r not equal to z_r', let w be 0 at (x_t, z_r), (x_t, z_r'), (x_t', z_r), (x_t', z_r') and (x_a, z_b), and let either x_a differ from both x_t and x_t', or z_b differ from both z_r and z_r'. Then w is rigid: for every e in R^5 such that e_0 + e_1 x + e_2 x^2 + e_3 z + e_4 z^2 is 0 at all (x_i, z_j) with i < n, j < m, w(x_i, z_j) = 0, there is a real k with e = k vec(w).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

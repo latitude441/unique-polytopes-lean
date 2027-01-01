@@ -8,8 +8,6 @@ public import Library.LocalSystems.ProjectiveClasses
 public import Library.LocalSystems.LiftedCaps
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # The caps of C₀ over a local ring, and adapted vectors
 

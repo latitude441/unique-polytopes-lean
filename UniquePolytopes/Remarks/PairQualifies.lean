@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Remarks.SmallestExample
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The pair (173,212) is one of the pairs with (a-84)(b-102) > 9782
@@ -51,5 +49,3 @@ theorem least_f0 :
 
 end UniquePolytopes.Remarks
 
-#print axioms UniquePolytopes.Remarks.pair_qualifies
-#print axioms UniquePolytopes.Remarks.least_f0

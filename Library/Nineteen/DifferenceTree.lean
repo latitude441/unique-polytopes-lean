@@ -7,12 +7,10 @@ module
 public import Library.Nineteen.DifferenceTree0
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.DifferenceTree: the top of the certificate and the conclusion. Written by a script.
-SOURCE: a longer proof in words that is not in this repository, "Exclusion certificate"; the certificate itself is new (interval steps with linear certificates, found by a script).
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), "Exclusion certificate"; the certificate itself is new (interval steps with linear certificates, found by a script).
 HAND PROOF. See Library.Nineteen.Checker: each step of the tree is sound (`check_sound`), a cut leaf refers to a box that an own theorem c_i treats; the kernel evaluates `check`.
 FIDELITY. U: the linear system for the scaled differences of two solutions; the target box is [1/2, 3/2] for each. All numbers are scaled by S = 2^32.
 -/

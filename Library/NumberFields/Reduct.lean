@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Caps.Planes
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -52,51 +50,51 @@ Notes on the statements. `Side` is the table of ONE realization, seen from one f
 
 === STATEMENTS
 * nz : For natural numbers k, n with 0 < k < n: the class of k in Z/n is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * nz1 : For n >= 4: 1 is not 0 in Z/n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * nz2 : For n >= 4: 2 is not 0 in Z/n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * nz3 : For n >= 4: 3 is not 0 in Z/n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * two : For real numbers c, d, c', d', P, R, P', R' with P > 0, P' > 0, c*P + d*R = 0, c'*P' + d'*R' = 0, c'*P + d'*R > 0 and c*P' + d*R' > 0: d*d' < 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * three : There are no real numbers a, b, c with a*b < 0, a*c < 0 and b*c < 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * v0 : Let (S) hold (the table defined above). If (t,r) is valid and t = i or t = i+1, then F(t,r)(V_i) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * u0 : Let (S) hold. If (t,r) is valid and r = j or r = j+1, then F(t,r)(U_j) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * vp : Let (S) hold. If (t,r) is valid, t is not i and t is not i+1, then F(t,r)(V_i) > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * up : Let (S) hold. If (t,r) is valid, r is not j and r is not j+1, then F(t,r)(U_j) > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * w0 : Let (S) hold. If (t,r) is valid and in the rim of the cap c, then F(t,r)(W_c) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ind3 : Let m >= 4 and let (S) hold. For every r in Z/m and real a, b, c: if a*U_(r-1) + b*U_r + c*U_(r+1) = 0, then a = b = c = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ind5 : Let n, m >= 4 and let (S) hold. Let (i,r) and (i+1,r) be valid. For real a, b, c, d, e: if a*V_(i-1) + b*V_i + c*V_(i+1) + d*U_(r-1) + e*U_r = 0, then a = b = c = d = e = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * comb : Let n, m >= 4, let E be finite-dimensional with dim E = 5 and let (S) hold. Let (i,r) and (i+1,r) be valid, and let w in E have F(i,r)(w) = 0 and F(i+1,r)(w) = 0. Then w = a*V_i + b*U_(r-1) + c*U_r for some real a, b, c.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * capV : Let n, m >= 4, dim E = 5 and let (S) hold. Let U_(j-2), U_(j-1), U_j, U_(j+1) be linearly independent (every relation of them has only zero coefficients), and let Dom(c,i,j) hold for some cap c. Then V_i is a real linear combination of these four vectors.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * val : Let m >= 4 and let (S) hold. If the cell (i,j-1) is valid, then F(i,j-1) is 0 at U_(j-2) and at U_(j-1), and is positive at U_j and at U_(j+1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dep : Let n, m >= 4, dim E = 5, let (S) hold and let Three(j) hold. Then U_(j-2), U_(j-1), U_j, U_(j+1) are not linearly independent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * next : Let n, m >= 4, dim E = 5, let (S) hold and let Three(j) hold. Then U_(j+1) = a*U_(j-2) + b*U_(j-1) + c*U_j for some real a, b, c.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * planes : Let n, m >= 4, dim E = 5 and let (S) hold. For all j, k in Z/m there are real a, b, c with U_k = a*U_(j-1) + b*U_j + c*U_(j+1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sgn : Let n >= 4 and let (S) hold. Suppose that for all i, k in Z/n the vector V_k is a linear combination of V_(i-1), V_i, V_(i+1). Let y be in the span of all V_i, and t in Z/n. Then there is one sign s in {-1, 0, 1} such that the sign of F(t,r)(y) is s for every r with (t,r) valid.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * centre : Let n, m >= 4, dim E = 5, and let (S), the transposed table (S') and Conn hold. Then there is o in E that is in the span of the V_i and in the span of the U_j, with F(t,r)(o) > 0 for every valid cell (t,r); and every x in E is the sum of a vector of the span of the V_i and a vector of the span of the U_j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * reduction : Let n, m >= 4, dim E = 5, and let (S), the transposed table (S') and Conn hold. Then there are points a_t in R^2 (t in Z/n), b_r in R^2 (r in Z/m), a linear isomorphism Phi from E to R^5 (coordinates 0 to 4) and real numbers k(t,r) such that: for each i in Z/n there are real u, v, w with u + v*(a_t)_1 + w*(a_t)_2 >= 0 for all t, with equality exactly for t = i and t = i+1, and the same for the points b_r; for each valid (t,r), k(t,r) > 0 and for all x in E, F(t,r)(x) = k(t,r)*(X_0 + (a_t)_1*X_1 + (a_t)_2*X_2 + (b_r)_1*X_3 + (b_r)_2*X_4) with X = Phi(x); the coordinates 3 and 4 of Phi(V_i) are 0 for all i; and the coordinates 1 and 2 of Phi(U_j) are 0 for all j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * reduction_caps : Let (S) hold, and let a_t, b_r in R^2, a linear isomorphism Phi from E to R^5 and numbers k(t,r) be such that for each valid (t,r), k(t,r) > 0 and F(t,r)(x) = k(t,r)*T(t,r,Phi(x)) for all x, where T(t,r,X) = X_0 + (a_t)_1*X_1 + (a_t)_2*X_2 + (b_r)_1*X_3 + (b_r)_2*X_4. Then for each cap c and each valid (t,r): T(t,r,Phi(W_c)) >= 0, with the value 0 exactly if (t,r) is in the rim of c. (The numbers n and m are not 0. No other condition on n and m is needed here, and the isomorphism Phi gives dim E = 5.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Side, Conn, Poly, T : Theorem R in the form of a table. Let E have dimension 5, n, m >= 4, and let vectors V_i (i in Z/n), U_j (j in Z/m), W_c (caps) and linear forms F(t,r) for the valid cells have the signs of the table (Side, for both factors): F(t,r) >= 0 at all of them, F(t,r) = 0 at V_i exactly for t = i, i+1, at U_j exactly for r = j, j+1, at W_c exactly if (t,r) is in the rim of c; each cap has a valid cell off its rim; each row (column) has a valid cell off any two given columns (rows); each row and each column, with at most three consecutive exceptions, has three domino caps with disjoint holes; the valid cells are connected. Then there are two polygons a, b in the plane (for each side an affine function that is 0 at its two ends and positive at all other vertices), a linear isomorphism Phi of E onto R^5 and numbers k(t,r) > 0 with F(t,r)(x) = k(t,r) (y0 + a1 y1 + a2 y2 + b1 y3 + b2 y4), a = a_t, b = b_r, y = Phi(x), for all valid cells; the V_i have the last two coordinates 0, the U_j the second and third coordinate 0 (reduction). The caps keep their zeros and signs in these coordinates (reduction_caps).
 * colval : On the span of the V, a valid form is c F(t,r)(V(t+1)) with c independent of the row
 * vzero : a vector of the span of the V at which all valid forms are 0 is 0

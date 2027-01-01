@@ -7,8 +7,6 @@ module
 public import Library.TwentyOne.Closure
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -32,13 +30,13 @@ z0. The label 9 (a vertex) and the label 70 (the facet 20) are the last and the 
 
 === STATEMENTS
 * r0 : The check run(KN, NZ, L0, 10, 7) is accepted: each of the 9 events of the list L0 passes the test evOk, when the first 10 members of the list KN of labelled vectors and the first 7 members of the list NZ of polynomials count as known at the start, and each object event adds the next member of KN and each factor event the next member of NZ. (The Lean statement is an equation "... = true" for a computable function on integer polynomials; it does not mention a realization.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * r1 : The check run(KN, NZ, L1, 17, 9) is accepted: each of the 9 events of the list L1 passes the test evOk, when the first 17 members of KN and the first 9 members of NZ count as known at the start.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * r2 : The check run(KN, NZ, L2, 23, 12) is accepted: each of the 7 events of the list L2 passes the test evOk, when the first 23 members of KN and the first 12 members of NZ count as known at the start.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * z0 : The check zerOk(KN, NZ, 28, 14, 27, 26, -1, [5,6,11,10], Z0) is accepted: the members of KN with the numbers 27 and 26 (counted from 0; the vertex 9 and the facet with the label 70) are incident in the table, all numbers are in range, and the scalar product of their two vectors of polynomials is equal to -1 times the product of the members 5, 6, 11, 10 of NZ times the polynomial Z0, as an identity of polynomials.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4
@@ -46,6 +44,7 @@ namespace T21
 open H
 namespace Aa
 set_option maxRecDepth 1000000
+-- No time limit in this file: the kernel evaluates long certificates of polynomial identities.
 set_option maxHeartbeats 0
 def KN : List (Nat × HV) := [(0, H% "0", H% "0", H% "0", H% "0", H% "1"),
   (1, H% "1", H% "0", H% "0", H% "0", H% "0"),
@@ -127,4 +126,3 @@ theorem z0 : zerOk KN NZ 28 14 27 26 (-1) [5, 6, 11, 10] Z0 = true := by decide 
 end Aa
 end T21
 end PT4
-#print axioms PT4.T21.Aa.r0

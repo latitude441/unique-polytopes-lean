@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 12: the printed numbers in the proof of Lemma 12.2
@@ -206,11 +204,3 @@ theorem coincidences (r : Fin 6) (k l : ℤ) (t : ℝ) (h0 : 0 < t) (h1 : t < 1)
 
 end UniquePolytopes.Text
 
-#print axioms UniquePolytopes.Text.centres
-#print axioms UniquePolytopes.Text.boundary_minimum
-#print axioms UniquePolytopes.Text.sums_minimum
-#print axioms UniquePolytopes.Text.cells_and_edges
-#print axioms UniquePolytopes.Text.rim_minima
-#print axioms UniquePolytopes.Text.determinants
-#print axioms UniquePolytopes.Text.sign_changes
-#print axioms UniquePolytopes.Text.coincidences

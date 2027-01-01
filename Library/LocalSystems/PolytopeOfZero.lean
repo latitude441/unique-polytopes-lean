@@ -11,8 +11,6 @@ public import Library.LocalSystems.ProjectiveClasses
 public import Library.LocalStructure.Powers
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # The polytope of an isolated zero, by the printed construction
 

@@ -10,8 +10,6 @@ public import Library.LinkedCaps.Levels
 public import Library.NumberFields.Unique
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -38,29 +36,29 @@ lem_regular (Lemma 5.2). The lemma levels gives alpha_t(v_i) = s_i A(t - i) with
 
 === STATEMENTS
 * sm : For n >= 5 and a natural number k with 0 < k < 5, k is not 0 modulo n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Pol.li : For n >= 5 and Pol(vs, o, alpha) (dim W = 3; alpha_t(o) = 1; alpha_t(vs_i) >= 0; alpha_t(vs_i) = 0 iff t = i or t = i+1; indices modulo n): for each i the vectors o, vs_i, vs_(i+1) are linearly independent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Pol.ext : For n >= 5, Pol(vs, o, alpha) and any i: two linear forms on W that agree at o, vs_i and vs_(i+1) are equal.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Pol.comb : For n >= 5, Pol(vs, o, alpha), any i and any y in W: there are real numbers a, b, c with y = a o + b vs_i + c vs_(i+1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Pol.frame : For n >= 5, Pol(vs, o, alpha) and p, u, v in R^2 with u_1 v_2 - u_2 v_1 not 0: there is an injective affine map gamma from R^2 to W* with image {f : f(o) = 1} such that for all q in R^2 gamma(q)(o) = 1, gamma(q)(vs_0) = p_1 + q_1 u_1 + q_2 v_1 and gamma(q)(vs_1) = p_2 + q_1 u_2 + q_2 v_2.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Pol.line : For n >= 5, Pol(vs, o, alpha), any s and any form f on W: f is on the affine line through alpha_s and alpha_(s+1) if and only if f(o) = 1 and f(vs_s) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Pol.injective : For n >= 5 and Pol(vs, o, alpha) the map t -> alpha_t is injective on the integers modulo n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Pol.convex : For n >= 5 and Pol(vs, o, alpha), ConvexGon(o, alpha) holds: alpha_t(o) = 1 for all t; alpha is injective; the extreme points of the convex hull of the alpha_t in W* are exactly the alpha_t; for each s some linear function on W* is >= 0 at all alpha_t and is 0 exactly at t = s and t = s+1; and for t, t' different from s and s+1 the points alpha_t and alpha_t' are strictly on the same side of the affine line through alpha_s and alpha_(s+1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lem_facets : Let n >= 42 be prime to 5 and S Allowed. (a) For each open cell (t,r): phi_(t,r) >= 0 at all named points; its zero set among the names is v_(t-1), v_t, u_(r-1), u_r and the cap names at which phi_(t,r) is 0; this set is a facet (a face whose affine span has dimension 3). (b) The names have different points, the points affinely span R^4, the extreme points of their convex hull are exactly the points, the number of names and the number of points are 8n + |S|, and the points with cap names are exactly CapSet S.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lem_planes : Let n >= 42 be prime to 5, S Allowed, q a family in R^4 with any name type and s a combinatorial isomorphism from the named points of S to q (q is not assumed to be a polytope). The span of the vectors (1, q(s v_t)), over the column names, has dimension 3, and so has the span of the (1, q(s u_r)), over the row names.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lem_centre : With the data of lem_planes let psi be a family of linear forms on R x R^4, one for each cell, such that for each open cell psi is 0 at the vectors of the facet names of the cell and positive at all others. There are a vector o, numbers c_s > 0 for all cells s, forms alpha_t on V and beta_r on U such that V meets U exactly in span{o}, o is not 0, V + U is the whole space, the scaled forms c_s psi_s have again the sign property, o is in V and in U, alpha_t(o) = 1 and beta_r(o) = 1 for all t, r, and for each open cell (t,r) the form c psi_(t,r) restricts to alpha_t on V and to beta_r on U. (That s is a combinatorial isomorphism is a hypothesis that the proof does not use.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lem_regular : With the data of lem_planes, forms psi with the sign property of lem_centre, and any o, alpha, beta with o in V and U, alpha_t(o) = beta_r(o) = 1 and psi_(t,r) restricting to alpha_t and beta_r at open cells: there is an injective affine map from R^2 to the dual of V with image {f : f(o) = 1} that sends (cos t th, sin t th) to alpha_t for all t, and one from R^2 to the dual of U with image {f : f(o) = 1} that sends (cos r th, sin r th) to beta_r for all r.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-!

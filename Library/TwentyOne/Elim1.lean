@@ -7,8 +7,6 @@ module
 public import Library.TwentyOne.ElimData
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -28,17 +26,17 @@ The statements c0 to c5. The six lists C0, ..., C5 have 36, 41, 9, 9, 7 and 6 ce
 
 === STATEMENTS
 * c0 : The check chkR(F, Q, C0, 4) is accepted: for each m from 0 to 35, the member number m of the list C0 is a valid certificate for the polynomial q_(4+m) of the list Q. That is, it gives an integer D that is not 0, indices of members f_i of the list F of 16 polynomials, and polynomials c_j for some indices j < 4+m, such that D times the product of the f_i times q_(4+m) is equal, as a polynomial with integer coefficients, to the sum of the c_j q_j. (The Lean statement is the equation chkR F Q C0 4 = true for a computable function; the vanishing of the q_k at a point is not part of it.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c1 : The check chkR(F, Q, C1, 40) is accepted: the 41 members of the list C1 are valid certificates, in the sense of c0, for the polynomials q_40, ..., q_80 (the certificate for q_k uses only q_j with j < k).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c2 : The check chkR(F, Q, C2, 81) is accepted: the 9 members of the list C2 are valid certificates, in the sense of c0, for the polynomials q_81, ..., q_89 (the certificate for q_k uses only q_j with j < k).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c3 : The check chkR(F, Q, C3, 90) is accepted: the 9 members of the list C3 are valid certificates, in the sense of c0, for the polynomials q_90, ..., q_98 (the certificate for q_k uses only q_j with j < k).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c4 : The check chkR(F, Q, C4, 99) is accepted: the 7 members of the list C4 are valid certificates, in the sense of c0, for the polynomials q_99, ..., q_105 (the certificate for q_k uses only q_j with j < k).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c5 : The check chkR(F, Q, C5, 106) is accepted: the 6 members of the list C5 are valid certificates, in the sense of c0, for the polynomials q_106, ..., q_111 (the certificate for q_k uses only q_j with j < k).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4
@@ -46,6 +44,7 @@ namespace T21
 open H
 namespace El
 set_option maxRecDepth 1000000
+-- No time limit in this file: the kernel evaluates long certificates of polynomial identities.
 set_option maxHeartbeats 0
 def C0 : List Cert := [(-1, [0], [(0, H% ". . 0 . . . 0 . 1 -1 . . 0 1 0 . . 1 . . 1 -1 0 0 0"),
     (1, H% ". . . . 0 -1 0 0 0")]),
@@ -694,4 +693,3 @@ theorem c5 : chkR F Q C5 106 = true := by decide +kernel
 end El
 end T21
 end PT4
-#print axioms PT4.T21.El.c5

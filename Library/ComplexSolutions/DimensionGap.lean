@@ -8,8 +8,6 @@ public import Library.ComplexSolutions.NormalizedSystem
 public import Library.PaperForms.AcnodePrinted
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -27,11 +25,11 @@ ratio. Let c < 1/6. Take a natural number m > 1632/(1 - 6c), and t0 = max(m, 100
 
 === STATEMENTS
 * counts : For each natural number t (0 included) and each polytope P = P(t,t) made as in the paper (IsPab t t P: a linear bijection from the functions with 5 coefficients to R x R^4 whose first coordinate is the height H, the sum of the chosen forms, sends each listed function y to H(y) times (1, P_y)), the number of the vertices is N = 6t^2 + 186t + 1201, and the integer inequality t^2 - 186t - 1190 <= 4(N + F3) - I holds, where F3 is the number of the facets of P and I the number of the pairs (facet, vertex on it).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * gap : For each natural number t (0 included) there is a P with IsPab t t P, and for every such P: N = 6t^2 + 186t + 1201; facet forms (b, a) exist; a normalization exists (five vertices with independent homogeneous vectors, and a spanning tree of the graph on vertices and facets whose edges are non-incident pairs); and for all facet forms (b, a) and all normalizations: (1) the realization (the vectors (1, P_i) and the facet forms) is a zero of all equations of the normalized complex system; (2) for each natural number n with n <= 4(N + F3) - I - 24 the local dimension of the complex solution scheme at the realization is at least n; (3) for each natural number n with n <= t^2 - 186t - 1214 the local dimension there is at least n; (4) there is an open set U of real points that contains the realization, and each real point of U that solves the system is the realization. Local dimension means the Krull dimension of the local ring of the polynomial ring over C at the point modulo the equations; (2) and (3) say nothing if the bound is negative.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ratio : For each real number c < 1/6 there is a natural number t0 such that for all t >= t0, all P with IsPab t t P, all facet forms and all normalizations there is a natural number n with c N <= n, N the number of the vertices of P, and n at most the local dimension of the normalized complex system at the realization. The bound is a lower bound only, and c may be 0 or negative.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The gap between the complex dimension and the real realization space for the polytopes P(t,t)
@@ -112,5 +110,3 @@ theorem ratio (c : ℝ) (hc : c < 1 / 6) : ∃ t₀ : ℕ, ∀ t ≥ t₀, ∀ P
 
 end PL.F2
 
-#print axioms PL.F2.gap
-#print axioms PL.F2.ratio

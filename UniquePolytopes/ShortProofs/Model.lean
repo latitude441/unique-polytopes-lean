@@ -47,7 +47,7 @@ The Lean statement and all differences:
 - The hypothesis on the common kernel asks only that the common kernel is contained in the line of the cap. The other inclusion is clear, so the hypothesis is not stronger than the printed one.
 - `IsModel` holds the linear bijection, part (a) and part (b): the family `p` is a polytope with these vertices, the bijection carries each named function to a positive multiple of the vector of its vertex, and for each open cell the value is non-negative, is 0 exactly at the named vertices, and defines a facet.
 - `Function.Injective p` and the last equation give the number n + m + |C| of the vertices.
-- Reader verdict: SAME.
+- AI reader verdict: SAME.
 
 ## Results used
 

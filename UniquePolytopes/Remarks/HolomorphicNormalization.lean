@@ -8,8 +8,6 @@ public import UniquePolytopes.Solution
 public import UniquePolytopes.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Normalization of a holomorphic family of vectors and forms
@@ -218,5 +216,3 @@ theorem four_form (w : E → Fin 4 → Fin 5 → ℂ) (hw : ∀ j k, AnalyticAt 
 
 end UniquePolytopes.Strength.Nrm
 
-#print axioms UniquePolytopes.Strength.Nrm.normalize
-#print axioms UniquePolytopes.Strength.Nrm.four_form

@@ -9,8 +9,6 @@ public import Library.LocalStructure.Lifts
 public import Library.GridLayout.Completion
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Realizations over a local ring and projective maps
 

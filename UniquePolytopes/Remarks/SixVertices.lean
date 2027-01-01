@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Simplicial 4-polytopes with six vertices are isolated over ℂ
@@ -279,4 +277,3 @@ theorem simplicial_six_isolated :
 
 end UniquePolytopes.Remarks
 
-#print axioms UniquePolytopes.Remarks.simplicial_six_isolated

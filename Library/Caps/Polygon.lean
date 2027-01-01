@@ -7,8 +7,6 @@ module
 public import Library.Caps.Defs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -46,7 +44,7 @@ Notes on the statements. Nothing on polytopes is used.
 
 === STATEMENTS
 * polygon : Let n be a natural number with n >= 7 (n is also assumed to be non-zero as an instance). Let S be a linear subspace of the space of all functions Z/n -> R, and for each residue k let L_k be a function in S. Assume: (h0) for all residues k, t, L_k(t) >= 0, and L_k(t) = 0 if and only if t = k or t = k+1; (h3) for each residue i and each f in S there are real numbers a, b, c with f(t) = a + b*L_i(t) + c*L_{i-1}(t) for all t; (hC) for each i, L_i(i-1) = L_i(i+2); (hX) for each i there is an f in S with f(i-1) = f(i+1) and f(i-2) = f(i+2) that is not constant. Then for each residue k there is a real number s > 0 with L_k(t) = s*A(t-k) for all t, where A(u) = cos(pi/n) - cos(val(u)*2*pi/n - pi/n) and val(u) in {0, ..., n-1} represents u. The factor s can depend on k. The constant functions are not assumed to be in S.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hs_unique : Only one value closes at m + 1 without a zero before
 -/
 

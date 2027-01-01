@@ -7,8 +7,6 @@ module
 public import Library.DimSix.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -24,7 +22,7 @@ At most 3. Let A(y) = a.y. For i and j in Z we have A(v_i - v_j) = (-b) - (-b) =
 
 === STATEMENTS
 * facet_of : Let E be a real vector space, Theta: R x R^4 -> E a linear bijection, and, for an arbitrary index set I, let x_i in E, v_i in R^4 and l_i > 0 be given with x_i = l_i*Theta(1, v_i) for all i in I. Let Z be a face of v (the zero set of an affine function on R^4 that is >= 0 at all v_i), and let some index not be in Z. Let w_0, w_1, w_2, w_3 be indices in Z such that sum_k c_k*x_{w_k} = 0 implies c_k = 0 for all k. Then Z is a facet in the sense of this file: Z is a face, and the direction space of the affine span of the points v_i, i in Z, has dimension 3. It is not assumed that I is finite or that the points v_i are the vertices of a polytope.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -87,4 +85,3 @@ theorem facet_of {ι E : Type} [AddCommGroup E] [Module ℝ E] (Θ : (ℝ × (Fi
 
 end PT4.PapForm
 
-#print axioms PT4.PapForm.facet_of

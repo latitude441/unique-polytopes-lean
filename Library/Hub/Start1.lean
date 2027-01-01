@@ -7,8 +7,6 @@ module
 public import Library.Hub.Chain
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -26,25 +24,25 @@ Positive multiples. Pm.of_eq: the vector P can be replaced by an equal vector. P
 
 === STATEMENTS
 * PA0 : For all real T, D: PA(T, D, 0) = (1, 0, 0, 0, 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PA1 : For all real T, D: PA(T, D, 1) = (1, 1, 0, 1, 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PA2 : For all real T, D: PA(T, D, 2) = (1, 1, 1, 1, 1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PA3 : For all real T, D: PA(T, D, 3) = (1, 1 - D, 1 + T, 1 - D, 1 + T).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PZ0 : For all real T, D: PZ(T, D, 0) = (1, 1, 0, 0, 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PZ1 : For all real T, D: PZ(T, D, 1) = (1, 1, 1, 1, 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PZ2 : For all real T, D: PZ(T, D, 2) = (1, 1 - D, 1 + T, 1, 1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PZ3 : For all real T, D: PZ(T, D, 3) = (1, 1 - D (1 + T), 1 - D + T (1 + T), 1 - D, 1 + T).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Pm.of_eq : Let u, P, Q be vectors of R^5. If u = c P for some real c > 0 and P = Q, then u = c Q for some real c > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Pm.scale : Let u, P, Q be vectors of R^5 and a > 0 a real number. If u = c P for some real c > 0 and Q = a P, then u = c' Q for some real c' > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

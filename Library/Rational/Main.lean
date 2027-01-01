@@ -10,8 +10,6 @@ public import Library.Rational.SmallNumbers
 public import Library.Rational.LargeNumbers
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Rational.Main

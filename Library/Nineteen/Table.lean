@@ -8,12 +8,10 @@ public import Library.TwentyOne.Model
 public import Library.Hub.NMain
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Table: the table R19 (19 vertices, 26 facets), its signs, four consecutive vertices of a 2-face, five independent vertices, scaling and linear change.
-SOURCE: a longer proof in words that is not in this repository, the table. Same steps as Library.Twenty.Table and Library.Twenty.Shift.
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), the table. Same steps as Library.Twenty.Table and Library.Twenty.Shift.
 HAND PROOF. `quad`: the forms f, g contain a, b, c, d, so these four lie in a space of dimension 3 and d = p a - q b + r c. The forms of facets on ab, bc, cd
 give p, q, r > 0. `indep5`: the forms 12, 13, 15, 14, 0 are triangular on the vertices 0, 10, 8, 7, 16.
 FIDELITY. Statements on one configuration of vectors in R^5 with the table R19: h_f(x_v) >= 0, and = 0 exactly when v is in the facet f.

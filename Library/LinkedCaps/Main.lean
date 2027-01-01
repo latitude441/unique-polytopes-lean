@@ -13,8 +13,6 @@ public import Library.LinkedCaps.Kernel
 public import Library.LinkedCaps.Points
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -49,27 +47,27 @@ A family of vectors x_i of a real space E is a HOMOGENEOUS POLYTOPE if the x_i s
 
 === STATEMENTS
 * unique : Let n >= 42, let 5 be a unit in Z/n, let z be a good list of places of optional caps (names in any type K, no finiteness is needed here), let E be a real vector space of dimension 5, and let x be a family of vectors of E (one for each vertex name) and F a family of linear forms on E (one for each cell) that realize the incidences of the model at the valid cells. Then there are a linear bijection g from R^5 to E and real numbers c_a such that for each vertex name a: c_a > 0 and x_a = c_a g(vx_a).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hpu : Let n >= 42, let 5 be a unit in Z/n and let z be good. Then the family vx of vectors of R^5 is homogeneously unique: for each real space E' with dim E' = 5 and each family x' in E' such that each linear form on R^5 that is >= 0 on vx has a linear form on E' that is >= 0 on x' with the same zero set, there are a linear bijection g and numbers k_i > 0 with x'_i = k_i g(vx_i). Only this one direction of the face correspondence is a hypothesis.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * card_Vx : For n nonzero (as a standing instance) and a finite set K of names, the number of vertex names is 8n + |K|.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * points : Let n >= 42, let 5 be a unit in Z/n, K finite, and z good. Then the family of points in R^4 (the points (v_t,0), (0,v_r) and the caps) lists without repetition the vertices of a 4-dimensional polytope, and this polytope is projectively unique in the labelled form: each bijection of its vertices onto the vertices of a polytope in R^4 that carries faces to faces in both directions is induced by a projective map, that is, by an invertible linear map of R x R^4 that carries (1, v_i) to a positive multiple of (1, w_i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * unit5 : For each natural number n that is coprime to 5, the element 5 of Z/n is a unit.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * good_of_allowed : Let T be a finite set of cells of Z/n x Z/n such that each (t,r) in T has t - 5r = q in Z/n for some odd natural number q with 37 <= q and q+11 <= n. Then the inclusion of T, as a list of places with the names T, is good.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * theorem1 : Let n >= 42 be coprime to 5 and let T be a finite allowed set of cells. Then the family P(T) of points of R^4 is the list of the vertices of a 4-polytope, this polytope is projectively unique in the labelled form, and the number of vertex names is 8n + |T|.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * theorem1_hull : Let n >= 42 be coprime to 5 and let T be a finite allowed set of cells. Then the affine span of the convex hull of the points P(T) is R^4, the set of the extreme points of this hull is the set of the points P(T), this set has exactly 8n + |T| elements, and the hull is projectively unique in the sense that any two polytopes in finite-dimensional normed spaces whose face lattices (exposed faces, ordered by inclusion) are isomorphic to that of the hull are projectively equivalent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pick : For each natural N >= 384 there are natural numbers n and k with n >= 48, n coprime to 5, k <= n floor((n-46)/2), and N = 8n + k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * homog_all : For all natural r and all natural N >= 384 there are a finite index set of N + r elements, a real vector space E of dimension 4 + r + 1, and a family x of vectors of E with this index set that is a homogeneous polytope and is homogeneously unique.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * every_number_all_dim : For each natural d >= 4 and each natural N >= 384 + (d-4) there is a family v of N points in R^d that lists without repetition the vertices of a d-dimensional polytope, and this polytope is projectively unique in the labelled form.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

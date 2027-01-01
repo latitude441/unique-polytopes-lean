@@ -8,8 +8,6 @@ public import Library.LinearBound.Count
 public import Library.FlagInequality.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Linear inequalities for the flag numbers of a projectively unique polytope

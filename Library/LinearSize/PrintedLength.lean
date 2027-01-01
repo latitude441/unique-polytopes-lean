@@ -9,8 +9,6 @@ public import Library.LinearSize.Programs
 public import Library.LocalSystems.PolytopeOfZero
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # The printed construction for a system of equations with one solution
 

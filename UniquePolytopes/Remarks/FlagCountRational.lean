@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.Remarks.FlagCountExact
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The polytopes P(a,b) are rational, and each integer occurs for a rational polytope
@@ -165,4 +163,3 @@ theorem every_integer_rational (z : ℤ) : ∃ (ι : Type) (_ : Fintype ι) (v :
 
 end UniquePolytopes.Strength
 
-#print axioms UniquePolytopes.Strength.every_integer_rational

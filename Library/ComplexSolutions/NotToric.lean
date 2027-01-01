@@ -8,8 +8,6 @@ public import Library.ComplexSolutions.SlackIdeal
 public import Library.ComplexSolutions.ToricIdeals
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -37,9 +35,9 @@ slack_not_toric. The polytope P = P(t, t) is projectively unique and is not a py
 
 === STATEMENTS
 * flag_of_toric : Let v be a finite family of points of R^4 with IsPolytope v (convex position, affine span R^4) that is projectively unique and is not a pyramid (no facet contains all vertices but one), and whose slack ideal over C is toric, that is, the kernel of a map x_j -> t^(A_j) with A_j in Z^n into the Laurent polynomial ring over C in n variables, for some n. Then 4 (f_0 + f_3) <= f_03 + 24, where f_0 is the number of the vertices, f_3 the number of the facets and f_03 the number of the pairs of a facet and a vertex on it.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * slack_not_toric : For every natural number t >= 193 and every family P of points of R^4 that is a polytope P(t, t) in the sense of IsPab t t P, the slack ideal of P over C is not toric. IsPab says: there is a linear isomorphism from the 5-dimensional function space onto R x R^4 whose first coordinate is the linear function H of the construction and which maps the function of each vertex name y to H(y) times (1, P_y).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # A projectively unique polytope with a toric slack ideal has a graphic slack ideal; so the slack ideals of P(t,t) are not toric
@@ -307,6 +305,3 @@ theorem slack_not_toric (t : ℕ) (ht : 193 ≤ t) (P : NmP t t → Fin 4 → �
 
 end PL.F2
 
-#print axioms PL.F2.near_matrix
-#print axioms PL.F2.graph_of_toric
-#print axioms PL.F2.slack_not_toric

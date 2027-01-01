@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -32,11 +30,11 @@ The point (x,a) solves them. Let (x',a') be a solution with h(x',a') not 0. By (
 
 === STATEMENTS
 * le_height_point : Let K be a field, X a finite set and p in K^X. Then |X| is at most the height of the ideal of all polynomials over K in the variables of X that are 0 at p.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eval_val : Let x_i in C^r for i in P and a_F in C^r for F in Q. For all F in Q and i in P, the polynomial sum over k of X_(F,k)*X_(i,k) in the coordinate variables of all points and all forms has at the point given by (x,a) the value a_F.x_i, the sum over k of (a_F)_k*(x_i)_k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * count : Let P and Q be finite sets, r a natural number, x_i in C^r for i in P and a_F in C^r for F in Q. Suppose that the x_i span C^r, and that the graph with the vertex set P + Q (disjoint union), in which i and F are joined exactly if a_F.x_i is not 0, is connected (so it is not empty). Let h be a complex polynomial in the coordinates of all points and forms with h(x,a) not 0. Suppose that for all x', a' with (a'_F.x'_i = 0 whenever a_F.x_i = 0) and h(x',a') not 0, there are a linear automorphism g of C^r, numbers c_i not 0 with x'_i = c_i*g(x_i) for all i, and numbers d_F not 0 with a'_F.g(y) = d_F*(a_F.y) for all F and all y. Then r*(|P| + |Q|) + 1 <= I + r^2 + (|P| + |Q|), where I is the number of the pairs (F,i) with a_F.x_i = 0. The products are bilinear, without complex conjugation.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open MvPolynomial Module
@@ -301,6 +299,3 @@ end inc
 
 end PT4FlagC
 
-#print axioms PT4FlagC.le_height_point
-#print axioms PT4FlagC.card_le_of_isolated
-#print axioms PT4FlagC.count

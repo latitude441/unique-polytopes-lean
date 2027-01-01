@@ -8,12 +8,10 @@ public import Library.Nineteen.Table
 public import Library.Nineteen.FixedPoint
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Existence: the type R19 (19 vertices, 26 facets) is the table of a configuration of real vectors. Written by a script.
-SOURCE: a longer proof in words that is not in this repository, "Existence". The source finds a real algebraic zero of (1)-(9) near printed decimals; here all incidences are taken as one square
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), "Existence". The source finds a real algebraic zero of (1)-(9) near printed decimals; here all incidences are taken as one square
 system of 77 bilinear equations in 77 unknown coordinates (points and facet forms in the standard frame).
 HAND PROOF. XX / 2^76 is a rational point near the zero, MM / 2^20 a rational matrix near the inverse of the derivative. `Fx.zero_exists` gives a real zero at distance at most
 |row of MM| 2^-60 / 2^20 in each coordinate. Each of the 156 incident products is identically 0 or one of the 77 equations; each of the 338 other products is positive near XX / 2^76

@@ -7,8 +7,6 @@ module
 public import UniquePolytopes.ShortProofs.Slack
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Projectively unique 4-polytopes with more than 32 vertices
@@ -61,5 +59,3 @@ theorem infinitely_many_not_toric :
 
 end UniquePolytopes.Remarks
 
-#print axioms UniquePolytopes.Remarks.slack_not_toric_of_many
-#print axioms UniquePolytopes.Remarks.infinitely_many_not_toric

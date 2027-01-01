@@ -8,8 +8,6 @@ public import Library.LinkedCaps.Defs
 public import Library.Caps.Levels
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -31,7 +29,7 @@ Step 5. By the lemma on regular polygons (polygon), functions L(V_i) with these 
 
 === STATEMENTS
 * levels : Let n >= 10, let E be a real vector space of dimension 5, V_i and U_j vectors of E (i, j in Z/n), F_(t,r) linear forms on E (t, r in Z/n) and "valid" a relation on the cells (t, r). Suppose: the side condition holds for V, and it holds for U with the columns and rows exchanged. (The side condition for V: at each valid cell F_(t,r)(V_i) >= 0 with the value 0 exactly if t is i or i + 1, and F_(t,r)(U_j) >= 0 with the value 0 exactly if r is j or j + 1; for each j there is an i' such that there are two domino caps with the centres (i', j) and (i' + 3, j); for each i there is a domino cap and a plus cap with a centre in the column i. A cap with the centre (i, j) is a vector W such that its six cells are valid, F_(t,r)(W) >= 0 at all valid cells, and the value is 0 exactly at the six cells: (i-1, j), (i+2, j), (i, j+1), (i, j-1), (i+1, j+1), (i+1, j-1) for a domino cap and (i-2, j), (i+2, j), (i-1, j+1), (i-1, j-1), (i+1, j+1), (i+1, j-1) for a plus cap.) Suppose also: for all j, k the vector U_k is a linear combination of U_(j-1), U_j, U_(j+1), and for all i, k the vector V_k is a linear combination of V_(i-1), V_i, V_(i+1); o is a vector in the span of all V_i and in the span of all U_j, with F_(t,r)(o) > 0 at all valid cells; each vector of E is a sum of a vector in the span of the V_i and a vector in the span of the U_j. Then for each i in Z/n there is s > 0 such that F_(t,r)(V_i) = F_(t,r)(o) s A(t - i) for all valid cells (t, r), where A(k) = cos(pi/n) - cos(2 pi k/n - pi/n).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Linked caps: levels

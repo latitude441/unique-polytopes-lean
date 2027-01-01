@@ -11,8 +11,6 @@ public import Library.CapsAllDims.Pack
 public import Library.CapsAllDims.Link
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -35,7 +33,7 @@ In the step (2) the condition (D + 1)! < n of CoreP is the condition (2 k + 2)! 
 
 === STATEMENTS
 * core_odd : For every natural number m >= 1, put k = m + 1. Then CoreP(k, 2 k + 1, 9 m + 1, 4, 3 k + 2, Cr(2, k, 2 k + 1), 2 k + 1) holds. In full: for every prime n with n >= 200 and (2 k + 2)! < n, and all natural numbers q, M, S, K with q >= 1, 6300 k^2 q <= n, Cr(2, k, 2 k + 1) S <= (2 q + 1)^((2 k + 1) k), M + 2 <= (n / 16 / (300 k q))^k (divisions of natural numbers, rounded down) and K ((9 m + 1) n + 4 + M S)^(3 k + 2) <= S^M, there are K families v_0, ..., v_(K-1), each with (9 m + 1) n + 4 + M points in R^(2 k + 1), such that each v_t is a polytope (convex position, full affine span) and projectively unique, and v_t, v_t' are not combinatorially equivalent for t not equal to t'. Here Cr(2, k, D) = (((5 ((2 + 2 k)!)^2)^k)^k)^D. Only the dimensions 2 k + 1 >= 5 occur.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -50,4 +48,3 @@ theorem core_odd (m : ℕ) (hm : 1 ≤ m) : CoreP (m + 1) (2 * (m + 1) + 1) (9 *
 
 end PT4.Dim
 
-#print axioms PT4.Dim.core_odd

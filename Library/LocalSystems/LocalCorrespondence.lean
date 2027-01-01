@@ -9,8 +9,6 @@ public import Library.LocalSystems.FourVerticesSystem
 public import Library.LocalStructure.Lifts
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # A-realizations of P(C) and families of points
 

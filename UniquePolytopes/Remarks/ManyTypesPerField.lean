@@ -8,8 +8,6 @@ public import UniquePolytopes.Remarks.DegreeGrowth
 public import UniquePolytopes.ShortProofs.Count
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Many types over each real number field
@@ -509,4 +507,3 @@ theorem field_count (K : Subfield ℝ) (hK : FiniteDimensional ℚ K) : ∃ c : 
 
 end UniquePolytopes.Strength
 
-#print axioms UniquePolytopes.Strength.field_count

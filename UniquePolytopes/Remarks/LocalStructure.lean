@@ -8,8 +8,6 @@ public import UniquePolytopes.Remarks.FlexOrder
 public import Library.LocalSystems.PolytopeOfZero
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Local structure near a realization
 

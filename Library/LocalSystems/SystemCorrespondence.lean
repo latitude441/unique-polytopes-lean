@@ -9,8 +9,6 @@ public import Library.LocalSystems.PrintedCaps
 public import Library.LocalSystems.PointsOfClass
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # The proposition on families of points, for the printed set C₀
 

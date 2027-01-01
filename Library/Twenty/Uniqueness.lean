@@ -8,12 +8,10 @@ public import Library.Twenty.Coefficients
 public import Library.Twenty.Ratios
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Library.Twenty.Uniqueness: the standard form of a configuration with the table R20, and the linear map between two standard forms.
-SOURCE: a longer proof in words that is not in this repository, construction (1) and the last section.
+SOURCE: an unpublished longer proof in words (not part of this repository; the Lean proof does not depend on it), construction (1) and the last section.
 HAND PROOF. By `nf`, `sc1`, `sc2` and `scal` every configuration with the table R20 has, up to positive factors, the vectors
 B = -J + 4 C_- + 4 C, A = B + (U - 4 C)/2, D = A + (7/2)(4 C_* - U), V = D_+ + D_- - 6 U, with U + J = C + C_+ + C_* + C_- and J, C, U, C_+, C_- independent (`Std`).
 The linear map between two such frames maps all 20 vectors up to positive factors (`fin20`).

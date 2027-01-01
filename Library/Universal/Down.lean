@@ -8,8 +8,6 @@ public import Library.Classes.Model
 public import Library.NumberFields.Down
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,7 +34,7 @@ Notes on the statements. PU6.IsProjIso is the definition. `down0`: for every wea
 
 === STATEMENTS
 * down0 : Let N1, M1 be natural numbers, X a finite set of real numbers and C a family of caps (over any index set) with the conditions Sys0: each x in X satisfies 0 < x < N1 and is not an integer; each cap has la, mu, rho > 0; each cap is positive at all real (x,z) with x >= N1 or z >= M1; each cap is negative at some cell; where a cap is negative at a cell, each other cap is positive; each function e_0 + e_1 x + e_2 x^2 + e_3 z + e_4 z^2 that is 0 at all cells where a cap is 0 is a multiple of this cap. Let w be a family of points of R^4 and sigma a bijection from the vertices of the polytope pol of the system to the index set of w such that a projective map (a linear bijection g of R x R^4 with g(1, pol_v) = k_v (1, w_(sigma v)), k_v > 0) carries pol to w. If L is a subfield of R that contains all coordinates of all points of w, then every x in X is in L.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cov0, ratio0, down_c : Words. The capped free sum of two polygons: the columns are the sides of a convex polygon whose vertices are the points (x, x^2) for the numbers x of a finite list; the rows are the sides of a second polygon, over integers; a cap is one more point, given by an elliptic function F(x,z) = la x^2 + mu z^2 + (linear terms); a cell (x, z) is a hole of the cap if F(x,z) < 0 and a rim cell if F(x,z) = 0; a valid cell is no hole of any cap. A weak system is such data with the conditions that make the sum a polytope; nothing is asked on rigidity.
 -/
 

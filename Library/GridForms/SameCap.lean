@@ -7,8 +7,6 @@ module
 public import Library.LinkedCaps.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -26,11 +24,11 @@ lemma_3_2. Give each cell (t, r) the class t - 5r modulo n. A hole cell of a cap
 
 === STATEMENTS
 * phi_neg_iff : Let n >= 7, k one of the five kinds of caps, c a cell and s a cell. Then phi_s is negative at the point of the cap of kind k at c if and only if s is in the listed hole of this cap.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * capSet_iff : For a finite set S of cells (no condition on S) and a point w of R^4: w is in CapSet S if and only if w is the point of some cap name, that is, of a pair (one of the six fixed families, row) or of an element of S.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_3_2 : Let n >= 42 be prime to 5 (the last condition is not used), S an Allowed finite set of cells, w and w' points of CapSet S, and s, s' cells that are equal or adjacent (one coordinate is equal and the other differs by 1 or -1 modulo n). If phi_s(w) < 0 and phi_s'(w') < 0, then w = w'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

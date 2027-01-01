@@ -8,8 +8,6 @@ public import Library.CapsAllDims.Defs
 public import Library.Caps.Kernel
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -39,17 +37,17 @@ link_caps. Take b(c) as above. Let c and c' be different, so c_l and c'_l are di
 
 === STATEMENTS
 * levels : For n >= 64, with theta = 2 pi/n and V(j) = 1 - cos(j theta): 0 < V(1), V(1) < V(2), V(2) < 1, sin(theta) is not 0 and sin(2 theta) is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * near : For a nonzero natural number n and c, t in Z/n: if 1 - (cos(t theta) cos(c theta) + sin(t theta) sin(c theta)) <= V(2), then there is an integer a with |a| <= 2 and t = c + a in Z/n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * val : For a natural number k, a positive natural number n and cells c, t in (Z/n)^k: T_t at the first part x_c of the linking cap b(c) is V(2)^(-1) (S(c,t) - V(2)), where S(c,t) is the sum over the k places of 1 - cos of the angle between c_l and t_l. No other bound on n is assumed; the inverse of 0 counts as 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * line : Let n be not 0, j an integer with V(j) not 0 and sin(j theta) not 0, c a cell in (Z/n)^k, and x = (y,h) in (R^2)^k x R. If T is 0 at x for the cells that arise from c by adding j at one place m, for every m, and also for those that arise by adding -j at one place, then there is a real r with y_m = r (cos(c_m theta), sin(c_m theta)) for every m and h = r (k - V(j)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * TT_ctr : For every natural number k, every positive natural number n and every cell t in (Z/n)^k, T_t at the centre (0,1) is 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * link_caps : Let k >= 1, let n >= 64 be odd and q >= 1. Then there is a function b from the cells (Z/n)^k to ((R^2)^k x R) x R such that for every cell c: b(c) = (x_c, e_c) is a cap in the box (InBxO) with centre c and scale q, that is, T_c(x_c) = -1, 2 (height of x_c) + e_c > 0, e_c > 0, each signed cell (t,+-) with form <= 0 at b(c) has t in the box |t_i - c_i| < 150 k q, and each vector at which all signed forms vanish that vanish at b(c) is a multiple of b(c); each x with T_t(x) = 0 for all t with T_(t,+)(b(c)) = 0 is a multiple of x_c; each x with T_t(x) = 0 for all t with T_(t,-)(b(c)) = 0 is a multiple of x_c + e_c (0,1). Moreover, for different cells c and c' and real r, s, if r times the plane part of x_c equals s times the plane part of x_c', then r = 0 and s = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -349,4 +347,3 @@ end
 
 end PT4.Dim
 
-#print axioms PT4.Dim.link_caps

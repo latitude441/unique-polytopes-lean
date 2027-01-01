@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Section 1, "Realizations over number fields": the three real roots of `x³ - 4x - 1`.
@@ -145,4 +143,3 @@ theorem three_fields : ∃ a : Fin 3 → ℝ, Function.Injective a ∧ {x : ℝ 
     · exact (field_ne h2 h3 h1 hb0 hc0 ha0).symm
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.three_fields

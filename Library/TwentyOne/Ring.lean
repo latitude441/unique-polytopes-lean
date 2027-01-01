@@ -8,8 +8,6 @@ public meta import Lean.Elab.Term
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -33,19 +31,19 @@ ev_eqb. If eqb p q is true, then p + (-1) q has only the coefficients 0. So 0 = 
 
 === STATEMENTS
 * ev_add : For every sequence r of real numbers and all p, q in H: ev r (add p q) = ev r p + ev r q.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ev_smul : For every integer k, every sequence r of real numbers and every p in H: ev r (smul k p) = k ev r p.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ev_mul : For every sequence r of real numbers and all p, q in H: ev r (mul p q) = (ev r p)(ev r q).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ev_isZ : For every sequence r of real numbers and every p in H: if isZ p is true (all integer constants in p are 0), then ev r p = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ev_comb : For every sequence r of real numbers and every list of pairs (p_i, q_i) of elements of H: ev r (comb of the list) is the sum of the products (ev r p_i)(ev r q_i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ev_prod : For every sequence r of real numbers and every list of elements p_i of H: ev r (prod of the list) is the product of the values ev r p_i, and 1 for the empty list.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ev_eqb : For all p, q in H: if eqb p q is true, then ev r p = ev r q for every sequence r of real numbers. (The converse is not stated.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! An extract: this file holds only the declarations that the theorems of `UniquePolytopes/` use. -/

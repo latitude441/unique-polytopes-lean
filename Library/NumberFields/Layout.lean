@@ -7,8 +7,6 @@ module
 public import Library.NumberFields.Separation
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -45,75 +43,75 @@ layout: the fields of Layout are the statements above. The remaining fields are:
 
 === STATEMENTS
 * cell : If X is Good and t < nn (= N1 + |X| + 101), then with y the code of the value of column t: either t < N1 + |X| and y < 2 N1, or t >= N1 + |X| and y = 2(t - |X|).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c0_signs : If X is Good, c is an allowed host name, t < nn and r is a natural number: the value of the host cap c at (column t, r) < 0 implies that (t, code of column t, r) is in the list Hol of c, and the value <= 0 implies that it is in the list Non of c. The converses are not stated.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c1_box : Under ArithSys, if C_i(column t, r) <= 0 then the value of column t is < N1 and r < M1 (t and r any natural numbers).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cols_small : If X is Good, t < nn and column t is <= N1, then column t is a number of X or an integer from 0 to N1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * disj : Under ArithSys, for caps c, c' of the large grid (of either kind), t < nn and any natural number r: if c < 0 and c' <= 0 at (column t, r), then c = c'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * vt : For t < nn the representative of the class of t modulo nn is t.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * vr : For r < mm (= M1 + 101) the representative of the class of r modulo mm is r.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cast_ne : For a, b < n with a not equal to b, the classes of a and b modulo n are different.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * apart : For natural numbers a, b with a + 1 < n and b + 1 < n, and a not b, a not b + 1, b not a + 1: the classes of a and b modulo n are different and neither is the other plus 1 (Apart).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pred_cast : For natural numbers n and a >= 1: the class of a minus 1 is the class of a - 1 modulo n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * succ_cast : For natural numbers n and a: the class of a plus 1 is the class of a + 1 modulo n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rimN : For t < nn, r < mm and a cap c: the cell of the classes of t and r is in the rim of c if and only if the value of c at (column t, r) is 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rim_ok : Under ArithSys each cell (t,r) in the rim of a cap c is ok: all caps have values >= 0 there.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ok_free : Under ArithSys, for t < nn, r < mm with N1 + |X| <= t or M1 <= r: if (t, code of column t, r) is in the list Hol of no host name (allowed or not), then the cell (t,r) is ok.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col_int : If X is Good and N1 <= a <= N1 + 100, then the value of column a + |X| is a.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * free_col : If X is Good and q <= 100, then N1 + q + |X| < nn and the code of the value of this column is 2(N1 + q).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * free1 : For 96 <= q <= 98 and z < M1 or z > M1 + 34, the triple (N1 + q + k, 2(N1 + q), z) is in the list Non of no host name c (allowed or not).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * free2 : For M1 <= z <= M1 + 36 with z even and q in {0,3,4}, or z odd and q in {0,1,2}, the triple (N1 + q + k, 2(N1 + q), z) is in the list Hol of no host name.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * free3 : If t, y satisfy the condition Cl of the statement cell, t < N1 + k or t > N1 + k + 34, and z is M1 + 35, M1 + 36 or M1 + 100, then (t, y, z) is in the list Hol of no host name.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * free4 : If t, y satisfy Cl, N1 + k <= t <= N1 + k + 34, and t is even with q in {0,3,4} or t is odd with q in {0,1,2}, then (t, y, M1 + 60 + q) is in the list Hol of no host name.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pick3 : If P holds at three pairwise different elements u, v, w, then for all a, b some t with P(t) is different from a and from b.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ok1' : Under ArithSys, for 96 <= q <= 98, z < mm and z < M1 or z > M1 + 34, the cell of column number N1 + q + |X| and row z is ok.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ok2' : Under ArithSys, for M1 <= z <= M1 + 36 with z even and q in {0,3,4}, or z odd and q in {0,1,2}, the cell of column number N1 + q + |X| and row z is ok.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * row_free : Under ArithSys, for each row r modulo mm and all columns a, b there is a column t different from a and b such that the cell (t,r) is ok.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * col_free : Under ArithSys, for each column t modulo nn and all rows a, b there is a row r different from a and b such that the cell (t,r) is ok.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * connected : Under ArithSys the ok cells connect the grid (Conn): functions a on the columns and b on the rows with values in the three signs -1, 0, 1 and with a_t = b_r at each ok cell are constant with one common value.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * off : Under ArithSys for each cap c there is an ok cell that is not in the rim of c.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dom_row : Under ArithSys, if the host name "row domino of row z with number s" (s = 0, 1, 2) is allowed (1 <= z <= M1 + 99), then this cap is a domino (Dom) in row z at column number i = PR(z) + 1 + 4s + 2(z mod 2) + |X|: the four cells (i, z-1), (i+1, z-1), (i, z+1), (i+1, z+1) are ok and in its rim, and one more cell of row z is.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dom_col : Under ArithSys, if the host name "column domino of column t with number s" (s = 0, 1, 2) is allowed (1 <= t <= N1 + |X| + 99), then this cap is a domino in column t at row PC(t) + 1 + 4s + 2(t mod 2), with the roles of rows and columns exchanged.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * middle : For n >= 1 and a class r modulo n with r not n-1 and r not (n-1)+1, the representative of r is >= 1 and <= n - 2.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * three_row : Under ArithSys, for a row r with representative from 1 to M1 + 99 there are three domino caps in row r whose places are pairwise Apart (Three).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * three_col : Under ArithSys, for a column t with representative from 1 to N1 + |X| + 99 there are three domino caps in column t whose places are pairwise Apart.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * kerG : Let w(x,z) = la (x-c)^2 + mu (z-d)^2 - rho with mu not 0, e in R^5, x1 not x2, z3 not z4, x1 + x2 = 2c, z3 + z4 = 2d, (x1-c)^2 not (x3-c)^2, w(x1,z1) = 0 and w(x3,z3) = 0. If e_0 + e_1 x + e_2 x^2 + e_3 z + e_4 z^2 is 0 at (x1,z1), (x2,z1), (x3,z3) and (x3,z4), then e is a real multiple of the coefficient vector of w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * kernel : Under ArithSys, for a cap c and e in R^5: if the form of each rim cell of c is 0 at e (that is, e_0 + e_1 x + e_2 x^2 + e_3 z + e_4 z^2 is 0 at all rim cells of c), then e is a real multiple of the coefficient vector of c.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * layout : Under ArithSys the structure Layout holds for N1, M1, X, C: the columns are strictly increasing; their values are exactly X and the integers 0..N1+100; rim cells are ok; each cap has an ok cell not in its rim; each row (column) has an ok cell off any two given columns (rows); for some j0 all rows except possibly j0, j0+1, j0+2 have three pairwise apart dominoes, and the same for the columns; the ok cells connect the grid; a vector killed by the forms of the rim cells of a cap is a multiple of the cap; a cell with column value in X or an integer from 0 to N1, row <= M1 and all C_i >= 0 is ok; for each integer 1 <= i <= N1 + 98 there are an integer j with 1 <= j <= M1 + 99 and a cap with the six rim points of the domino pattern at (i, j) (for the rows: for each integer 1 <= j <= M1 + 98 an integer i with 1 <= i <= N1 + 99, and the pattern with the coordinates exchanged); for 2 <= i <= N1 + 98 (rows: 2 <= j <= M1 + 98) the same, with the same ranges of the other integer, for the six rim points of the pattern X; and there are caps with the ten rim points of the large patterns L1 at (N1+40, M1+45), L2 at (N1+48, M1+45) and L3 at (N1+47, M1+56).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Number fields: layout

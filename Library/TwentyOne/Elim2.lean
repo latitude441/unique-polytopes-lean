@@ -7,8 +7,6 @@ module
 public import Library.TwentyOne.ElimData
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -26,31 +24,31 @@ The theorems c6 to c18. Each one says that a given certificate is correct, for k
 
 === STATEMENTS
 * c6 : The certificate C6 for the polynomial Q_112 of the given list is correct: with D = 62539776000 and the integer polynomials c_j of the file, D (Y - u + 1) x (x - 1) (x - P + u) Q_112 = sum of c_j Q_j as polynomials with integer coefficients, where all indices j that occur are less than 112. (The Lean statement says that the check of the list C6, which has this one member, against the lists F and Q from the index 112 on returns the value true. The check compares the two sides as polynomials.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c7 : The certificate C7 for the polynomial Q_113 of the given list is correct: with D = 375238656000 and the integer polynomials c_j of the file, D (Y - u + 1) x (x - 1) (x - P + u) Q_113 = sum of c_j Q_j as polynomials with integer coefficients, where all indices j that occur are less than 113. (The Lean statement says that the check of the list C7, which has this one member, against the lists F and Q from the index 113 on returns the value true. The check compares the two sides as polynomials.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c8 : The certificate C8 for the polynomial Q_114 of the given list is correct: with D = 103514112000 and the integer polynomials c_j of the file, D (Y - u + 1) x (x - 1) (x - P + u) Q_114 = sum of c_j Q_j as polynomials with integer coefficients, where all indices j that occur are less than 114. (The Lean statement says that the check of the list C8, which has this one member, against the lists F and Q from the index 114 on returns the value true. The check compares the two sides as polynomials.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c9 : The certificate C9 for the polynomial Q_115 of the given list is correct: with D = 750477312000 and the integer polynomials c_j of the file, D (Y - u + 1) x (x - 1) (x - P + u) Q_115 = sum of c_j Q_j as polynomials with integer coefficients, where all indices j that occur are less than 115. (The Lean statement says that the check of the list C9, which has this one member, against the lists F and Q from the index 115 on returns the value true. The check compares the two sides as polynomials.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c10 : The certificate C10 for the polynomial Q_116 of the given list is correct: with D = 3001909248000 and the integer polynomials c_j of the file, D (Y - u + 1) x (x - 1) (x - P + u) Q_116 = sum of c_j Q_j as polynomials with integer coefficients, where all indices j that occur are less than 116. (The Lean statement says that the check of the list C10, which has this one member, against the lists F and Q from the index 116 on returns the value true. The check compares the two sides as polynomials.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c11 : The certificate C11 for the polynomial Q_117 of the given list is correct: with D = 75047731200 and the integer polynomials c_j of the file, D (Y - u + 1) x (x - 1) (x - P + u) Q_117 = sum of c_j Q_j as polynomials with integer coefficients, where all indices j that occur are less than 117. (The Lean statement says that the check of the list C11, which has this one member, against the lists F and Q from the index 117 on returns the value true. The check compares the two sides as polynomials.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c12 : The certificate C12 for the polynomial Q_118 of the given list is correct: with D = 1500954624000 and the integer polynomials c_j of the file, D (Y - u + 1) x (x - 1) (x - P + u) Q_118 = sum of c_j Q_j as polynomials with integer coefficients, where all indices j that occur are less than 118. (The Lean statement says that the check of the list C12, which has this one member, against the lists F and Q from the index 118 on returns the value true. The check compares the two sides as polynomials.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c13 : The certificate C13 for the polynomial Q_119 of the given list is correct: with D = 1000636416000 and the integer polynomials c_j of the file, D (Y - u + 1) x (x - 1) (x - P + u) Q_119 = sum of c_j Q_j as polynomials with integer coefficients, where all indices j that occur are less than 119. (The Lean statement says that the check of the list C13, which has this one member, against the lists F and Q from the index 119 on returns the value true. The check compares the two sides as polynomials.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c14 : The certificate C14 for the polynomial Q_120 of the given list is correct: with D = 4810752000 and the integer polynomials c_j of the file, D (Y - u + 1) x (x - 1) (x - P + u) Q_120 = sum of c_j Q_j as polynomials with integer coefficients, where all indices j that occur are less than 120. (The Lean statement says that the check of the list C14, which has this one member, against the lists F and Q from the index 120 on returns the value true. The check compares the two sides as polynomials.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c15 : The certificate C15 for the polynomial Q_121 of the given list is correct: with D = 34504704000 and the integer polynomials c_j of the file, D (Y - u + 1) x (x - 1) (x - P + u) Q_121 = sum of c_j Q_j as polynomials with integer coefficients, where all indices j that occur are less than 121. (The Lean statement says that the check of the list C15, which has this one member, against the lists F and Q from the index 121 on returns the value true. The check compares the two sides as polynomials.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c16 : The certificate C16 for the polynomial Q_122 of the given list is correct: with D = 3001909248000 and the integer polynomials c_j of the file, D (Y - u + 1) x (x - 1) (x - P + u) Q_122 = sum of c_j Q_j as polynomials with integer coefficients, where all indices j that occur are less than 122. (The Lean statement says that the check of the list C16, which has this one member, against the lists F and Q from the index 122 on returns the value true. The check compares the two sides as polynomials.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c17 : The certificate C17 for the polynomial Q_123 of the given list is correct: with D = 30019092480 and the integer polynomials c_j of the file, D (Y - u + 1) x (x - 1) (x - P + u) Q_123 = sum of c_j Q_j as polynomials with integer coefficients, where all indices j that occur are less than 123. (The Lean statement says that the check of the list C17, which has this one member, against the lists F and Q from the index 123 on returns the value true. The check compares the two sides as polynomials.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c18 : The certificate C18 for the polynomial Q_124 of the given list is correct: with D = 750477312000 and the integer polynomials c_j of the file, D (Y - u + 1) x (x - 1) (x - P + u) Q_124 = sum of c_j Q_j as polynomials with integer coefficients, where all indices j that occur are less than 124. (The Lean statement says that the check of the list C18, which has this one member, against the lists F and Q from the index 124 on returns the value true. The check compares the two sides as polynomials.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4
@@ -58,6 +56,7 @@ namespace T21
 open H
 namespace El
 set_option maxRecDepth 1000000
+-- No time limit in this file: the kernel evaluates long certificates of polynomial identities.
 set_option maxHeartbeats 0
 def C6 : List Cert := [(62539776000, [9, 5, 11, 8], [(0, H% ". . . . -1026492739024478 . -6017326191683734 8620769276252002 . . 3391343953208896 -1549876272351482 -515436757270188 . . . -6622577916219328 -1158239779966296 -4468485970843898 -316470682058380 . . . . 1919968173357028 \
 -95877301311056 -3845934275040352 -372767661099118 890741811574160"),
@@ -709,4 +708,3 @@ theorem c18 : chkR F Q C18 124 = true := by decide +kernel
 end El
 end T21
 end PT4
-#print axioms PT4.T21.El.c18

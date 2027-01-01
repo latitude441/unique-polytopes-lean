@@ -7,8 +7,6 @@ module
 public import Library.HubSix.Chain
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -34,15 +32,15 @@ TOOLS. Independence: vectors x_v1, x_v2, x_v3 are independent if there are facet
 
 === STATEMENTS
 * Real.hexa : For each realization (x, h) of the table for n and each vector C in R^5: if C.x_s1 = C.x_s2 = C.x_s4 = 0, then C.x_s5 = C.x_s9 = C.x_s10 = 0. There is no condition on n in this statement.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.f0 : Let n >= 6, let (x, h) be a realization of the table that has the frame, and let H be real with x_s0 a positive multiple of (0,0,0,-H,1). Then h_f0 is a positive multiple of (0,1,H,-1,-H).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.step1 : Let n >= 6, let (x, h) be a realization with the frame, and let T, D, H be real with x_Z2 a positive multiple of (1, 1-D, 1+T, 1, 1) and x_s0 a positive multiple of (0,0,0,-H,1). Then x_s4 is a positive multiple of (0,-D,0,-T,1), T = H+D, and D > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.step2 : Let n >= 6 and let (x, h) be a realization with the frame. Then there is a real t such that x_s5 is a positive multiple of (0,-t,1,-t,1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Real.step3 : Let n >= 6, let (x, h) be a realization with the frame, and let T, D, H, E, K, t be real with T = H+D, D > 0, and with x_Z2, x_s0, x_s1, x_s2, x_s4, x_s5 positive multiples of (1,1-D,1+T,1,1), (0,0,0,-H,1), (0,0,0,-E,1), (0,-K,1,0,0), (0,-D,0,-T,1), (0,-t,1,-t,1) in this order. Then E-H > 0, H-K > 0, T-E > 0, K(T-E)-D > 0, and (T-E)(K-t) + D(t-E) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module

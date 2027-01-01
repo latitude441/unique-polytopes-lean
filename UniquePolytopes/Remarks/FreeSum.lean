@@ -7,8 +7,6 @@ module
 public import Library.FinitelyManyFacets.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Section 1, the idea: the facets of the free sum of two arbitrary polygons with a common interior point.
@@ -448,4 +446,3 @@ theorem free_sum_facets_general {n m : ℕ} {A : ZMod n → Fin 4 → ℝ} {B : 
           · exact absurd h hr
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.free_sum_facets_general

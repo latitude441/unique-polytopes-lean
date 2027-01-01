@@ -8,8 +8,6 @@ public import Library.TwentyOne.Ring
 public import Library.Hub.Frame
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,15 +34,15 @@ sgn1. A sign certificate is a list of entries (a, b, k, l): a, b < p with ob_a o
 
 === STATEMENTS
 * ev_dotH : For all real values r of the variables and all vectors v, w of five polynomials: the value of the polynomial dotH(v,w) = sum of v_k*w_k at r is the scalar product in R^5 of the value vectors of v and w at r.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ne0 : Let the state Inv(p,n) hold for X, r and the lists K, N (see above), let i < p, and let v be a vector of five polynomials such that dotH(vc_i, v) = k*(product of the N_j for j in a list l) as polynomials, where k is an integer, not 0, and all j in l are < n. Then the value of v at r is not the zero vector.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * run_sound : Let X be a realization of the table (Geo X), let K, N be the lists of objects and factors, r real numbers, and let the state Inv(p,n) hold. Let L be a list of steps such that the check run(L,p,n) has the value true. Then the state Inv(p + number of the object steps in L, n + number of the factor steps in L) holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * zer_sound : Let X be a realization of the table and let Inv(p,n) hold. Let a, b < p with ob_a on ob_b, let k be an integer, not 0, l a list of numbers < n, and Z a polynomial with dotH(vc_a, vc_b) = k*(product of the N_j, j in l)*Z as polynomials. Then the value of Z at r is 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sgn1 : Let X be a realization of the table and let Inv(p,n) hold. Let L be a list of entries (a, b, k, l), i < n, and s a truth value such that the function sgn on L returns the list with the only member 100 + i and the value s (so L is not empty, p <= 100, all entries pass their check, and N_i is the only scaling or factor that occurs an odd number of times). Then the value of N_i at r is negative if s is true, and positive if s is false.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -400,6 +398,3 @@ end sound
 end T21
 end PT4
 
-#print axioms PT4.T21.run_sound
-#print axioms PT4.T21.zer_sound
-#print axioms PT4.T21.sgn1

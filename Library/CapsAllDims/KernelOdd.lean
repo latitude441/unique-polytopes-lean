@@ -7,8 +7,6 @@ module
 public import Library.CapsAllDims.Kernel
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -32,11 +30,11 @@ hpoly_odd. The forced vectors span S and A gives the last direction, so the fami
 
 === STATEMENTS
 * kernel_odd : Let n >= 55, let 3 be a unit modulo n, m >= 1, and let w be a family of vectors of S x R (S = (R^2)^(m+1) x R), indexed by any type, with AdmO n w. Let a be a label (an apex, a forced vector or a general cap) and y in S x R such that TO_s(y) = 0 for every signed cell s that is valid and has TO_s(go(a)) = 0. Then y = r go(a) for a real number r.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Krn.go_nonneg : Let n >= 7, m >= 1, w any family of vectors of S x R (no condition on it), s = (t, sign) a signed cell whose cell t is in no hole of a pair cap, and a an apex or a forced vector (not a general cap). Then TO_s(go(a)) >= 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hpoly_odd : Let n >= 55, let 3 be a unit modulo n, m >= 1, and let w satisfy AdmO n w. Then the family go(n, w) is a homogeneous polytope (HPoly): it spans S x R; there is a linear form that is positive at all vectors of the family; and for each vector of the family there is a linear form that is 0 at it and positive at all vectors with another label.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module
@@ -198,5 +196,3 @@ end
 
 end PT4.Dim
 
-#print axioms PT4.Dim.kernel_odd
-#print axioms PT4.Dim.hpoly_odd

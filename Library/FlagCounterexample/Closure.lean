@@ -7,8 +7,6 @@ module
 public import Library.FlagCounterexample.Fac
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -47,17 +45,17 @@ Case 3: Z contains no domino cap, and p or q is not a vertex. By ncard_split |Z|
 
 === STATEMENTS
 * ncard_split : Let A, B, C be finite types and Z a subset of the disjoint union of A, B and C. Then the number of elements of Z is the number of its elements from A plus the number of its elements from B plus the number of its elements from C.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * nA_eq : For every natural number a, the number of columns for N1 = 17a+1 and no further columns is 17a + 102.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mB_eq : For every natural number b, the number of rows for M1 = 14b+1 is 14b + 102.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ell_box : For each k in {0, ..., 5} and all real x, z: if Pr_k(x,z) <= 0, then -11 < x < 6 and -11/2 < z < 17/2. Here Pr_k(x,z) = al*x^2 + be*z^2 + p*x + q*z + s with (al,be,p,q,s) = (17,78,201,-612,1444), (19,81,39,-1047,3212), (7,8,-41,30,52), (18,5,84,19,66), (120,289,-240,-1141,12), (40,21,0,-105,-4) for k = 0, ..., 5.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * det_zero : For real A, B, A', B', s with s < 1: if (1-s)*A + s*B = 0 and (1-s)*A' + s*B' = 0, then A*B' = B*A'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * classify : Let a, b be natural numbers and Z a set of vertices of P(a,b) that is a face (the zero set of a valid affine inequality), is not the set of all vertices, and is maximal: every face Z' that contains Z is Z or the set of all vertices. Then one of the following holds. (1) There is a valid cell (t,r) (every cap of the host and every gadget cap is >= 0 at it) such that Z consists of the sides i of the first polygon with t = i or t = i+1 modulo n, the sides j of the second polygon with r = j or r = j+1 modulo m, and the caps that are 0 at (t,r). (2) There is a special point s = (i,j,v), 0 <= i < a, 0 <= j < b, 0 <= v < 7, such that Z consists of the side k(s) of the first polygon, the sides r(s) - 1 and r(s) of the second polygon and the two gadget caps of the copy (i,j) that belong to s. (3) Z has at most 4 elements. The statement is an alternative; it does not say that the sets in (1) and (2) are facets.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module PT4.Red PT4.Arith Topology
@@ -486,4 +484,3 @@ end
 
 end PT4.Acn
 
-#print axioms PT4.Acn.classify

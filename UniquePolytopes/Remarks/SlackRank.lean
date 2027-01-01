@@ -8,8 +8,6 @@ public import UniquePolytopes.Statements
 public import Library.Restrict.Slack
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The 0/1 matrix of a 4-polytope with a toric slack ideal
@@ -28,7 +26,7 @@ at most 5.
 ## Fidelity statement
 
 Printed (Section 1): "If the slack ideal of a 4-polytope is toric, then the matrix with the entry 0 for each incidence of a facet and a vertex and the entry 1 for all other pairs has rank at most five. So its columns, which are different,
-are at most 2^5 = 32 in number, and the polytope has at most 32 vertices." 
+are at most 2^5 = 32 in number, and the polytope has at most 32 vertices."
 
 Lean: `matrix01 v` is this matrix, with real entries; `Fct v` is the type of the facets and `ι` that of the vertices. `slackIdeal` and `IsToric` are the definitions of the numbered Proposition 12.9. `zero_one_matrix` has the two claims: the rank
 is at most five, and different vertices have different columns. The bound 32 is the theorem `ShortProofs.Slack.toric_vertices_le` of the repository. `columns_different` does not need that the ideal is toric.
@@ -136,4 +134,3 @@ theorem zero_one_matrix {v : ι → Fin 4 → ℝ} (hv : IsPolytope v) (hT : IsT
 
 end UniquePolytopes.Text
 
-#print axioms UniquePolytopes.Text.zero_one_matrix

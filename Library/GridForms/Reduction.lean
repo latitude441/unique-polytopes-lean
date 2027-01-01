@@ -8,8 +8,6 @@ public import Library.GridForms.Model
 public import Library.GridForms.Planes
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -34,21 +32,21 @@ Now let y be the vertex v_t. The function G(X(v_t)) is 0 at all open cells of th
 
 === STATEMENTS
 * key0 : For a real number v and a statement p: (p implies v = 0, and not p implies v > 0) if and only if (v >= 0, and v = 0 if and only if p).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * forms8 : Let p be a model for (n, m, x, z, CC) (IsModel, with n, m >= 1), let q be a family of points of R^4, and let sigma be a bijection of the labels that carries faces of p to faces of q in both directions. Then there are linear forms psi(t,r) on R x R^4 such that, for each open cell (t,r) and each name y, psi(t,r)(1, q(sigma(y))) is 0 if y is in Inc8(t,r) and positive if not. (q need not be a polytope here.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cast_succ : Let n, t be natural numbers with t+1 < n. The representative in {0, ..., n-1} of the residue t+1 modulo n is t+1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tabs : Let n, m >= 5, let (G2) and (G3) hold, let X be a family of vectors of R x R^4 with the names of the vertices as labels such that X(y) = a X(y') for a real number a only if y = y', and let psi be facet forms for X (CellForms8). Then the table conditions Tab hold for the v_t, the u_r, the caps and psi, and also with the parts of columns and rows exchanged. Tab says: at an open cell the form is >= 0 at each v_i, and 0 exactly for i = t-1, t; the same for the u_j; the form is 0 at the caps with the cell in the rim; no cap vector is a multiple of a v_i; each row has, for any two columns, an open cell in another column; and for each row j other than 0 and -1 modulo m there are three columns, pairwise not equal and not neighbours, and caps, such that the cells of the columns i, i+1 and the rows j-1, j+1 are open and in the rim of the cap.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * conn_of : Let n, m >= 1 and let (G2) and (G4) hold. If a is a function on the residues modulo n and b a function on the residues modulo m, both with values in {-1, 0, 1}, with a(t) = b(r) for each open cell (t,r), then a and b are constant with one common value.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * names : Let n, m >= 1 be the numbers of the columns and rows, and let q be a polytope in R^4 (affinely spanning, convexly independent) and sigma a bijection from the names of the vertices to its labels. If (1, q(sigma(y))) = a (1, q(sigma(y'))) for a real number a, then y = y'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * prop_8_2_a : Let n, m >= 5, let (G2), (G3) and (G4) hold, let p be a model for (n, m, x, z, CC), q a polytope in R^4 and sigma an isomorphism from the face lattice of p to that of q. Then the span V of the vectors (1, q(sigma(v_t))) and the span U of the vectors (1, q(sigma(u_r))) have the dimension 3, and there are linear forms psi(t,r) on R x R^4, a vector o, linear forms alpha_t on V and beta_r on U such that psi are facet forms for the open cells (CellForms8); o is in V and in U; alpha_t(o) = 1 and beta_r(o) = 1 for all t, r; for each open cell psi(t,r) is alpha_t on V and beta_r on U; the intersection of V and U is the span of o; and V + U is the whole space. (Neither (G1) nor the order of the x_t and z_r is a hypothesis.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * prop_8_2_c : Let n, m >= 5, let x_t (t < n) and z_r (r < m) be strictly increasing, let all members of CC be caps (la, mu, rho > 0), let (G2), (G3), (G4) hold, let p be a model, q a polytope in R^4 and sigma an isomorphism from the face lattice of p to that of q. Let psi be facet forms for the open cells and let o, alpha, beta satisfy the conditions of part (a) (Centre8). Let gamma be an injective affine map from R^2 to the dual space of V whose image is the set of all forms with the value 1 at o, with gamma(x_t, x_t^2) = alpha_t for all t, and let gamma' be such a map for U with gamma'(z_r, z_r^2) = beta_r for all r. Then there is a linear bijection G from R x R^4 to R^5 (the coefficients of 1, x, x^2, z, z^2) such that the function G(y) has at (x_t, z_r) the value psi(t,r)(y) for all y and all open cells; G carries the vector of each v_t and of each u_r in q to a positive multiple of the coefficient vector of the function with the same name; and for each cap w in CC that is rigid and whose rim cells are all open, G carries the vector of w in q to a positive multiple of the coefficient vector of w. (The two hypotheses that gamma and gamma' are injective are not used in the proof.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 open Module PT4.Arith
@@ -435,5 +433,3 @@ end
 
 end PT4.PapForm
 
-#print axioms PT4.PapForm.prop_8_2_a
-#print axioms PT4.PapForm.prop_8_2_c

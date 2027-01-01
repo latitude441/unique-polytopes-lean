@@ -8,8 +8,6 @@ public import UniquePolytopes.Remarks.AcnodeArc
 public import UniquePolytopes.Remarks.FigureFrame
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 Figure 12.3: the arc, and the whole caption in one theorem.
@@ -156,5 +154,3 @@ theorem figure_12_1_caption :
     exact (figure_12_1.2.2.2.2.2 ξ η ζ h h4).2.2.2
 
 end UniquePolytopes.Text
-#print axioms UniquePolytopes.Text.figure_12_1_arc
-#print axioms UniquePolytopes.Text.figure_12_1_caption
