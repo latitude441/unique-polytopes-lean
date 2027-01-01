@@ -57,7 +57,7 @@ If a step fails, the script prints a line that starts with `FAIL:` and stops wit
 
 ## 4. What was run
 
-All runs in this table are of 1 January 2027, on the Lean files, the settings and the `check.sh` that section 5 lists. After them only texts changed: this page, `README.md`, `CITATION.cff`, `formalization.yaml`, and `CORRESPONDENCE.md` and `PROOF-ROUTES.md` in `UniquePolytopes/`. Then `bash check.sh files` was run again, and it passes.
+All runs in this table are of 1 January 2027, on the Lean files, the settings and the `check.sh` that section 5 lists. After them only texts changed: this page, `README.md`, `CITATION.cff`, `formalization.yaml`, and `CORRESPONDENCE.md` and `PROOF-ROUTES.md` in `UniquePolytopes/`. Then `bash check.sh files` was run again, and it passes. Then three files in `Library/TwentyOne/` (`Elim4.lean`, `RunB.lean` and `RunC.lean`) got import lines that only set the order of the build, so that it needs less memory; no statement, definition or proof changed. Section 5 has the value of `Library/` with these lines.
 
 | Command | Result |
 |---|---|
@@ -95,7 +95,7 @@ e057ff56bb7e4cb54ccb234ff1c3da9827f8e5f826a8007aaa101c6353fc3fd0  .gitignore
 fc945954d1867698351298ae76df5c8607b5ccac134a091d918e98b0d3205b1c  CITATION.cff
 18328c77e860d45f770787c166f907c9734ab7fcf04c33b05346297bc8bf1f3e  Challenge.lean
 dc149098545d3c9aa61ff6662ea27f39f9d66f7dfc7f14ddf04a61829db38c00  LICENSE
-eb927301f736e1437f300fb573c26f189f257d9512e27a839ae73a3fc263f9d9  Library/
+987cb90b1bedc6a4ebdfb8498271b2ad57460e11e79e6ebd0527ca8e05283201  Library/
 f8ad7679871fe45bcc2dd0814c7660d8a2610ade3b51e69538bc36c43f8a438c  README.md
 e45910b341f26654ac34b3477cac42b3dc33c449ea8b15e811053b3a3599c01f  Solution.lean
 2a1426596229ea2d5a3fecb6811fac46d1d0a704b3c0514552fc649c8c8ab22f  UniquePolytopes/
