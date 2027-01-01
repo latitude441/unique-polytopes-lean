@@ -9,28 +9,28 @@ public import UniquePolytopes.Remarks.S1_3
 @[expose] public section
 
 /-!
-# Remark 1.3: the comparison from the published lower bound alone
+# Remark 1.3: the comparison with the published lower bound
 
-HAND PROOF. Let `d ≥ 4` and `ε > 0`. By Theorem 1.1 of Padrol, Philippe and Santos there are at least `(N!)^(d-2-δ)` labelled types of `d`-polytopes with `N` vertices, for large `N`. Each type has at most `N!` labellings (`labelled_le`). So there are at least
+HAND PROOF. Let `d ≥ 4` and `ε > 0`. By `published_lower`, the inequality of Theorem 1.1 of Padrol, Philippe and Santos, there are at least `(N!)^(d-2-δ)` labelled types of `d`-polytopes with `N` vertices, for large `N`. Each type has at most `N!` labellings (`labelled_le`). So there are at least
 `(N!)^(d-3-δ)` types without labels. We take `δ = min(ε/2, 1/2)`. For large `N` we have `N! ≥ N^((1-ε/(2d))N)` (`factorial_lower`). So the number of the types is at least `N^((d-3-ε)N)`. For `d = 4` this is `N^((1-ε)N)`.
 By part (b) of the remark (`thm_strong_dim`, which has no hypothesis) there are at least `N^((d(⌊d/2⌋-1)-ε)N)` types of projectively unique `d`-polytopes with `N` vertices. If `d ≥ 4`, then `⌊d/2⌋ - 1 ≥ 1`, so `d(⌊d/2⌋-1) ≥ d > d - 3`.
 
 FIDELITY. Printed: "For d = 4 we compare the bound N^((4-ε)N) of Theorem 1.2 with a published lower bound for the number of all 4-polytopes. There are at least (N!)^(2-o(1)) labelled types of 4-polytopes with N vertices [PPS, Theorem 1.1]. Each type has
 at most N! labellings, so this gives at least N^((1-ε)N) types without labels for all sufficiently large N. Our types are counted without labels too.
 So for d = 4 the exponent 4 in Theorem 1.2 is larger than the exponent 1 of this bound for all types." Lean: `lower_bound_all_types` has this for each `d ≥ 4`, and `comparison_dim_four` is the printed case `d = 4`, with the exponents `1 - ε` and `4 - ε`.
-The only hypothesis is the published theorem that the print cites: A. Padrol, E. Philippe, F. Santos, Many regular triangulations and many polytopes, Math. Ann. 389 (2024), 745-763, Theorem 1.1, as the named hypothesis `PadrolPhilippeSantos_Theorem_1_1`.
-`remark_1_3_comparison` has also an upper bound, and for it a second published theorem as a hypothesis; the two theorems here do not have that hypothesis.
+No hypothesis. The print cites A. Padrol, E. Philippe, F. Santos, Many regular triangulations and many polytopes, Math. Ann. 389 (2024), 745-763, Theorem 1.1; `published_lower` in `S1_3.lean` proves the inequality of this theorem, by another route.
+`remark_1_3_comparison` has also an upper bound.
 
-AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `comparison_dim_four` SAME. `lower_bound_all_types` STRONGER: it is for each `d ≥ 4`, and the paper compares for `d = 4` only. Both have the cited theorem as a hypothesis, so they do not give Remark 1.3 (b), which is printed without a condition.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `comparison_dim_four` SAME. `lower_bound_all_types` STRONGER: it is for each `d ≥ 4`, and the paper compares for `d = 4` only. When this verdict was given, both had the cited theorem as a hypothesis; it is now proved, and nothing else in the statements changed.
 -/
 
 set_option autoImplicit false
 
 namespace UniquePolytopes.Remark13
 
-/-- **Remark 1.3, the comparison, for each `d ≥ 4`.** From the theorem of Padrol, Philippe and Santos alone: there are at least `N^((d-3-ε)N)` types without labels of `d`-polytopes with `N` vertices, for large `N`. There are at least
+/-- **Remark 1.3, the comparison, for each `d ≥ 4`.** There are at least `N^((d-3-ε)N)` types without labels of `d`-polytopes with `N` vertices, for large `N`. There are at least
 `N^((d(⌊d/2⌋-1)-ε)N)` types of projectively unique ones, and this exponent is the larger one. -/
-theorem lower_bound_all_types (pps : PadrolPhilippeSantos_Theorem_1_1) (d : ℕ) (hd : 4 ≤ d) :
+theorem lower_bound_all_types (d : ℕ) (hd : 4 ≤ d) :
     (d : ℝ) - 3 < d * (((d / 2 : ℕ) : ℝ) - 1) ∧
     ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
       (N : ℝ) ^ (((d : ℝ) - 3 - ε) * N) ≤ typeNumber N d ∧
@@ -44,7 +44,7 @@ theorem lower_bound_all_types (pps : PadrolPhilippeSantos_Theorem_1_1) (d : ℕ)
   have hδ0 : 0 < δ := lt_min (by linarith) (by norm_num)
   have hδ1 : δ ≤ ε / 2 := min_le_left _ _
   have hδ2 : δ ≤ 1 / 2 := min_le_right _ _
-  obtain ⟨N1, h1⟩ := pps d (by omega) δ hδ0
+  obtain ⟨N1, h1⟩ := published_lower d (by omega) δ hδ0
   obtain ⟨N2, h2⟩ := factorial_lower (ε / (2 * d)) (by positivity)
   obtain ⟨N4, h4⟩ := thm_strong_dim d hd ε hε
   refine ⟨N1 + N2 + N4 + 1, fun N hN => ⟨?_, ?_, unique_le N d⟩⟩
@@ -81,10 +81,10 @@ theorem lower_bound_all_types (pps : PadrolPhilippeSantos_Theorem_1_1) (d : ℕ)
       exact ⟨⟨v t, (h6 t).1⟩, (h6 t).2, rfl⟩
     exact_mod_cast h8
 
-/-- **Remark 1.3, the comparison as printed, `d = 4`.** From the theorem of Padrol, Philippe and Santos: for large `N` there are at least `N^((1-ε)N)` types without labels of 4-polytopes with `N` vertices, and at least `N^((4-ε)N)` types of projectively unique ones. -/
-theorem comparison_dim_four (pps : PadrolPhilippeSantos_Theorem_1_1) (ε : ℝ) (hε : 0 < ε) :
+/-- **Remark 1.3, the comparison as printed, `d = 4`.** For large `N` there are at least `N^((1-ε)N)` types without labels of 4-polytopes with `N` vertices, and at least `N^((4-ε)N)` types of projectively unique ones. -/
+theorem comparison_dim_four (ε : ℝ) (hε : 0 < ε) :
     ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ ((1 - ε) * N) ≤ typeNumber N 4 ∧ (N : ℝ) ^ ((4 - ε) * N) ≤ uniqueNumber N 4 := by
-  obtain ⟨N0, h⟩ := (lower_bound_all_types pps 4 le_rfl).2 ε hε
+  obtain ⟨N0, h⟩ := (lower_bound_all_types 4 le_rfl).2 ε hε
   refine ⟨N0, fun N hN => ?_⟩
   obtain ⟨h1, h2, -⟩ := h N hN
   have e1 : ((4 : ℕ) : ℝ) - 3 - ε = 1 - ε := by push_cast; ring

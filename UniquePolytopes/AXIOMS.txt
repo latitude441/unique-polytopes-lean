@@ -13,6 +13,8 @@ UniquePolytopes.Remark13.lower_bound_all_types: Classical.choice, Quot.sound, pr
 UniquePolytopes.Remark13.comparison_dim_four: Classical.choice, Quot.sound, propext
 UniquePolytopes.Remark13.remark_1_3_comparison: Classical.choice, Quot.sound, propext
 UniquePolytopes.Remark13.labellings_le: Classical.choice, Quot.sound, propext
+UniquePolytopes.Remark13.published_lower: Classical.choice, Quot.sound, propext
+SignPatterns.alon: Classical.choice, Quot.sound, propext
 UniquePolytopes.thm_field: Classical.choice, Quot.sound, propext
 UniquePolytopes.thm_flag_false: Classical.choice, Quot.sound, propext
 UniquePolytopes.thm_flag_iso: Classical.choice, Quot.sound, propext

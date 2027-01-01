@@ -13,7 +13,7 @@ public import UniquePolytopes.Remarks.LeastField
 /-!
 # The main theorems of the short paper
 
-Paper: W. J. Cahill, *Projectively unique polytopes in every dimension at least four*, version 2, December 2026. The names carry the printed numbers.
+Paper: W. J. Cahill, *Projectively unique polytopes in every dimension at least four*, version 2, January 2027. The names carry the printed numbers.
 The definitions are those of `UniquePolytopes.Challenge`; only that namespace, without its older propositions, is used here.
 
 HAND PROOF. Each theorem is a theorem of the library with the definitions of `UniquePolytopes.Challenge`, which unfold to those of `Library/`.

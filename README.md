@@ -1,6 +1,6 @@
 # Lean proofs for "Projectively unique polytopes in every dimension at least four"
 
-Lean 4 proofs for the paper *Projectively unique polytopes in every dimension at least four* by W. J. Cahill, version 2, December 2026. Version 1, posted on 28 December 2026, is longer and has a longer title. This is the release `unique-polytopes-v2.11`.
+Lean 4 proofs for the paper *Projectively unique polytopes in every dimension at least four* by W. J. Cahill, version 2, January 2027. Version 1, posted on 28 December 2026, is longer and has a longer title. This is the release `unique-polytopes-v2.12`.
 
 A convex polytope is projectively unique if every isomorphism from its face lattice to that of another polytope is induced by a projective transformation. The paper proves that there are infinitely many combinatorial types of projectively unique `d`-polytopes for each `d ≥ 4`, as G. M. Ziegler conjectured (A. S. Ziegler proved this concurrently). It gives such a polytope with exactly `N` vertices for each `N ≥ 384 + (d - 4)`, a lower bound for the number of types, the least fields of realization in dimension four, and 4-polytopes for which a count of parameters fails.
 
@@ -15,7 +15,7 @@ In dimensions two and three there are only finitely many types of projectively u
 - `Challenge.lean`: the six main statements, with every definition they need, from Mathlib only. The proofs are left as `sorry` there.
 - `Solution.lean`: the same six statements, proved.
 - `UniquePolytopes/ShortPaper/`: the main theorems under the printed numbers of the paper (`Main.lean`), and the pentagon of the introduction (`Pentagon.lean`). `ShortSets.lean` is about a table of an appendix that this version does not print.
-- `UniquePolytopes/` and `Library/`: the proofs. Most proofs of the printed statements were written for version 1 and are in the release `unique-polytopes-v1`; other files were written for a longer version of the paper, which is not published. Where these folders say "version 2" or "the second version", they mean that longer version, and not version 2 of the public record, which is the paper of this release; "version 1" is the first public version. `CLAIMS.tsv`, `CORRESPONDENCE.md`, `PROOF-ROUTES.md`, `Specification.md`, `SpecificationAudit.md` and the comments in these folders use the numbers of that longer version; the table below has the numbers of the paper. These folders also hold results that the paper does not print, for example polytopes with 19 and more vertices (`UniquePolytopes/VertexNumbers.lean`).
+- `UniquePolytopes/` and `Library/`: the proofs. Most proofs of the printed statements were written for version 1 and are in the release `unique-polytopes-v1`; other files were written for a longer version of the paper, which is not published. Where these folders say "version 2" or "the second version", they mean that longer version, and not version 2 of the public record, which is the paper of this release; "version 1" is the first public version. `CLAIMS.tsv`, `CORRESPONDENCE.md`, `PROOF-ROUTES.md`, `Specification.md`, `SpecificationAudit.md` and the comments in these folders use the numbers of that longer version; the table below has the numbers of the paper. The folder `UniquePolytopes/ShortPaper/` is different: its comments have the numbers of the paper, and there "version 2" is the paper. These folders also hold results that the paper does not print, for example polytopes with 19 and more vertices (`UniquePolytopes/VertexNumbers.lean`).
 
 ## Printed statements
 
@@ -55,6 +55,8 @@ In dimensions two and three there are only finitely many types of projectively u
 | 9.6 | proposition | `UniquePolytopes.prop_acncount`, `UniquePolytopes.Strength.flag_exact`, `UniquePolytopes.Strength.every_integer_rational`, `UniquePolytopes.Strength.every_integer` | no |
 | Section 1 | example | `UniquePolytopes.ShortPaper.Pentagon.affine_regular` | no |
 
+Section 4 of the paper cites two published bounds to compare its count with the number of all types. Both have proofs here, in the form in which the paper uses them: `UniquePolytopes.Remark13.published_lower` proves the inequality of Padrol, Philippe and Santos (Math. Ann. 389 (2024), Theorem 1.1) from a count of projectively unique polytopes, which is not their proof, and `SignPatterns.alon` proves the bound of Alon (Mathematika 33 (1986), Theorem 5.1) for a fixed dimension and a large number of vertices. `UniquePolytopes.Remark13.remark_1_3_comparison` has the comparison, for each `d ≥ 4` and without a hypothesis.
+
 ## Check
 
 ```bash
@@ -75,4 +77,4 @@ AI systems wrote the Lean statements and proofs under the direction of the autho
 
 ## Licence
 
-Apache License 2.0 (`LICENSE`); for the texts see `UniquePolytopes/LICENSE-TEXT.md`.
+The Lean code and the comments inside the `.lean` files are under the Apache License 2.0 (`LICENSE`); for the texts see `UniquePolytopes/LICENSE-TEXT.md`.

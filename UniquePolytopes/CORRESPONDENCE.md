@@ -1,13 +1,12 @@
 # Correspondence between the paper and the Lean statements
 
-Paper: *Projectively unique polytopes in every dimension at least four: their number and their fields of realization*. The numbers are the printed ones. In this folder "version 1" is the first version of the paper, of 28 December 2026. "The second version" and "version 2" mean a longer text that is not published; they do not mean a version 2 in the public record of the paper.
+Paper: *Projectively unique polytopes in every dimension at least four: their number and their fields of realization*. The numbers are the printed ones. In this folder "version 1" is the first version of the paper, of 28 December 2026. "The second version" and "version 2" mean a longer text that is not published; they do not mean version 2 in the public record of the paper, which is the shorter paper of this release (January 2027).
 
 For each numbered statement: the printed text, the Lean statement, and every difference between them. The full files are `Statements.lean`
 (the numbered statements), the folder `Remarks/` (Propositions 7.1, 11.3 to 11.6 and 12.10, Corollaries 12.11 and 12.12, parts of Propositions 12.7 and 12.8, the remarks, the printed form of the definitions, and claims in the text), `Separate.lean` (Theorem 1.2 and Proposition 11.6), `PrintedCompletion.lean` (Theorem 10.2 for the printed set of caps), `UsualForms.lean` (the definitions in their usual form), `RationalVertexNumbers.lean` (Theorem 1.1), `AsPrinted.lean` (Theorem 1.1 and Section 14 in the words of the paper), `AsPrintedForms.lean` (formulas (14.6) to (14.8), and (14.3) for real coefficients) and `Challenge.lean` (the main theorems, stated from Mathlib definitions only).
 `CLAIMS.tsv` is the same list as a table. "Proved" means that the theorem compiles without `sorry` and uses the axioms `propext`, `Classical.choice` and
 `Quot.sound` only; see `AXIOMS.txt`. These statements have published theorems as hypotheses, and no other statement of the folder uses them:
 
-- the comparison in Remark 1.3 (Padrol, Philippe and Santos 2024, Theorem 1.1; for an added upper bound also Alon 1986, Theorem 5.1);
 - the text of Sections 1 and 7 on earlier bounds in high dimensions (Adiprasito and Ziegler, Theorem II; McMullen, Discrete Math. 14 (1976), Theorem 5.2 and Section 6);
 - the text after Proposition 12.9 on the positive semidefinite rank (Gouveia, Pashkovich, Robinson and Thomas, J. Combin. Theory Ser. A 145 (2017), Theorem 4.1).
 
@@ -20,7 +19,7 @@ in the column `second_proof`. Where the text uses another statement of the paper
 
 Numbers of statements and of figures in the names and in the comments of the Lean files, and quotations of the paper in these comments, can be those of an earlier version of the paper; the numbers of `CLAIMS.tsv` and of this file are the printed ones.
 
-References: a printed text below is a quotation. The keys [CU], [AZ], [McM], [HKLMT] and [GPRT] in a quotation stand for the numbers of these references in the paper: [CU] is W. J. Cahill, *Projective uniqueness and the number of convex polytopes*, a manuscript of December 2026 that is not published; [AZ] is Adiprasito and Ziegler, Invent. Math. 199 (2015); [McM] is McMullen, Discrete Math. 14 (1976); [HKLMT] is Hansen, Koucký, Lauritzen, Miltersen and Tsigaridas, arXiv:1202.3898; [GPRT] is Gouveia, Pashkovich, Robinson and Thomas, J. Combin. Theory Ser. A 145 (2017).
+References: a printed text below is a quotation. The keys [CU], [AZ], [McM], [HKLMT] and [GPRT] in a quotation stand for the numbers of these references in the paper: [CU] is W. J. Cahill, *Projective uniqueness and the number of convex polytopes*, a manuscript of December 2026 that is not published (the shorter paper *Lower bounds for the numbers of simplicial and of projectively unique polytopes*, January 2027, came from it); [AZ] is Adiprasito and Ziegler, Invent. Math. 199 (2015); [McM] is McMullen, Discrete Math. 14 (1976); [HKLMT] is Hansen, Koucký, Lauritzen, Miltersen and Tsigaridas, arXiv:1202.3898; [GPRT] is Gouveia, Pashkovich, Robinson and Thomas, J. Combin. Theory Ser. A 145 (2017).
 
 Conventions of the Lean files:
 
@@ -185,7 +184,7 @@ Differences and notes:
 
 Printed text: the text of Remark 1.3 above, after part (b).
 
-Status: proved relative to a cited hypothesis. Lean: `UniquePolytopes.Remark13.lower_bound_all_types`, `UniquePolytopes.Remark13.comparison_dim_four` (file `Remarks/AllTypesLowerBound.lean`), with the theorem of Padrol, Philippe and Santos as the only hypothesis; and `UniquePolytopes.Remark13.remark_1_3_comparison` (file `Remarks/S1_3.lean`), `UniquePolytopes.Remark13.labellings_le` (file `Remarks/S1_3b.lean`). Assumption: Padrol, Philippe and Santos, Math. Ann. 389 (2024), Theorem 1.1, is the named hypothesis PadrolPhilippeSantos_Theorem_1_1. Alon, Mathematika 33 (1986), Theorem 5.1, is the named hypothesis Alon_Theorem_5_1; it gives an upper bound that the printed remark does not have.
+Status: proved. Lean: `UniquePolytopes.Remark13.lower_bound_all_types`, `UniquePolytopes.Remark13.comparison_dim_four` (file `Remarks/AllTypesLowerBound.lean`); `UniquePolytopes.Remark13.remark_1_3_comparison`, `UniquePolytopes.Remark13.published_lower` (file `Remarks/S1_3.lean`); `UniquePolytopes.Remark13.labellings_le` (file `Remarks/S1_3b.lean`); `SignPatterns.alon` (file `Library/SignPatterns/AlonBound.lean`). No published theorem is a hypothesis. `published_lower` proves the inequality of Padrol, Philippe and Santos, Math. Ann. 389 (2024), Theorem 1.1, and `alon` proves the bound of Alon, Mathematika 33 (1986), Theorem 5.1, in the form below; it gives an upper bound that the printed remark does not have.
 
 Formal text:
 
@@ -204,7 +203,19 @@ def Alon_Theorem_5_1 : Prop :=
 Formal text:
 
 ```lean
-theorem remark_1_3_comparison (pps : PadrolPhilippeSantos_Theorem_1_1) (alon : Alon_Theorem_5_1) :
+theorem published_lower : PadrolPhilippeSantos_Theorem_1_1
+```
+
+Formal text:
+
+```lean
+theorem alon : Alon_Theorem_5_1
+```
+
+Formal text:
+
+```lean
+theorem remark_1_3_comparison :
     ((4 * (4 / 2 - 1) = 4 ∧ 5 * (5 / 2 - 1) = 5 ∧ 6 * (6 / 2 - 1) = 12 ∧ 7 * (7 / 2 - 1) = 14 ∧ 8 * (8 / 2 - 1) = 24 ∧ 9 * (9 / 2 - 1) = 27) ∧
       (∀ d : ℕ, Even d → (d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) = d * (d - 2) / 2) ∧
       (∀ d : ℕ, Odd d → (d : ℝ) * (((d / 2 : ℕ) : ℝ) - 1) = d * (d - 3) / 2) ∧
@@ -232,7 +243,7 @@ theorem labellings_le (N d : ℕ) :
 Formal text:
 
 ```lean
-theorem lower_bound_all_types (pps : PadrolPhilippeSantos_Theorem_1_1) (d : ℕ) (hd : 4 ≤ d) :
+theorem lower_bound_all_types (d : ℕ) (hd : 4 ≤ d) :
     (d : ℝ) - 3 < d * (((d / 2 : ℕ) : ℝ) - 1) ∧
     ∀ ε : ℝ, 0 < ε → ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N →
       (N : ℝ) ^ (((d : ℝ) - 3 - ε) * N) ≤ typeNumber N d ∧
@@ -243,18 +254,19 @@ theorem lower_bound_all_types (pps : PadrolPhilippeSantos_Theorem_1_1) (d : ℕ)
 Formal text:
 
 ```lean
-theorem comparison_dim_four (pps : PadrolPhilippeSantos_Theorem_1_1) (ε : ℝ) (hε : 0 < ε) :
+theorem comparison_dim_four (ε : ℝ) (hε : 0 < ε) :
     ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (N : ℝ) ^ ((1 - ε) * N) ≤ typeNumber N 4 ∧ (N : ℝ) ^ ((4 - ε) * N) ≤ uniqueNumber N 4
 ```
 
 Differences and notes:
 
-- Statement reader: `remark_1_3_comparison` WEAKER. Missing: part (a) and the step on the N! labellings; `VertexNumbers.every_number` and `labellings_le` have them. Its lower bound for the number of all types also has the hypothesis Alon_Theorem_5_1, which the print does not use. `lower_bound_all_types` and `comparison_dim_four` have the printed comparison without this hypothesis.
-- Reader: `comparison_dim_four` SAME as the printed comparison for `d = 4`. `lower_bound_all_types` STRONGER: each `d ≥ 4`. Both have the cited theorem as a hypothesis, so they do not give part (b), which is printed without a condition.
+- Statement reader: `remark_1_3_comparison` WEAKER. Missing: part (a) and the step on the N! labellings; `VertexNumbers.every_number` and `labellings_le` have them. When this reading was made, the two published bounds were hypotheses; they are now proved, and nothing else in the statement changed.
+- Reader: `comparison_dim_four` SAME as the printed comparison for `d = 4`. `lower_bound_all_types` STRONGER: each `d ≥ 4`. When this reading was made, both had the cited theorem as a hypothesis; it is now proved, and nothing else in the statements changed.
 - Reader: `remark_1_3_comparison` WEAKER than the whole remark, missing part (a) and the step on the `N!` labellings; these are `VertexNumbers.every_number` and `labellings_le` (STRONGER). No reading compared all of them together with the print.
+- Reading of 1 January 2027, of the present statements: an AI reader put them into words from the Lean code without its comments and then compared them with the print and with this entry. `comparison_dim_four` SAME and `lower_bound_all_types` STRONGER, as above; `remark_1_3_comparison` WEAKER than the whole remark, with the same missing parts. `published_lower` and `alon` say what the formal texts above say. The article of Alon was not at hand, so this reading does not decide whether the article states more.
 - The print compares the bounds for `d = 4`, where the exponents are 4 and 1. The theorem has this for each `d ≥ 4`, with the exponents `d(⌊d/2⌋ - 1)` and `d - 3`.
 - "So for $d=4$ the exponent $4$ in Theorem 1.2 is larger" is `comparison_dim_four`, which has the two exponents `1 - ε` and `4 - ε`. The last two sentences of the remark say what the comparison does not claim.
-- The upper bound `N^((d^2+ε)N)` and the values of the constant for `d = 5, .., 9` are not in the print. The hypothesis `Alon_Theorem_5_1` serves the upper bound only.
+- The upper bound `N^((d^2+ε)N)` and the values of the constant for `d = 5, .., 9` are not in the print. The theorem `SignPatterns.alon` serves the upper bound only.
 - `typeNumber N d` is the number of the types without labels, `labelledNumber N d` that of the labelled types, and `uniqueNumber N d` that of the types of the projectively unique polytopes.
 
 ## Theorem 1.4

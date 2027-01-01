@@ -21,7 +21,7 @@ sources:
     type: "paper"
     location: "https://doi.org/10.5281/zenodo.25703393"
     relationship: "formalizes"
-    note: "Version 2, December 2026; same author. The DOI is that of all versions of the record. On 1 January 2027 it opens version 1, posted on 28 December 2026, which is longer and has the title \"Projectively unique polytopes in every dimension at least four: their number and their fields of realization\"; version 2 was not yet public on that day."
+    note: "Version 2, January 2027; same author. The DOI is that of all versions of the record and opens the newest one that is public. Version 1, posted on 28 December 2026, is longer and has the title \"Projectively unique polytopes in every dimension at least four: their number and their fields of realization\"."
     author_endorsement: "participated"
   - title: "Many projectively unique polytopes"
     authors:
@@ -65,7 +65,7 @@ related_formalizations:
     note: "The preprint of Aran S. Ziegler of 27 December 2026 has a Lean 4 archive (Projectively-Unique-Polytopes-Lean4-support.zip). According to its abstract, this archive proves projective uniqueness for a polytope with 394 vertices and for an infinite family in each dimension at least four. The compared theorems of the present repository have other polytopes and other proofs. The folder Library/Rational, which no compared theorem uses, follows the method of that preprint with vertices and facets exchanged, and its comments give the credit."
   - id: "https://github.com/latitude441/counting-polytopes-lean"
     relationship: "other"
-    note: "A later repository of the same author that contains copies of some files of this one. It proves a stronger lower bound for the number of types than Proposition 4.1, with the constant d(floor(d/2) - 1) in place of 1."
+    note: "A later repository of the same author that contains copies of some files of this one. The files of Library/SignPatterns/ except TypeNumbers.lean come from it. It proves a stronger lower bound for the number of types than Proposition 4.1, with the constant d(floor(d/2) - 1) in place of 1."
 
 status:
   scope: "Compared: Theorems 1.1, 1.2, 1.3 and 3.4 and Propositions 4.1 and 8.3 of the paper. The other numbered statements of the paper are proved elsewhere in the repository (table in README.md) and are not part of the comparison. The proofs use only the axioms propext, Quot.sound and Classical.choice."
@@ -82,7 +82,7 @@ automation:
   notes: "Most of the mathematical work, in the paper and in this repository, was done by AI systems under the direction of the author: they searched the literature, found the proofs, wrote the formal statements and the formal proofs, and drafted the text. The author chose the questions, directed the work and takes full responsibility for it. No person has compared the formal statements with the printed text."
 
 fidelity:
-  divergences: "A polytope is the family of its vertices. Infinitely many types is a sequence of polytopes of pairwise different types; at least x types is a list of at least x polytopes of pairwise different types. In Theorem 1.3 the sentence on every other constant is stated for each real constant C."
+  divergences: "A polytope is the family of its vertices. Infinitely many types is a sequence of polytopes of pairwise different types; at least x types is a list of at least x polytopes of pairwise different types. In Theorem 1.3 the sentence on every other constant is stated for each real constant C. The formal proof of Proposition 4.1 is not the printed one: it follows from a stronger count with other polytopes (PT4.Dim.count_dim in Library/CapsAllDims/Main.lean). The printed proof is formalized separately (ShortProofs.Count.thm_count_short)."
 
 review:
   status: "agent-reviewed"

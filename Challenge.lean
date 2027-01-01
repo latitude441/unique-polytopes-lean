@@ -11,7 +11,7 @@ public import Mathlib
 /-!
 # Projectively unique polytopes in every dimension at least four: the statements
 
-Paper: W. J. Cahill, *Projectively unique polytopes in every dimension at least four*, version 2, December 2026.
+Paper: W. J. Cahill, *Projectively unique polytopes in every dimension at least four*, version 2, January 2027.
 
 This file is all that a reader has to trust about the statements. It imports Mathlib and nothing else, and every further notion is defined here.
 The six theorems at the end are the main statements of the paper, with the printed numbers. Their proofs are left as `sorry` here and are given in
