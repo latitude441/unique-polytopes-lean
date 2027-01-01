@@ -131,13 +131,12 @@ Results that do not follow the print in all parts: 1.4, 2.1, 3.4, 4.1, 4.2, 5.1,
 
 ## Statements that rest on cited theorems
 
-10 rows of `CLAIMS.tsv` have a published theorem as a named hypothesis. Lean does not prove these theorems. 2 of the rows are the comparisons in Remark 1.3, and 8 are sentences without a number. No theorem, proposition, corollary or lemma of the paper uses them.
+9 rows of `CLAIMS.tsv` have a published theorem as a named hypothesis. Lean does not prove these theorems. 2 of the rows are the comparisons in Remark 1.3, and 7 are sentences without a number. No theorem, proposition, corollary or lemma of the paper uses them.
 
 | Place | Lean | Cited theorem |
 |---|---|---|
 | 1.3, remark, comparison with the published lower bound | `UniquePolytopes.Remark13.lower_bound_all_types` and 1 more | Padrol, Philippe and Santos, Math. Ann. 389 (2024), Theorem 1.1, is the named hypothesis PadrolPhilippeSantos_Theorem_1_1. |
 | 1.3, remark, comparison with published bounds, with an upper bound | `UniquePolytopes.Remark13.remark_1_3_comparison` and 1 more | Padrol, Philippe and Santos, Math. Ann. 389 (2024), Theorem 1.1, is the named hypothesis PadrolPhilippeSantos_Theorem_1_1. Alon, Mathematika 33 (1986), Theorem 5.1, is the named hypothesis Alon_Theorem_5_1; it gives an upper bound that the printed remark does not have. |
-| text of Section 1: dimension at most three, and four is the smallest dimension with infinitely many types | `UniquePolytopes.Text.low_dimension` and 1 more | Adiprasito and Ziegler, Invent. Math. 199 (2015), Section 1, is the named hypothesis AdiprasitoZiegler_Section_1. |
 | text of Sections 1 and 7: large d from published results | `UniquePolytopes.Text.large_dimension` and 1 more | Three published theorems are named hypotheses: AdiprasitoZiegler_Theorem_II (Invent. Math. 199 (2015), Theorem II); McMullen_Theorem_5_2 and McMullen_Section_6 (Discrete Math. 14 (1976), Theorem 5.2 and Section 6). |
 | text of Sections 1 and 7: large d, the step on the small excesses | `UniquePolytopes.Text.small` | McMullen_Section_6 (Discrete Math. 14 (1976), Section 6) is a named hypothesis. |
 | text of Sections 1 and 7: large d, the steps on products of two simplices, pyramids and vertex sums | `UniquePolytopes.Text.Occurs.pyramid` and 5 more | McMullen_Theorem_5_2 (Discrete Math. 14 (1976), Theorem 5.2) is a named hypothesis. |

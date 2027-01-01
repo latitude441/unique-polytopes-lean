@@ -8,7 +8,6 @@ For each numbered statement: the printed text, the Lean statement, and every dif
 `Quot.sound` only; see `AXIOMS.txt`. These statements have published theorems as hypotheses, and no other statement of the folder uses them:
 
 - the comparison in Remark 1.3 (Padrol, Philippe and Santos 2024, Theorem 1.1; for an added upper bound also Alon 1986, Theorem 5.1);
-- the text of Section 1 on the dimensions at most three (Adiprasito and Ziegler, Invent. Math. 199 (2015), Section 1);
 - the text of Sections 1 and 7 on earlier bounds in high dimensions (Adiprasito and Ziegler, Theorem II; McMullen, Discrete Math. 14 (1976), Theorem 5.2 and Section 6);
 - the text after Proposition 12.9 on the positive semidefinite rank (Gouveia, Pashkovich, Robinson and Thomas, J. Combin. Theory Ser. A 145 (2017), Theorem 4.1).
 
@@ -1797,26 +1796,21 @@ Printed text:
 >
 > The main point of the theorem is the dimension: four is the smallest dimension with infinitely many types.
 
-Status: proved relative to a cited hypothesis. Lean: `UniquePolytopes.Text.low_dimension`, `UniquePolytopes.Text.four_smallest` (file `Remarks/SmallestDimension.lean`).
+Status: proved. Lean: `UniquePolytopes.Text.low_dimension`, `UniquePolytopes.Text.four_smallest` (file `Remarks/SmallestDimension.lean`).
 
 Formal text:
 
 ```lean
-noncomputable def edgeNumber {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : ℕ :=
-  Nat.card {Z : Set ι // IsFace v Z ∧ finrank ℝ (Submodule.span ℝ ((fun i => ((1, v i) : ℝ × (Fin d → ℝ))) '' Z)) = 2}
-def AdiprasitoZiegler_Section_1 : Prop :=
-  (∀ (N : ℕ) (v : Fin N → Fin 2 → ℝ), IsPolytope v → (ProjectivelyUnique v ↔ N = 3 ∨ N = 4)) ∧
-  ∀ (N : ℕ) (v : Fin N → Fin 3 → ℝ), IsPolytope v → (ProjectivelyUnique v ↔ edgeNumber v ≤ 9)
 def InfinitelyManyUnique (d : ℕ) : Prop :=
   ∃ (V : ℕ → Type) (_ : ∀ t, Fintype (V t)) (v : ∀ t, V t → Fin d → ℝ), (∀ t, IsPolytope (v t) ∧ ProjectivelyUnique (v t)) ∧ ∀ s t, s ≠ t → ¬ CombEquiv (v s) (v t)
-theorem low_dimension (AZ : AdiprasitoZiegler_Section_1) {d : ℕ} (hd : d ≤ 3) : ¬ InfinitelyManyUnique d
-theorem four_smallest (AZ : AdiprasitoZiegler_Section_1) : IsLeast {d | InfinitelyManyUnique d} 4
+theorem low_dimension {d : ℕ} (hd : d ≤ 3) : ¬ InfinitelyManyUnique d
+theorem four_smallest : IsLeast {d | InfinitelyManyUnique d} 4
 ```
 
 Notes:
 
-- Reader: `low_dimension` SAME, from the published classification that is its hypothesis. `four_smallest` SAME, from the same hypothesis.
-- The hypothesis `AdiprasitoZiegler_Section_1` is the classification that the cited section states. The part of `four_smallest` that dimension 4 has infinitely many types is Theorem 1.1 and uses no hypothesis.
+- Reader: `low_dimension` SAME. `four_smallest` SAME.
+- The paper cites the classification in Adiprasito and Ziegler, Section 1, for the first sentence. The Lean proof does not use it. It proves that a projectively unique polygon has at most 4 vertices and a projectively unique 3-polytope has at most 11 vertices, and these bounds give finitely many types. The classification itself is not proved here. The part of `four_smallest` that dimension 4 has infinitely many types is Theorem 1.1.
 
 ### Section 1, after Theorem 1.1: the list of eleven types
 

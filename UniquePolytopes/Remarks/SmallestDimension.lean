@@ -5,6 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import UniquePolytopes.Statements
+public import UniquePolytopes.Remarks.LinearFlagBound
+public import Library.LocalStructure.Helpers
 public import Library.Restrict.Slack
 
 @[expose] public section
@@ -19,46 +21,48 @@ and positive at b and c. It gives c_b p + c_c q = 0 with p, q > 0. So c_b and c_
 
 `few_on_line`. So a set of vertices whose vectors span a space of dimension at most 2 has at most two elements. In particular a d-polytope with d ≤ 1 has at most two vertices, and an edge has at most two vertices.
 
-`vertices_le_edges`. Each vertex of a 3-polytope is a face whose vector spans a space of dimension 1. Between this face and the whole polytope there is a face whose vectors span a space of dimension 2, so the vertex is on an edge. Each edge has at most two vertices. So there are at most 2E vertices if E is the number of the edges.
-
 `finite_types`. Let the polytopes v_0, v_1, v_2, … in ℝ^d have at most M vertices each. Give the vertices of v_t the names 0, …, N_t - 1. There are only finitely many pairs of a number N ≤ M and a family of subsets of {0, …, N-1}. So for two different
 indices s, t the numbers of vertices are the same and the families of the faces are the same. Then v_s and v_t have the same type.
 
-`low_dimension`. Let d ≤ 3. By the cited characterization and the steps above, a projectively unique d-polytope has at most 2 vertices for d ≤ 1, at most 4 for d = 2, and at most 2 · 9 = 18 for d = 3. So there are only finitely many types.
+`polygon_facet`. Let v be a 2-polytope and F a facet, that is, a face whose vectors (1, v_i) span a space of dimension 2. Two vectors at least are necessary to span this space, so F has at least two vertices.
+The vectors of three different vertices are linearly independent (`three_vertices`), so F has at most two vertices (`few_on_line`). So F has exactly two vertices.
 
-`four_smallest`. By Theorem 1.1 there are infinitely many types for d = 4.
+`polygon_bound`. A projectively unique d-polytope (d ≥ 2) in which each facet has exactly d vertices has at most d + 2 vertices (`PT4.LinB.simplicial`, by a count of the linear relations between the vertices and the facet forms).
+By `polygon_facet` this applies for d = 2. So a projectively unique 2-polytope has at most 4 vertices.
+
+`space_bound`. For a projectively unique 3-polytope with f0 vertices and f2 facets, f0 + f2 ≤ 11 (`PT4.Pu3.bound`, by a count of dimensions: the incidence equations are independent and the group and the factors
+have 15 + f0 + f2 parameters). So f0 ≤ 11.
+
+`few_vertices`. A d-polytope with d ≤ 1 has at most two vertices by `few_on_line`, because the space of the vectors (1, v_i) has dimension d + 1 ≤ 2. With the two bounds above, a projectively unique polytope of dimension at most 3
+has at most 11 vertices.
+
+`low_dimension`. There are only finitely many families of subsets of a set with at most 11 elements. So among infinitely many projectively unique d-polytopes with d ≤ 3 two have the same type (`finite_types`).
+
+`four_smallest`. By Theorem 1.1 there are infinitely many types for d = 4. By `low_dimension` there are not for d ≤ 3.
 
 ## Fidelity statement
 
 Printed (Section 1): "In dimension at most 3 there are only finitely many combinatorial types of projectively unique polytopes [AZ, Section 1]." and "The main point of the theorem is the dimension: four is the smallest dimension with infinitely many types."
 
-The published result is one named hypothesis, `AdiprasitoZiegler_Section_1`; it is a definition of a proposition and not an axiom. Source: K. A. Adiprasito, G. M. Ziegler, Many projectively unique polytopes, Invent. Math. 199 (2015), 581-652, Section 1
-(read in arXiv 1212.5812): "A 2-polytope is projectively unique if and only it has 3 or 4 vertices; a 3-polytope is projectively unique if and only if it has at most 9 edges [Grü03, Sec. 4.8, Pr. 30]."
+The printed text takes the first sentence from a published characterization: K. A. Adiprasito, G. M. Ziegler, Many projectively unique polytopes, Invent. Math. 199 (2015), 581-652, Section 1 (read in arXiv 1212.5812): "A 2-polytope is projectively
+unique if and only it has 3 or 4 vertices; a 3-polytope is projectively unique if and only if it has at most 9 edges [Grü03, Sec. 4.8, Pr. 30]." No theorem of this file has it as a hypothesis, and it is not proved here: the proof uses only the two
+bounds on the number of the vertices above, 4 for polygons and 11 for 3-polytopes.
 
-Lean: a 2-polytope or 3-polytope is the list of its N vertices. An edge is a face whose vectors (1, v_i) span a space of dimension 2. `InfinitelyManyUnique d` is the second part of Theorem 1.1, word for word: there is a sequence of projectively unique
+Lean: `InfinitelyManyUnique d` is the second part of Theorem 1.1, word for word: there is a sequence of projectively unique
 d-polytopes, no two of them combinatorially equivalent. `low_dimension` says that it is false for d ≤ 3, and this is "only finitely many types". `four_smallest` says that 4 is the least element of the set of the dimensions with infinitely many
-types. The dimensions 0 and 1 need no citation. The case d = 4 is the theorem of the paper, not a hypothesis.
+types. The case d = 4 is the theorem of the paper, not a hypothesis.
 
 Fidelity. The reader saw the Lean statements without their comments and without the paper; the words SAME, STRONGER, WEAKER and DIFFERENT are the result of a comparison of that reading with the printed sentence.
-* `low_dimension` : SAME, from the published classification that is its hypothesis.
-* `four_smallest` : SAME, from the same hypothesis.
+* `low_dimension` : SAME.
+* `four_smallest` : SAME.
 -/
 
 namespace UniquePolytopes.Text
 
 open Module
-open PU6 (IsPolytope IsFace IsCombIso CombEquiv ProjectivelyUnique)
-open PT4Fin (hom)
-open PT4.GConv (Vf rk isFace_vf vf_empty rk_univ)
-
-/-- The number of the edges: the faces of dimension 1. -/
-noncomputable def edgeNumber {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) : ℕ :=
-  Nat.card {Z : Set ι // IsFace v Z ∧ finrank ℝ (Submodule.span ℝ ((fun i => ((1, v i) : ℝ × (Fin d → ℝ))) '' Z)) = 2}
-
-/-- Adiprasito and Ziegler, Invent. Math. 199 (2015), Section 1: a 2-polytope is projectively unique if and only if it has 3 or 4 vertices, and a 3-polytope is projectively unique if and only if it has at most 9 edges. -/
-def AdiprasitoZiegler_Section_1 : Prop :=
-  (∀ (N : ℕ) (v : Fin N → Fin 2 → ℝ), IsPolytope v → (ProjectivelyUnique v ↔ N = 3 ∨ N = 4)) ∧
-  ∀ (N : ℕ) (v : Fin N → Fin 3 → ℝ), IsPolytope v → (ProjectivelyUnique v ↔ edgeNumber v ≤ 9)
+open PU6 (IsPolytope IsFace CombEquiv ProjectivelyUnique)
+open PT4Fin (Fct)
+open PT4.GConv (isFace_vf)
 
 /-- There are infinitely many types of projectively unique `d`-polytopes, as in Theorem 1.1. -/
 def InfinitelyManyUnique (d : ℕ) : Prop :=
@@ -133,41 +137,6 @@ theorem few_on_line {ι : Type} [Finite ι] {d : ℕ} {v : ι → Fin d → ℝ}
   rw [finrank_span_eq_card li, Fintype.card_fin] at this
   omega
 
-/-- Each vertex of a 3-polytope is on an edge. -/
-theorem vertex_on_edge {N : ℕ} {v : Fin N → Fin 3 → ℝ} (hv : IsPolytope v) (i : Fin N) :
-    ∃ Z : Set (Fin N), i ∈ Z ∧ IsFace v Z ∧ finrank ℝ (Submodule.span ℝ ((fun i => ((1, v i) : ℝ × (Fin 3 → ℝ))) '' Z)) = 2 := by
-  have h1 : Vf (hom v) {i} := (isFace_vf _ _).1 (PT4Fin.face_vertex _ hv.2 i)
-  have r1 : rk (hom v) {i} = 1 := by
-    unfold rk; rw [Set.image_singleton]
-    exact finrank_span_singleton fun e => one_ne_zero (congrArg Prod.fst e : (1 : ℝ) = 0)
-  have ne : ({i} : Set (Fin N)) ≠ Set.univ := fun e => by
-    have r2 := rk_univ hv
-    rw [← e, r1] at r2
-    omega
-  obtain ⟨H, h2, h3, -, h4⟩ := PT4.GConv.cover h1 _ Set.univ rfl (PT4.GConv.vf_univ _) (Set.ssubset_univ_iff.2 ne)
-  exact ⟨H, h3.1 rfl, (isFace_vf _ _).2 h2, by rw [r1] at h4; exact h4⟩
-
-/-- A 3-polytope with E edges has at most 2E vertices. -/
-theorem vertices_le_edges {N : ℕ} {v : Fin N → Fin 3 → ℝ} (hv : IsPolytope v) : N ≤ 2 * edgeNumber v := by
-  classical
-  let T := {Z : Set (Fin N) // IsFace v Z ∧ finrank ℝ (Submodule.span ℝ ((fun i => ((1, v i) : ℝ × (Fin 3 → ℝ))) '' Z)) = 2}
-  let : Fintype T := Fintype.ofFinite T
-  choose Z h1 h2 h3 using vertex_on_edge hv
-  let f : Fin N → T := fun i => ⟨Z i, h2 i, h3 i⟩
-  have c := Finset.card_le_mul_card_image (f := f) Finset.univ 2 fun e _ => by
-    have sub : ((Finset.univ.filter fun i => f i = e : Finset (Fin N)) : Set (Fin N)) ⊆ e.1 := fun i hi => by
-      have : f i = e := by simpa using hi
-      rw [← this]; exact h1 i
-    have := Set.ncard_le_ncard sub (Set.toFinite _)
-    rw [Set.ncard_coe_finset] at this
-    exact this.trans (few_on_line hv e.1 e.2.2.le)
-  have c' : (Finset.univ.image f).card ≤ edgeNumber v := by
-    refine (Finset.card_le_univ _).trans (le_of_eq ?_)
-    unfold edgeNumber
-    rw [Nat.card_eq_fintype_card]
-  rw [Finset.card_univ, Fintype.card_fin] at c
-  exact c.trans (Nat.mul_le_mul_left 2 c')
-
 /-- Polytopes with equal numbers of vertices and equal families of faces have the same type. -/
 theorem type_of_code {V W : Type} {d M : ℕ} (v : V → Fin d → ℝ) (w : W → Fin d → ℝ) (k k' : Fin M) (e : V ≃ Fin k) (e' : W ≃ Fin k') :
     (⟨k, {Z | IsFace v (e.symm '' Z)}⟩ : Σ k : Fin M, Set (Set (Fin k))) = ⟨k', {Z | IsFace w (e'.symm '' Z)}⟩ → CombEquiv v w := by
@@ -188,32 +157,48 @@ theorem finite_types {d M : ℕ} (V : ℕ → Type) [∀ t, Fintype (V t)] (v : 
   obtain ⟨s, t, ne, e⟩ := Finite.exists_ne_map_eq_of_infinite code
   exact ⟨s, t, ne, type_of_code (v s) (v t) ⟨Fintype.card (V s), Nat.lt_succ_of_le (h s)⟩ ⟨Fintype.card (V t), Nat.lt_succ_of_le (h t)⟩ (Fintype.equivFin (V s)) (Fintype.equivFin (V t)) e⟩
 
-/-- A projectively unique polytope of dimension at most 3 has at most 18 vertices. -/
-theorem few_vertices (AZ : AdiprasitoZiegler_Section_1) {d N : ℕ} (hd : d ≤ 3) {v : Fin N → Fin d → ℝ} (hv : IsPolytope v) (hu : ProjectivelyUnique v) : N ≤ 18 := by
+/-- An edge of a polygon has exactly two vertices. -/
+theorem polygon_facet {ι : Type} [Fintype ι] {v : ι → Fin 2 → ℝ} (hv : IsPolytope v) (F : Fct v) : F.1.ncard = 2 := by
+  classical
+  refine le_antisymm (few_on_line hv F.1 F.2.2.le) ?_
+  have h := finrank_span_finset_le_card (R := ℝ) (F.1.toFinset.image (PT4Fin.hom v))
+  rw [Finset.coe_image, Set.coe_toFinset, Set.finrank, F.2.2] at h
+  rw [Set.ncard_eq_toFinset_card']
+  exact h.trans Finset.card_image_le
+
+/-- A projectively unique polygon has at most 4 vertices. -/
+theorem polygon_bound {ι : Type} [Fintype ι] {v : ι → Fin 2 → ℝ} (hv : IsPolytope v) (hu : ProjectivelyUnique v) : Fintype.card ι ≤ 4 :=
+  PT4.LinB.simplicial v hv hu le_rfl (polygon_facet hv)
+
+/-- A projectively unique 3-polytope has at most 11 vertices. -/
+theorem space_bound {ι : Type} [Fintype ι] {v : ι → Fin 3 → ℝ} (hv : IsPolytope v) (hu : ProjectivelyUnique v) : Fintype.card ι ≤ 11 :=
+  (Nat.le_add_right _ _).trans (PT4.Pu3.bound hv hu)
+
+/-- A projectively unique polytope of dimension at most 3 has at most 11 vertices. -/
+theorem few_vertices {d N : ℕ} (hd : d ≤ 3) {v : Fin N → Fin d → ℝ} (hv : IsPolytope v) (hu : ProjectivelyUnique v) : N ≤ 11 := by
   have low : d ≤ 1 → N ≤ 2 := fun h => by
     have := few_on_line hv Set.univ ((Submodule.finrank_le _).trans (by simp; omega))
     rwa [Set.ncard_univ, Nat.card_eq_fintype_card, Fintype.card_fin] at this
   interval_cases d
   · have := low (by norm_num); omega
   · have := low le_rfl; omega
-  · have := (AZ.1 N v hv).1 hu; omega
-  · have := (AZ.2 N v hv).1 hu
-    have := vertices_le_edges hv
-    omega
+  · have := polygon_bound hv hu
+    rw [Fintype.card_fin] at this; omega
+  · have := space_bound hv hu
+    rwa [Fintype.card_fin] at this
 
 /-- **Section 1.** In dimension at most 3 there are only finitely many types of projectively unique polytopes. -/
-theorem low_dimension (AZ : AdiprasitoZiegler_Section_1) {d : ℕ} (hd : d ≤ 3) : ¬ InfinitelyManyUnique d := by
+theorem low_dimension {d : ℕ} (hd : d ≤ 3) : ¬ InfinitelyManyUnique d := by
   rintro ⟨V, _, v, h, ne⟩
-  obtain ⟨s, t, st, e⟩ := finite_types (M := 18) V v fun t => by
+  obtain ⟨s, t, st, e⟩ := finite_types (M := 11) V v fun t => by
     have r := rename_vertices (Fintype.equivFin (V t)).symm (h t)
-    exact few_vertices AZ hd r.1 r.2
+    exact few_vertices hd r.1 r.2
   exact ne s t st e
 
 /-- **Section 1.** Four is the smallest dimension with infinitely many types of projectively unique polytopes. -/
-theorem four_smallest (AZ : AdiprasitoZiegler_Section_1) : IsLeast {d | InfinitelyManyUnique d} 4 := by
+theorem four_smallest : IsLeast {d | InfinitelyManyUnique d} 4 := by
   refine ⟨(UniquePolytopes.thm_main 4 le_rfl).2, fun d hd => ?_⟩
   by_contra h
-  exact low_dimension AZ (by omega) hd
+  exact low_dimension (by omega) hd
 
 end UniquePolytopes.Text
-

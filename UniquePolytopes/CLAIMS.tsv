@@ -48,7 +48,7 @@ printed	label	kind	lean	challenge	status	assumptions	second_proof
 12.10	prop:flex	proposition	UniquePolytopes.Strength.first_order UniquePolytopes.Strength.unique_with_flexes UniquePolytopes.Strength.flexes_pab	-	proved	none	-
 12.11	cor:small	corollary	UniquePolytopes.Strength.small_example	-	proved	none	-
 12.12	cor:least	corollary	UniquePolytopes.Strength.least_example UniquePolytopes.Remarks.least_count UniquePolytopes.Remarks.pair_qualifies UniquePolytopes.Remarks.least_f0	-	proved	none	-
--	-	text of Section 1: dimension at most three, and four is the smallest dimension with infinitely many types	UniquePolytopes.Text.low_dimension UniquePolytopes.Text.four_smallest	-	proved relative to a cited hypothesis	Adiprasito and Ziegler, Invent. Math. 199 (2015), Section 1, is the named hypothesis AdiprasitoZiegler_Section_1.	-
+-	-	text of Section 1: dimension at most three, and four is the smallest dimension with infinitely many types	UniquePolytopes.Text.low_dimension UniquePolytopes.Text.four_smallest	-	proved	none	-
 -	-	text of Section 1, after Theorem 1.1: the list of eleven types	UniquePolytopes.Text.no_finite_list	-	proved	none	-
 -	-	text of Sections 1 and 7: large d from published results	UniquePolytopes.Text.large_dimension UniquePolytopes.Text.every_number_of_published	-	proved relative to a cited hypothesis	Three published theorems are named hypotheses: AdiprasitoZiegler_Theorem_II (Invent. Math. 199 (2015), Theorem II); McMullen_Theorem_5_2 and McMullen_Section_6 (Discrete Math. 14 (1976), Theorem 5.2 and Section 6).	-
 -	-	text of Sections 1 and 7: large d, the step on the small excesses	UniquePolytopes.Text.small	-	proved relative to a cited hypothesis	McMullen_Section_6 (Discrete Math. 14 (1976), Section 6) is a named hypothesis.	-
