@@ -5,6 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Library.TwentyOne.Closure
+-- Not used here: this import only sets the build order. This file needs about 15 GiB of memory and is built after the other large ones.
+import Library.TwentyOne.RunB
 
 @[expose] public section
 

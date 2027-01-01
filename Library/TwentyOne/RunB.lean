@@ -5,6 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Library.TwentyOne.Closure
+-- Not used here: this import only sets the build order. This file needs about 8 GiB of memory and is not built at the same time as `Elim4` or `RunC`.
+import Library.TwentyOne.Elim4
 
 @[expose] public section
 

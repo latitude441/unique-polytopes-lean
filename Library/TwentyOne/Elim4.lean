@@ -5,6 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Library.TwentyOne.ElimData
+-- Not used here: these imports only set the build order. This file needs about 12 GiB of memory and is built after the three smaller ones.
+import Library.TwentyOne.Elim1
+import Library.TwentyOne.Elim2
+import Library.TwentyOne.Elim3
 
 @[expose] public section
 
