@@ -2,7 +2,7 @@ version: "v0.4"
 
 project:
   name: "Projectively unique polytopes in every dimension at least four"
-  description: "Lean 4 formalization of the main statements of the paper of the same title. A convex polytope is projectively unique if every isomorphism from its face lattice to that of another polytope is induced by a projective transformation. In dimensions two and three only finitely many combinatorial types have this property; Adiprasito and G. M. Ziegler (2015) found infinitely many in each dimension from 69 on. The compared statements are these. For each d >= 4 and each N >= 384 + (d-4) there is a projectively unique d-polytope with exactly N vertices, so there are infinitely many types in each dimension from four on, as G. M. Ziegler conjectured; A. S. Ziegler proved this concurrently. In dimension four the polytopes come from an explicit family P(n,T) with 8n+|T| vertices. For each e > 0 and all large N there are at least N^((1-e)N) types with N vertices. Each projectively unique polytope has a least field of realization, and it is a real number field; in dimension four each real number field occurs, for infinitely many types. A count of variables and equations suggests the inequality f03 >= 4(f0+f3) - 24 between the numbers of vertex-facet incidences, vertices and facets of projectively unique 4-polytopes that are not pyramids; it fails for infinitely many types, also with any other constant in place of 24."
+  description: "Lean 4 formalization of the main statements of the paper of the same title. A convex polytope is projectively unique if every isomorphism from its face lattice to that of another polytope is induced by a projective transformation. In dimensions two and three only finitely many combinatorial types have this property; Adiprasito and G. M. Ziegler (2015) found infinitely many in each dimension from 69 on. The compared statements are these. For each d >= 4 and each N >= 384 + (d-4) there is a projectively unique d-polytope with exactly N vertices, so there are infinitely many types in each dimension from four on, as G. M. Ziegler conjectured; A. S. Ziegler proved this concurrently, in a preprint of 27 December 2026, one day before version 1 of the formalized paper. In dimension four the polytopes come from an explicit family P(n,T) with 8n+|T| vertices. For each e > 0 and all large N there are at least N^((1-e)N) types with N vertices. Each projectively unique polytope has a least field of realization, and it is a real number field; in dimension four each real number field occurs, for infinitely many types. A count of variables and equations suggests the inequality f03 >= 4(f0+f3) - 24 between the numbers of vertex-facet incidences, vertices and facets of projectively unique 4-polytopes that are not pyramids; it fails for infinitely many types, also with any other constant in place of 24."
   authors:
     - "W. J. Cahill"
   license: "Apache-2.0"
@@ -38,7 +38,7 @@ sources:
     id: "doi:10.5281/zenodo.25697872"
     type: "paper"
     location: "https://doi.org/10.5281/zenodo.25697872"
-    relationship: "background"
+    relationship: "independently-proves"
     note: "Preprint, 27 December 2026. A concurrent proof, with other polytopes, that there are infinitely many types for each d >= 4. Version 1 of the formalized paper is of 28 December 2026. No compared theorem uses it."
   - title: "Convex polytopes: examples and counterexamples, problems and conjectures"
     authors:
@@ -82,7 +82,7 @@ automation:
   notes: "Most of the mathematical work, in the paper and in this repository, was done by AI systems under the direction of the author: they searched the literature, found the proofs, wrote the formal statements and the formal proofs, and drafted the text. The author chose the questions, directed the work and takes full responsibility for it. No person has compared the formal statements with the printed text."
 
 fidelity:
-  divergences: "A polytope is the family of its vertices. Infinitely many types is a sequence of polytopes of pairwise different types; at least x types is a list of at least x polytopes of pairwise different types. In Theorem 1.3 the sentence on every other constant is stated for each real constant C. The formal proof of Proposition 4.1 is not the printed one: it follows from a stronger count with other polytopes (PT4.Dim.count_dim in Library/CapsAllDims/Main.lean). The printed proof is formalized separately (ShortProofs.Count.thm_count_short)."
+  divergences: "A polytope is the family of its vertices. Infinitely many types is a sequence of polytopes of pairwise different types; at least x types is a list of at least x polytopes of pairwise different types. In Theorem 1.3 the sentence on every other constant is stated for each real constant C. The formal proof of Proposition 4.1 is not the printed one: it follows from a stronger count with other polytopes (PT4.Dim.count_dim in Library/CapsAllDims/Main.lean). The printed proof is formalized separately (ShortProofs.Count.thm_count_short). Some files that Solution.lean needs, among them files of Library/TwentyOne, Library/Hub, Library/GridForms and Library/FlagCounterexample, check finite statements by evaluation in the kernel (decide +kernel). No file uses native_decide."
 
 review:
   status: "agent-reviewed"

@@ -1,6 +1,6 @@
 # How to check this release
 
-Lean proofs for the paper *Projectively unique polytopes in every dimension at least four* by W. J. Cahill, version 2 (January 2027). Release `unique-polytopes-v2.12`.
+Lean proofs for the paper *Projectively unique polytopes in every dimension at least four* by W. J. Cahill, version 2 (January 2027). Release `unique-polytopes-v2.13`.
 
 ## 1. What is proved, and what is compared
 
@@ -72,9 +72,11 @@ All runs in this table are of 1 January 2027, on the Lean files, the settings an
 
 Do not give `leanchecker` the name `UniquePolytopes.Remarks`. It stands for this module and all modules in the folder `UniquePolytopes/Remarks/`, in one process, and `leanchecker` of Lean v4.36.0-rc1 then stops with a segmentation fault (exit code 139), with one thread too. This is a fault of that program and not a verdict on the files: each of these modules passes in its own call.
 
+This release differs from `unique-polytopes-v2.12` only in `README.md` and `CITATION.cff` (the release name), `formalization.yaml` (the date and the relationship of the preprint of A. S. Ziegler, and a note on evaluation in the kernel) and this page. The Lean files, the settings and `check.sh` are those of `unique-polytopes-v2.12`, byte for byte.
+
 The build covers the libraries `Library`, `UniquePolytopes`, `Challenge` and `Solution`. The six theorems of `Challenge.lean`, with their definitions, are those of `unique-polytopes-v2.11`; in that file only the date of the paper in the first comment changed. `Solution.lean` is the same, byte for byte.
 
-New since `unique-polytopes-v2.11`: three theorems on Remark 1.3 of the longer version of the paper had published theorems as hypotheses, and now they have none. `UniquePolytopes.Remark13.lower_bound_all_types` and `UniquePolytopes.Remark13.comparison_dim_four` had the lower bound of Padrol, Philippe and Santos (Math. Ann. 389 (2024), Theorem 1.1) as a hypothesis, and `UniquePolytopes.Remark13.remark_1_3_comparison` had this bound and the upper bound of Alon (Mathematika 33 (1986), Theorem 5.1). `UniquePolytopes.Remark13.published_lower` now proves the first bound, by another way than theirs, and `SignPatterns.alon` the second, in the form that `UniquePolytopes/CORRESPONDENCE.md` prints. The rest of the three statements is the same. Seven Lean files are new, all in `Library/SignPatterns/`, and five files changed: `S1_3.lean` and `AllTypesLowerBound.lean` in `UniquePolytopes/Remarks/`, and, in comments only, `Challenge.lean`, `UniquePolytopes/Remarks.lean` and `UniquePolytopes/ShortPaper/Main.lean`. The six compared theorems do not use the new files and the two files with changed theorems. The licence pages now say that the comments inside the `.lean` files are under the Apache License 2.0, as the code is. The pages give January 2027 as the date of the paper.
+New in `unique-polytopes-v2.12`, since `unique-polytopes-v2.11`: three theorems on Remark 1.3 of the longer version of the paper had published theorems as hypotheses, and now they have none. `UniquePolytopes.Remark13.lower_bound_all_types` and `UniquePolytopes.Remark13.comparison_dim_four` had the lower bound of Padrol, Philippe and Santos (Math. Ann. 389 (2024), Theorem 1.1) as a hypothesis, and `UniquePolytopes.Remark13.remark_1_3_comparison` had this bound and the upper bound of Alon (Mathematika 33 (1986), Theorem 5.1). `UniquePolytopes.Remark13.published_lower` now proves the first bound, by another way than theirs, and `SignPatterns.alon` the second, in the form that `UniquePolytopes/CORRESPONDENCE.md` prints. The rest of the three statements is the same. Seven Lean files are new, all in `Library/SignPatterns/`, and five files changed: `S1_3.lean` and `AllTypesLowerBound.lean` in `UniquePolytopes/Remarks/`, and, in comments only, `Challenge.lean`, `UniquePolytopes/Remarks.lean` and `UniquePolytopes/ShortPaper/Main.lean`. The six compared theorems do not use the new files and the two files with changed theorems. The licence pages now say that the comments inside the `.lean` files are under the Apache License 2.0, as the code is. The pages give January 2027 as the date of the paper.
 
 The machine was a rented Linux server. AI agents started the commands and wrote this page. `lake comparator` ran there through a small wrapper that changes some options of the sandbox program `bwrap`, because the server was itself a container. The build used the compiled Mathlib that `lake exe cache get` gives.
 
@@ -90,16 +92,16 @@ The list has every file and folder of the release except this page.
 
 ```text
 e057ff56bb7e4cb54ccb234ff1c3da9827f8e5f826a8007aaa101c6353fc3fd0  .gitignore
-59ef5c1916d68445ce6996dc8477a947372af41685d5ddb7fdfd738f3687a5b9  CITATION.cff
+fc945954d1867698351298ae76df5c8607b5ccac134a091d918e98b0d3205b1c  CITATION.cff
 18328c77e860d45f770787c166f907c9734ab7fcf04c33b05346297bc8bf1f3e  Challenge.lean
 dc149098545d3c9aa61ff6662ea27f39f9d66f7dfc7f14ddf04a61829db38c00  LICENSE
 eb927301f736e1437f300fb573c26f189f257d9512e27a839ae73a3fc263f9d9  Library/
-1f41b160f95ba823b7987224bdd8ec55f75a98c0238178a0767061c9808d09c3  README.md
+f8ad7679871fe45bcc2dd0814c7660d8a2610ade3b51e69538bc36c43f8a438c  README.md
 e45910b341f26654ac34b3477cac42b3dc33c449ea8b15e811053b3a3599c01f  Solution.lean
 2a1426596229ea2d5a3fecb6811fac46d1d0a704b3c0514552fc649c8c8ab22f  UniquePolytopes/
 e9c3f25b042b20032984f6a14ced4e9cb93a27cfdaf989eecc562947db514bcc  check.sh
 48517ca658231a81f065035c1290c0012bed6526530c4483060118fcd53f5ff1  comparator.json
-6ec73e8440cbcd7eae0b67f7e9ee3aefd786b1306049bab0df673d9a180bb050  formalization.yaml
+3eda8cb45e60553d84d280e9008a152bb9d62246554ddc91be7ad407a6f53093  formalization.yaml
 1cf2810e848a4cd4664264ab77b7c4fcbfa78dfa46e27e991104733a1dab9e83  lake-manifest.json
 784e8b13fbd1de9fa208492efa3d642edc520c0a672d8952759ed8a9a8ebe145  lakefile.toml
 d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4  lean-toolchain
