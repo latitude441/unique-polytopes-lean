@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FinitelyManyFacets.Main
-import Library.FlagInequality.Core
+module
+
+public import Library.FinitelyManyFacets.Main
+public import Library.FlagInequality.Core
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

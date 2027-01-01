@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.LocalSystems.ProjectiveClasses
-import Library.LocalSystems.LiftedCaps
+module
+
+public import Library.LocalSystems.ProjectiveClasses
+public import Library.LocalSystems.LiftedCaps
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # The caps of C₀ over a local ring, and adapted vectors
 

@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Twenty.Uniqueness
-import Library.Twenty.Polytopes
+module
+
+public import Library.Twenty.Uniqueness
+public import Library.Twenty.Polytopes
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Library.Twenty.Main: a projectively unique 4-polytope with 20 vertices.

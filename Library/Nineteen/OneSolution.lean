@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Nineteen.BoundedSystem
-import Library.Nineteen.OneInSmallBox
-import Library.Nineteen.MainTree
+module
+
+public import Library.Nineteen.BoundedSystem
+public import Library.Nineteen.OneInSmallBox
+public import Library.Nineteen.MainTree
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.OneSolution: the bounded system has at most one solution. Written by a script.

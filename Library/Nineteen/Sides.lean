@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Nineteen.Sides0
-import Library.Nineteen.Sides1
-import Library.Nineteen.Sides2
-import Library.Nineteen.Sides3
-import Library.Nineteen.Sides4
-import Library.Nineteen.Sides5
+module
+
+public import Library.Nineteen.Sides0
+public import Library.Nineteen.Sides1
+public import Library.Nineteen.Sides2
+public import Library.Nineteen.Sides3
+public import Library.Nineteen.Sides4
+public import Library.Nineteen.Sides5
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Sides: the side test for all pairs a < b (source, hand proof and fidelity: see Library.Nineteen.SideTable). Written by a script.

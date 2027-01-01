@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import UniquePolytopes.Remarks.LeastFieldDegree
-import UniquePolytopes.Remarks.DegreeCount
-import UniquePolytopes.Remarks.LocalStructure
-import UniquePolytopes.Remarks.OneSolution
-import UniquePolytopes.Remarks.SlackNotRadical
-import UniquePolytopes.Remarks.AllNodes
-import UniquePolytopes.Remarks.LinearFlagBound
-import UniquePolytopes.Remarks.PrintedLocalStructure
-import UniquePolytopes.Remarks.DegreeCountFloor
+module
+
+public import UniquePolytopes.Remarks.LeastFieldDegree
+public import UniquePolytopes.Remarks.DegreeCount
+public import UniquePolytopes.Remarks.LocalStructure
+public import UniquePolytopes.Remarks.OneSolution
+public import UniquePolytopes.Remarks.SlackNotRadical
+public import UniquePolytopes.Remarks.AllNodes
+public import UniquePolytopes.Remarks.LinearFlagBound
+public import UniquePolytopes.Remarks.PrintedLocalStructure
+public import UniquePolytopes.Remarks.DegreeCountFloor
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # The statements that the second version of the paper adds
 

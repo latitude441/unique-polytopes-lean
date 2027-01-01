@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.LocalSystems.Families
-import Library.LocalSystems.FourVerticesSystem
-import Library.LocalStructure.Lifts
+module
+
+public import Library.LocalSystems.Families
+public import Library.LocalSystems.FourVerticesSystem
+public import Library.LocalStructure.Lifts
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # A-realizations of P(C) and families of points
 

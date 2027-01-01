@@ -2,7 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public meta import Lean.Elab.Term
+public import Mathlib
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -161,6 +168,8 @@ theorem ev_eqb {p q : H} (e : eqb p q = true) (r : ℕ → ℝ) : ev r p = ev r 
 end H
 
 /-! ## Input of data: `H% "..."` reads a term in prefix form: a number, or a point and two terms. -/
+public meta section
+
 partial def parseH (s : Array String) (i : Nat) : TermElabM (Expr × Nat) := do
   let t := s[i]!
   if t == "." then
@@ -188,6 +197,8 @@ partial def parseMany (w : Array String) (i : Nat) (acc : Array Expr) : TermElab
 
 /-- a list of polynomials -/
 elab "HL%" s:str : term => return mkHList (← parseMany (words s.getString) 0 #[]).toList
+
+end
 
 end T21
 

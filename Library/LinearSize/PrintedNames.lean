@@ -2,7 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.GridLayout.FieldSystem
+module
+
+public import Library.GridLayout.FieldSystem
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # Names and caps with bounds, for a system of equations with one solution
 

@@ -2,7 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Nineteen.Checker
+module
+
+public import Library.Nineteen.Checker
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 /-!
 Library.Nineteen.MainTreeData: the relations, the start box, the target box. Written by a script. DATA for `check` (Library.Nineteen.Checker).
 SOURCE: a longer proof in words that is not in this repository, "Exclusion certificate"; the certificate itself is new (interval steps with linear certificates, found by a script).

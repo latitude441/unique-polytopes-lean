@@ -2,7 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Nineteen.Polytopes
+module
+
+public import Library.Nineteen.Polytopes
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Main: a projectively unique 4-polytope with 19 vertices.

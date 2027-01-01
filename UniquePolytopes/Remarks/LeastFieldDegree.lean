@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import UniquePolytopes.Remarks.LeastField
-import Library.ComplexSolutions.NearPoint
+module
+
+public import UniquePolytopes.Remarks.LeastField
+public import Library.ComplexSolutions.NearPoint
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The degree of the least field of realization

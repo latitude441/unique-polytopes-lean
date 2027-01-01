@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import UniquePolytopes.Solution
-import UniquePolytopes.Statements
-import UniquePolytopes.Remarks.FlagCountExact
+module
+
+public import UniquePolytopes.Solution
+public import UniquePolytopes.Statements
+public import UniquePolytopes.Remarks.FlagCountExact
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Complex solutions near P(a,b): the local dimension is at least ab

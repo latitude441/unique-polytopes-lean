@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.LocalSystems.Names
-import Library.LocalSystems.LocalCorrespondence
+module
+
+public import Library.LocalSystems.Names
+public import Library.LocalSystems.LocalCorrespondence
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # The choice of J and of the integers of the columns, and caps that fit points of the plane
 

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Palomar.theorem_1_1",
+    "Palomar.theorem_1_2",
+    "Palomar.theorem_1_3",
+    "Palomar.theorem_3_4",
+    "Palomar.proposition_4_1",
+    "Palomar.proposition_8_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

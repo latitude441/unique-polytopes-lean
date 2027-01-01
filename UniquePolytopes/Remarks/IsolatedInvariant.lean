@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FlagInequality.Main
-import Library.Universal.Imp
+module
+
+public import Library.FlagInequality.Main
+public import Library.Universal.Imp
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Section 12, after Definition 12.1: isolated over the complex numbers does not change under a projective image.

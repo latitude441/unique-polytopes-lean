@@ -2,7 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Nineteen.SmallTree0
+module
+
+public import Library.Nineteen.SmallTree0
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 /-!
 Library.Nineteen.SmallTree: the top of the certificate and the conclusion. Written by a script.
 SOURCE: a longer proof in words that is not in this repository, "Exclusion certificate"; the certificate itself is new (interval steps with linear certificates, found by a script).

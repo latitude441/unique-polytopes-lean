@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.TwentyOne.Normal
-import Library.TwentyOne.Elim1
-import Library.TwentyOne.Elim2
-import Library.TwentyOne.Elim3
-import Library.TwentyOne.Elim4
+module
+
+public import Library.TwentyOne.Normal
+public import Library.TwentyOne.Elim1
+public import Library.TwentyOne.Elim2
+public import Library.TwentyOne.Elim3
+public import Library.TwentyOne.Elim4
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

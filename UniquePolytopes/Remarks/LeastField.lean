@@ -2,9 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import UniquePolytopes.Solution
-import Library.KFields.Conv
-import Library.GridLayout.Completion
+module
+
+public import UniquePolytopes.Challenge
+public import UniquePolytopes.Statements
+public import Library.KFields.Conv
+public import Library.GridLayout.Completion
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The least field of a projectively unique polytope
@@ -337,12 +344,12 @@ theorem least_field {ι : Type} [Fintype ι] {d : ℕ} (v : ι → Fin d → ℝ
 theorem least_fields_of_dim_four (K : Subfield ℝ) :
     ((∃ (ι : Type) (_ : Fintype ι) (v : ι → Fin 4 → ℝ), IsPolytope v ∧ ProjectivelyUnique v ∧ ∀ L : Subfield ℝ, HasRealizationOver v L ↔ K ≤ L) ↔ FiniteDimensional ℚ K) ∧
     (FiniteDimensional ℚ K → InfinitelyManyTypes (d := 4) fun v => ProjectivelyUnique v ∧ ∀ L : Subfield ℝ, HasRealizationOver v L ↔ K ≤ L) := by
-  refine ⟨⟨?_, fun hK => ?_⟩, fun hK => Solution.theorem_1_4 K hK⟩
+  refine ⟨⟨?_, fun hK => ?_⟩, fun hK => thm_field K hK⟩
   · rintro ⟨ι, _, v, hv, hu, h⟩
     obtain ⟨K', f, h'⟩ := least_field v hv hu
     have : K = K' := le_antisymm ((h K').1 ((h' K').2 le_rfl)) ((h' K).1 ((h K).2 le_rfl))
     rw [this]; exact f
-  · obtain ⟨V, fV, v, h, -⟩ := Solution.theorem_1_4 K hK
+  · obtain ⟨V, fV, v, h, -⟩ := thm_field K hK
     exact ⟨V 0, fV 0, v 0, (h 0).1, (h 0).2.1, (h 0).2.2⟩
 
 end UniquePolytopes.Strength

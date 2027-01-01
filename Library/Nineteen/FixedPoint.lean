@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
-import Mathlib.Topology.MetricSpace.Contracting
-import Mathlib.Analysis.Normed.Group.Constructions
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+public import Mathlib.Topology.MetricSpace.Contracting
+public import Mathlib.Analysis.Normed.Group.Constructions
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.FixedPoint: a zero of a square system of quadratic polynomials with integer coefficients near a rational point, by a contraction; and a sign test near that zero.

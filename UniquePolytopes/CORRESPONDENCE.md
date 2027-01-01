@@ -1,6 +1,6 @@
 # Correspondence between the paper and the Lean statements
 
-Paper: *Projectively unique polytopes in every dimension at least four: their number and their fields of realization*. The numbers are the printed ones.
+Paper: *Projectively unique polytopes in every dimension at least four: their number and their fields of realization*. The numbers are the printed ones. In this folder "version 1" is the first version of the paper, of 28 December 2026. "The second version" and "version 2" mean a longer text that is not published; they do not mean a version 2 in the public record of the paper.
 
 For each numbered statement: the printed text, the Lean statement, and every difference between them. The full files are `Statements.lean`
 (the numbered statements), the folder `Remarks/` (Propositions 7.1, 11.3 to 11.6 and 12.10, Corollaries 12.11 and 12.12, parts of Propositions 12.7 and 12.8, the remarks, the printed form of the definitions, and claims in the text), `Separate.lean` (Theorem 1.2 and Proposition 11.6), `PrintedCompletion.lean` (Theorem 10.2 for the printed set of caps), `UsualForms.lean` (the definitions in their usual form), `RationalVertexNumbers.lean` (Theorem 1.1), `AsPrinted.lean` (Theorem 1.1 and Section 14 in the words of the paper), `AsPrintedForms.lean` (formulas (14.6) to (14.8), and (14.3) for real coefficients) and `Challenge.lean` (the main theorems, stated from Mathlib definitions only).
@@ -21,7 +21,7 @@ in the column `second_proof`. Where the text uses another statement of the paper
 
 Numbers of statements and of figures in the names and in the comments of the Lean files, and quotations of the paper in these comments, can be those of an earlier version of the paper; the numbers of `CLAIMS.tsv` and of this file are the printed ones.
 
-References: a printed text below is a quotation. The keys [CU], [AZ], [McM], [HKLMT] and [GPRT] in a quotation stand for the numbers of these references in the paper: [CU] is W. J. Cahill, *Projective uniqueness and the number of convex polytopes*, preprint, December 2026, doi:10.5281/zenodo.25704680; [AZ] is Adiprasito and Ziegler, Invent. Math. 199 (2015); [McM] is McMullen, Discrete Math. 14 (1976); [HKLMT] is Hansen, Koucký, Lauritzen, Miltersen and Tsigaridas, arXiv:1202.3898; [GPRT] is Gouveia, Pashkovich, Robinson and Thomas, J. Combin. Theory Ser. A 145 (2017).
+References: a printed text below is a quotation. The keys [CU], [AZ], [McM], [HKLMT] and [GPRT] in a quotation stand for the numbers of these references in the paper: [CU] is W. J. Cahill, *Projective uniqueness and the number of convex polytopes*, a manuscript of December 2026 that is not published; [AZ] is Adiprasito and Ziegler, Invent. Math. 199 (2015); [McM] is McMullen, Discrete Math. 14 (1976); [HKLMT] is Hansen, Koucký, Lauritzen, Miltersen and Tsigaridas, arXiv:1202.3898; [GPRT] is Gouveia, Pashkovich, Robinson and Thomas, J. Combin. Theory Ser. A 145 (2017).
 
 Conventions of the Lean files:
 

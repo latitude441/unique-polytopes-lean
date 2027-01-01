@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.LocalSystems.Placement
-import Library.LocalSystems.ColumnChoice
-import Library.LocalSystems.LiftedCaps
-import Library.LocalSystems.FewRimCells
+module
+
+public import Library.LocalSystems.Placement
+public import Library.LocalSystems.ColumnChoice
+public import Library.LocalSystems.LiftedCaps
+public import Library.LocalSystems.FewRimCells
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # The columns and the caps of the arithmetic system of a system of equations
 

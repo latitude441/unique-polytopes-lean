@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Twenty.Coefficients
-import Library.Twenty.Ratios
+module
+
+public import Library.Twenty.Coefficients
+public import Library.Twenty.Ratios
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Library.Twenty.Uniqueness: the standard form of a configuration with the table R20, and the linear map between two standard forms.

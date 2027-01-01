@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import UniquePolytopes.Remarks.LargeDimension
-import UniquePolytopes.Remarks.FieldCountFour
+module
+
+public import UniquePolytopes.Remarks.LargeDimension
+public import UniquePolytopes.Remarks.FieldCountFour
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem 1.2 with the exponent 4: N^((4-ε)N) projectively unique d-polytopes for each d ≥ 4

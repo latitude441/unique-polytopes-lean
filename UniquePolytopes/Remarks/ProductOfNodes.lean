@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import UniquePolytopes.Remarks.FirstOrderFlexCount
-import UniquePolytopes.Remarks.HolomorphicNormalization
+module
+
+public import UniquePolytopes.Remarks.FirstOrderFlexCount
+public import UniquePolytopes.Remarks.HolomorphicNormalization
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # A product of ab plane nodes in the complex solutions near P(a,b)

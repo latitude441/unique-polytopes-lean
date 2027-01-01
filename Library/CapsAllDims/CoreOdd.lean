@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.CapsAllDims.CoreOddGen
-import Library.CapsAllDims.Odd
-import Library.CapsAllDims.ManyOdd
-import Library.CapsAllDims.Pack
-import Library.CapsAllDims.Link
+module
+
+public import Library.CapsAllDims.CoreOddGen
+public import Library.CapsAllDims.Odd
+public import Library.CapsAllDims.ManyOdd
+public import Library.CapsAllDims.Pack
+public import Library.CapsAllDims.Link
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

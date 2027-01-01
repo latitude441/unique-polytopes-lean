@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import UniquePolytopes.Statements
-import UniquePolytopes.Remarks.FacetPoints
+module
+
+public import UniquePolytopes.Statements
+public import UniquePolytopes.Remarks.FacetPoints
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Section 12, (12.7): from a facet of P(a,b) to its point, and the vertices on the facet

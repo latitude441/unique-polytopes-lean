@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Universal.Top
-import Library.Universal.Bridge
-import Library.BasicSys.Any
-import Library.Universal.Imp
+module
+
+public import Library.Universal.Top
+public import Library.Universal.Bridge
+public import Library.BasicSys.Any
+public import Library.Universal.Imp
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

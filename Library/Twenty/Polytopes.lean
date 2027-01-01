@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Twenty.Table
-import Library.Hub.NMain
-import Library.DimSix.Main
+module
+
+public import Library.Twenty.Table
+public import Library.Hub.NMain
+public import Library.DimSix.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Library.Twenty.Polytopes: from the uniqueness of the vector configurations with the table R20 to the words of Library.DimSix.Main.

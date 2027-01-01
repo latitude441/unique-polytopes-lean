@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Nineteen.Table
-import Library.Nineteen.Equations
+module
+
+public import Library.Nineteen.Table
+public import Library.Nineteen.Equations
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Coordinates: the incidences of a configuration with the table R19 in the standard frame give the nine parameters, the equations (1)-(9), the signs, and the rows of all points.

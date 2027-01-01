@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.TwentyOne.Model
-import Library.Hub.NMain
+module
+
+public import Library.TwentyOne.Model
+public import Library.Hub.NMain
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Table: the table R19 (19 vertices, 26 facets), its signs, four consecutive vertices of a 2-face, five independent vertices, scaling and linear change.

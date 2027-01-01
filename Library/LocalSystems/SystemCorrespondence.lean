@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.GridForms.Model
-import Library.LocalSystems.PrintedCaps
-import Library.LocalSystems.PointsOfClass
+module
+
+public import Library.GridForms.Model
+public import Library.LocalSystems.PrintedCaps
+public import Library.LocalSystems.PointsOfClass
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # The proposition on families of points, for the printed set C₀
 

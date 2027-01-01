@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import UniquePolytopes.Challenge
-import UniquePolytopes.RationalVertexNumbers
-import UniquePolytopes.Statements
-import UniquePolytopes.VertexNumbers
-import UniquePolytopes.Remarks.LocalStructure
-import UniquePolytopes.Remarks.SlackNotRadical
+module
+
+public import UniquePolytopes.Challenge
+public import UniquePolytopes.RationalVertexNumbers
+public import UniquePolytopes.Statements
+public import UniquePolytopes.VertexNumbers
+public import UniquePolytopes.Remarks.LocalStructure
+public import UniquePolytopes.Remarks.SlackNotRadical
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

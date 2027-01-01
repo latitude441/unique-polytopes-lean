@@ -2,7 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Nineteen.Signs
+module
+
+public import Library.Nineteen.Signs
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.BoundedSystem: every solution of (1)-(9) gives a solution of the bounded system `Sy` in positive quantities.

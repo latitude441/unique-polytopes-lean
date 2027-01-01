@@ -2,20 +2,26 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Caps.CountCore
-import Library.Caps.Defs
-import Library.DimSix.Main
-import Library.Caps.Level
-import Library.Caps.Combinatorics
-import Library.Caps.Kernel
-import Library.Caps.Planes
-import Library.Caps.Centre
-import Library.Caps.Polygon
-import Library.Caps.Levels
-import Library.Caps.Glue
-import Library.CapsFour.Defs
-import Library.CapsFour.Rigid
-import Library.CapsFour.Few
+module
+
+public import Library.Caps.CountCore
+public import Library.Caps.Defs
+public import Library.DimSix.Main
+public import Library.Caps.Level
+public import Library.Caps.Combinatorics
+public import Library.Caps.Kernel
+public import Library.Caps.Planes
+public import Library.Caps.Centre
+public import Library.Caps.Polygon
+public import Library.Caps.Levels
+public import Library.Caps.Glue
+public import Library.CapsFour.Defs
+public import Library.CapsFour.Rigid
+public import Library.CapsFour.Few
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

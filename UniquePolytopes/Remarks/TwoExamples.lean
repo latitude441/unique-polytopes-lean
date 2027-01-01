@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import UniquePolytopes.Remarks.FlagCountExact
-import UniquePolytopes.Remarks.ComplexFamily
-import UniquePolytopes.Remarks.SmallestExample
+module
+
+public import UniquePolytopes.Remarks.FlagCountExact
+public import UniquePolytopes.Remarks.ComplexFamily
+public import UniquePolytopes.Remarks.SmallestExample
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Two examples: P(1,1) and P(173,212)

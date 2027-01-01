@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import UniquePolytopes.Remarks.FirstOrderFlexes
-import UniquePolytopes.Remarks.ComplexFamily
+module
+
+public import UniquePolytopes.Remarks.FirstOrderFlexes
+public import UniquePolytopes.Remarks.ComplexFamily
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # P(a,b) has at least 2ab nontrivial first-order flexes

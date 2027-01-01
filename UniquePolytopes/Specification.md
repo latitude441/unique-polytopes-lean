@@ -1,6 +1,6 @@
 # Specification: the definitions and the main theorems
 
-Paper: "Projectively unique polytopes in every dimension at least four: their number and their fields of realization". Release: `unique-polytopes-v2.5`, for version 2 of the paper.
+Paper: "Projectively unique polytopes in every dimension at least four: their number and their fields of realization". This page was made for the release `unique-polytopes-v2.5` and has the numbers of a longer version of the paper, which is not published.
 
 Section 1 has the 14 notions that the main theorems use, Section 2 has the statements, and Section 3 has the axioms. If these definitions and statements are right, then the proofs need no reading: Lean checks them. Each Lean block is copied from the named file by a script; comments and section headers are left out. `v : ι → Fin d → ℝ` is a list of points of `ℝ^d` with the names `ι`. Items 1 to 10 are in the namespace `UniquePolytopes.Challenge`, and their file imports Mathlib only. The library uses the same definitions under other names; `UniquePolytopes/DefinitionsAgree.lean` proves this by `rfl` for items 1 to 5, 10 and the flag numbers, and `isPyramid_iff` in `UniquePolytopes/Solution.lean` proves it for the pyramid of a polytope. Items 11 to 14 are quoted from the files that prove the theorems; `Challenge.lean` has them too, for the facets of item 8, and `facet_eq` in `Solution.lean` shows that the facets are the same. `UniquePolytopes/UsualForms.lean` proves that items 3, 4 and 12 are the usual notions for convex hulls and ideals.
 

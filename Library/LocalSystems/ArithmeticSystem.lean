@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.LocalSystems.Layout
-import Library.LocalSystems.PointsOfClass
-import Library.LocalSystems.SquareForm
+module
+
+public import Library.LocalSystems.Layout
+public import Library.LocalSystems.PointsOfClass
+public import Library.LocalSystems.SquareForm
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # An arithmetic system for each isolated zero
 

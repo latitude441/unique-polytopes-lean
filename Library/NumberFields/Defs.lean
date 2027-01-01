@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.DimSix.Main
-import Library.NumberFields.Reduct
-import Library.NumberFields.IntegerPoints
+module
+
+public import Mathlib
+public import Library.DimSix.Main
+public import Library.NumberFields.Reduct
+public import Library.NumberFields.IntegerPoints
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

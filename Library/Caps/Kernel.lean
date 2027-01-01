@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.DimSix.Main
-import Library.Caps.Level
-import Library.Caps.Combinatorics
+module
+
+public import Library.DimSix.Main
+public import Library.Caps.Level
+public import Library.Caps.Combinatorics
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

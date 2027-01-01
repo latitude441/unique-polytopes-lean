@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.PaperForms.CapTable
-import Library.PaperForms.IntegerPoints
-import Library.GridForms.EdgeFacets
+module
+
+public import Library.PaperForms.CapTable
+public import Library.PaperForms.IntegerPoints
+public import Library.GridForms.EdgeFacets
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Table 3.2 (hole residues), Table 9.1 (functions and rims), Section 12 ((G1) fails for `P(a,b)`).

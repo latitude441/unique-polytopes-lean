@@ -2,72 +2,78 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import UniquePolytopes.Remarks.AcnodeArc
-import UniquePolytopes.Remarks.AllTypesLowerBound
-import UniquePolytopes.Remarks.CapFunctions
-import UniquePolytopes.Remarks.CapTables
-import UniquePolytopes.Remarks.ComplexFamily
-import UniquePolytopes.Remarks.ConicRecurrence
-import UniquePolytopes.Remarks.Constructions
-import UniquePolytopes.Remarks.Definitions
-import UniquePolytopes.Remarks.DegreeTwoPart
-import UniquePolytopes.Remarks.DegreeGrowth
-import UniquePolytopes.Remarks.DisjointHoles
-import UniquePolytopes.Remarks.FaceCondition
-import UniquePolytopes.Remarks.FacetPoints
-import UniquePolytopes.Remarks.FacetVertices
-import UniquePolytopes.Remarks.FigureCaption
-import UniquePolytopes.Remarks.FigureFrame
-import UniquePolytopes.Remarks.FirstOrderFlexCount
-import UniquePolytopes.Remarks.FirstOrderFlexes
-import UniquePolytopes.Remarks.FlagCountExact
-import UniquePolytopes.Remarks.FlagCountRational
-import UniquePolytopes.Remarks.FreeSum
-import UniquePolytopes.Remarks.GadgetNumbers
-import UniquePolytopes.Remarks.GridPolytope
-import UniquePolytopes.Remarks.HolomorphicNormalization
-import UniquePolytopes.Remarks.HostLastLine
-import UniquePolytopes.Remarks.HostTable
-import UniquePolytopes.Remarks.Introduction
-import UniquePolytopes.Remarks.IsolatedInvariant
-import UniquePolytopes.Remarks.JacobianKernel
-import UniquePolytopes.Remarks.KappaForced
-import UniquePolytopes.Remarks.LabelledForm
-import UniquePolytopes.Remarks.LargeDimension
-import UniquePolytopes.Remarks.LeastField
-import UniquePolytopes.Remarks.LeastFieldOfPnT
-import UniquePolytopes.Remarks.ManyVertices
-import UniquePolytopes.Remarks.NearSolutions
-import UniquePolytopes.Remarks.NodesOpenSets
-import UniquePolytopes.Remarks.NonPyramidCount
-import UniquePolytopes.Remarks.NonPyramids
-import UniquePolytopes.Remarks.OpenCells
-import UniquePolytopes.Remarks.PairQualifies
-import UniquePolytopes.Remarks.PentagonSpace
-import UniquePolytopes.Remarks.ProductOfNodes
-import UniquePolytopes.Remarks.PsdRank
-import UniquePolytopes.Remarks.PyramidField
-import UniquePolytopes.Remarks.RealizationRecurrence
-import UniquePolytopes.Remarks.RealizationDimension
-import UniquePolytopes.Remarks.RegularPolygon
-import UniquePolytopes.Remarks.RigidCaps
-import UniquePolytopes.Remarks.S12_4
-import UniquePolytopes.Remarks.S1_3
-import UniquePolytopes.Remarks.S1_3b
-import UniquePolytopes.Remarks.SixVertices
-import UniquePolytopes.Remarks.SlackRank
-import UniquePolytopes.Remarks.SmallestDimension
-import UniquePolytopes.Remarks.SmallestExample
-import UniquePolytopes.Remarks.SmallestFamilyMember
-import UniquePolytopes.Remarks.SmallestPolytope
-import UniquePolytopes.Remarks.SqrtTwoSystem
-import UniquePolytopes.Remarks.StarPolygon
-import UniquePolytopes.Remarks.SumOfTwoSquares
-import UniquePolytopes.Remarks.TangentFlex
-import UniquePolytopes.Remarks.ThreeFacts
-import UniquePolytopes.Remarks.ThreeFields
-import UniquePolytopes.Remarks.Translation
-import UniquePolytopes.Remarks.TwoExamples
+module
+
+public import UniquePolytopes.Remarks.AcnodeArc
+public import UniquePolytopes.Remarks.AllTypesLowerBound
+public import UniquePolytopes.Remarks.CapFunctions
+public import UniquePolytopes.Remarks.CapTables
+public import UniquePolytopes.Remarks.ComplexFamily
+public import UniquePolytopes.Remarks.ConicRecurrence
+public import UniquePolytopes.Remarks.Constructions
+public import UniquePolytopes.Remarks.Definitions
+public import UniquePolytopes.Remarks.DegreeTwoPart
+public import UniquePolytopes.Remarks.DegreeGrowth
+public import UniquePolytopes.Remarks.DisjointHoles
+public import UniquePolytopes.Remarks.FaceCondition
+public import UniquePolytopes.Remarks.FacetPoints
+public import UniquePolytopes.Remarks.FacetVertices
+public import UniquePolytopes.Remarks.FigureCaption
+public import UniquePolytopes.Remarks.FigureFrame
+public import UniquePolytopes.Remarks.FirstOrderFlexCount
+public import UniquePolytopes.Remarks.FirstOrderFlexes
+public import UniquePolytopes.Remarks.FlagCountExact
+public import UniquePolytopes.Remarks.FlagCountRational
+public import UniquePolytopes.Remarks.FreeSum
+public import UniquePolytopes.Remarks.GadgetNumbers
+public import UniquePolytopes.Remarks.GridPolytope
+public import UniquePolytopes.Remarks.HolomorphicNormalization
+public import UniquePolytopes.Remarks.HostLastLine
+public import UniquePolytopes.Remarks.HostTable
+public import UniquePolytopes.Remarks.Introduction
+public import UniquePolytopes.Remarks.IsolatedInvariant
+public import UniquePolytopes.Remarks.JacobianKernel
+public import UniquePolytopes.Remarks.KappaForced
+public import UniquePolytopes.Remarks.LabelledForm
+public import UniquePolytopes.Remarks.LargeDimension
+public import UniquePolytopes.Remarks.LeastField
+public import UniquePolytopes.Remarks.LeastFieldOfPnT
+public import UniquePolytopes.Remarks.ManyVertices
+public import UniquePolytopes.Remarks.NearSolutions
+public import UniquePolytopes.Remarks.NodesOpenSets
+public import UniquePolytopes.Remarks.NonPyramidCount
+public import UniquePolytopes.Remarks.NonPyramids
+public import UniquePolytopes.Remarks.OpenCells
+public import UniquePolytopes.Remarks.PairQualifies
+public import UniquePolytopes.Remarks.PentagonSpace
+public import UniquePolytopes.Remarks.ProductOfNodes
+public import UniquePolytopes.Remarks.PsdRank
+public import UniquePolytopes.Remarks.PyramidField
+public import UniquePolytopes.Remarks.RealizationRecurrence
+public import UniquePolytopes.Remarks.RealizationDimension
+public import UniquePolytopes.Remarks.RegularPolygon
+public import UniquePolytopes.Remarks.RigidCaps
+public import UniquePolytopes.Remarks.S12_4
+public import UniquePolytopes.Remarks.S1_3
+public import UniquePolytopes.Remarks.S1_3b
+public import UniquePolytopes.Remarks.SixVertices
+public import UniquePolytopes.Remarks.SlackRank
+public import UniquePolytopes.Remarks.SmallestDimension
+public import UniquePolytopes.Remarks.SmallestExample
+public import UniquePolytopes.Remarks.SmallestFamilyMember
+public import UniquePolytopes.Remarks.SmallestPolytope
+public import UniquePolytopes.Remarks.SqrtTwoSystem
+public import UniquePolytopes.Remarks.StarPolygon
+public import UniquePolytopes.Remarks.SumOfTwoSquares
+public import UniquePolytopes.Remarks.TangentFlex
+public import UniquePolytopes.Remarks.ThreeFacts
+public import UniquePolytopes.Remarks.ThreeFields
+public import UniquePolytopes.Remarks.Translation
+public import UniquePolytopes.Remarks.TwoExamples
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The remarks and definitions of the paper and the claims in the text

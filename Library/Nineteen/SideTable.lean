@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Nineteen.Determinants
-import Library.Nineteen.Existence
+module
+
+public import Library.Nineteen.Determinants
+public import Library.Nineteen.Existence
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.SideTable: each set of four vertices of R19 that lies in no listed facet has a vertex strictly on each side. Written by a script.

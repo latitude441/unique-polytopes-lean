@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import UniquePolytopes.Challenge
-import Library.PaperForms.MainTheorems
-import Library.Rational.Main
+module
+
+public import UniquePolytopes.Challenge
+public import Library.PaperForms.MainTheorems
+public import Library.Rational.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem 1.1: rational projectively unique polytopes with each number of vertices from 105 + (d - 4) on
 
-The printed theorem of version 2 of the paper. Its proof is in Section 14 of the paper and in `Library/Rational/`; the first comment of each file there, or the comment before a theorem, has the hand proof.
+The printed theorem of a longer version of the paper, which is not published. Its proof is in Section 14 of that version and in `Library/Rational/`; the first comment of each file there, or the comment before a theorem, has the hand proof.
 
 CREDIT. The integer grid, the quadratic functions with a centre, the five special functions and the main steps of the reconstruction are due to A. S. Ziegler, *Infinitely many projectively unique polytopes in every dimension at least four*, preprint, version 1, 27 December 2026, doi:10.5281/zenodo.25697872, Sections 2 and 3. There the points of the grid are the vertices. Here, as in Section 14 of the paper, the functions are the vertices and the points of the grid are linear forms.
 

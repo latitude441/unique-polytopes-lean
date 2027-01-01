@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import UniquePolytopes.Remarks.FlexOrder
-import Library.LocalSystems.PolytopeOfZero
+module
+
+public import UniquePolytopes.Remarks.FlexOrder
+public import Library.LocalSystems.PolytopeOfZero
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # Local structure near a realization
 

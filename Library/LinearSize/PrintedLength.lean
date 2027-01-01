@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.LinearSize.PrintedNames
-import Library.LinearSize.Programs
-import Library.LocalSystems.PolytopeOfZero
+module
+
+public import Library.LinearSize.PrintedNames
+public import Library.LinearSize.Programs
+public import Library.LocalSystems.PolytopeOfZero
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # The printed construction for a system of equations with one solution
 

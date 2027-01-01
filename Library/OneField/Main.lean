@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.DimSix.Main
-import Library.DimFour.Defs
-import Mathlib
-import Library.DimFour.Zero
-import Library.DimFour.ModelAbstract
+module
+
+public import Library.DimSix.Main
+public import Library.DimFour.Defs
+public import Mathlib
+public import Library.DimFour.Zero
+public import Library.DimFour.ModelAbstract
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.PaperForms.Polygon
-import Library.Caps.Kernel
-import Library.Caps.Level
-import Library.Caps.CountCore
-import Library.FinitelyManyFacets.Main
+module
+
+public import Library.PaperForms.Polygon
+public import Library.Caps.Kernel
+public import Library.Caps.Level
+public import Library.Caps.CountCore
+public import Library.FinitelyManyFacets.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Section 3: the points `v_t` are the vertices of the regular `n`-gon; Section 1: the facets of the free sum.

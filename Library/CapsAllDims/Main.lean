@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.CapsPyramids.Main
-import Library.CapsAllDims.Core
-import Library.CapsAllDims.CoreOdd
-import Library.CapsAllDims.Arith
+module
+
+public import Library.CapsPyramids.Main
+public import Library.CapsAllDims.Core
+public import Library.CapsAllDims.CoreOdd
+public import Library.CapsAllDims.Arith
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

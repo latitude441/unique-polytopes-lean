@@ -2,23 +2,29 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ComplexSolutions.NotToric
-import Library.PaperForms.MainTheorems
-import Library.PaperForms.Pyramids
-import Library.PaperForms.CapTable
-import Library.PaperForms.Polygon
-import Library.PaperForms.IntegerPoints
-import Library.PaperForms.SixCaps
-import Library.PaperForms.AcnodePrinted
-import Library.GridForms.SameCap
-import Library.GridForms.Parallel
-import Library.GridForms.Model
-import Library.GridForms.Host
-import Library.GridForms.EdgeFacets
-import Library.GridLayout.Completion
-import Library.GridLayout.CapLemma
-import Library.GridLayout.FieldSystem
-import Library.TwentyOne.Main
+module
+
+public import Library.ComplexSolutions.NotToric
+public import Library.PaperForms.MainTheorems
+public import Library.PaperForms.Pyramids
+public import Library.PaperForms.CapTable
+public import Library.PaperForms.Polygon
+public import Library.PaperForms.IntegerPoints
+public import Library.PaperForms.SixCaps
+public import Library.PaperForms.AcnodePrinted
+public import Library.GridForms.SameCap
+public import Library.GridForms.Parallel
+public import Library.GridForms.Model
+public import Library.GridForms.Host
+public import Library.GridForms.EdgeFacets
+public import Library.GridLayout.Completion
+public import Library.GridLayout.CapLemma
+public import Library.GridLayout.FieldSystem
+public import Library.TwentyOne.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

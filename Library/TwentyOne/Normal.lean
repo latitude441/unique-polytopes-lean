@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.TwentyOne.Param
-import Library.TwentyOne.RunR
-import Library.TwentyOne.RunA
-import Library.TwentyOne.RunB
-import Library.TwentyOne.RunC
+module
+
+public import Library.TwentyOne.Param
+public import Library.TwentyOne.RunR
+public import Library.TwentyOne.RunA
+public import Library.TwentyOne.RunB
+public import Library.TwentyOne.RunC
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

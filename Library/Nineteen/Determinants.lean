@@ -2,7 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Nineteen.Table
+module
+
+public import Library.Nineteen.Table
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Determinants: a form that vanishes on four vectors of R^5 and takes values >= 0 on two vectors on strictly different sides of these four is 0; and an interval test for the side.

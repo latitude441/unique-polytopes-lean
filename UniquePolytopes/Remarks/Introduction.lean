@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.PaperForms.MainTheorems
-import Library.FlagInequality.Main
+module
+
+public import Library.PaperForms.MainTheorems
+public import Library.FlagInequality.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Section 1: the list of eleven types is not complete, and a join of two faces is a pyramid.

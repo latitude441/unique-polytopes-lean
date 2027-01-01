@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Rational.FormsRecovered
-import Library.Rational.Polytopes
-import Library.Rational.SmallNumbers
-import Library.Rational.LargeNumbers
+module
+
+public import Library.Rational.FormsRecovered
+public import Library.Rational.Polytopes
+public import Library.Rational.SmallNumbers
+public import Library.Rational.LargeNumbers
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Library.Rational.Main

@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import UniquePolytopes.Challenge
-import Library.PaperForms.Pyramids
+module
+
+public import UniquePolytopes.Challenge
+public import Library.PaperForms.Pyramids
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Pyramids and fields of realization: part (c) of the lemma on pyramids (Lemma 2.1)

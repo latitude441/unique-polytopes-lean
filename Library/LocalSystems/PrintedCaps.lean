@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.GridForms.Host
-import Library.LocalSystems.Families
-import Library.LocalSystems.FourVerticesSystem
+module
+
+public import Library.GridForms.Host
+public import Library.LocalSystems.Families
+public import Library.LocalSystems.FourVerticesSystem
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # The printed set C₀ of an arithmetic system, and the four vertices of the other facets
 

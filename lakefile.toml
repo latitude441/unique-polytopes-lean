@@ -20,3 +20,12 @@ globs = ["Library.+"]
 [[lean_lib]]
 name = "UniquePolytopes"
 globs = ["UniquePolytopes.+"]
+
+# Statements and proofs for the Palomar registry (comparator.json).
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

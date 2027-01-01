@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Nineteen.Main
-import Library.Nineteen.Sides
-import Library.Nineteen.Dimension
-import Library.Nineteen.Faces
+module
+
+public import Library.Nineteen.Main
+public import Library.Nineteen.Sides
+public import Library.Nineteen.Dimension
+public import Library.Nineteen.Faces
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Facets: the convex 4-polytope with these 26 facets on 19 vertices exists and is projectively unique.

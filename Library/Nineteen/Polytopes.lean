@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Nineteen.Uniqueness
-import Library.Nineteen.Existence
-import Library.Hub.NMain
-import Library.DimSix.Main
+module
+
+public import Library.Nineteen.Uniqueness
+public import Library.Nineteen.Existence
+public import Library.Hub.NMain
+public import Library.DimSix.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Library.Nineteen.Polytopes: from the uniqueness of the vector configurations with the table R19 to the words of Library.DimSix.Main.

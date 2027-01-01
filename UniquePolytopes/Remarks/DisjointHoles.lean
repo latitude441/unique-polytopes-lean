@@ -2,7 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.GridForms.Model
+module
+
+public import Library.GridForms.Model
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Section 8, after Lemma 8.1: two caps with disjoint holes that are not empty are not proportional.

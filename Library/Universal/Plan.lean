@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Universal.Caps
-import Library.Classes.Planar
-import Library.Classes.Main
+module
+
+public import Library.Universal.Caps
+public import Library.Classes.Planar
+public import Library.Classes.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

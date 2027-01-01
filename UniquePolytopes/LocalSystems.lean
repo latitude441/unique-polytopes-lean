@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.LocalSystems.FourVerticesSystem
-import Library.LocalSystems.PrintedCaps
-import Library.LocalSystems.ClassOfVectors
-import Library.LocalSystems.SystemCorrespondence
-import Library.LocalSystems.PolytopeOfZero
+module
+
+public import Library.LocalSystems.FourVerticesSystem
+public import Library.LocalSystems.PrintedCaps
+public import Library.LocalSystems.ClassOfVectors
+public import Library.LocalSystems.SystemCorrespondence
+public import Library.LocalSystems.PolytopeOfZero
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # The steps of the proof of the theorem on the local structure
 

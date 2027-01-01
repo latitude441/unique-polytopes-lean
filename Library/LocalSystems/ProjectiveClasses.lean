@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.LocalStructure.Surjectivity
-import Library.LocalStructure.Lifts
-import Library.GridLayout.Completion
+module
+
+public import Library.LocalStructure.Surjectivity
+public import Library.LocalStructure.Lifts
+public import Library.GridLayout.Completion
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # Realizations over a local ring and projective maps
 

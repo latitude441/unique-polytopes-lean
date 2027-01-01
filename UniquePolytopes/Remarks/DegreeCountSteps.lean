@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import UniquePolytopes.Remarks.DegreeGrowth
-import UniquePolytopes.ShortProofs.Count
-import UniquePolytopes.Remarks.CapPool
+module
+
+public import UniquePolytopes.Remarks.DegreeGrowth
+public import UniquePolytopes.ShortProofs.Count
+public import UniquePolytopes.Remarks.CapPool
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # Steps for the count over a field of large degree
 

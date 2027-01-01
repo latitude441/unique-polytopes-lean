@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.LocalStructure.Polytopes
-import UniquePolytopes.Remarks.ProductOfNodes
-import Library.LocalSystems.ClassOfVectors
-import Library.LocalSystems.ProjectiveClasses
+module
+
+public import Library.LocalStructure.Polytopes
+public import UniquePolytopes.Remarks.ProductOfNodes
+public import Library.LocalSystems.ClassOfVectors
+public import Library.LocalSystems.ProjectiveClasses
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Near P(a,b) the solutions of the incidence equations are exactly the product of the ab nodes

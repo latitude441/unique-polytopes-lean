@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import UniquePolytopes.Remarks.NonPyramids
-import UniquePolytopes.ShortProofs.Count
+module
+
+public import UniquePolytopes.Remarks.NonPyramids
+public import UniquePolytopes.ShortProofs.Count
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option linter.unusedSectionVars false
 

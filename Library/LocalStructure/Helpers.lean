@@ -2,56 +2,62 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.AllDims.Base
-import Library.Caps.Planes
-import Library.Classes.Code
-import Library.Classes.Cone
-import Library.Classes.Exist
-import Library.Classes.Fam
-import Library.Classes.Grid
-import Library.Classes.Host
-import Library.Classes.Lattice
-import Library.Classes.Main
-import Library.Classes.Model
-import Library.Classes.Planar
-import Library.Classes.Sys
-import Library.Classes.Uniqueness
-import Library.DimSix.Main
-import Library.FinitelyManyFacets.Main
-import Library.FlagCounterexample.FacA
-import Library.FlagCounterexample.Layout
-import Library.FlagInequality.Main
-import Library.Mirror.FinFold
-import Library.NumberFields.Columns
-import Library.NumberFields.Defs
-import Library.NumberFields.Down
-import Library.NumberFields.Exist
-import Library.NumberFields.IntegerPoints
-import Library.NumberFields.Layout
-import Library.NumberFields.ProjectiveUniqueness
-import Library.NumberFields.Reduct
-import Library.NumberFields.Separation
-import Library.NumberFields.Signs
-import Library.NumberFields.Unique
-import Library.OneField.Main
-import Library.Restrict.Core
-import Library.Restrict.Lin
-import Library.Restrict.Main
-import Library.Restrict.Slack
-import Library.Restriction.Defs
-import Library.ThreeFin.Count
-import Library.ThreeFin.Main
-import Library.ThreeFin.Stab
-import Library.Universal.Bridge
-import Library.Universal.Caps
-import Library.Universal.Col
-import Library.Universal.Down
-import Library.Universal.Eng
-import Library.Universal.Lay
-import Library.Universal.Main
-import Library.Universal.Map
-import Library.Universal.Plan
-import Library.Universal.Top
+module
+
+public import Library.AllDims.Base
+public import Library.Caps.Planes
+public import Library.Classes.Code
+public import Library.Classes.Cone
+public import Library.Classes.Exist
+public import Library.Classes.Fam
+public import Library.Classes.Grid
+public import Library.Classes.Host
+public import Library.Classes.Lattice
+public import Library.Classes.Main
+public import Library.Classes.Model
+public import Library.Classes.Planar
+public import Library.Classes.Sys
+public import Library.Classes.Uniqueness
+public import Library.DimSix.Main
+public import Library.FinitelyManyFacets.Main
+public import Library.FlagCounterexample.FacA
+public import Library.FlagCounterexample.Layout
+public import Library.FlagInequality.Main
+public import Library.Mirror.FinFold
+public import Library.NumberFields.Columns
+public import Library.NumberFields.Defs
+public import Library.NumberFields.Down
+public import Library.NumberFields.Exist
+public import Library.NumberFields.IntegerPoints
+public import Library.NumberFields.Layout
+public import Library.NumberFields.ProjectiveUniqueness
+public import Library.NumberFields.Reduct
+public import Library.NumberFields.Separation
+public import Library.NumberFields.Signs
+public import Library.NumberFields.Unique
+public import Library.OneField.Main
+public import Library.Restrict.Core
+public import Library.Restrict.Lin
+public import Library.Restrict.Main
+public import Library.Restrict.Slack
+public import Library.Restriction.Defs
+public import Library.ThreeFin.Count
+public import Library.ThreeFin.Main
+public import Library.ThreeFin.Stab
+public import Library.Universal.Bridge
+public import Library.Universal.Caps
+public import Library.Universal.Col
+public import Library.Universal.Down
+public import Library.Universal.Eng
+public import Library.Universal.Lay
+public import Library.Universal.Main
+public import Library.Universal.Map
+public import Library.Universal.Plan
+public import Library.Universal.Top
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

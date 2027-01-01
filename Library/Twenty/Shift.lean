@@ -2,7 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Twenty.Table
+module
+
+public import Library.Twenty.Table
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Library.Twenty.Shift: the cyclic shift of the type R20, scaling, and the relation of four consecutive vertices of a polygon.

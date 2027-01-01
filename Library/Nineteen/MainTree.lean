@@ -2,22 +2,29 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Nineteen.MainTree0
-import Library.Nineteen.MainTree1
-import Library.Nineteen.MainTree2
-import Library.Nineteen.MainTree3
-import Library.Nineteen.MainTree4
-import Library.Nineteen.MainTree5
-import Library.Nineteen.MainTree6
-import Library.Nineteen.MainTree7
-import Library.Nineteen.MainTree8
-import Library.Nineteen.MainTree9
-import Library.Nineteen.MainTree10
-import Library.Nineteen.MainTree11
-import Library.Nineteen.MainTree12
-import Library.Nineteen.MainTree13
-import Library.Nineteen.MainTree14
-import Library.Nineteen.MainTree15
+module
+
+public import Library.Nineteen.MainTree0
+public import Library.Nineteen.MainTree1
+public import Library.Nineteen.MainTree2
+public import Library.Nineteen.MainTree3
+public import Library.Nineteen.MainTree4
+public import Library.Nineteen.MainTree5
+public import Library.Nineteen.MainTree6
+public import Library.Nineteen.MainTree7
+public import Library.Nineteen.MainTree8
+public import Library.Nineteen.MainTree9
+public import Library.Nineteen.MainTree10
+public import Library.Nineteen.MainTree11
+public import Library.Nineteen.MainTree12
+public import Library.Nineteen.MainTree13
+public import Library.Nineteen.MainTree14
+public import Library.Nineteen.MainTree15
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 /-!
 Library.Nineteen.MainTree: the top of the certificate and the conclusion. Written by a script.
 SOURCE: a longer proof in words that is not in this repository, "Exclusion certificate"; the certificate itself is new (interval steps with linear certificates, found by a script).
