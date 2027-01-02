@@ -1,6 +1,6 @@
 # Lean proofs for "Projectively unique polytopes in every dimension at least four"
 
-Lean 4 proofs for the paper *Projectively unique polytopes in every dimension at least four* by W. J. Cahill, version 2, January 2027. Version 1, posted on 28 December 2026, is longer and has a longer title. This is the release `unique-polytopes-v2.13`.
+Lean 4 proofs for the paper *Projectively unique polytopes in every dimension at least four* by W. J. Cahill, version 2, January 2027. Version 1, posted on 28 December 2026, is longer and has a longer title. This is the release `unique-polytopes-v2.14`.
 
 A convex polytope is projectively unique if every isomorphism from its face lattice to that of another polytope is induced by a projective transformation. The paper proves that there are infinitely many combinatorial types of projectively unique `d`-polytopes for each `d ≥ 4`, as G. M. Ziegler conjectured (A. S. Ziegler proved this concurrently). It gives such a polytope with exactly `N` vertices for each `N ≥ 384 + (d - 4)`, a lower bound for the number of types, the least fields of realization in dimension four, and 4-polytopes for which a count of parameters fails.
 
@@ -73,7 +73,7 @@ Use `LEAN_NUM_THREADS` to limit the memory; the largest single file needs about 
 
 ## How it was made
 
-AI systems wrote the Lean statements and proofs under the direction of the author, who chose the questions and is responsible for the work. No person has compared the formal statements with the printed text. For most of the printed statements AI readers compared the formal statement with the print of version 1; `UniquePolytopes/CORRESPONDENCE.md` has their verdicts, with the numbers of the longer version. On 31 December 2026 an AI reader read the six statements of `Challenge.lean` in their present form, without comments, proofs and the paper, and another AI agent compared this reading with the text of the paper: all six say the same. The statement on the pentagon was read in the same way and compared with a draft of the paper, also with the verdict "the same". For the other statements the comparison has not been repeated with the text of the paper.
+AI systems wrote the Lean statements and proofs under the direction of the author, who chose the questions and is responsible for the work. The author compared the formal statements of the main theorems with the printed ones. No person has compared the other formal statements. For most of the printed statements AI readers compared the formal statement with the print of version 1; `UniquePolytopes/CORRESPONDENCE.md` has their verdicts, with the numbers of the longer version. On 31 December 2026 an AI reader read the six statements of `Challenge.lean` in their present form, without comments, proofs and the paper, and another AI agent compared this reading with the text of the paper: all six say the same. The statement on the pentagon was read in the same way and compared with a draft of the paper, also with the verdict "the same". For the other statements the comparison has not been repeated with the text of the paper.
 
 ## Licence
 

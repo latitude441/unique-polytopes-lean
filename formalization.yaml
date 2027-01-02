@@ -79,14 +79,14 @@ automation:
       models: ["Claude 5 models (Anthropic)", "GPT-6 models through Codex (OpenAI)", "Gemini (Google)", "Grok (xAI)"]
       framework: "Claude Code and Codex"
       tool_setup: "AI agents wrote the Lean statements and proofs, chiefly Claude and GPT models, with some use of Gemini and Grok in the project. Lean 4 and Mathlib check the proofs."
-  notes: "Most of the mathematical work, in the paper and in this repository, was done by AI systems under the direction of the author: they searched the literature, found the proofs, wrote the formal statements and the formal proofs, and drafted the text. The author chose the questions, directed the work and takes full responsibility for it. No person has compared the formal statements with the printed text."
+  notes: "Most of the mathematical work, in the paper and in this repository, was done by AI systems under the direction of the author: they searched the literature, found the proofs, wrote the formal statements and the formal proofs, and drafted the text. The author chose the questions, directed the work and takes full responsibility for it. The author compared the formal statements of the main theorems with the printed ones. No person has compared the other formal statements."
 
 fidelity:
   divergences: "A polytope is the family of its vertices. Infinitely many types is a sequence of polytopes of pairwise different types; at least x types is a list of at least x polytopes of pairwise different types. In Theorem 1.3 the sentence on every other constant is stated for each real constant C. The formal proof of Proposition 4.1 is not the printed one: it follows from a stronger count with other polytopes (PT4.Dim.count_dim in Library/CapsAllDims/Main.lean). The printed proof is formalized separately (ShortProofs.Count.thm_count_short). Some files that Solution.lean needs, among them files of Library/TwentyOne, Library/Hub, Library/GridForms and Library/FlagCounterexample, check finite statements by evaluation in the kernel (decide +kernel). No file uses native_decide."
 
 review:
   status: "agent-reviewed"
-  notes: "No person has compared the formal statements with the printed text. For most of the printed statements AI readers compared the formal statement with the print of version 1 of the paper (UniquePolytopes/CORRESPONDENCE.md). On 31 December 2026 an AI reader read the six statements of Challenge.lean in their present form, without comments, proofs and the paper, and another AI agent compared this reading with the printed text: all six say the same."
+  notes: "The author compared the formal statements of the main theorems with the printed ones. No person has compared the other formal statements. For most of the printed statements AI readers compared the formal statement with the print of version 1 of the paper (UniquePolytopes/CORRESPONDENCE.md). On 31 December 2026 an AI reader read the six statements of Challenge.lean in their present form, without comments, proofs and the paper, and another AI agent compared this reading with the printed text: all six say the same."
 
 alignment:
   namespace: "Palomar"

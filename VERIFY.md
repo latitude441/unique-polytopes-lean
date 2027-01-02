@@ -1,6 +1,6 @@
 # How to check this release
 
-Lean proofs for the paper *Projectively unique polytopes in every dimension at least four* by W. J. Cahill, version 2 (January 2027). Release `unique-polytopes-v2.13`.
+Lean proofs for the paper *Projectively unique polytopes in every dimension at least four* by W. J. Cahill, version 2 (January 2027). Release `unique-polytopes-v2.14`.
 
 ## 1. What is proved, and what is compared
 
@@ -57,22 +57,34 @@ If a step fails, the script prints a line that starts with `FAIL:` and stops wit
 
 ## 4. What was run
 
-All runs in this table are of 1 January 2027, on the Lean files, the settings and the `check.sh` that section 5 lists. After them only texts changed: this page, `README.md`, `CITATION.cff`, `formalization.yaml`, and `CORRESPONDENCE.md` and `PROOF-ROUTES.md` in `UniquePolytopes/`. Then `bash check.sh files` was run again, and it passes. Then three files in `Library/TwentyOne/` (`Elim4.lean`, `RunB.lean` and `RunC.lean`) got import lines that only set the order of the build, so that it needs less memory; no statement, definition or proof changed. Section 5 has the value of `Library/` with these lines.
+All runs in the first table are of 1 January 2027, on the Lean files, the settings and the `check.sh` that section 5 lists. After them only texts changed: this page, `README.md`, `CITATION.cff` and `formalization.yaml`. Then `bash check.sh files` was run again, and it passes.
 
 | Command | Result |
 |---|---|
-| `lake build` from an empty build folder: only the compiled Mathlib was there, and no compiled file of this repository. Then `lake build Challenge Solution` | exit code 0, 19080 jobs; 459 of 459 Lean files in 9 minutes with `LEAN_NUM_THREADS=40`, while other programs ran on the same machine |
-| `bash check.sh`, on the same files and with the compiled files of that build | `CHECK PASS: all`, with the output of section 3 |
-| `bash check.sh UniquePolytopes`, on the same files | `CHECK PASS: UniquePolytopes`, 342 theorems |
-| `lake comparator --config comparator.json`, with the further kernels con-ron and NanoDa of Lean v4.36.0-rc1 added to a copy of `comparator.json` | `Your solution is okay!` Lean's default kernel, con-ron and NanoDa accept the solution. The run took 6 minutes, after that build. |
-| The five theorems that are new or lost a hypothesis (named below), exported with `leanexport` with all that they use; `lake comparator` with this one export as challenge and as solution, and the same three kernels | the three kernels accept the proofs, and the proofs use only the three permitted axioms; 4 minutes. Both sides are the same file, so this run tests the proofs and not the statements. |
-| `leanchecker NAME`, one call for each of the 7 modules in `Library/SignPatterns/` and the 83 modules in `UniquePolytopes/Remarks/` | exit code 0 for all 90 |
-| the function `replayFromImports` of `leanchecker` for the module `UniquePolytopes.Remarks` alone, which only has import lines and comments | no error |
+| `lake build Challenge Solution` from an empty build folder (only the compiled Mathlib was there), on 16 cores with `LEAN_NUM_THREADS=16` | exit code 0, 18523 jobs, 1199 seconds. The build used at most 17.4 GiB of memory; the largest process, for `Library/TwentyOne/RunC.lean`, used 16.7 GiB. |
+| In a second folder, also from an empty build folder: `lake build Challenge Solution`, then a build of the modules that depend on the three changed files, then `lake build` | exit code 0 for each, 19080 jobs in the last; 459 of 459 Lean files compiled |
+| `bash check.sh files` | `CHECK PASS: files` |
+| `bash check.sh axioms`, with the compiled files of the second folder | `CHECK PASS: axioms`, 62 names |
+| `bash check.sh UniquePolytopes`, in the same folder | `CHECK PASS: UniquePolytopes`, 342 theorems |
+| `lake comparator --config comparator.json` | `Your solution is okay!` Lean's default kernel accepts the solution. |
+| `lake comparator` with the further kernels con-ron and NanoDa of Lean v4.36.0-rc1 added to a copy of `comparator.json` | `Your solution is okay!` Lean's default kernel, con-ron (55547 declarations) and NanoDa accept the solution. |
 | `lake comparator --config comparator.json` with a changed `Challenge.lean` (383 in place of 384 in Theorem 1.1) | refused, as it must be |
+| `leanchecker NAME`, one call for each of the 16 modules in `Library/TwentyOne/`, the 7 modules in `Library/SignPatterns/`, the 83 modules in `UniquePolytopes/Remarks/`, and `Challenge`, `Solution`, `UniquePolytopes.Statements`, `UniquePolytopes.ShortPaper.Main` | exit code 0 for all 110 |
+
+The build, axiom and comparison steps of `bash check.sh` were run as these separate commands and not in one call.
+
+Two runs were made on the files of `unique-polytopes-v2.13`, also on 1 January 2027, and were not repeated after the new import lines:
+
+| Command | Result |
+|---|---|
+| The five theorems that were new or lost a hypothesis in `unique-polytopes-v2.12` (named below), exported with `leanexport` with all that they use; `lake comparator` with this one export as challenge and as solution, and the three kernels | the three kernels accept the proofs, and the proofs use only the three permitted axioms. Both sides are the same file, so this run tests the proofs and not the statements. |
+| the function `replayFromImports` of `leanchecker` for the module `UniquePolytopes.Remarks` alone, which only has import lines and comments | no error |
 
 Do not give `leanchecker` the name `UniquePolytopes.Remarks`. It stands for this module and all modules in the folder `UniquePolytopes/Remarks/`, in one process, and `leanchecker` of Lean v4.36.0-rc1 then stops with a segmentation fault (exit code 139), with one thread too. This is a fault of that program and not a verdict on the files: each of these modules passes in its own call.
 
-This release differs from `unique-polytopes-v2.12` only in `README.md` and `CITATION.cff` (the release name), `formalization.yaml` (the date and the relationship of the preprint of A. S. Ziegler, and a note on evaluation in the kernel) and this page. The Lean files, the settings and `check.sh` are those of `unique-polytopes-v2.12`, byte for byte.
+This release differs from `unique-polytopes-v2.13` in three Lean files and in texts. `Elim4.lean`, `RunB.lean` and `RunC.lean` in `Library/TwentyOne/` have new import lines, with comments on them. These lines only set the order of the build, so that the largest files are compiled one after another and the build needs less memory. No statement, definition or proof changed, and the other Lean files, the settings and `check.sh` are the same, byte for byte. The texts that changed are `README.md` and `CITATION.cff` (the release name), `README.md` and `formalization.yaml` (the sentences on who compared the formal statements with the printed text: the author compared those of the main theorems) and this page.
+
+`unique-polytopes-v2.13` differs from `unique-polytopes-v2.12` only in `README.md` and `CITATION.cff` (the release name), `formalization.yaml` (the date and the relationship of the preprint of A. S. Ziegler, and a note on evaluation in the kernel) and this page. Its Lean files, settings and `check.sh` are those of `unique-polytopes-v2.12`, byte for byte.
 
 The build covers the libraries `Library`, `UniquePolytopes`, `Challenge` and `Solution`. The six theorems of `Challenge.lean`, with their definitions, are those of `unique-polytopes-v2.11`; in that file only the date of the paper in the first comment changed. `Solution.lean` is the same, byte for byte.
 
@@ -92,16 +104,16 @@ The list has every file and folder of the release except this page.
 
 ```text
 e057ff56bb7e4cb54ccb234ff1c3da9827f8e5f826a8007aaa101c6353fc3fd0  .gitignore
-fc945954d1867698351298ae76df5c8607b5ccac134a091d918e98b0d3205b1c  CITATION.cff
+ba1f53864656d4a4918aa7fa721a27a479aaea6fda1d593208595aa58c394f46  CITATION.cff
 18328c77e860d45f770787c166f907c9734ab7fcf04c33b05346297bc8bf1f3e  Challenge.lean
 dc149098545d3c9aa61ff6662ea27f39f9d66f7dfc7f14ddf04a61829db38c00  LICENSE
 987cb90b1bedc6a4ebdfb8498271b2ad57460e11e79e6ebd0527ca8e05283201  Library/
-f8ad7679871fe45bcc2dd0814c7660d8a2610ade3b51e69538bc36c43f8a438c  README.md
+be8001442b5f8af93fd99682a72cc71c0f94985c0192b2ce6a6da76ad644e4bd  README.md
 e45910b341f26654ac34b3477cac42b3dc33c449ea8b15e811053b3a3599c01f  Solution.lean
 2a1426596229ea2d5a3fecb6811fac46d1d0a704b3c0514552fc649c8c8ab22f  UniquePolytopes/
 e9c3f25b042b20032984f6a14ced4e9cb93a27cfdaf989eecc562947db514bcc  check.sh
 48517ca658231a81f065035c1290c0012bed6526530c4483060118fcd53f5ff1  comparator.json
-3eda8cb45e60553d84d280e9008a152bb9d62246554ddc91be7ad407a6f53093  formalization.yaml
+b2a5c98f10534e137bbb3b11ca404334cb40a363a92812639dd29eac4e69ba90  formalization.yaml
 1cf2810e848a4cd4664264ab77b7c4fcbfa78dfa46e27e991104733a1dab9e83  lake-manifest.json
 784e8b13fbd1de9fa208492efa3d642edc520c0a672d8952759ed8a9a8ebe145  lakefile.toml
 d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4  lean-toolchain
